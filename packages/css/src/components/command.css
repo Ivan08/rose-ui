@@ -89,11 +89,11 @@
     }
 
     &[aria-selected='true'] {
-      background-color: var(--rose-brand-soft);
-      color: var(--rose-brand-soft-fg);
+      background-color: var(--rose-neutral-soft);
+      color: var(--rose-neutral-soft-fg);
 
       & > svg {
-        color: var(--rose-brand-solid);
+        color: var(--rose-neutral-solid);
       }
     }
   }

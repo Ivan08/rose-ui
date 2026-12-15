@@ -8,7 +8,23 @@
       <!-- @include sidebar.html -->
       <div class="app-content">
         <!-- @include topbar.html -->
-        <main class="page">
+        <div class="app-body">
+          <aside class="subnav" aria-label="Группы">
+            <p class="subnav-title">Группы</p>
+            <ul class="nav">
+              <li><a class="nav-link" href="/table.html" aria-current="page"><i data-icon="users"></i><span class="nav-text">Все участники</span><span class="nav-meta">24</span></a></li>
+              <li><a class="nav-link" href="#"><i data-icon="shield"></i><span class="nav-text">Администраторы</span><span class="nav-meta">3</span></a></li>
+              <li><a class="nav-link" href="#"><i data-icon="store"></i><span class="nav-text">Продажи</span><span class="nav-meta">9</span></a></li>
+              <li><a class="nav-link" href="#"><i data-icon="package"></i><span class="nav-text">Склад</span><span class="nav-meta">7</span></a></li>
+              <li><a class="nav-link" href="#"><i data-icon="headphones"></i><span class="nav-text">Поддержка</span><span class="nav-meta">5</span></a></li>
+            </ul>
+            <p class="nav-heading">Сохранённые фильтры</p>
+            <ul class="nav">
+              <li><a class="nav-link" href="#"><span class="nav-swatch tone-warning"></span><span class="nav-text">Без входа 30 дней</span><span class="nav-meta">4</span></a></li>
+              <li><a class="nav-link" href="#"><span class="nav-swatch tone-info"></span><span class="nav-text">Приглашённые</span><span class="nav-meta">3</span></a></li>
+            </ul>
+          </aside>
+          <main class="page">
           <div class="page-header">
             <div>
               <nav aria-label="Хлебные крошки">
@@ -255,7 +271,8 @@
               </nav>
             </div>
           </div>
-        </main>
+          </main>
+        </div>
         <!-- @include footer.html -->
       </div>
     </div>

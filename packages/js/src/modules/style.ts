@@ -1,5 +1,6 @@
 import { delegate, emit, type Cleanup, type Root } from '../core/dom';
 import { storage } from '../core/storage';
+import { SIDEBAR_STORAGE_KEY } from './sidebar';
 
 /**
  * Стиль оформления: petal («Лепесток», по умолчанию) или rail («Рельс»).
@@ -15,6 +16,22 @@ export const STYLES = ['petal', 'rail'] as const;
 export type RoseStyle = (typeof STYLES)[number];
 
 const html = () => document.documentElement;
+
+/**
+ * У каждого стиля своё состояние сайдбара по умолчанию: «Рельс» — свёрнутый рельс иконок,
+ * «Лепесток» — развёрнутая панель. Применяется при смене стиля, только если пользователь
+ * сам не сворачивал/разворачивал сайдбар.
+ */
+export const STYLE_SIDEBAR: Record<RoseStyle, 'collapsed' | 'expanded'> = {
+  petal: 'expanded',
+  rail: 'collapsed',
+};
+
+function applySidebarDefault(style: RoseStyle): void {
+  if (storage.get(SIDEBAR_STORAGE_KEY)) return;
+  if (STYLE_SIDEBAR[style] === 'collapsed') html().dataset.sidebar = 'collapsed';
+  else delete html().dataset.sidebar;
+}
 
 /** Значение из конфигурации (атрибут, который пришёл с сервера), до пользовательского выбора. */
 let configured: RoseStyle | null = null;
@@ -40,6 +57,7 @@ export function setStyle(style: RoseStyle | null, { persist = true } = {}): Rose
   const changed = getStyle() !== next;
   html().dataset.style = next;
   if (persist) storage.set(STYLE_STORAGE_KEY, style);
+  if (changed) applySidebarDefault(next);
   syncControls(next);
   if (changed) emit(document, 'style:change', { style: next });
   return next;

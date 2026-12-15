@@ -8,7 +8,23 @@
       <!-- @include sidebar.html -->
       <div class="app-content">
         <!-- @include topbar.html -->
-        <main class="page">
+        <div class="app-body">
+          <aside class="subnav" aria-label="Проекты">
+            <p class="subnav-title">Проекты</p>
+            <ul class="nav">
+              <li><a class="nav-link" href="/kanban.html" aria-current="page"><span class="nav-swatch tone-info"></span><span class="nav-text">Сайт 2.0</span><span class="nav-meta">13</span></a></li>
+              <li><a class="nav-link" href="#"><span class="nav-swatch tone-neutral"></span><span class="nav-text">Мобильное приложение</span><span class="nav-meta">21</span></a></li>
+              <li><a class="nav-link" href="#"><span class="nav-swatch tone-warning"></span><span class="nav-text">Интеграции</span><span class="nav-meta">6</span></a></li>
+              <li><a class="nav-link" href="#"><span class="nav-swatch tone-success"></span><span class="nav-text">Внутренние</span><span class="nav-meta">4</span></a></li>
+            </ul>
+            <p class="nav-heading">Мои</p>
+            <ul class="nav">
+              <li><a class="nav-link" href="#"><i data-icon="check"></i><span class="nav-text">Назначены мне</span><span class="nav-meta">8</span></a></li>
+              <li><a class="nav-link" href="#"><i data-icon="inbox"></i><span class="nav-text">Входящие</span><span class="nav-meta">3</span></a></li>
+              <li><a class="nav-link" href="#"><i data-icon="flag"></i><span class="nav-text">Просроченные</span><span class="nav-meta">1</span></a></li>
+            </ul>
+          </aside>
+          <main class="page">
           <div class="page-header">
             <div>
               <nav aria-label="Хлебные крошки">
@@ -371,7 +387,8 @@
               </div>
             </section>
           </div>
-        </main>
+          </main>
+        </div>
         <!-- @include footer.html -->
       </div>
     </div>

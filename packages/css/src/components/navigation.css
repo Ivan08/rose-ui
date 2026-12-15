@@ -82,8 +82,8 @@
     }
 
     &[aria-current='page'] {
-      background-color: var(--rose-brand-solid);
-      color: var(--rose-brand-on);
+      background-color: var(--rose-neutral-solid);
+      color: var(--rose-neutral-on);
     }
 
     &[aria-disabled='true'] {

@@ -165,16 +165,16 @@
     &:hover,
     &[data-dragover],
     &:has(input:focus-visible) {
-      border-color: var(--rose-brand-solid);
-      background-color: var(--rose-brand-soft);
+      border-color: var(--color-fg-muted);
+      background-color: var(--color-surface-3);
 
       & > svg {
-        color: var(--rose-brand-solid);
+        color: var(--color-fg-muted);
       }
     }
 
     & strong {
-      color: var(--rose-brand-soft-fg);
+      color: var(--color-fg);
       font-weight: 600;
     }
   }

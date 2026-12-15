@@ -52,8 +52,8 @@
     }
 
     &[aria-selected='true'] {
-      color: var(--rose-brand-soft-fg);
-      border-bottom-color: var(--rose-brand-solid);
+      color: var(--color-fg);
+      border-bottom-color: var(--color-fg);
     }
 
     &:focus-visible {
@@ -82,9 +82,14 @@
       border-radius: calc(var(--rose-radius-btn) * 0.8);
 
       &[aria-selected='true'] {
-        background-color: var(--color-surface);
-        color: var(--color-fg);
-        box-shadow: 0 1px 2px oklch(0 0 0 / 0.08);
+        background-color: var(--rose-seg-active-bg);
+        color: var(--rose-seg-active-fg);
+        box-shadow: var(--rose-seg-active-shadow);
+
+        & > .badge:not([class*='tone-']) {
+          --tone-soft: color-mix(in oklab, currentColor 16%, transparent);
+          --tone-soft-fg: currentColor;
+        }
       }
     }
   }

@@ -52,7 +52,9 @@
     align-items: flex-end;
     justify-content: space-between;
     gap: 1rem;
-    margin-bottom: 1.5rem;
+    margin-bottom: var(--rose-page-header-gap);
+    padding-bottom: var(--rose-page-header-pad);
+    border-bottom: 1px solid var(--rose-page-header-border);
   }
 
   .page-title {

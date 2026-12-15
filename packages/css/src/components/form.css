@@ -39,19 +39,19 @@
   .input,
   .select,
   .textarea {
-    --control-h: 2.5rem;
+    --control-h: var(--rose-control-h);
     --control-ring: var(--color-ring);
 
     display: block;
     width: 100%;
     height: var(--control-h);
     padding-inline: 0.875rem;
-    background-color: var(--color-surface);
-    border: 1px solid var(--color-line-strong);
+    background-color: var(--rose-input-bg);
+    border: 1px solid var(--rose-input-border);
     border-radius: var(--rose-radius-input);
     color: var(--color-fg);
     font-size: var(--text-sm);
-    box-shadow: var(--shadow-card);
+    box-shadow: var(--rose-input-shadow);
     transition:
       border-color 120ms,
       box-shadow 120ms;
@@ -62,6 +62,10 @@
 
     &:hover:not(:disabled, :focus) {
       border-color: color-mix(in oklab, var(--color-line-strong) 60%, var(--color-fg-subtle));
+    }
+
+    &:focus {
+      background-color: var(--color-surface);
     }
 
     &:focus {

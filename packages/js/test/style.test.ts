@@ -55,3 +55,24 @@ describe('sidebar: значение по умолчанию из разметк�
     cleanup();
   });
 });
+
+describe('style: сайдбар по умолчанию для стиля', () => {
+  afterEach(() => {
+    html.removeAttribute('data-style');
+    delete html.dataset.sidebar;
+    localStorage.clear();
+  });
+
+  it('«Рельс» сворачивает сайдбар, если пользователь его не трогал', () => {
+    setStyle('rail');
+    expect(html.dataset.sidebar).toBe('collapsed');
+    setStyle('petal');
+    expect(html.dataset.sidebar).toBeUndefined();
+  });
+
+  it('явный выбор пользователя важнее', () => {
+    localStorage.setItem('rose:sidebar', 'expanded');
+    setStyle('rail');
+    expect(html.dataset.sidebar).toBeUndefined();
+  });
+});

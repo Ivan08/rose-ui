@@ -186,10 +186,10 @@
   .calendar-event {
     display: block;
     padding: 0.1875rem 0.375rem;
-    border-left: 3px solid var(--tone-solid, var(--rose-brand-solid));
+    border-left: 3px solid var(--tone-solid, var(--rose-neutral-solid));
     border-radius: var(--radius-sm);
-    background-color: var(--tone-soft, var(--rose-brand-soft));
-    color: var(--tone-soft-fg, var(--rose-brand-soft-fg));
+    background-color: var(--tone-soft, var(--rose-neutral-soft));
+    color: var(--tone-soft-fg, var(--rose-neutral-soft-fg));
     font-size: 0.6875rem;
     font-weight: 500;
     line-height: 1.35;
@@ -247,8 +247,8 @@
 
     [data-from='me'] & {
       border-radius: 1rem 1rem 0.25rem 1rem;
-      background-color: var(--rose-brand-solid);
-      color: var(--rose-brand-on);
+      background-color: var(--rose-neutral-solid);
+      color: var(--rose-neutral-on);
     }
   }
 

@@ -12,7 +12,7 @@
 
   .table {
     --cell-px: 1.25rem;
-    --cell-py: 0.875rem;
+    --cell-py: var(--rose-cell-py);
 
     width: 100%;
     border-collapse: separate;
@@ -22,7 +22,7 @@
 
     & th {
       padding: 0.625rem var(--cell-px);
-      background-color: var(--color-surface-2);
+      background-color: var(--rose-th-bg);
       border-bottom: 1px solid var(--color-line);
       color: var(--color-fg-muted);
       font-size: var(--text-xs);
@@ -50,18 +50,18 @@
     }
 
     & tbody tr[aria-selected='true'] td {
-      background-color: var(--rose-brand-soft);
+      background-color: var(--rose-neutral-soft);
     }
 
     & :is(th, td):first-child {
       @variant sm {
-        padding-left: 1.5rem;
+        padding-left: var(--rose-card-pad);
       }
     }
 
     & :is(th, td):last-child {
       @variant sm {
-        padding-right: 1.5rem;
+        padding-right: var(--rose-card-pad);
       }
     }
 

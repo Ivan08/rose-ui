@@ -9,8 +9,8 @@
  */
 @layer components {
   .btn {
-    --btn-h: 2.5rem;
-    --btn-px: 1rem;
+    --btn-h: var(--rose-control-h);
+    --btn-px: var(--rose-btn-px);
     --btn-fs: var(--text-sm);
     --btn-icon: 1.125rem;
 
@@ -26,7 +26,7 @@
     background-color: var(--tone-solid);
     color: var(--tone-on);
     font-size: var(--btn-fs);
-    font-weight: 500;
+    font-weight: var(--rose-btn-weight);
     line-height: 1;
     white-space: nowrap;
     text-decoration: none;
@@ -172,9 +172,9 @@
     /* Сегментированный выбор: выбранная кнопка — aria-pressed="true" */
     & > .btn[aria-pressed='true'] {
       z-index: 1;
-      background-color: var(--tone-soft);
-      border-color: var(--tone-line);
-      color: var(--tone-soft-fg);
+      background-color: var(--rose-seg-active-bg);
+      border-color: var(--rose-seg-active-bg);
+      color: var(--rose-seg-active-fg);
       font-weight: 600;
     }
   }

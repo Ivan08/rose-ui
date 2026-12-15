@@ -19,8 +19,8 @@
     min-height: 100dvh;
     background-color: var(--color-canvas);
     color: var(--color-fg);
-    font-size: var(--text-sm);
-    line-height: var(--text-sm--line-height);
+    font-size: var(--rose-body-size);
+    line-height: 1.5;
   }
 
   /* Цвет рамок по умолчанию — семантический, а не currentColor. */

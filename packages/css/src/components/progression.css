@@ -110,7 +110,7 @@
     }
 
     &[data-state='done']::after {
-      background-color: var(--rose-brand-solid);
+      background-color: var(--rose-neutral-solid);
     }
 
     &[data-state='current'] {
@@ -137,15 +137,15 @@
     }
 
     [data-state='done'] > & {
-      border-color: var(--rose-brand-solid);
-      background-color: var(--rose-brand-solid);
-      color: var(--rose-brand-on);
+      border-color: var(--rose-neutral-solid);
+      background-color: var(--rose-neutral-solid);
+      color: var(--rose-neutral-on);
     }
 
     [data-state='current'] > & {
-      border-color: var(--rose-brand-solid);
-      color: var(--rose-brand-soft-fg);
-      box-shadow: 0 0 0 4px var(--rose-brand-soft);
+      border-color: var(--rose-neutral-solid);
+      color: var(--rose-neutral-soft-fg);
+      box-shadow: 0 0 0 4px var(--rose-neutral-soft);
     }
   }
 

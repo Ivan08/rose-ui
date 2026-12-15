@@ -15,8 +15,8 @@
     height: var(--avatar-size);
     flex-shrink: 0;
     border-radius: 9999px;
-    background-color: var(--rose-brand-soft);
-    color: var(--rose-brand-soft-fg);
+    background-color: var(--rose-neutral-soft);
+    color: var(--rose-neutral-soft-fg);
     font-size: calc(var(--avatar-size) * 0.38);
     font-weight: 600;
     line-height: 1;

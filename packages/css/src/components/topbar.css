@@ -1,0 +1,90 @@
+/*
+ * Верхняя панель: кнопка меню, поиск, действия, профиль.
+ */
+@layer components {
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    height: var(--rose-header-h);
+    padding-inline: 1rem;
+    background-color: color-mix(in oklab, var(--color-surface) 85%, transparent);
+    backdrop-filter: blur(10px) saturate(1.4);
+    border-bottom: 1px solid var(--color-line);
+
+    @variant lg {
+      padding-inline: 1.5rem;
+    }
+  }
+
+  .topbar-search {
+    position: relative;
+    display: none;
+    width: 100%;
+    max-width: 24rem;
+
+    @variant md {
+      display: block;
+    }
+
+    & .kbd {
+      position: absolute;
+      top: 50%;
+      right: 0.625rem;
+      translate: 0 -50%;
+      pointer-events: none;
+    }
+  }
+
+  .topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    margin-left: auto;
+  }
+
+  /* Кнопка-профиль в шапке */
+  .user-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 0.25rem 0.5rem 0.25rem 0.25rem;
+    border-radius: 9999px;
+    color: var(--color-fg);
+    transition: background-color 120ms;
+
+    &:hover,
+    &[aria-expanded='true'] {
+      background-color: var(--color-surface-3);
+    }
+  }
+
+  .user-chip-name {
+    display: none;
+    font-weight: 500;
+
+    @variant sm {
+      display: block;
+    }
+  }
+
+  /* Иконка-индикатор (точка уведомлений) */
+  .indicator {
+    position: relative;
+
+    &::after {
+      content: '';
+      position: absolute;
+      top: 0.4rem;
+      right: 0.45rem;
+      width: 0.5rem;
+      height: 0.5rem;
+      border-radius: 9999px;
+      background-color: var(--rose-danger-solid);
+      box-shadow: 0 0 0 2px var(--color-surface);
+    }
+  }
+}

@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <!-- @include head.html title="Формы" -->
+  </head>
+  <body>
+    <div class="app">
+      <!-- @include sidebar.html -->
+      <div class="app-content">
+        <!-- @include topbar.html -->
+        <main class="page">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Формы</h1>
+              <p class="page-subtitle">Поля, выбор, переключатели и состояния ошибок</p>
+            </div>
+          </div>
+
+          <div class="grid gap-6 xl:grid-cols-2">
+            <form class="card" onsubmit="return false">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Профиль компании</h2>
+                  <p class="card-description">Подписи над полями — компактная форма</p>
+                </div>
+              </div>
+              <div class="card-body form-grid">
+                <div class="grid gap-5 sm:grid-cols-2">
+                  <div class="field">
+                    <label class="label" for="f-name">Название</label>
+                    <input class="input" id="f-name" value="ООО «Роза»" required />
+                  </div>
+                  <div class="field">
+                    <label class="label" for="f-inn">ИНН</label>
+                    <input class="input" id="f-inn" inputmode="numeric" placeholder="10 или 12 цифр" />
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label class="label" for="f-email">E-mail для счетов</label>
+                  <div class="input-group">
+                    <i data-icon="mail"></i>
+                    <input class="input" id="f-email" type="email" value="billing@rose" aria-invalid="true" aria-describedby="f-email-err" />
+                  </div>
+                  <p class="hint hint-error" id="f-email-err">Укажите адрес полностью, например billing@rose.ru</p>
+                </div>
+
+                <div class="field">
+                  <label class="label" for="f-site">Сайт</label>
+                  <div class="input-group">
+                    <span class="input-addon">https://</span>
+                    <input class="input" id="f-site" placeholder="example.ru" />
+                  </div>
+                </div>
+
+                <div class="grid gap-5 sm:grid-cols-2">
+                  <div class="field">
+                    <label class="label" for="f-tz">Часовой пояс</label>
+                    <select class="select" id="f-tz">
+                      <option>Москва (UTC+3)</option>
+                      <option>Екатеринбург (UTC+5)</option>
+                      <option selected>Новосибирск (UTC+7)</option>
+                      <option>Владивосток (UTC+10)</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label class="label" for="f-plan">Тариф</label>
+                    <input class="input" id="f-plan" value="Корпоративный" disabled />
+                    <p class="hint">Меняется в разделе «Оплата»</p>
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label class="label" for="f-about">О компании</label>
+                  <textarea class="textarea" id="f-about" placeholder="Пара предложений для карточки клиента"></textarea>
+                </div>
+              </div>
+              <div class="card-footer justify-end">
+                <button type="reset" class="btn btn-ghost tone-neutral">Сбросить</button>
+                <button class="btn">Сохранить</button>
+              </div>
+            </form>
+
+            <div class="grid content-start gap-6">
+              <form class="card" onsubmit="return false">
+                <div class="card-header">
+                  <div>
+                    <h2 class="card-title">Уведомления</h2>
+                    <p class="card-description">Подписи слева — раскладка <code>.form-row</code></p>
+                  </div>
+                </div>
+                <div class="card-body form-grid">
+                  <div class="form-row">
+                    <span class="label">Каналы</span>
+                    <div class="grid gap-3">
+                      <label class="choice"><input type="checkbox" class="checkbox" checked /> E-mail</label>
+                      <label class="choice"><input type="checkbox" class="checkbox" checked /> Telegram</label>
+                      <label class="choice"><input type="checkbox" class="checkbox" /> SMS</label>
+                      <label class="choice"><input type="checkbox" class="checkbox" disabled /> Push (скоро)</label>
+                    </div>
+                  </div>
+                  <div class="divider"></div>
+                  <div class="form-row">
+                    <span class="label">Частота</span>
+                    <div class="grid gap-3" role="radiogroup">
+                      <label class="choice"><input type="radio" name="freq" class="radio" checked /> Сразу</label>
+                      <label class="choice"><input type="radio" name="freq" class="radio" /> Раз в день, сводкой</label>
+                      <label class="choice"><input type="radio" name="freq" class="radio" /> Раз в неделю</label>
+                    </div>
+                  </div>
+                  <div class="divider"></div>
+                  <div class="form-row">
+                    <label class="label" for="f-quiet">Тихие часы</label>
+                    <div class="grid grid-cols-2 gap-2">
+                      <input class="input" id="f-quiet" type="time" value="22:00" />
+                      <input class="input" type="time" value="08:00" aria-label="До" />
+                    </div>
+                  </div>
+                </div>
+              </form>
+
+              <div class="card">
+                <div class="card-header">
+                  <h2 class="card-title">Переключатели</h2>
+                </div>
+                <ul class="list">
+                  <li class="list-row justify-between">
+                    <div>
+                      <p class="font-medium">Двухфакторная аутентификация</p>
+                      <p class="text-xs text-fg-muted">Код из приложения при каждом входе</p>
+                    </div>
+                    <input type="checkbox" role="switch" class="switch" checked aria-label="Двухфакторная аутентификация" />
+                  </li>
+                  <li class="list-row justify-between">
+                    <div>
+                      <p class="font-medium">Публичный профиль</p>
+                      <p class="text-xs text-fg-muted">Виден всем участникам организации</p>
+                    </div>
+                    <input type="checkbox" role="switch" class="switch tone-success" aria-label="Публичный профиль" />
+                  </li>
+                  <li class="list-row justify-between">
+                    <div>
+                      <p class="font-medium">Режим обслуживания</p>
+                      <p class="text-xs text-fg-muted">Закрывает доступ для клиентов</p>
+                    </div>
+                    <input type="checkbox" role="switch" class="switch tone-danger" checked aria-label="Режим обслуживания" />
+                  </li>
+                  <li class="list-row justify-between opacity-60">
+                    <div>
+                      <p class="font-medium">Бета-функции</p>
+                      <p class="text-xs text-fg-muted">Недоступно на вашем тарифе</p>
+                    </div>
+                    <input type="checkbox" role="switch" class="switch" disabled aria-label="Бета-функции" />
+                  </li>
+                </ul>
+              </div>
+
+              <div class="card card-body grid gap-3 sm:grid-cols-3">
+                <input class="input input-sm" placeholder="input-sm" aria-label="Маленькое поле" />
+                <input class="input" placeholder="input" aria-label="Обычное поле" />
+                <input class="input input-lg" placeholder="input-lg" aria-label="Большое поле" />
+              </div>
+            </div>
+          </div>
+        </main>
+        <!-- @include footer.html -->
+      </div>
+    </div>
+  </body>
+</html>

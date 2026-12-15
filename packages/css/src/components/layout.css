@@ -1,0 +1,109 @@
+/*
+ * Каркас приложения.
+ *
+ * <html data-sidebar="collapsed" data-sidebar-open>   ← состояние ставит @rose-ui/js
+ *   <div class="app">
+ *     <aside class="sidebar">…</aside>
+ *     <div class="sidebar-backdrop" data-rose-sidebar-close></div>
+ *     <div class="app-content">
+ *       <header class="topbar">…</header>
+ *       <main class="page">…</main>
+ *     </div>
+ *   </div>
+ */
+@layer components {
+  .app {
+    min-height: 100dvh;
+  }
+
+  .app-content {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 100dvh;
+    transition: padding-left 200ms ease;
+
+    @variant lg {
+      padding-left: var(--rose-sidebar-w);
+    }
+  }
+
+  :root[data-sidebar='collapsed'] .app-content {
+    @variant lg {
+      padding-left: var(--rose-sidebar-w-collapsed);
+    }
+  }
+
+  .page {
+    width: 100%;
+    max-width: var(--rose-content-max);
+    margin-inline: auto;
+    padding: 1rem;
+    flex: 1;
+
+    @variant md {
+      padding: 1.5rem;
+    }
+  }
+
+  .page-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .page-title {
+    font-size: var(--text-xl);
+    line-height: var(--text-xl--line-height);
+    font-weight: 600;
+    color: var(--color-fg);
+  }
+
+  .page-subtitle {
+    margin-top: 0.25rem;
+    color: var(--color-fg-muted);
+  }
+
+  .page-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .app-footer {
+    padding: 1rem 1.5rem;
+    border-top: 1px solid var(--color-line);
+    color: var(--color-fg-subtle);
+    font-size: var(--text-xs);
+  }
+
+  /* Отдельная раскладка для страниц входа/регистрации */
+  .auth {
+    display: grid;
+    place-items: center;
+    min-height: 100dvh;
+    padding: 1.5rem;
+  }
+
+  .auth-card {
+    width: 100%;
+    max-width: 26rem;
+  }
+
+  .section-title {
+    font-size: var(--text-base);
+    font-weight: 600;
+    color: var(--color-fg);
+  }
+
+  .divider {
+    height: 1px;
+    width: 100%;
+    background-color: var(--color-line);
+    border: 0;
+  }
+}

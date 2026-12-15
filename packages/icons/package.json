@@ -1,0 +1,26 @@
+{
+  "name": "@rose-ui/icons",
+  "version": "0.1.0",
+  "description": "Rose Icons: собственный набор контурных иконок Rose UI (24×24, currentColor)",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./sprite.svg": "./dist/sprite.svg",
+    "./svg/*": "./svg/*"
+  },
+  "files": [
+    "dist",
+    "svg"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "node scripts/validate.mjs && node scripts/build.mjs",
+    "validate": "node scripts/validate.mjs"
+  }
+}

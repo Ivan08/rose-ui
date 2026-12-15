@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <!-- @include head.html title="Дашборд" -->
+  </head>
+  <body>
+    <div class="app">
+      <!-- @include sidebar.html -->
+      <div class="app-content">
+        <!-- @include topbar.html -->
+        <main class="page">
+          <div class="page-header">
+            <div>
+              <nav aria-label="Хлебные крошки">
+                <ol class="breadcrumb mb-2">
+                  <li><a href="/index.html">Главная</a></li>
+                  <li aria-current="page">Дашборд</li>
+                </ol>
+              </nav>
+              <h1 class="page-title">Добрый день, Иван</h1>
+              <p class="page-subtitle">Сводка по продажам и активности за декабрь 2026</p>
+            </div>
+            <div class="page-actions">
+              <button class="btn btn-outline tone-neutral"><i data-icon="download"></i>Экспорт</button>
+              <button class="btn" data-rose-modal-open="new-order"><i data-icon="plus"></i>Новый заказ</button>
+            </div>
+          </div>
+
+          <div class="alert tone-info mb-6" role="status" data-rose-dismissible>
+            <i data-icon="sparkles"></i>
+            <div class="alert-content">
+              <p class="alert-title">Это демо-страница Rose UI</p>
+              <p class="alert-text">
+                Все элементы собраны из компонентов пакета <code>@rose-ui/css</code>, поведение — из
+                <code>@rose-ui/js</code>. Переключите тему и сверните меню кнопкой слева вверху.
+              </p>
+            </div>
+            <button class="alert-close" data-rose-dismiss aria-label="Закрыть"><i data-icon="x"></i></button>
+          </div>
+
+          <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4 md:gap-6">
+            <div class="card stat">
+              <div class="stat-icon"><i data-icon="wallet"></i></div>
+              <p class="stat-label">Выручка</p>
+              <p class="stat-value">2,48 млн ₽</p>
+              <div class="stat-footer">
+                <span class="stat-delta" data-trend="up"><i data-icon="trending-up"></i>12,4%</span>
+                к прошлому месяцу
+              </div>
+            </div>
+            <div class="card stat">
+              <div class="stat-icon tone-success"><i data-icon="shopping-cart"></i></div>
+              <p class="stat-label">Заказы</p>
+              <p class="stat-value">1 284</p>
+              <div class="stat-footer">
+                <span class="stat-delta" data-trend="up"><i data-icon="trending-up"></i>8,1%</span>
+                к прошлому месяцу
+              </div>
+            </div>
+            <div class="card stat">
+              <div class="stat-icon tone-info"><i data-icon="users"></i></div>
+              <p class="stat-label">Новые клиенты</p>
+              <p class="stat-value">312</p>
+              <div class="stat-footer">
+                <span class="stat-delta" data-trend="down"><i data-icon="trending-down"></i>3,2%</span>
+                к прошлому месяцу
+              </div>
+            </div>
+            <div class="card stat">
+              <div class="stat-icon tone-warning"><i data-icon="percent"></i></div>
+              <p class="stat-label">Конверсия</p>
+              <p class="stat-value">4,7%</p>
+              <div class="stat-footer">
+                <span class="stat-delta">0,0%</span>
+                без изменений
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-4 grid gap-4 md:mt-6 md:gap-6 xl:grid-cols-3">
+            <div class="card xl:col-span-2">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Продажи по месяцам</h2>
+                  <p class="card-description">2026 год в сравнении с 2025</p>
+                </div>
+                <div class="tabs" data-rose-tabs>
+                  <div class="tab-list tab-list-pills" role="tablist" aria-label="Период">
+                    <button class="tab" role="tab" aria-selected="true">Год</button>
+                    <button class="tab" role="tab">Квартал</button>
+                    <button class="tab" role="tab">Месяц</button>
+                  </div>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="mb-4 flex flex-wrap gap-4 text-xs text-fg-muted">
+                  <span class="inline-flex items-center gap-1.5"><span class="size-2.5 rounded-sm bg-brand-500"></span>2026</span>
+                  <span class="inline-flex items-center gap-1.5"><span class="size-2.5 rounded-sm bg-brand-200 dark:bg-brand-500/30"></span>2025</span>
+                </div>
+                <div class="flex h-64 items-stretch gap-1.5 sm:gap-3" role="img" aria-label="Столбчатая диаграмма продаж по месяцам">
+                <div class="flex flex-1 flex-col items-center gap-2">
+                  <div class="flex h-full w-full items-end justify-center gap-1">
+                    <div class="w-full max-w-3 rounded-t-sm bg-brand-200 dark:bg-brand-500/30" style="height: 35%"></div>
+                    <div class="w-full max-w-3 rounded-t-sm bg-brand-500" style="height: 42%"></div>
+                  </div>
+                  <span class="text-xs text-fg-subtle">Янв</span>
+                </div>
+                <div class="flex flex-1 flex-col items-center gap-2">
+                  <div class="flex h-full w-full items-end justify-center gap-1">
+                    <div class="w-full max-w-3 rounded-t-sm bg-brand-200 dark:bg-brand-500/30" style="height: 40%"></div>
+                    <div class="w-full max-w-3 rounded-t-sm bg-brand-500" style="height: 55%"></div>
+                  </div>
+                  <span class="text-xs text-fg-subtle">Фев</span>
+                </div>
+                <div class="flex flex-1 flex-col items-center gap-2">
+                  <div class="flex h-full w-full items-end justify-center gap-1">
+                    <div class="w-full max-w-3 rounded-t-sm bg-brand-200 dark:bg-brand-500/30" style="height: 44%"></div>
+                    <div class="w-full max-w-3 rounded-t-sm bg-brand-500" style="height: 48%"></div>
+                  </div>
+                  <span class="text-xs text-fg-subtle">Мар</span>
+                </div>
+                <div class="flex flex-1 flex-col items-center gap-2">
+                  <div class="flex h-full w-full items-end justify-center gap-1">
+                    <div class="w-full max-w-3 rounded-t-sm bg-brand-200 dark:bg-brand-500/30" style="height: 50%"></div>
+                    <div class="w-full max-w-3 rounded-t-sm bg-brand-500" style="height: 62%"></div>
+                  </div>
+                  <span class="text-xs text-fg-subtle">Апр</span>
+                </div>
+                <div class="flex flex-1 flex-col items-center gap-2">
+                  <div class="flex h-full w-full items-end justify-center gap-1">
+                    <div class="w-full max-w-3 rounded-t-sm bg-brand-200 dark:bg-brand-500/30" style="height: 47%"></div>
+                    <div class="w-full max-w-3 rounded-t-sm bg-brand-500" style="height: 58%"></div>
+                  </div>
+                  <span class="text-xs text-fg-subtle">Май</span>
+                </div>
+                <div class="flex flex-1 flex-col items-center gap-2">
+                  <div class="flex h-full w-full items-end justify-center gap-1">
+                    <div class="w-full max-w-3 rounded-t-sm bg-brand-200 dark:bg-brand-500/30" style="height: 55%"></div>
+                    <div class="w-full max-w-3 rounded-t-sm bg-brand-500" style="height: 71%"></div>
+                  </div>
+                  <span class="text-xs text-fg-subtle">Июн</span>
+                </div>
+                <div class="flex flex-1 flex-col items-center gap-2">
+                  <div class="flex h-full w-full items-end justify-center gap-1">
+                    <div class="w-full max-w-3 rounded-t-sm bg-brand-200 dark:bg-brand-500/30" style="height: 52%"></div>
+                    <div class="w-full max-w-3 rounded-t-sm bg-brand-500" style="height: 66%"></div>
+                  </div>
+                  <span class="text-xs text-fg-subtle">Июл</span>
+                </div>
+                <div class="flex flex-1 flex-col items-center gap-2">
+                  <div class="flex h-full w-full items-end justify-center gap-1">
+                    <div class="w-full max-w-3 rounded-t-sm bg-brand-200 dark:bg-brand-500/30" style="height: 60%"></div>
+                    <div class="w-full max-w-3 rounded-t-sm bg-brand-500" style="height: 78%"></div>
+                  </div>
+                  <span class="text-xs text-fg-subtle">Авг</span>
+                </div>
+                <div class="flex flex-1 flex-col items-center gap-2">
+                  <div class="flex h-full w-full items-end justify-center gap-1">
+                    <div class="w-full max-w-3 rounded-t-sm bg-brand-200 dark:bg-brand-500/30" style="height: 63%"></div>
+                    <div class="w-full max-w-3 rounded-t-sm bg-brand-500" style="height: 74%"></div>
+                  </div>
+                  <span class="text-xs text-fg-subtle">Сен</span>
+                </div>
+                <div class="flex flex-1 flex-col items-center gap-2">
+                  <div class="flex h-full w-full items-end justify-center gap-1">
+                    <div class="w-full max-w-3 rounded-t-sm bg-brand-200 dark:bg-brand-500/30" style="height: 66%"></div>
+                    <div class="w-full max-w-3 rounded-t-sm bg-brand-500" style="height: 85%"></div>
+                  </div>
+                  <span class="text-xs text-fg-subtle">Окт</span>
+                </div>
+                <div class="flex flex-1 flex-col items-center gap-2">
+                  <div class="flex h-full w-full items-end justify-center gap-1">
+                    <div class="w-full max-w-3 rounded-t-sm bg-brand-200 dark:bg-brand-500/30" style="height: 70%"></div>
+                    <div class="w-full max-w-3 rounded-t-sm bg-brand-500" style="height: 80%"></div>
+                  </div>
+                  <span class="text-xs text-fg-subtle">Ноя</span>
+                </div>
+                <div class="flex flex-1 flex-col items-center gap-2">
+                  <div class="flex h-full w-full items-end justify-center gap-1">
+                    <div class="w-full max-w-3 rounded-t-sm bg-brand-200 dark:bg-brand-500/30" style="height: 74%"></div>
+                    <div class="w-full max-w-3 rounded-t-sm bg-brand-500" style="height: 92%"></div>
+                  </div>
+                  <span class="text-xs text-fg-subtle">Дек</span>
+                </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Цели декабря</h2>
+                  <p class="card-description">Выполнение плана</p>
+                </div>
+                <div class="dropdown" data-rose-dropdown>
+                  <button class="btn btn-ghost btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия">
+                    <i data-icon="ellipsis"></i>
+                  </button>
+                  <div class="dropdown-menu" role="menu" data-align="end">
+                    <button class="dropdown-item" role="menuitem"><i data-icon="pencil"></i>Изменить цели</button>
+                    <button class="dropdown-item" role="menuitem"><i data-icon="refresh"></i>Обновить</button>
+                  </div>
+                </div>
+              </div>
+              <div class="card-body grid content-start gap-5">
+                <div class="grid gap-2">
+                  <div class="flex justify-between"><span>Выручка</span><span class="numeric font-medium">82%</span></div>
+                  <div class="progress" role="progressbar" aria-valuenow="82" aria-valuemin="0" aria-valuemax="100" style="--value: 82%"><div class="progress-bar"></div></div>
+                </div>
+                <div class="grid gap-2">
+                  <div class="flex justify-between"><span>Новые клиенты</span><span class="numeric font-medium">64%</span></div>
+                  <div class="progress tone-info" role="progressbar" aria-valuenow="64" aria-valuemin="0" aria-valuemax="100" style="--value: 64%"><div class="progress-bar"></div></div>
+                </div>
+                <div class="grid gap-2">
+                  <div class="flex justify-between"><span>Удержание</span><span class="numeric font-medium">93%</span></div>
+                  <div class="progress tone-success" role="progressbar" aria-valuenow="93" aria-valuemin="0" aria-valuemax="100" style="--value: 93%"><div class="progress-bar"></div></div>
+                </div>
+                <div class="grid gap-2">
+                  <div class="flex justify-between"><span>Возвраты (лимит)</span><span class="numeric font-medium">41%</span></div>
+                  <div class="progress tone-warning" role="progressbar" aria-valuenow="41" aria-valuemin="0" aria-valuemax="100" style="--value: 41%"><div class="progress-bar"></div></div>
+                </div>
+                <div class="divider"></div>
+                <div class="flex items-center justify-between">
+                  <div class="avatar-group">
+                    <span class="avatar avatar-sm">АК</span>
+                    <span class="avatar avatar-sm bg-(--rose-success-soft) text-(--rose-success-soft-fg)">ДО</span>
+                    <span class="avatar avatar-sm bg-(--rose-info-soft) text-(--rose-info-soft-fg)">ЕБ</span>
+                    <span class="avatar avatar-sm bg-surface-3 text-fg-muted">+4</span>
+                  </div>
+                  <span class="text-xs text-fg-muted">Команда продаж</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-4 grid gap-4 md:mt-6 md:gap-6 xl:grid-cols-3">
+            <div class="card xl:col-span-2">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Последние заказы</h2>
+                  <p class="card-description">5 из 1 284</p>
+                </div>
+                <div class="card-actions">
+                  <button class="btn btn-outline btn-sm tone-neutral"><i data-icon="list-filter"></i>Фильтр</button>
+                  <a class="btn btn-ghost btn-sm" href="/table.html">Все заказы</a>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="table">
+                  <thead>
+                    <tr>
+                      <th>Номер</th>
+                      <th>Клиент</th>
+                      <th>Позиция</th>
+                      <th class="cell-num">Сумма</th>
+                      <th>Статус</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                  <tr>
+                    <td class="cell-muted">#1048</td>
+                    <td>
+                      <div class="cell-user">
+                        <span class="avatar avatar-sm">МС</span>
+                        <span class="cell-title">Мария Соколова</span>
+                      </div>
+                    </td>
+                    <td class="cell-muted">Подписка «Команда»</td>
+                    <td class="cell-num font-medium">24 900 ₽</td>
+                    <td><span class="badge badge-dot tone-success">Оплачен</span></td>
+                  </tr>
+                  <tr>
+                    <td class="cell-muted">#1047</td>
+                    <td>
+                      <div class="cell-user">
+                        <span class="avatar avatar-sm">ВК</span>
+                        <span class="cell-title">ООО «Вектор»</span>
+                      </div>
+                    </td>
+                    <td class="cell-muted">Лицензии ×12</td>
+                    <td class="cell-num font-medium">118 000 ₽</td>
+                    <td><span class="badge badge-dot tone-warning">Ожидает</span></td>
+                  </tr>
+                  <tr>
+                    <td class="cell-muted">#1046</td>
+                    <td>
+                      <div class="cell-user">
+                        <span class="avatar avatar-sm">ДО</span>
+                        <span class="cell-title">Дмитрий Орлов</span>
+                      </div>
+                    </td>
+                    <td class="cell-muted">Подписка «Старт»</td>
+                    <td class="cell-num font-medium">4 900 ₽</td>
+                    <td><span class="badge badge-dot tone-success">Оплачен</span></td>
+                  </tr>
+                  <tr>
+                    <td class="cell-muted">#1045</td>
+                    <td>
+                      <div class="cell-user">
+                        <span class="avatar avatar-sm">ЕБ</span>
+                        <span class="cell-title">Елена Белова</span>
+                      </div>
+                    </td>
+                    <td class="cell-muted">Внедрение</td>
+                    <td class="cell-num font-medium">65 000 ₽</td>
+                    <td><span class="badge badge-dot tone-info">В работе</span></td>
+                  </tr>
+                  <tr>
+                    <td class="cell-muted">#1044</td>
+                    <td>
+                      <div class="cell-user">
+                        <span class="avatar avatar-sm">АС</span>
+                        <span class="cell-title">Алексей Смирнов</span>
+                      </div>
+                    </td>
+                    <td class="cell-muted">Подписка «Старт»</td>
+                    <td class="cell-num font-medium">4 900 ₽</td>
+                    <td><span class="badge badge-dot tone-danger">Возврат</span></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">Активность</h2>
+                <span class="badge badge-dot tone-success">онлайн</span>
+              </div>
+              <ul class="list">
+                <li class="list-row">
+                  <span class="avatar avatar-sm" data-status="online">АК</span>
+                  <div class="min-w-0 flex-1">
+                    <p class="truncate"><b class="font-medium">Анна</b> создала счёт #1048</p>
+                    <p class="text-xs text-fg-subtle">5 мин назад</p>
+                  </div>
+                </li>
+                <li class="list-row">
+                  <span class="avatar avatar-sm bg-(--rose-success-soft) text-(--rose-success-soft-fg)" data-status="away">ДО</span>
+                  <div class="min-w-0 flex-1">
+                    <p class="truncate"><b class="font-medium">Дмитрий</b> обновил тарифы</p>
+                    <p class="text-xs text-fg-subtle">32 мин назад</p>
+                  </div>
+                </li>
+                <li class="list-row">
+                  <span class="avatar avatar-sm bg-(--rose-info-soft) text-(--rose-info-soft-fg)" data-status="busy">ЕБ</span>
+                  <div class="min-w-0 flex-1">
+                    <p class="truncate"><b class="font-medium">Елена</b> закрыла тикет #311</p>
+                    <p class="text-xs text-fg-subtle">2 ч назад</p>
+                  </div>
+                </li>
+                <li class="list-row">
+                  <span class="avatar avatar-sm bg-surface-3 text-fg-muted" data-status>СБ</span>
+                  <div class="min-w-0 flex-1">
+                    <p class="truncate"><b class="font-medium">Система</b> сделала резервную копию</p>
+                    <p class="text-xs text-fg-subtle">Сегодня, 04:00</p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </main>
+        <!-- @include footer.html -->
+      </div>
+    </div>
+
+    <dialog id="new-order" class="modal" aria-labelledby="new-order-title">
+      <form method="dialog" class="contents">
+        <div class="modal-header">
+          <div>
+            <h2 class="modal-title" id="new-order-title">Новый заказ</h2>
+            <p class="modal-description">Заполните основные данные — остальное можно добавить позже.</p>
+          </div>
+          <button type="button" class="modal-close" data-rose-modal-close aria-label="Закрыть"><i data-icon="x"></i></button>
+        </div>
+        <div class="modal-body grid gap-4">
+          <div class="field">
+            <label class="label" for="no-client">Клиент</label>
+            <input class="input" id="no-client" placeholder="Название или e-mail" autofocus required />
+          </div>
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div class="field">
+              <label class="label" for="no-plan">Тариф</label>
+              <select class="select" id="no-plan">
+                <option>Старт</option>
+                <option>Команда</option>
+                <option>Корпоративный</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="label" for="no-sum">Сумма</label>
+              <div class="input-group">
+                <input class="input" id="no-sum" inputmode="decimal" placeholder="0" />
+                <span class="input-addon">₽</span>
+              </div>
+            </div>
+          </div>
+          <label class="choice"><input type="checkbox" class="checkbox" checked /> Отправить счёт клиенту</label>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline tone-neutral" data-rose-modal-close>Отмена</button>
+          <button class="btn" value="create">Создать</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>

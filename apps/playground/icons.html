@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <!-- @include head.html title="Иконки" -->
+  </head>
+  <body>
+    <div class="app">
+      <!-- @include sidebar.html -->
+      <div class="app-content">
+        <!-- @include topbar.html -->
+        <main class="page">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Rose Icons</h1>
+              <p class="page-subtitle">
+                Собственный набор <code>@rose-ui/icons</code>: 24×24, обводка 1.75, <code>currentColor</code>.
+                Нажмите на иконку, чтобы скопировать разметку.
+              </p>
+            </div>
+            <div class="page-actions">
+              <div class="input-group w-64">
+                <i data-icon="search"></i>
+                <input class="input" id="icon-filter" type="search" placeholder="Найти иконку" aria-label="Найти иконку" />
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="tabs" data-rose-tabs>
+                <div class="tab-list tab-list-pills" role="tablist" aria-label="Размер">
+                  <button class="tab" role="tab" aria-selected="true" data-size="size-6">24</button>
+                  <button class="tab" role="tab" data-size="size-5">20</button>
+                  <button class="tab" role="tab" data-size="size-4">16</button>
+                </div>
+              </div>
+              <span class="badge" id="icon-count"></span>
+            </div>
+            <div class="card-body">
+              <div id="icon-grid" class="grid grid-cols-[repeat(auto-fill,minmax(7.5rem,1fr))] gap-2"></div>
+            </div>
+          </div>
+        </main>
+        <!-- @include footer.html -->
+      </div>
+    </div>
+
+    <script type="module">
+      import { icon, iconNames } from '@rose-ui/icons';
+
+      const grid = document.getElementById('icon-grid');
+      const filter = document.getElementById('icon-filter');
+      const count = document.getElementById('icon-count');
+      let size = 'size-6';
+
+      function render() {
+        const q = filter.value.trim().toLowerCase();
+        const names = iconNames.filter((n) => n.includes(q));
+        count.textContent = `${names.length} из ${iconNames.length}`;
+        grid.innerHTML = names
+          .map(
+            (n) => `<button class="flex flex-col items-center gap-2.5 rounded-lg border border-transparent px-2 py-4 text-fg transition hover:border-line hover:bg-surface-2" data-name="${n}" data-tooltip="Скопировать">
+              ${icon(n, { class: size })}
+              <span class="text-xs text-fg-muted">${n}</span>
+            </button>`,
+          )
+          .join('');
+      }
+
+      filter.addEventListener('input', render);
+      document.addEventListener('rose:tabs:change', (e) => {
+        size = e.detail.tab.dataset.size;
+        render();
+      });
+      grid.addEventListener('click', async (e) => {
+        const btn = e.target.closest('[data-name]');
+        if (!btn) return;
+        await navigator.clipboard?.writeText(`<i data-icon="${btn.dataset.name}"></i>`).catch(() => {});
+        btn.dataset.tooltip = 'Скопировано';
+        setTimeout(() => (btn.dataset.tooltip = 'Скопировать'), 1200);
+      });
+      render();
+    </script>
+  </body>
+</html>

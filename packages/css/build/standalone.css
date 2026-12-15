@@ -1,0 +1,9 @@
+/*
+ * Сборка готового dist/rose.css для использования без сборщика (CDN, прототипы).
+ * Включает Tailwind (preflight + утилиты, найденные в разметке playground) и все компоненты.
+ * Для продакшена предпочтительнее подключать исходники через @import "@rose-ui/css".
+ */
+@import 'tailwindcss' source(none);
+@import '../src/index.css';
+
+@source '../../../apps/playground';

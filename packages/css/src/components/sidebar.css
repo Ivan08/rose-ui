@@ -1,0 +1,300 @@
+/*
+ * Боковое меню.
+ *  < lg : выезжающая панель (off-canvas), открывается атрибутом <html data-sidebar-open>.
+ *  ≥ lg : закреплена; <html data-sidebar="collapsed"> сворачивает её до иконок,
+ *         при наведении/фокусе свёрнутая панель временно раскрывается поверх контента.
+ *
+ * Подменю — нативный <details class="nav-group">, JS не нужен.
+ */
+@layer components {
+  .sidebar {
+    position: fixed;
+    inset-block: 0;
+    left: 0;
+    z-index: 40;
+    display: flex;
+    flex-direction: column;
+    width: var(--rose-sidebar-w);
+    background-color: var(--color-surface);
+    border-right: 1px solid var(--color-line);
+    transform: translateX(-100%);
+    transition:
+      transform 220ms ease,
+      width 200ms ease,
+      box-shadow 200ms ease;
+
+    @variant lg {
+      transform: none;
+    }
+  }
+
+  :root[data-sidebar-open] .sidebar {
+    transform: none;
+    box-shadow: var(--shadow-pop);
+  }
+
+  .sidebar-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 35;
+    background-color: var(--color-overlay);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 200ms ease;
+
+    @variant lg {
+      display: none;
+    }
+  }
+
+  :root[data-sidebar-open] .sidebar-backdrop {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .sidebar-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    height: var(--rose-header-h);
+    padding-inline: 1.25rem;
+    flex-shrink: 0;
+  }
+
+  .sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    min-width: 0;
+    font-size: var(--text-base);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--color-fg);
+    text-decoration: none;
+  }
+
+  .sidebar-logo {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    flex-shrink: 0;
+    border-radius: 0.625rem;
+    background: linear-gradient(
+      140deg,
+      var(--color-brand-500),
+      oklch(0.42 calc(var(--rose-brand-c) * 0.9) calc(var(--rose-brand-h) - 12))
+    );
+    color: var(--color-white);
+
+    & > svg {
+      width: 1.25rem;
+      height: 1.25rem;
+    }
+  }
+
+  .sidebar-brand-text {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .sidebar-body {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 0.5rem 0.75rem 1rem;
+  }
+
+  .sidebar-footer {
+    flex-shrink: 0;
+    padding: 0.75rem;
+    border-top: 1px solid var(--color-line);
+  }
+
+  /* ── Навигация ── */
+  .nav-section + .nav-section {
+    margin-top: 1.25rem;
+  }
+
+  .nav-heading {
+    padding: 0 0.75rem 0.5rem;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-fg-subtle);
+    white-space: nowrap;
+  }
+
+  .nav {
+    display: grid;
+    gap: 2px;
+  }
+
+  .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    height: 2.5rem;
+    padding-inline: 0.75rem;
+    border-radius: var(--radius-lg);
+    font-weight: 500;
+    color: var(--color-fg-muted);
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    transition:
+      background-color 120ms,
+      color 120ms;
+
+    & > svg {
+      width: 1.25rem;
+      height: 1.25rem;
+      flex-shrink: 0;
+      color: var(--color-fg-subtle);
+      transition: color 120ms;
+    }
+
+    &:hover {
+      background-color: var(--color-surface-2);
+      color: var(--color-fg);
+
+      & > svg {
+        color: var(--color-fg-muted);
+      }
+    }
+
+    &[aria-current='page'],
+    &.is-active {
+      background-color: var(--rose-brand-soft);
+      color: var(--rose-brand-soft-fg);
+
+      & > svg {
+        color: var(--rose-brand-solid);
+      }
+    }
+
+    & > .badge {
+      margin-left: auto;
+    }
+  }
+
+  summary.nav-link {
+    list-style: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+  }
+
+  .nav-text {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .nav-link > .nav-caret {
+    width: 1rem;
+    height: 1rem;
+    margin-left: auto;
+    transition: rotate 200ms ease;
+  }
+
+  .nav-group[open] > summary .nav-caret {
+    rotate: 180deg;
+  }
+
+  .nav-group:has([aria-current='page']) > summary {
+    color: var(--color-fg);
+
+    & > svg:first-child {
+      color: var(--rose-brand-solid);
+    }
+  }
+
+  .nav-sub {
+    display: grid;
+    gap: 2px;
+    margin: 0.25rem 0 0.25rem 1.375rem;
+    padding-left: 0.75rem;
+    border-left: 1px solid var(--color-line);
+  }
+
+  .nav-sublink {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    height: 2.125rem;
+    padding-inline: 0.75rem;
+    border-radius: var(--radius-md);
+    color: var(--color-fg-muted);
+    text-decoration: none;
+    white-space: nowrap;
+    transition:
+      background-color 120ms,
+      color 120ms;
+
+    &:hover {
+      background-color: var(--color-surface-2);
+      color: var(--color-fg);
+    }
+
+    &[aria-current='page'],
+    &.is-active {
+      color: var(--rose-brand-soft-fg);
+      font-weight: 500;
+    }
+
+    & > .badge {
+      margin-left: auto;
+    }
+  }
+
+  /* ── Свёрнутое состояние (только ≥ lg, пока панель не раскрыта наведением) ── */
+  :root[data-sidebar='collapsed'] .sidebar:not(:hover, :focus-within) {
+    @variant lg {
+      width: var(--rose-sidebar-w-collapsed);
+
+      .sidebar-header {
+        padding-inline: 1.25rem;
+      }
+
+      .sidebar-brand-text,
+      .nav-text,
+      .nav-caret,
+      .nav-link > .badge,
+      .nav-sub,
+      .sidebar-collapsible {
+        display: none;
+      }
+
+      .nav-link {
+        justify-content: center;
+        padding-inline: 0;
+      }
+
+      .nav-heading {
+        font-size: 0;
+        padding-inline: 0;
+
+        &::before {
+          content: '';
+          display: block;
+          width: 1rem;
+          height: 1px;
+          margin: 0.5rem auto 0;
+          background-color: var(--color-line-strong);
+        }
+      }
+    }
+  }
+
+  :root[data-sidebar='collapsed'] .sidebar:is(:hover, :focus-within) {
+    @variant lg {
+      box-shadow: var(--shadow-pop);
+    }
+  }
+}

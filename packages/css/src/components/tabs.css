@@ -1,0 +1,100 @@
+/*
+ * Вкладки (ARIA tabs). Переключение и стрелки — в @rose-ui/js.
+ *
+ * <div class="tabs" data-rose-tabs>
+ *   <div class="tab-list" role="tablist">
+ *     <button class="tab" role="tab" aria-selected="true" aria-controls="p1">Обзор</button>
+ *     <button class="tab" role="tab" aria-selected="false" aria-controls="p2">Логи</button>
+ *   </div>
+ *   <div class="tab-panel" role="tabpanel" id="p1">…</div>
+ *   <div class="tab-panel" role="tabpanel" id="p2" hidden>…</div>
+ * </div>
+ *
+ * .tab-list-pills — сегментированный переключатель.
+ */
+@layer components {
+  .tab-list {
+    display: flex;
+    gap: 0.25rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    height: 2.75rem;
+    padding-inline: 0.75rem;
+    margin-bottom: -1px;
+    border-bottom: 2px solid transparent;
+    color: var(--color-fg-muted);
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      color 120ms,
+      border-color 120ms,
+      background-color 120ms;
+
+    & > svg {
+      width: 1rem;
+      height: 1rem;
+    }
+
+    & > .badge {
+      height: 1.125rem;
+    }
+
+    &:hover {
+      color: var(--color-fg);
+    }
+
+    &[aria-selected='true'] {
+      color: var(--rose-brand-soft-fg);
+      border-bottom-color: var(--rose-brand-solid);
+    }
+
+    &:focus-visible {
+      outline-offset: -2px;
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+
+  .tab-list-pills {
+    display: inline-flex;
+    gap: 0.125rem;
+    padding: 0.25rem;
+    border: 0;
+    border-radius: var(--radius-lg);
+    background-color: var(--color-surface-3);
+
+    & > .tab {
+      height: 2rem;
+      margin: 0;
+      padding-inline: 0.875rem;
+      border: 0;
+      border-radius: var(--radius-md);
+
+      &[aria-selected='true'] {
+        background-color: var(--color-surface);
+        color: var(--color-fg);
+        box-shadow: 0 1px 2px oklch(0 0 0 / 0.08);
+      }
+    }
+  }
+
+  .tab-panel {
+    padding-top: 1.25rem;
+
+    &:focus-visible {
+      outline-offset: 4px;
+      border-radius: var(--radius-sm);
+    }
+  }
+}

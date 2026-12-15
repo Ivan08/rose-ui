@@ -1,0 +1,95 @@
+<header class="topbar">
+  <button
+    class="btn btn-ghost btn-icon tone-neutral"
+    data-rose-sidebar-toggle
+    aria-controls="sidebar"
+    aria-label="Показать или скрыть меню"
+  >
+    <i data-icon="panel-left"></i>
+  </button>
+
+  <div class="topbar-search">
+    <div class="input-group">
+      <i data-icon="search"></i>
+      <input class="input pr-14" type="search" placeholder="Поиск по разделам…" aria-label="Поиск" />
+    </div>
+    <kbd class="kbd">Ctrl K</kbd>
+  </div>
+
+  <div class="topbar-actions">
+    <button
+      class="btn btn-ghost btn-icon tone-neutral"
+      data-rose-theme-toggle
+      aria-label="Переключить тему"
+      data-tooltip="Тема"
+      data-tooltip-side="bottom"
+    >
+      <i data-icon="moon" class="dark:hidden"></i>
+      <i data-icon="sun" class="hidden dark:block"></i>
+    </button>
+
+    <div class="dropdown" data-rose-dropdown>
+      <button
+        class="btn btn-ghost btn-icon tone-neutral indicator"
+        data-rose-dropdown-trigger
+        aria-label="Уведомления"
+      >
+        <i data-icon="bell"></i>
+      </button>
+      <div class="dropdown-menu w-80" role="menu" data-align="end">
+        <div class="dropdown-header flex items-center justify-between">
+          <span class="font-semibold">Уведомления</span>
+          <span class="badge tone-danger">3 новых</span>
+        </div>
+        <a class="dropdown-item items-start whitespace-normal" role="menuitem" href="#">
+          <span class="avatar avatar-sm" data-status="online">АК</span>
+          <span class="grid gap-0.5">
+            <span><b class="font-medium">Анна Ковалёва</b> оставила комментарий к заказу #1042</span>
+            <span class="text-xs text-fg-subtle">5 минут назад</span>
+          </span>
+        </a>
+        <a class="dropdown-item items-start whitespace-normal" role="menuitem" href="#">
+          <span class="avatar avatar-sm tone-success bg-(--rose-success-soft) text-(--rose-success-soft-fg)">
+            <i data-icon="check" class="size-4"></i>
+          </span>
+          <span class="grid gap-0.5">
+            <span>Выгрузка отчёта за ноябрь завершена</span>
+            <span class="text-xs text-fg-subtle">1 час назад</span>
+          </span>
+        </a>
+        <a class="dropdown-item items-start whitespace-normal" role="menuitem" href="#">
+          <span class="avatar avatar-sm bg-(--rose-warning-soft) text-(--rose-warning-soft-fg)">
+            <i data-icon="alert-triangle" class="size-4"></i>
+          </span>
+          <span class="grid gap-0.5">
+            <span>Остаток на складе «Север» ниже порога</span>
+            <span class="text-xs text-fg-subtle">Вчера</span>
+          </span>
+        </a>
+        <div class="dropdown-divider"></div>
+        <a class="dropdown-item justify-center text-(--rose-brand-soft-fg)" role="menuitem" href="#">
+          Все уведомления
+        </a>
+      </div>
+    </div>
+
+    <div class="dropdown" data-rose-dropdown>
+      <button class="user-chip" data-rose-dropdown-trigger aria-label="Меню профиля">
+        <span class="avatar avatar-sm">ИП</span>
+        <span class="user-chip-name">Иван П.</span>
+        <i data-icon="chevron-down" class="size-4 text-fg-subtle"></i>
+      </button>
+      <div class="dropdown-menu" role="menu" data-align="end">
+        <div class="dropdown-header">
+          <p class="font-semibold">Иван Петров</p>
+          <p class="text-xs text-fg-muted">admin@example.com</p>
+        </div>
+        <a class="dropdown-item" role="menuitem" href="#"><i data-icon="user"></i>Профиль</a>
+        <a class="dropdown-item" role="menuitem" href="#"><i data-icon="settings"></i>Настройки<span class="kbd">Ctrl ,</span></a>
+        <a class="dropdown-item" role="menuitem" href="#"><i data-icon="life-buoy"></i>Поддержка</a>
+        <div class="dropdown-divider"></div>
+        <a class="dropdown-item dropdown-item-danger" role="menuitem" href="/signin.html"><i data-icon="log-out"></i>Выйти</a>
+      </div>
+    </div>
+  </div>
+</header>

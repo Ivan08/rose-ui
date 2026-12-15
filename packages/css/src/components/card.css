@@ -1,0 +1,108 @@
+/*
+ * Карточка — основной контейнер содержимого.
+ *   .card > .card-header (.card-title, .card-description, .card-actions)
+ *         > .card-body
+ *         > .card-footer
+ */
+@layer components {
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-card);
+  }
+
+  .card-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1rem;
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--color-line);
+
+    @variant sm {
+      padding-inline: 1.5rem;
+    }
+  }
+
+  /* Заголовок без разделителя: <div class="card-header card-header-plain"> */
+  .card-header-plain {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .card-title {
+    font-size: var(--text-base);
+    line-height: var(--text-base--line-height);
+    font-weight: 600;
+    color: var(--color-fg);
+  }
+
+  .card-description {
+    margin-top: 0.125rem;
+    color: var(--color-fg-muted);
+  }
+
+  .card-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-left: auto;
+  }
+
+  .card-body {
+    flex: 1;
+    padding: 1.25rem;
+
+    @variant sm {
+      padding: 1.5rem;
+    }
+  }
+
+  /* Тело без отступов — для таблиц и списков на всю ширину */
+  .card-body-flush {
+    padding: 0;
+
+    @variant sm {
+      padding: 0;
+    }
+  }
+
+  .card-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem 1.25rem;
+    border-top: 1px solid var(--color-line);
+
+    @variant sm {
+      padding-inline: 1.5rem;
+    }
+  }
+
+  /* Список строк внутри карточки */
+  .list {
+    display: grid;
+
+    & > * + * {
+      border-top: 1px solid var(--color-line);
+    }
+  }
+
+  .list-row {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    padding: 0.875rem 1.25rem;
+
+    @variant sm {
+      padding-inline: 1.5rem;
+    }
+  }
+}

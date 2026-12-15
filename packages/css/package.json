@@ -1,0 +1,37 @@
+{
+  "name": "@rose-ui/css",
+  "version": "0.1.0",
+  "description": "Rose UI: дизайн-токены, базовые стили и компоненты админки для Tailwind CSS v4",
+  "license": "MIT",
+  "type": "module",
+  "style": "./src/index.css",
+  "exports": {
+    ".": {
+      "style": "./src/index.css",
+      "default": "./src/index.css"
+    },
+    "./theme.css": "./src/theme.css",
+    "./base.css": "./src/base.css",
+    "./components.css": "./src/components.css",
+    "./utilities.css": "./src/utilities.css",
+    "./components/*": "./src/components/*",
+    "./dist/*": "./dist/*"
+  },
+  "files": [
+    "src",
+    "dist"
+  ],
+  "sideEffects": [
+    "*.css"
+  ],
+  "scripts": {
+    "build": "tailwindcss -i ./build/standalone.css -o ./dist/rose.css --minify"
+  },
+  "peerDependencies": {
+    "tailwindcss": "^4.1.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  }
+}

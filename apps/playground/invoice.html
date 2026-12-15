@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <!-- @include head.html title="Счёт INV-2026-0142" -->
+  </head>
+  <body>
+    <div class="app">
+      <!-- @include sidebar.html -->
+      <div class="app-content">
+        <!-- @include topbar.html -->
+        <main class="page">
+          <div class="page-header">
+            <div>
+              <nav aria-label="Хлебные крошки">
+                <ol class="breadcrumb mb-2">
+                  <li><a href="/index.html">Главная</a></li>
+                  <li><a href="#">Счета</a></li>
+                  <li aria-current="page">INV-2026-0142</li>
+                </ol>
+              </nav>
+              <h1 class="page-title">Счёт № INV-2026-0142</h1>
+              <p class="page-subtitle">Выставлен 10 декабря 2026 · ООО «Вектор»</p>
+            </div>
+            <div class="page-actions print:hidden">
+              <button class="btn btn-outline tone-neutral" data-rose-toast='{"title":"PDF формируется","text":"INV-2026-0142.pdf скачается через несколько секунд","tone":"info"}'><i data-icon="download"></i>Скачать PDF</button>
+              <button class="btn btn-outline tone-neutral" onclick="window.print()"><i data-icon="printer"></i>Печать</button>
+              <button class="btn" data-rose-toast='{"title":"Счёт отправлен","text":"Письмо ушло на billing@vector.ru","tone":"success"}'><i data-icon="send"></i>Отправить</button>
+            </div>
+          </div>
+
+          <div class="grid gap-4 md:gap-6 lg:grid-cols-3">
+            <!-- Печатная форма счёта -->
+            <article class="card lg:col-span-2 print:col-span-3 print:shadow-none" aria-labelledby="inv-title">
+              <div class="card-body">
+                <div class="flex flex-wrap items-start justify-between gap-4">
+                  <div class="flex items-center gap-3">
+                    <span class="sidebar-logo size-11 rounded-xl"><i data-icon="rose" class="size-6"></i></span>
+                    <div>
+                      <p class="font-semibold">ООО «Роза Ветров»</p>
+                      <p class="text-xs text-fg-muted">Разработка интерфейсов и дизайн-систем</p>
+                    </div>
+                  </div>
+                  <div class="sm:text-right">
+                    <p class="text-xs font-medium uppercase tracking-wide text-fg-subtle">Счёт на оплату</p>
+                    <h2 class="mt-1 text-xl font-semibold" id="inv-title">№ INV-2026-0142</h2>
+                    <span class="badge badge-dot tone-warning mt-2">Ожидает оплаты</span>
+                  </div>
+                </div>
+
+                <hr class="divider my-6" />
+
+                <div class="grid gap-6 sm:grid-cols-2">
+                  <section aria-labelledby="inv-seller">
+                    <h3 class="text-xs font-medium uppercase tracking-wide text-fg-subtle" id="inv-seller">Поставщик</h3>
+                    <p class="mt-2 font-medium">ООО «Роза Ветров»</p>
+                    <p class="numeric mt-1 text-fg-muted">ИНН 7701234567 · КПП 770101001</p>
+                    <p class="mt-1 text-fg-muted">101000, г. Москва, ул. Мясницкая, д. 24/7, стр. 3, офис 12</p>
+                    <p class="mt-1 text-fg-muted">billing@rosevetrov.ru</p>
+                  </section>
+                  <section aria-labelledby="inv-buyer">
+                    <h3 class="text-xs font-medium uppercase tracking-wide text-fg-subtle" id="inv-buyer">Покупатель</h3>
+                    <p class="mt-2 font-medium">ООО «Вектор»</p>
+                    <p class="numeric mt-1 text-fg-muted">ИНН 7812345678 · КПП 781201001</p>
+                    <p class="mt-1 text-fg-muted">191036, г. Санкт-Петербург, Невский пр-т, д. 90/92, офис 305</p>
+                    <p class="mt-1 text-fg-muted">billing@vector.ru</p>
+                  </section>
+                </div>
+
+                <dl class="desc-list mt-6 rounded-xl border border-line px-4">
+                  <div>
+                    <dt>Выставлен</dt>
+                    <dd class="numeric">10 декабря 2026</dd>
+                  </div>
+                  <div>
+                    <dt>Срок оплаты</dt>
+                    <dd class="numeric">24 декабря 2026 <span class="ml-1 font-normal text-fg-muted">· осталось 8 дней</span></dd>
+                  </div>
+                  <div>
+                    <dt>Основание</dt>
+                    <dd>Договор № 17/2026 от 1 марта 2026</dd>
+                  </div>
+                  <div>
+                    <dt>Условия</dt>
+                    <dd>Предоплата 40%, остаток — до 24 декабря</dd>
+                  </div>
+                </dl>
+              </div>
+
+              <div class="table-wrap">
+                <table class="table">
+                  <caption class="sr-only">Позиции счёта</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Наименование</th>
+                      <th scope="col" class="text-right">Кол-во</th>
+                      <th scope="col" class="hidden text-right sm:table-cell">Цена</th>
+                      <th scope="col" class="text-right">Сумма</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>
+                        <p class="cell-title">Подписка Rose Admin «Бизнес»</p>
+                        <p class="cell-sub">Годовая лицензия, 12 месяцев</p>
+                      </td>
+                      <td class="cell-num whitespace-nowrap">1 шт.</td>
+                      <td class="cell-num hidden whitespace-nowrap sm:table-cell">57&#8239;504,00&nbsp;₽</td>
+                      <td class="cell-num whitespace-nowrap font-medium">57&#8239;504,00&nbsp;₽</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <p class="cell-title">Дополнительные рабочие места</p>
+                        <p class="cell-sub">Пакет «10 мест», 12 месяцев</p>
+                      </td>
+                      <td class="cell-num whitespace-nowrap">10 шт.</td>
+                      <td class="cell-num hidden whitespace-nowrap sm:table-cell">3&#8239;600,00&nbsp;₽</td>
+                      <td class="cell-num whitespace-nowrap font-medium">36&#8239;000,00&nbsp;₽</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <p class="cell-title">Внедрение и настройка</p>
+                        <p class="cell-sub">Развёртывание, роли и права доступа</p>
+                      </td>
+                      <td class="cell-num whitespace-nowrap">16 ч</td>
+                      <td class="cell-num hidden whitespace-nowrap sm:table-cell">3&#8239;500,00&nbsp;₽</td>
+                      <td class="cell-num whitespace-nowrap font-medium">56&#8239;000,00&nbsp;₽</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <p class="cell-title">Миграция данных</p>
+                        <p class="cell-sub">Импорт из Excel и CSV, сверка</p>
+                      </td>
+                      <td class="cell-num whitespace-nowrap">1 шт.</td>
+                      <td class="cell-num hidden whitespace-nowrap sm:table-cell">24&#8239;000,00&nbsp;₽</td>
+                      <td class="cell-num whitespace-nowrap font-medium">24&#8239;000,00&nbsp;₽</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <p class="cell-title">Премиум-поддержка</p>
+                        <p class="cell-sub">Выделенный канал, SLA 99,9%, 12 месяцев</p>
+                      </td>
+                      <td class="cell-num whitespace-nowrap">1 шт.</td>
+                      <td class="cell-num hidden whitespace-nowrap sm:table-cell">18&#8239;000,00&nbsp;₽</td>
+                      <td class="cell-num whitespace-nowrap font-medium">18&#8239;000,00&nbsp;₽</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="card-body border-t border-line">
+                <dl class="ml-auto grid w-full gap-2 sm:max-w-xs">
+                  <div class="flex items-baseline justify-between gap-4">
+                    <dt class="text-fg-muted">Подытог</dt>
+                    <dd class="numeric whitespace-nowrap">191&#8239;504,00&nbsp;₽</dd>
+                  </div>
+                  <div class="flex items-baseline justify-between gap-4">
+                    <dt class="text-fg-muted">НДС 20%</dt>
+                    <dd class="numeric whitespace-nowrap">38&#8239;300,80&nbsp;₽</dd>
+                  </div>
+                  <div class="mt-1 flex items-baseline justify-between gap-4 border-t border-line pt-3">
+                    <dt class="font-semibold">Итого к оплате</dt>
+                    <dd class="numeric whitespace-nowrap text-lg font-semibold">229&#8239;804,80&nbsp;₽</dd>
+                  </div>
+                </dl>
+              </div>
+
+              <div class="card-body border-t border-line pt-5 sm:pt-6">
+                <div class="rounded-xl bg-surface-2 p-4 text-fg-muted">
+                  <p class="font-medium text-fg">Реквизиты для оплаты</p>
+                  <p class="mt-1">
+                    Р/с 40702810400000012345 в АО «Роза-Банк», БИК 044525999, к/с 30101810400000000999.
+                  </p>
+                  <p class="mt-2 text-xs">
+                    В назначении платежа укажите номер счёта и договора. Счёт действителен до 24 декабря 2026 года;
+                    стоимость указана в рублях, включая НДС 20%.
+                  </p>
+                </div>
+              </div>
+
+              <div class="card-footer justify-between text-xs text-fg-muted">
+                <span>Спасибо, что работаете с нами!</span>
+                <span>Вопросы по счёту: billing@rosevetrov.ru · +7 495 000-00-00</span>
+              </div>
+            </article>
+
+            <!-- Боковая колонка -->
+            <div class="grid content-start gap-4 md:gap-6 print:hidden">
+              <section class="card" aria-labelledby="pay-title">
+                <div class="card-header">
+                  <div>
+                    <h2 class="card-title" id="pay-title">Оплата</h2>
+                    <p class="card-description">Получена предоплата</p>
+                  </div>
+                  <span class="badge tone-warning">Частично</span>
+                </div>
+                <div class="card-body grid gap-5">
+                  <div>
+                    <p class="text-fg-muted">Оплачено</p>
+                    <p class="numeric mt-1 text-2xl font-semibold">91&#8239;921,92&nbsp;₽</p>
+                    <p class="numeric text-fg-muted">из 229&#8239;804,80&nbsp;₽</p>
+                  </div>
+                  <div>
+                    <div class="progress tone-warning" role="progressbar" aria-label="Оплачено от суммы счёта" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40" style="--value: 40%">
+                      <div class="progress-bar"></div>
+                    </div>
+                    <div class="numeric mt-2 flex items-center justify-between gap-3 text-xs text-fg-muted">
+                      <span>40% оплачено</span>
+                      <span>Остаток 137&#8239;882,88&nbsp;₽</span>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-3 rounded-xl border border-line p-3">
+                    <span class="icon-tile tone-neutral"><i data-icon="credit-card"></i></span>
+                    <div class="min-w-0">
+                      <p class="font-medium">Банковский перевод</p>
+                      <p class="truncate text-xs text-fg-muted">Р/с •••• 2345 · АО «Роза-Банк»</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="card-footer">
+                  <button class="btn btn-block" data-rose-modal-open="mark-paid"><i data-icon="circle-check"></i>Отметить оплаченным</button>
+                  <button class="btn btn-ghost btn-block tone-neutral" data-rose-toast='{"title":"Напоминание отправлено","text":"Покупатель получит письмо о задолженности","tone":"info"}'><i data-icon="bell"></i>Напомнить об оплате</button>
+                </div>
+              </section>
+
+              <section class="card" aria-labelledby="hist-title">
+                <div class="card-header">
+                  <h2 class="card-title" id="hist-title">История</h2>
+                  <a class="btn btn-link btn-sm" href="#">Все события</a>
+                </div>
+                <div class="card-body">
+                  <ol class="timeline">
+                    <li class="timeline-item tone-neutral">
+                      <span class="timeline-dot"><i data-icon="file-text"></i></span>
+                      <div class="timeline-body">
+                        <p class="timeline-title">Счёт создан</p>
+                        <p class="timeline-meta">10 дек 2026, 11:24 · Иван Петров</p>
+                      </div>
+                    </li>
+                    <li class="timeline-item tone-info">
+                      <span class="timeline-dot"><i data-icon="send"></i></span>
+                      <div class="timeline-body">
+                        <p class="timeline-title">Отправлен покупателю</p>
+                        <p class="timeline-meta">10 дек 2026, 11:30 · billing@vector.ru</p>
+                      </div>
+                    </li>
+                    <li class="timeline-item tone-info">
+                      <span class="timeline-dot"><i data-icon="eye"></i></span>
+                      <div class="timeline-body">
+                        <p class="timeline-title">Просмотрен покупателем</p>
+                        <p class="timeline-meta">11 дек 2026, 09:12 · Санкт-Петербург</p>
+                      </div>
+                    </li>
+                    <li class="timeline-item tone-success">
+                      <span class="timeline-dot"><i data-icon="ruble"></i></span>
+                      <div class="timeline-body">
+                        <p class="timeline-title">Частичная оплата 40%</p>
+                        <p class="timeline-meta numeric">12 дек 2026, 15:47 · 91&#8239;921,92&nbsp;₽</p>
+                      </div>
+                    </li>
+                    <li class="timeline-item tone-warning">
+                      <span class="timeline-dot"><i data-icon="hourglass"></i></span>
+                      <div class="timeline-body">
+                        <p class="timeline-title">Ожидается остаток</p>
+                        <p class="timeline-meta">Срок — до 24 дек 2026</p>
+                      </div>
+                    </li>
+                  </ol>
+                </div>
+              </section>
+            </div>
+          </div>
+        </main>
+        <!-- @include footer.html -->
+      </div>
+    </div>
+
+    <dialog id="mark-paid" class="modal modal-sm" aria-labelledby="mark-paid-title" data-rose-static>
+      <div class="modal-body grid justify-items-center gap-3 pt-6 text-center">
+        <span class="icon-tile tone-success"><i data-icon="circle-check"></i></span>
+        <h2 class="modal-title" id="mark-paid-title">Отметить счёт оплаченным?</h2>
+        <p class="text-fg-muted">
+          Остаток <span class="numeric whitespace-nowrap font-medium text-fg">137&#8239;882,88&nbsp;₽</span> будет засчитан как
+          полученный, а статус счёта изменится на «Оплачен».
+        </p>
+      </div>
+      <div class="modal-footer justify-stretch [&>.btn]:flex-1">
+        <button class="btn btn-outline tone-neutral" data-rose-modal-close autofocus>Отмена</button>
+        <button class="btn tone-success" data-rose-modal-close="paid" data-rose-toast='{"title":"Счёт отмечен оплаченным","text":"INV-2026-0142 · 229&#8239;804,80&nbsp;₽","tone":"success"}'>Подтвердить</button>
+      </div>
+    </dialog>
+  </body>
+</html>

@@ -106,6 +106,20 @@ npm workspaces; сборка: `icons → js → css → playground`.
 | `data-rose-modal-open="id"` / `data-rose-modal-close[="value"]` / `data-rose-static` | `<dialog>` |
 | `data-rose-tabs` + `role="tab"` / `role="tabpanel"` | вкладки, стрелки/Home/End |
 | `data-rose-dismissible` + `data-rose-dismiss[="#selector"]` | закрываемые блоки |
+| `data-rose-toast='{"title","text","tone","timeout"}'` или строка; JS `toast()` | всплывающие уведомления |
+| `<dialog data-rose-command>` + `.command-item[data-keywords]` | палитра команд, Ctrl/⌘ K, стрелки, Enter |
+| `input.range` + `<output for="id">` | заливка дорожки (`--value`) и вывод значения |
+| `.btn-group[data-rose-toggle[="multiple"]]` | группа переключателей с `aria-pressed`, `rose:toggle:change` |
+| `data-rose-chips="name"` | ввод чипов: Enter/запятая, Backspace, скрытые поля формы |
+| `.dropzone` с `input[type=file]` | перетаскивание файлов, `data-dragover`, имена в `[data-rose-dropzone-files]` |
+
+## Плейграунд
+
+- `apps/playground` — Vite, многостраничный: каждый `*.html` в корне — страница; общие куски —
+  `partials/*.html` через `<!-- @include file.html key="value" -->`.
+- `preview.html?page=…&device=phone|tablet|laptop|desktop&landscape=1` показывает страницу во
+  фрейме устройства с масштабированием под окно; тема синхронизируется с фреймом. Кнопка
+  «Просмотр на устройствах» в шапке открывает его для текущей страницы.
 
 ## @rose-ui/icons
 
@@ -122,8 +136,9 @@ npm workspaces; сборка: `icons → js → css → playground`.
 
 1. **Слой шаблонов** (`packages/templates`): партиалы/макросы для выбранного движка — каркас
    страницы, поля форм, таблица с пагинацией. Нужно выбрать движок (Nunjucks/Twig/Blade/Go templates…).
-2. Компоненты второй волны: combobox/select с поиском, date picker, toast-уведомления, drawer-фильтры,
-   file upload, command palette (Ctrl K), пустые состояния и страницы ошибок.
+2. Компоненты третьей волны: combobox/select с поиском, date picker, перетаскивание карточек канбана,
+   недельный вид календаря. Уже есть: тосты, палитра команд, аккордеон, шаги, таймлайн, чипы, ползунок,
+   загрузка файлов, канбан, календарь месяца, чат, страницы ошибок.
 3. Графики: тонкая обёртка над выбранной библиотекой с цветами из токенов.
 4. Адаптеры React/Vue поверх тех же классов и `@rose-ui/js`.
 5. Визуальные регрессионные тесты страниц плейграунда (Playwright, обе темы).

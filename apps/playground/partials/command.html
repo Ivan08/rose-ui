@@ -1,0 +1,28 @@
+<dialog class="modal command" id="command" data-rose-command aria-label="Поиск и команды">
+  <div class="command-search">
+    <i data-icon="search"></i>
+    <input class="command-input" type="text" placeholder="Куда перейти или что сделать?" aria-label="Команда" autocomplete="off" />
+    <kbd class="kbd">Esc</kbd>
+  </div>
+  <div class="command-list" role="listbox" aria-label="Результаты">
+    <p class="command-group">Переходы</p>
+    <a class="command-item" role="option" href="/index.html" data-keywords="главная обзор dashboard"><i data-icon="layout-dashboard"></i>Дашборд</a>
+    <a class="command-item" role="option" href="/table.html" data-keywords="users люди участники"><i data-icon="users"></i>Пользователи</a>
+    <a class="command-item" role="option" href="/kanban.html" data-keywords="задачи доска tasks"><i data-icon="kanban"></i>Канбан</a>
+    <a class="command-item" role="option" href="/calendar.html" data-keywords="события встречи"><i data-icon="calendar"></i>Календарь</a>
+    <a class="command-item" role="option" href="/chat.html" data-keywords="чат переписка messages"><i data-icon="message"></i>Сообщения</a>
+    <a class="command-item" role="option" href="/invoice.html" data-keywords="счёт оплата invoice"><i data-icon="receipt"></i>Счёт</a>
+    <a class="command-item" role="option" href="/settings.html" data-keywords="профиль параметры"><i data-icon="settings"></i>Настройки</a>
+    <a class="command-item" role="option" href="/components.html" data-keywords="ui kit витрина"><i data-icon="component"></i>Компоненты</a>
+    <p class="command-group">Действия</p>
+    <button class="command-item" role="option" data-rose-toast='{"title":"Заказ создан","text":"Черновик #1049 открыт для редактирования","tone":"success"}' data-keywords="new order"><i data-icon="plus"></i>Создать заказ<span class="kbd">N</span></button>
+    <button class="command-item" role="option" data-rose-toast='{"title":"Приглашение отправлено","tone":"info"}' data-keywords="invite"><i data-icon="user-plus"></i>Пригласить участника</button>
+    <button class="command-item" role="option" data-rose-theme-toggle data-keywords="dark light тёмная светлая"><i data-icon="moon"></i>Переключить тему</button>
+    <a class="command-item" role="option" href="/preview.html" data-device-preview data-keywords="mobile tablet телефон планшет"><i data-icon="smartphone"></i>Просмотр на устройствах</a>
+  </div>
+  <p class="command-empty" hidden>Ничего не найдено</p>
+  <div class="command-footer">
+    <span><kbd class="kbd">↑</kbd> <kbd class="kbd">↓</kbd> выбор</span>
+    <span><kbd class="kbd">Enter</kbd> открыть</span>
+  </div>
+</dialog>

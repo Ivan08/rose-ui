@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <!-- @include head.html title="Календарь" -->
+  </head>
+  <body>
+    <div class="app">
+      <!-- @include sidebar.html -->
+      <div class="app-content">
+        <!-- @include topbar.html -->
+        <main class="page">
+          <div class="page-header">
+            <div>
+              <nav aria-label="Хлебные крошки">
+                <ol class="breadcrumb mb-2">
+                  <li><a href="/index.html">Главная</a></li>
+                  <li aria-current="page">Календарь</li>
+                </ol>
+              </nav>
+              <h1 class="page-title">Календарь</h1>
+              <p class="page-subtitle">20 событий в декабре · сегодня среда, 16 декабря</p>
+            </div>
+            <div class="page-actions">
+              <div class="btn-group" role="group" aria-label="Навигация по месяцам">
+                <button class="btn btn-outline btn-icon tone-neutral" aria-label="Предыдущий месяц"><i data-icon="chevron-left"></i></button>
+                <button class="btn btn-outline tone-neutral">Сегодня</button>
+                <button class="btn btn-outline btn-icon tone-neutral" aria-label="Следующий месяц"><i data-icon="chevron-right"></i></button>
+              </div>
+              <div class="btn-group" role="group" aria-label="Режим просмотра" data-rose-toggle>
+                <button class="btn btn-outline tone-neutral" aria-pressed="true">Месяц</button>
+                <button class="btn btn-outline tone-neutral" aria-pressed="false">Неделя</button>
+                <button class="btn btn-outline tone-neutral" aria-pressed="false">День</button>
+              </div>
+              <button class="btn" data-rose-modal-open="new-event"><i data-icon="plus"></i>Событие</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-[minmax(0,1fr)] gap-4 md:gap-6 lg:grid-cols-[18rem_minmax(0,1fr)] lg:items-start xl:grid-cols-[20rem_minmax(0,1fr)]">
+            <section class="card" aria-labelledby="cal-month">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title" id="cal-month">Декабрь 2026</h2>
+                  <p class="card-description">Неделя начинается с понедельника</p>
+                </div>
+                <div class="card-actions">
+                  <span class="badge badge-dot tone-brand">Сегодня: 4 события</span>
+                </div>
+              </div>
+              <div class="card-body-flush overflow-x-auto rounded-b-xl">
+                <div
+                  class="calendar min-w-[42rem] border-t-0 border-l-0 [&>:nth-child(7n)]:border-r-0 [&>:nth-last-child(-n+7)]:border-b-0"
+                  role="group"
+                  aria-label="Календарь на декабрь 2026"
+                >
+                  <div class="calendar-head">Пн</div>
+                  <div class="calendar-head">Вт</div>
+                  <div class="calendar-head">Ср</div>
+                  <div class="calendar-head">Чт</div>
+                  <div class="calendar-head">Пт</div>
+                  <div class="calendar-head">Сб</div>
+                  <div class="calendar-head">Вс</div>
+                  <div class="calendar-day" data-outside>
+                    <span class="calendar-date">30</span>
+                  </div>
+                  <div class="calendar-day">
+                    <span class="calendar-date">1</span>
+                    <a class="calendar-event tone-brand" href="#" title="Старт спринта 24">Старт спринта</a>
+                  </div>
+                  <div class="calendar-day">
+                    <span class="calendar-date">2</span>
+                  </div>
+                  <div class="calendar-day">
+                    <span class="calendar-date">3</span>
+                    <a class="calendar-event tone-success" href="#" title="Релиз 4.2">Релиз 4.2</a>
+                  </div>
+                  <div class="calendar-day">
+                    <span class="calendar-date">4</span>
+                    <a class="calendar-event tone-brand" href="#" title="10:00 Ежедневный стендап">10:00 Стендап</a>
+                    <a class="calendar-event tone-neutral" href="#" title="12:00 Обед команды">12:00 Обед</a>
+                    <a class="calendar-event tone-brand" href="#" title="14:00 Ретро спринта">14:00 Ретро</a>
+                  </div>
+                  <div class="calendar-day" data-weekend>
+                    <span class="calendar-date">5</span>
+                  </div>
+                  <div class="calendar-day" data-weekend>
+                    <span class="calendar-date">6</span>
+                  </div>
+                  <div class="calendar-day">
+                    <span class="calendar-date">7</span>
+                  </div>
+                  <div class="calendar-day">
+                    <span class="calendar-date">8</span>
+                    <a class="calendar-event tone-info" href="#" title="15:00 Вебинар для партнёров">15:00 Вебинар</a>
+                  </div>
+                  <div class="calendar-day">
+                    <span class="calendar-date">9</span>
+                  </div>
+                  <div class="calendar-day">
+                    <span class="calendar-date">10</span>
+                    <a class="calendar-event tone-danger" href="#" title="Отчёт за ноябрь">Отчёт: ноябрь</a>
+                  </div>
+                  <div class="calendar-day">
+                    <span class="calendar-date">11</span>
+                    <a class="calendar-event tone-warning" href="#" title="Отпуск: Е. Белова">Отпуск: Белова</a>
+                  </div>
+                  <div class="calendar-day" data-weekend>
+                    <span class="calendar-date">12</span>
+                  </div>
+                  <div class="calendar-day" data-weekend>
+                    <span class="calendar-date">13</span>
+                  </div>
+                  <div class="calendar-day">
+                    <span class="calendar-date">14</span>
+                    <a class="calendar-event tone-danger" href="#" title="Срок: расчёт НДС в счетах">Срок: НДС</a>
+                  </div>
+                  <div class="calendar-day">
+                    <span class="calendar-date">15</span>
+                  </div>
+                  <div class="calendar-day" aria-current="date">
+                    <span class="calendar-date">16</span>
+                    <a class="calendar-event tone-brand" href="#" title="10:00 Ежедневный стендап">10:00 Стендап</a>
+                    <a class="calendar-event tone-neutral" href="#" title="12:30 Обед с Верой">12:30 Обед</a>
+                    <button class="rounded-sm px-1.5 text-left text-xs font-medium text-fg-muted hover:text-fg">+2 ещё</button>
+                  </div>
+                  <div class="calendar-day">
+                    <span class="calendar-date">17</span>
+                    <a class="calendar-event tone-brand" href="#" title="11:00 Демо клиентам">11:00 Демо</a>
+                  </div>
+                  <div class="calendar-day">
+                    <span class="calendar-date">18</span>
+                    <a class="calendar-event tone-success" href="#" title="Релиз 4.3">Релиз 4.3</a>
+                    <a class="calendar-event tone-brand" href="#" title="Конец спринта 24">Конец спринта</a>
+                  </div>
+                  <div class="calendar-day" data-weekend>
+                    <span class="calendar-date">19</span>
+                  </div>
+                  <div class="calendar-day" data-weekend>
+                    <span class="calendar-date">20</span>
+                  </div>
+                  <div class="calendar-day">
+                    <span class="calendar-date">21</span>
+                  </div>
+                  <div class="calendar-day">
+                    <span class="calendar-date">22</span>
+                    <a class="calendar-event tone-brand" href="#" title="11:00 Планирование Q1">11:00 План Q1</a>
+                    <a class="calendar-event tone-info" href="#" title="16:00 Рассылка «Итоги года»">16:00 Рассылка</a>
+                  </div>
+                  <div class="calendar-day">
+                    <span class="calendar-date">23</span>
+                  </div>
+                  <div class="calendar-day">
+                    <span class="calendar-date">24</span>
+                  </div>
+                  <div class="calendar-day">
+                    <span class="calendar-date">25</span>
+                  </div>
+                  <div class="calendar-day" data-weekend>
+                    <span class="calendar-date">26</span>
+                  </div>
+                  <div class="calendar-day" data-weekend>
+                    <span class="calendar-date">27</span>
+                  </div>
+                  <div class="calendar-day">
+                    <span class="calendar-date">28</span>
+                  </div>
+                  <div class="calendar-day">
+                    <span class="calendar-date">29</span>
+                    <a class="calendar-event tone-danger" href="#" title="Закрытие года">Закрытие года</a>
+                  </div>
+                  <div class="calendar-day">
+                    <span class="calendar-date">30</span>
+                  </div>
+                  <div class="calendar-day">
+                    <span class="calendar-date">31</span>
+                    <a class="calendar-event tone-warning" href="#" title="Новогодний выходной">Выходной</a>
+                  </div>
+                  <div class="calendar-day" data-outside>
+                    <span class="calendar-date">1 янв</span>
+                  </div>
+                  <div class="calendar-day" data-outside>
+                    <span class="calendar-date">2</span>
+                  </div>
+                  <div class="calendar-day" data-outside>
+                    <span class="calendar-date">3</span>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <aside class="grid gap-4 md:gap-6 lg:order-first" aria-label="Боковая панель календаря">
+              <section class="card">
+                <div class="card-header">
+                  <h2 class="card-title">Ближайшие события</h2>
+                  <span class="badge tone-brand">5</span>
+                </div>
+                <div class="card-body">
+                  <ol class="timeline">
+                    <li class="timeline-item tone-brand">
+                      <span class="timeline-dot"></span>
+                      <div class="timeline-body">
+                        <p class="timeline-title">Ревью дизайна оформления заказа</p>
+                        <p class="timeline-meta">Сегодня, 15:00–16:00 · Переговорная «Роза»</p>
+                      </div>
+                    </li>
+                    <li class="timeline-item tone-danger">
+                      <span class="timeline-dot"></span>
+                      <div class="timeline-body">
+                        <p class="timeline-title">Синк с бухгалтерией по НДС</p>
+                        <p class="timeline-meta">Сегодня, 17:30 · Видеозвонок</p>
+                      </div>
+                    </li>
+                    <li class="timeline-item tone-brand">
+                      <span class="timeline-dot"></span>
+                      <div class="timeline-body">
+                        <p class="timeline-title">Демо для клиентов</p>
+                        <p class="timeline-meta">Завтра, 11:00 · 12 участников</p>
+                      </div>
+                    </li>
+                    <li class="timeline-item tone-success">
+                      <span class="timeline-dot"></span>
+                      <div class="timeline-body">
+                        <p class="timeline-title">Релиз 4.3</p>
+                        <p class="timeline-meta">18 декабря · весь день</p>
+                      </div>
+                    </li>
+                    <li class="timeline-item tone-brand">
+                      <span class="timeline-dot"></span>
+                      <div class="timeline-body">
+                        <p class="timeline-title">Планирование Q1</p>
+                        <p class="timeline-meta">22 декабря, 11:00–13:00 · Переговорная «Пион»</p>
+                      </div>
+                    </li>
+                  </ol>
+                </div>
+              </section>
+
+              <section class="card">
+                <div class="card-header">
+                  <h2 class="card-title">Мои календари</h2>
+                  <button
+                    class="btn btn-ghost btn-icon btn-sm tone-neutral"
+                    aria-label="Добавить календарь"
+                    data-rose-toast='{"title":"Календарь добавлен","text":"Новый календарь появится в списке после синхронизации.","tone":"info"}'
+                  >
+                    <i data-icon="plus"></i>
+                  </button>
+                </div>
+                <div class="card-body grid gap-3">
+                  <label class="choice w-full">
+                    <input type="checkbox" class="checkbox tone-brand" checked />
+                    <span>Команда</span>
+                    <span class="numeric ml-auto text-xs text-fg-subtle">8</span>
+                  </label>
+                  <label class="choice w-full">
+                    <input type="checkbox" class="checkbox tone-success" checked />
+                    <span>Релизы</span>
+                    <span class="numeric ml-auto text-xs text-fg-subtle">2</span>
+                  </label>
+                  <label class="choice w-full">
+                    <input type="checkbox" class="checkbox tone-info" checked />
+                    <span>Маркетинг</span>
+                    <span class="numeric ml-auto text-xs text-fg-subtle">2</span>
+                  </label>
+                  <label class="choice w-full">
+                    <input type="checkbox" class="checkbox tone-danger" checked />
+                    <span>Дедлайны</span>
+                    <span class="numeric ml-auto text-xs text-fg-subtle">4</span>
+                  </label>
+                  <label class="choice w-full">
+                    <input type="checkbox" class="checkbox tone-warning" checked />
+                    <span>Отпуска и выходные</span>
+                    <span class="numeric ml-auto text-xs text-fg-subtle">2</span>
+                  </label>
+                  <label class="choice w-full">
+                    <input type="checkbox" class="checkbox tone-neutral" />
+                    <span>Личное</span>
+                    <span class="numeric ml-auto text-xs text-fg-subtle">2</span>
+                  </label>
+                </div>
+              </section>
+            </aside>
+          </div>
+        </main>
+        <!-- @include footer.html -->
+      </div>
+    </div>
+
+    <dialog id="new-event" class="modal" aria-labelledby="new-event-title">
+      <form method="dialog" class="contents">
+        <div class="modal-header">
+          <div>
+            <h2 class="modal-title" id="new-event-title">Новое событие</h2>
+            <p class="modal-description">Событие появится в выбранном календаре и в списке ближайших.</p>
+          </div>
+          <button type="button" class="modal-close" data-rose-modal-close aria-label="Закрыть"><i data-icon="x"></i></button>
+        </div>
+        <div class="modal-body grid gap-4">
+          <div class="field">
+            <label class="label" for="ev-title">Название</label>
+            <input class="input" id="ev-title" placeholder="Например, планёрка команды" autofocus required />
+          </div>
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div class="field">
+              <label class="label" for="ev-cal">Календарь</label>
+              <select class="select" id="ev-cal">
+                <option>Команда</option>
+                <option>Релизы</option>
+                <option>Маркетинг</option>
+                <option>Дедлайны</option>
+                <option>Отпуска и выходные</option>
+                <option>Личное</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="label" for="ev-date">Дата</label>
+              <input class="input" id="ev-date" type="date" value="2026-12-17" />
+            </div>
+            <div class="field">
+              <label class="label" for="ev-from">Начало</label>
+              <input class="input" id="ev-from" type="time" value="11:00" />
+            </div>
+            <div class="field">
+              <label class="label" for="ev-to">Окончание</label>
+              <input class="input" id="ev-to" type="time" value="12:00" />
+            </div>
+          </div>
+          <div class="field">
+            <label class="label" for="ev-place">Место или ссылка</label>
+            <div class="input-group">
+              <i data-icon="map-pin"></i>
+              <input class="input" id="ev-place" placeholder="Переговорная или ссылка на видеозвонок" />
+            </div>
+          </div>
+          <label class="choice justify-between"><span>Весь день</span><input type="checkbox" role="switch" class="switch" /></label>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline tone-neutral" data-rose-modal-close>Отмена</button>
+          <button class="btn" value="create"><i data-icon="calendar-check"></i>Создать событие</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>

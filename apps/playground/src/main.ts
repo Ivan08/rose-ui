@@ -6,7 +6,18 @@ import { renderIcons } from '@rose-ui/icons';
 
 renderIcons();
 markActiveNav();
+setupDevicePreview();
 initRose();
+
+/** Ссылки «на устройствах» ведут на текущую страницу; внутри рамки предпросмотра — скрыты. */
+function setupDevicePreview() {
+  const embedded = window.top !== window.self;
+  const page = location.pathname.replace(/^\//, '') || 'index.html';
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-device-preview]')) {
+    if (embedded) link.hidden = true;
+    else link.href = `/preview.html?page=${encodeURIComponent(page)}&device=phone`;
+  }
+}
 
 /** Подсвечивает текущий пункт меню (в реальном приложении это делает бэкенд/роутер). */
 function markActiveNav() {

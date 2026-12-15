@@ -350,6 +350,118 @@
               </div>
             </div>
           </section>
+          <section id="disclosure" class="card scroll-mt-24">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Аккордеон, шаги и лента событий</h2>
+                <p class="card-description">Нативный <code>&lt;details name&gt;</code> — без JS; шаги и таймлайн — чистая разметка</p>
+              </div>
+            </div>
+            <div class="card-body grid gap-8">
+              <ol class="steps" aria-label="Оформление заказа">
+                <li class="step" data-state="done"><span class="step-marker"><i data-icon="check"></i></span><span class="step-label">Корзина</span></li>
+                <li class="step" data-state="done"><span class="step-marker"><i data-icon="check"></i></span><span class="step-label">Доставка</span></li>
+                <li class="step" data-state="current" aria-current="step"><span class="step-marker">3</span><span class="step-label">Оплата</span></li>
+                <li class="step"><span class="step-marker">4</span><span class="step-label">Подтверждение</span></li>
+              </ol>
+              <div class="grid gap-8 lg:grid-cols-2">
+                <div class="accordion">
+                  <details class="accordion-item" name="faq" open>
+                    <summary class="accordion-trigger">Можно ли сменить тариф в середине месяца?<i data-icon="chevron-down" class="accordion-caret"></i></summary>
+                    <div class="accordion-content">Да. Разница пересчитывается по дням и учитывается в следующем счёте.</div>
+                  </details>
+                  <details class="accordion-item" name="faq">
+                    <summary class="accordion-trigger">Как добавить коллег?<i data-icon="chevron-down" class="accordion-caret"></i></summary>
+                    <div class="accordion-content">Откройте «Пользователи» → «Пригласить» и укажите e-mail. Приглашение действует 7 дней.</div>
+                  </details>
+                  <details class="accordion-item" name="faq">
+                    <summary class="accordion-trigger">Где хранятся данные?<i data-icon="chevron-down" class="accordion-caret"></i></summary>
+                    <div class="accordion-content">В дата-центрах в России; резервные копии создаются каждую ночь и хранятся 30 дней.</div>
+                  </details>
+                </div>
+                <ol class="timeline">
+                  <li class="timeline-item tone-success">
+                    <span class="timeline-dot"><i data-icon="check"></i></span>
+                    <div class="timeline-body"><p class="timeline-title">Заказ #1048 оплачен</p><p class="timeline-meta">Сегодня, 14:20 · карта •• 4417</p></div>
+                  </li>
+                  <li class="timeline-item tone-info">
+                    <span class="timeline-dot"><i data-icon="truck"></i></span>
+                    <div class="timeline-body"><p class="timeline-title">Передан в доставку</p><p class="timeline-meta">Сегодня, 16:05 · СДЭК, трек 1029 3384</p></div>
+                  </li>
+                  <li class="timeline-item tone-warning">
+                    <span class="timeline-dot"><i data-icon="message"></i></span>
+                    <div class="timeline-body"><p class="timeline-title">Клиент попросил сменить адрес</p><p class="timeline-meta">Вчера, 21:47 · Ирина Соколова</p></div>
+                  </li>
+                  <li class="timeline-item tone-neutral">
+                    <span class="timeline-dot"><i data-icon="plus"></i></span>
+                    <div class="timeline-body"><p class="timeline-title">Заказ создан</p><p class="timeline-meta">Вчера, 21:31</p></div>
+                  </li>
+                </ol>
+              </div>
+            </div>
+          </section>
+
+          <section id="inputs-extra" class="card scroll-mt-24">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Чипы, ползунки, загрузка и тосты</h2>
+                <p class="card-description">Enter добавляет чип, Backspace убирает; файлы можно перетащить</p>
+              </div>
+            </div>
+            <div class="card-body grid gap-8 lg:grid-cols-2">
+              <div class="grid content-start gap-5">
+                <div class="field">
+                  <label class="label" for="chip-field">Города доставки</label>
+                  <div class="chip-input" data-rose-chips="cities">
+                    <span class="chip" data-value="Москва">Москва<button type="button" class="chip-remove" aria-label="Убрать «Москва»"><i data-icon="x"></i></button></span>
+                    <span class="chip" data-value="Казань">Казань<button type="button" class="chip-remove" aria-label="Убрать «Казань»"><i data-icon="x"></i></button></span>
+                    <input id="chip-field" placeholder="Добавить город…" />
+                  </div>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  <span class="chip">Нейтральный</span>
+                  <span class="chip tone-brand">Бренд</span>
+                  <span class="chip tone-success">Оплачен</span>
+                  <span class="chip tone-warning">Ожидает</span>
+                  <span class="chip tone-danger">Возврат</span>
+                  <span class="chip tone-info">Новый</span>
+                </div>
+                <div class="field">
+                  <div class="flex items-center justify-between">
+                    <label class="label" for="range-a">Скидка постоянным клиентам</label>
+                    <span class="numeric font-semibold"><output for="range-a">15</output>%</span>
+                  </div>
+                  <input class="range" id="range-a" type="range" min="0" max="50" value="15" />
+                </div>
+                <div class="field">
+                  <div class="flex items-center justify-between">
+                    <label class="label" for="range-b">Порог остатков</label>
+                    <span class="numeric font-semibold"><output for="range-b">40</output> шт.</span>
+                  </div>
+                  <input class="range tone-warning" id="range-b" type="range" min="0" max="200" step="10" value="40" />
+                </div>
+              </div>
+              <div class="grid content-start gap-5">
+                <label class="dropzone">
+                  <input type="file" class="sr-only" multiple />
+                  <i data-icon="upload"></i>
+                  <span><strong>Выберите файлы</strong> или перетащите сюда</span>
+                  <span class="text-xs text-fg-subtle" data-rose-dropzone-files>PNG, JPG или PDF до 10 МБ</span>
+                </label>
+                <dl class="desc-list">
+                  <div><dt>Покупатель</dt><dd>Ирина Соколова</dd></div>
+                  <div><dt>Способ оплаты</dt><dd>Карта •• 4417</dd></div>
+                  <div><dt>Статус</dt><dd><span class="badge tone-success badge-dot">Оплачен</span></dd></div>
+                </dl>
+                <div class="flex flex-wrap gap-2">
+                  <button class="btn btn-soft tone-success btn-sm" data-rose-toast='{"title":"Изменения сохранены","text":"Настройки применятся в течение минуты","tone":"success"}'>Тост: успех</button>
+                  <button class="btn btn-soft tone-info btn-sm" data-rose-toast='{"title":"Новая версия","text":"Обновление 0.2 доступно для установки","tone":"info","action":{"label":"Обновить"}}'>Тост: с действием</button>
+                  <button class="btn btn-soft tone-danger btn-sm" data-rose-toast='{"title":"Не удалось отправить","text":"Проверьте подключение и повторите попытку","tone":"danger"}'>Тост: ошибка</button>
+                  <button class="btn btn-outline tone-neutral btn-sm" data-rose-modal-open="command"><i data-icon="search"></i>Палитра команд</button>
+                </div>
+              </div>
+            </div>
+          </section>
         </main>
         <!-- @include footer.html -->
       </div>

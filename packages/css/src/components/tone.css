@@ -14,7 +14,9 @@
     .switch,
     .spinner,
     .stat-icon,
-    .icon-tile
+    .icon-tile,
+    .chip,
+    .range
   ) {
     --tone-solid: var(--rose-brand-solid);
     --tone-solid-hover: var(--rose-brand-solid-hover);
@@ -24,8 +26,8 @@
     --tone-line: var(--rose-brand-line);
   }
 
-  /* Бейджи по умолчанию нейтральные */
-  :where(.badge) {
+  /* Бейджи и чипы по умолчанию нейтральные */
+  :where(.badge, .chip) {
     --tone-solid: var(--rose-neutral-solid);
     --tone-solid-hover: var(--rose-neutral-solid-hover);
     --tone-on: var(--rose-neutral-on);

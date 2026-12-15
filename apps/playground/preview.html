@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <!-- @include head.html title="Устройства" -->
+  </head>
+  <body class="overflow-hidden">
+    <div class="flex h-dvh flex-col">
+      <header class="flex flex-wrap items-center gap-3 border-b bg-surface px-4 py-2.5">
+        <a class="sidebar-brand mr-2" href="/index.html" aria-label="К демо">
+          <span class="sidebar-logo size-8"><i data-icon="rose"></i></span>
+          <span class="hidden sm:inline">Устройства</span>
+        </a>
+
+        <label class="sr-only" for="pv-page">Страница</label>
+        <select class="select input-sm w-auto min-w-44" id="pv-page">
+          <option value="index.html">Дашборд</option>
+          <option value="components.html">Компоненты</option>
+          <option value="forms.html">Формы</option>
+          <option value="table.html">Пользователи</option>
+          <option value="kanban.html">Канбан</option>
+          <option value="calendar.html">Календарь</option>
+          <option value="chat.html">Сообщения</option>
+          <option value="settings.html">Настройки</option>
+          <option value="invoice.html">Счёт</option>
+          <option value="pricing.html">Тарифы</option>
+          <option value="icons.html">Иконки</option>
+          <option value="signin.html">Вход</option>
+          <option value="404.html">Ошибка 404</option>
+        </select>
+
+        <div class="btn-group" role="group" aria-label="Устройство" id="pv-devices">
+          <button class="btn btn-outline btn-sm tone-neutral" data-device="desktop" aria-pressed="false"><i data-icon="monitor"></i><span class="hidden md:inline">Десктоп</span></button>
+          <button class="btn btn-outline btn-sm tone-neutral" data-device="laptop" aria-pressed="false"><i data-icon="laptop"></i><span class="hidden md:inline">Ноутбук</span></button>
+          <button class="btn btn-outline btn-sm tone-neutral" data-device="tablet" aria-pressed="false"><i data-icon="tablet"></i><span class="hidden md:inline">Планшет</span></button>
+          <button class="btn btn-outline btn-sm tone-neutral" data-device="phone" aria-pressed="false"><i data-icon="smartphone"></i><span class="hidden md:inline">Телефон</span></button>
+        </div>
+
+        <button class="btn btn-ghost btn-icon btn-sm tone-neutral" id="pv-rotate" aria-label="Повернуть" data-tooltip="Повернуть" data-tooltip-side="bottom"><i data-icon="rotate"></i></button>
+
+        <span class="numeric hidden text-xs text-fg-muted lg:inline" id="pv-size" aria-live="polite"></span>
+
+        <div class="ml-auto flex items-center gap-1">
+          <button class="btn btn-ghost btn-icon btn-sm tone-neutral" data-rose-theme-toggle aria-label="Переключить тему">
+            <i data-icon="moon" class="dark:hidden"></i><i data-icon="sun" class="hidden dark:block"></i>
+          </button>
+          <a class="btn btn-ghost btn-sm tone-neutral" id="pv-open" href="/index.html" target="_blank" rel="noopener"><i data-icon="external-link"></i><span class="hidden sm:inline">Открыть</span></a>
+        </div>
+      </header>
+
+      <main
+        id="pv-stage"
+        class="relative flex-1 overflow-hidden bg-surface-3 bg-[radial-gradient(var(--color-line-strong)_1px,transparent_1px)] [background-size:18px_18px]"
+      >
+        <div id="pv-device" class="absolute left-1/2 top-1/2 origin-center">
+          <iframe id="pv-frame" title="Предпросмотр страницы" class="block size-full bg-canvas"></iframe>
+        </div>
+      </main>
+    </div>
+    <script type="module" src="/src/preview.ts"></script>
+  </body>
+</html>

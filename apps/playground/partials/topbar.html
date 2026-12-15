@@ -9,14 +9,26 @@
   </button>
 
   <div class="topbar-search">
-    <div class="input-group">
-      <i data-icon="search"></i>
-      <input class="input pr-14" type="search" placeholder="Поиск по разделам…" aria-label="Поиск" />
-    </div>
+    <button class="input flex items-center gap-2.5 text-left text-fg-subtle" data-rose-modal-open="command" aria-label="Поиск и команды">
+      <i data-icon="search" class="size-[1.125rem]"></i>Поиск и команды…
+    </button>
     <kbd class="kbd">Ctrl K</kbd>
   </div>
 
   <div class="topbar-actions">
+    <button class="btn btn-ghost btn-icon tone-neutral md:hidden" data-rose-modal-open="command" aria-label="Поиск и команды">
+      <i data-icon="search"></i>
+    </button>
+    <a
+      class="btn btn-ghost btn-icon tone-neutral"
+      href="/preview.html"
+      data-device-preview
+      aria-label="Просмотр на устройствах"
+      data-tooltip="Устройства"
+      data-tooltip-side="bottom"
+    >
+      <i data-icon="smartphone"></i>
+    </a>
     <button
       class="btn btn-ghost btn-icon tone-neutral"
       data-rose-theme-toggle
@@ -93,3 +105,4 @@
     </div>
   </div>
 </header>
+<!-- @include command.html -->

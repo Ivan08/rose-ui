@@ -1,7 +1,8 @@
 # Компоненты — справочник классов
 
 Живые примеры — в плейграунде (`npm run dev`): `components.html`, `forms.html`, `table.html`,
-`icons.html`. Любой «тонируемый» компонент принимает `tone-brand | neutral | success | warning | danger | info`.
+`kanban.html`, `calendar.html`, `chat.html`, `settings.html`, `invoice.html`, `pricing.html`, `404.html`,
+`icons.html`; `preview.html` показывает любую страницу в рамке телефона, планшета или ноутбука. Любой «тонируемый» компонент принимает `tone-brand | neutral | success | warning | danger | info`.
 
 | Компонент | Классы | Состояния / атрибуты |
 | --- | --- | --- |
@@ -20,4 +21,16 @@
 | Навигация | `breadcrumb`, `pagination`, `page-link`, `page-gap` | `aria-current`, `aria-disabled` |
 | Индикаторы | `progress(-sm/-lg)` + `progress-bar` (`--value`), `spinner(-lg)`, `skeleton`, `kbd`, `empty(-title/-text)`, `divider` | `[data-tooltip]`, `data-tooltip-side="bottom"` |
 | KPI | `stat`, `stat-icon`, `stat-label`, `stat-value`, `stat-footer`, `stat-delta` | `data-trend="up\|down"` |
+| Аккордеон | `accordion`, `accordion-item` (`<details>`, общий `name` — открыт только один), `accordion-trigger` (`<summary>`), `accordion-caret`, `accordion-content` | `open` |
+| Лента событий | `timeline`, `timeline-item` (тонируется), `timeline-dot`, `timeline-body/title/meta` | |
+| Шаги | `steps(-vertical)`, `step`, `step-marker`, `step-label` | `data-state="done\|current"` |
+| Тосты | `toast-region`, `toast`, `toast-content/title/text/action/close` | JS `toast({title, text, tone, timeout, action})`, `data-rose-toast` |
+| Чипы | `chip`, `chip-remove`, `chip-input` | тонируется, по умолчанию нейтральный; `data-rose-chips="name"` — ввод по Enter, Backspace, скрытые поля формы |
+| Ползунок | `range` (`<input type="range">`) + `<output for="id">` | `--value` ставит JS |
+| Загрузка файлов | `dropzone` (`<label>` с `<input type="file" class="sr-only">`) | `data-dragover`, `data-filled`; имена файлов — в `[data-rose-dropzone-files]` |
+| Список «ключ — значение» | `desc-list` (`<dl>` > `<div>` > `dt` + `dd`) | |
+| Канбан | `board`, `board-column`, `board-column-header`, `board-column-dot`, `board-cards`, `board-card`, `board-card-title`, `board-card-meta` | |
+| Календарь | `calendar`, `calendar-head`, `calendar-day`, `calendar-date`, `calendar-event` (тонируется) | `data-outside`, `data-weekend`, `aria-current="date"` |
+| Чат | `chat`, `chat-msg`, `chat-stack`, `chat-bubble`, `chat-meta`, `chat-divider`, `chat-composer` | `data-from="me"` |
+| Палитра команд | `modal command` (`<dialog data-rose-command>`), `command-search/input/list/group/item/hint/empty/footer` | Ctrl/⌘ K, `aria-selected`, `data-keywords` |
 | Утилиты | `tone-*`, `scrollbar-none`, `numeric` | |

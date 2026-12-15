@@ -167,6 +167,7 @@
     }
 
     &[aria-current='page'],
+    &[aria-selected='true'],
     &.is-active {
       background-color: var(--rose-brand-soft);
       color: var(--rose-brand-soft-fg);

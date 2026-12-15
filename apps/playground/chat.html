@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <!-- @include head.html title="Сообщения" -->
+  </head>
+  <body>
+    <div class="app">
+      <!-- @include sidebar.html -->
+      <div class="app-content">
+        <!-- @include topbar.html -->
+        <main class="page">
+          <div class="page-header">
+            <div>
+              <nav aria-label="Хлебные крошки">
+                <ol class="breadcrumb mb-2">
+                  <li><a href="/index.html">Главная</a></li>
+                  <li aria-current="page">Сообщения</li>
+                </ol>
+              </nav>
+              <h1 class="page-title">Сообщения</h1>
+              <p class="page-subtitle">8 диалогов · 4 непрочитанных сообщения</p>
+            </div>
+            <div class="page-actions">
+              <button class="btn btn-outline tone-neutral" data-rose-toast='{"title":"Все диалоги отмечены прочитанными","tone":"success"}'><i data-icon="check-double"></i>Прочитать все</button>
+              <button class="btn"><i data-icon="message-text"></i>Новое сообщение</button>
+            </div>
+          </div>
+
+          <div class="card h-[calc(100dvh-12rem)] min-h-[32rem] lg:flex-row">
+            <!-- Список диалогов: только на широких экранах -->
+            <aside class="hidden w-72 shrink-0 flex-col border-r border-line lg:flex" aria-label="Диалоги">
+              <div class="grid gap-3 border-b border-line p-4">
+                <div class="flex items-center justify-between gap-2">
+                  <h2 class="card-title">Диалоги</h2>
+                  <button class="btn btn-ghost btn-icon btn-sm tone-neutral" aria-label="Новый диалог" data-tooltip="Новый диалог" data-tooltip-side="bottom"><i data-icon="plus"></i></button>
+                </div>
+                <div class="input-group">
+                  <i data-icon="search"></i>
+                  <input class="input input-sm" type="search" placeholder="Поиск по сообщениям" aria-label="Поиск по диалогам" />
+                </div>
+              </div>
+
+              <ul class="min-h-0 flex-1 overflow-y-auto p-2">
+                <li>
+                  <a href="#" class="flex items-center gap-3 rounded-lg px-3 py-2.5 transition-colors hover:bg-surface-2 aria-[current=true]:bg-surface-2" aria-current="true">
+                    <span class="avatar" data-status="online">АК</span>
+                    <span class="min-w-0 flex-1">
+                      <span class="flex items-baseline justify-between gap-2">
+                        <span class="truncate font-medium text-fg">Анна Ковалёва</span>
+                        <span class="shrink-0 text-xs text-fg-subtle">10:42</span>
+                      </span>
+                      <span class="block truncate text-fg-muted">Договорились, до встречи!</span>
+                    </span>
+                  </a>
+                </li>
+                <li>
+                  <a href="#" class="flex items-center gap-3 rounded-lg px-3 py-2.5 transition-colors hover:bg-surface-2 aria-[current=true]:bg-surface-2">
+                    <span class="avatar avatar-square bg-(--rose-info-soft) text-(--rose-info-soft-fg)">ДЗ</span>
+                    <span class="min-w-0 flex-1">
+                      <span class="flex items-baseline justify-between gap-2">
+                        <span class="truncate font-medium text-fg">Команда «Дизайн»</span>
+                        <span class="shrink-0 text-xs text-fg-subtle">10:15</span>
+                      </span>
+                      <span class="flex items-center justify-between gap-2">
+                        <span class="truncate text-fg-muted">Дмитрий: релиз перенесли на среду</span>
+                        <span class="badge badge-solid shrink-0" aria-label="3 непрочитанных">3</span>
+                      </span>
+                    </span>
+                  </a>
+                </li>
+                <li>
+                  <a href="#" class="flex items-center gap-3 rounded-lg px-3 py-2.5 transition-colors hover:bg-surface-2 aria-[current=true]:bg-surface-2">
+                    <span class="avatar bg-(--rose-success-soft) text-(--rose-success-soft-fg)" data-status="away">ДО</span>
+                    <span class="min-w-0 flex-1">
+                      <span class="flex items-baseline justify-between gap-2">
+                        <span class="truncate font-medium text-fg">Дмитрий Орлов</span>
+                        <span class="shrink-0 text-xs text-fg-subtle">09:30</span>
+                      </span>
+                      <span class="block truncate text-fg-muted">Скинул правки по каталогу</span>
+                    </span>
+                  </a>
+                </li>
+                <li>
+                  <a href="#" class="flex items-center gap-3 rounded-lg px-3 py-2.5 transition-colors hover:bg-surface-2 aria-[current=true]:bg-surface-2">
+                    <span class="avatar bg-(--rose-info-soft) text-(--rose-info-soft-fg)" data-status="busy">МС</span>
+                    <span class="min-w-0 flex-1">
+                      <span class="flex items-baseline justify-between gap-2">
+                        <span class="truncate font-medium text-fg">Мария Соколова</span>
+                        <span class="shrink-0 text-xs text-fg-subtle">Вчера</span>
+                      </span>
+                      <span class="flex items-center justify-between gap-2">
+                        <span class="truncate text-fg-muted">Счёт отправлен, проверьте почту</span>
+                        <span class="badge badge-solid shrink-0" aria-label="1 непрочитанное">1</span>
+                      </span>
+                    </span>
+                  </a>
+                </li>
+                <li>
+                  <a href="#" class="flex items-center gap-3 rounded-lg px-3 py-2.5 transition-colors hover:bg-surface-2 aria-[current=true]:bg-surface-2">
+                    <span class="avatar" data-status="online">ОФ</span>
+                    <span class="min-w-0 flex-1">
+                      <span class="flex items-baseline justify-between gap-2">
+                        <span class="truncate font-medium text-fg">Ольга Фёдорова</span>
+                        <span class="shrink-0 text-xs text-fg-subtle">Вчера</span>
+                      </span>
+                      <span class="block truncate text-fg-muted">Спасибо, всё получила</span>
+                    </span>
+                  </a>
+                </li>
+                <li>
+                  <a href="#" class="flex items-center gap-3 rounded-lg px-3 py-2.5 transition-colors hover:bg-surface-2 aria-[current=true]:bg-surface-2">
+                    <span class="avatar bg-surface-3 text-fg-muted">АС</span>
+                    <span class="min-w-0 flex-1">
+                      <span class="flex items-baseline justify-between gap-2">
+                        <span class="truncate font-medium text-fg">Алексей Смирнов</span>
+                        <span class="shrink-0 text-xs text-fg-subtle">Пн</span>
+                      </span>
+                      <span class="block truncate text-fg-muted">Созвон перенесём на завтра?</span>
+                    </span>
+                  </a>
+                </li>
+                <li>
+                  <a href="#" class="flex items-center gap-3 rounded-lg px-3 py-2.5 transition-colors hover:bg-surface-2 aria-[current=true]:bg-surface-2">
+                    <span class="avatar bg-(--rose-danger-soft) text-(--rose-danger-soft-fg)">ПН</span>
+                    <span class="min-w-0 flex-1">
+                      <span class="flex items-baseline justify-between gap-2">
+                        <span class="truncate font-medium text-fg">Павел Никитин</span>
+                        <span class="shrink-0 text-xs text-fg-subtle">12 дек</span>
+                      </span>
+                      <span class="block truncate text-fg-muted">Вы: Принято, оформляю возврат</span>
+                    </span>
+                  </a>
+                </li>
+                <li>
+                  <a href="#" class="flex items-center gap-3 rounded-lg px-3 py-2.5 transition-colors hover:bg-surface-2 aria-[current=true]:bg-surface-2">
+                    <span class="avatar bg-(--rose-warning-soft) text-(--rose-warning-soft-fg)">ЕБ</span>
+                    <span class="min-w-0 flex-1">
+                      <span class="flex items-baseline justify-between gap-2">
+                        <span class="truncate font-medium text-fg">Елена Белова</span>
+                        <span class="shrink-0 text-xs text-fg-subtle">10 дек</span>
+                      </span>
+                      <span class="block truncate text-fg-muted">Подскажите по условиям тарифа</span>
+                    </span>
+                  </a>
+                </li>
+              </ul>
+            </aside>
+
+            <!-- Активный диалог -->
+            <section class="flex min-h-0 min-w-0 flex-1 flex-col" aria-label="Диалог с Анной Ковалёвой">
+              <header class="flex items-center gap-3 border-b border-line px-4 py-3 sm:px-6">
+                <span class="avatar" data-status="online">АК</span>
+                <div class="min-w-0 flex-1">
+                  <h2 class="truncate font-semibold text-fg">Анна Ковалёва</h2>
+                  <p class="text-xs text-(--rose-success-soft-fg)">в сети</p>
+                </div>
+                <div class="flex items-center gap-1">
+                  <button class="btn btn-ghost btn-icon tone-neutral" aria-label="Позвонить" data-tooltip="Позвонить" data-tooltip-side="bottom"><i data-icon="phone"></i></button>
+                  <div class="dropdown" data-rose-dropdown>
+                    <button class="btn btn-ghost btn-icon tone-neutral" data-rose-dropdown-trigger aria-label="Действия с диалогом"><i data-icon="ellipsis"></i></button>
+                    <div class="dropdown-menu" role="menu" data-align="end">
+                      <button class="dropdown-item" role="menuitem"><i data-icon="user"></i>Открыть профиль</button>
+                      <button class="dropdown-item" role="menuitem"><i data-icon="search"></i>Поиск по диалогу</button>
+                      <button class="dropdown-item" role="menuitem"><i data-icon="bell-off"></i>Отключить уведомления</button>
+                      <button class="dropdown-item" role="menuitem"><i data-icon="archive"></i>В архив</button>
+                      <div class="dropdown-divider"></div>
+                      <button class="dropdown-item dropdown-item-danger" role="menuitem"><i data-icon="trash"></i>Удалить диалог</button>
+                    </div>
+                  </div>
+                </div>
+              </header>
+
+              <div class="flex min-h-0 flex-1 flex-col-reverse overflow-y-auto px-4 py-5 sm:px-6" role="log" aria-live="polite" aria-label="История сообщений" tabindex="0">
+                <div class="chat shrink-0">
+                  <div class="chat-divider">Сегодня</div>
+
+                  <div class="chat-msg">
+                    <span class="avatar avatar-sm">АК</span>
+                    <div class="chat-stack justify-items-start">
+                      <p class="chat-bubble">Доброе утро! Посмотрела вашу сводку за декабрь — выручка действительно выросла на 12%.</p>
+                      <p class="chat-bubble">Хочу обсудить макеты новой карточки заказа.</p>
+                      <span class="chat-meta">09:58</span>
+                    </div>
+                  </div>
+
+                  <div class="chat-msg" data-from="me">
+                    <div class="chat-stack">
+                      <p class="chat-bubble">Доброе утро, Анна! Да, рост в основном за счёт повторных заказов.</p>
+                      <p class="chat-bubble">Давайте обсудим, у меня как раз есть окно в 11:00.</p>
+                      <span class="chat-meta inline-flex items-center gap-1">10:02<i data-icon="check-double" class="size-3.5 text-(--rose-info-solid)"></i></span>
+                    </div>
+                  </div>
+
+                  <div class="chat-msg">
+                    <span class="avatar avatar-sm">АК</span>
+                    <div class="chat-stack justify-items-start">
+                      <p class="chat-bubble">Отлично, тогда пришлю текущую версию макетов — посмотрите заранее.</p>
+                      <div class="chat-bubble flex items-center gap-3 pr-2">
+                        <span class="grid size-10 shrink-0 place-items-center rounded-lg bg-surface text-fg-muted"><i data-icon="paperclip" class="size-5"></i></span>
+                        <span class="min-w-0">
+                          <span class="block truncate font-medium">order-card-v3.pdf</span>
+                          <span class="block text-xs text-fg-muted">2,4 МБ</span>
+                        </span>
+                        <button class="btn btn-ghost btn-icon btn-sm tone-neutral" aria-label="Скачать order-card-v3.pdf"><i data-icon="download"></i></button>
+                      </div>
+                      <span class="chat-meta">10:06</span>
+                    </div>
+                  </div>
+
+                  <div class="chat-msg" data-from="me">
+                    <div class="chat-stack">
+                      <p class="chat-bubble">Получил, спасибо! Открыл — выглядит чисто.</p>
+                      <p class="chat-bubble">Только кнопку «Оформить» я бы сделал заметнее.</p>
+                      <span class="chat-meta inline-flex items-center gap-1">10:12<i data-icon="check-double" class="size-3.5 text-(--rose-info-solid)"></i></span>
+                    </div>
+                  </div>
+
+                  <div class="chat-msg">
+                    <span class="avatar avatar-sm">АК</span>
+                    <div class="chat-stack justify-items-start">
+                      <p class="chat-bubble">Согласна, поправлю. Пришлю обновлённую версию к 14:00 — подойдёт?</p>
+                      <span class="chat-meta">10:20</span>
+                    </div>
+                  </div>
+
+                  <div class="chat-msg" data-from="me">
+                    <div class="chat-stack">
+                      <p class="chat-bubble">Да, отлично. А пока созвонимся в 11:00, как договаривались.</p>
+                      <span class="chat-meta inline-flex items-center gap-1">10:24<i data-icon="check-double" class="size-3.5 text-(--rose-info-solid)"></i></span>
+                    </div>
+                  </div>
+
+                  <div class="chat-msg" data-from="me">
+                    <div class="chat-stack">
+                      <p class="chat-bubble">Я уже в переговорной, подключайтесь.</p>
+                      <span class="chat-meta inline-flex items-center gap-1">10:41<i data-icon="check" class="size-3.5"></i></span>
+                    </div>
+                  </div>
+
+                  <div class="chat-msg">
+                    <span class="avatar avatar-sm">АК</span>
+                    <div class="chat-stack justify-items-start">
+                      <p class="chat-bubble">Иду! Договорились, до встречи!</p>
+                      <span class="chat-meta">10:42</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="border-t border-line p-3 sm:p-4">
+                <form class="chat-composer" onsubmit="return false">
+                  <button type="button" class="btn btn-ghost btn-icon btn-sm tone-neutral" aria-label="Прикрепить файл" data-tooltip="Прикрепить файл"><i data-icon="paperclip"></i></button>
+                  <textarea rows="1" placeholder="Напишите сообщение…" aria-label="Сообщение"></textarea>
+                  <button type="submit" class="btn btn-icon btn-sm" aria-label="Отправить" data-tooltip="Отправить"><i data-icon="send"></i></button>
+                </form>
+                <p class="mt-2 hidden text-xs text-fg-subtle sm:block"><kbd class="kbd">Enter</kbd> — отправить, <kbd class="kbd">Shift Enter</kbd> — новая строка</p>
+              </div>
+            </section>
+          </div>
+        </main>
+        <!-- @include footer.html -->
+      </div>
+    </div>
+  </body>
+</html>

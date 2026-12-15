@@ -107,3 +107,31 @@
     border: 0;
   }
 }
+
+/* Печать: только содержимое страницы, без каркаса и интерактивных элементов. */
+@layer components {
+  @media print {
+    .sidebar,
+    .sidebar-backdrop,
+    .topbar,
+    .app-footer,
+    .toast-region,
+    .page-actions {
+      display: none !important;
+    }
+
+    .app-content {
+      padding-left: 0 !important;
+    }
+
+    .page {
+      max-width: none;
+      padding: 0;
+    }
+
+    .card {
+      box-shadow: none;
+      break-inside: avoid;
+    }
+  }
+}

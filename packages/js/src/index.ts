@@ -5,6 +5,12 @@ import { mountModal } from './modules/modal';
 import { mountSidebar } from './modules/sidebar';
 import { mountTabs } from './modules/tabs';
 import { mountTheme } from './modules/theme';
+import { mountToast } from './modules/toast';
+import { mountCommand } from './modules/command';
+import { mountRange } from './modules/range';
+import { mountChips } from './modules/chips';
+import { mountDropzone } from './modules/dropzone';
+import { mountToggle } from './modules/toggle';
 
 export type { Cleanup, Root } from './core/dom';
 export * from './modules/theme';
@@ -13,6 +19,12 @@ export * from './modules/dropdown';
 export * from './modules/modal';
 export * from './modules/tabs';
 export * from './modules/dismiss';
+export * from './modules/toast';
+export * from './modules/command';
+export * from './modules/range';
+export * from './modules/chips';
+export * from './modules/dropzone';
+export * from './modules/toggle';
 export { headScript } from './head-script';
 
 export const modules = {
@@ -22,6 +34,12 @@ export const modules = {
   modal: mountModal,
   tabs: mountTabs,
   dismiss: mountDismiss,
+  toast: mountToast,
+  command: mountCommand,
+  range: mountRange,
+  chips: mountChips,
+  dropzone: mountDropzone,
+  toggle: mountToggle,
 } satisfies Record<string, (root: Root) => Cleanup>;
 
 export type ModuleName = keyof typeof modules;

@@ -20,7 +20,8 @@
     /* Бренд — приглушённая красная роза; danger сдвинут в тёплый киноварный, чтобы не спорить с брендом */
     --rose-brand-h: 12;
     --rose-brand-c: 0.13;
-    --rose-gray-h: 20;
+    /* Серые — тёплый «камень»: без розового подтона, чтобы красным оставался только бренд */
+    --rose-gray-h: 70;
     --rose-gray-c: 0.006;
     --rose-success-h: 152;
     --rose-success-c: 0.16;
@@ -42,9 +43,9 @@
 /* ── 2. Палитры ───────────────────────────────────────────────────────────── */
 /* static: переменные выводятся всегда, т.к. на них ссылаются компоненты. */
 @theme static {
-  --font-sans:
-    'Inter Variable', 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
-    sans-serif;
+  /* Шрифты задаёт стиль оформления (styles.css): --rose-font-body / --rose-font-display */
+  --font-sans: var(--rose-font-body);
+  --font-display: var(--rose-font-display);
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   --color-gray-50: oklch(0.985 calc(var(--rose-gray-c) * 0.3) var(--rose-gray-h));

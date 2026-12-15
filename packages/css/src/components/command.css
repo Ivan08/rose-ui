@@ -70,7 +70,7 @@
     width: 100%;
     min-height: 2.5rem;
     padding: 0.375rem 0.625rem;
-    border-radius: var(--radius-md);
+    border-radius: calc(var(--rose-radius-pop) * 0.6);
     color: var(--color-fg);
     text-align: left;
     text-decoration: none;

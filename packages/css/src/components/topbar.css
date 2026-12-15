@@ -11,9 +11,9 @@
     gap: 0.75rem;
     height: var(--rose-header-h);
     padding-inline: 1rem;
-    background-color: color-mix(in oklab, var(--color-surface) 85%, transparent);
+    background-color: var(--rose-topbar-bg);
     backdrop-filter: blur(10px) saturate(1.4);
-    border-bottom: 1px solid var(--color-line);
+    border-bottom: 1px solid var(--rose-topbar-border);
 
     @variant lg {
       padding-inline: 1.5rem;
@@ -24,10 +24,16 @@
     position: relative;
     display: none;
     width: 100%;
-    max-width: 24rem;
+    max-width: var(--rose-search-max);
+    margin-inline: var(--rose-search-margin);
 
     @variant md {
       display: block;
+    }
+
+    & .input {
+      border-radius: var(--rose-radius-btn);
+      background-color: var(--rose-topbar-control);
     }
 
     & .kbd {
@@ -47,12 +53,19 @@
   }
 
   /* Кнопка-профиль в шапке */
+  /* В «Лепестке» кнопки шапки — белые круги на камне */
+  .topbar-actions > .btn-ghost.btn-icon {
+    border-radius: 9999px;
+    background-color: var(--rose-topbar-btn);
+  }
+
   .user-chip {
     display: inline-flex;
     align-items: center;
     gap: 0.625rem;
-    padding: 0.25rem 0.5rem 0.25rem 0.25rem;
+    padding: 0.25rem 0.75rem 0.25rem 0.25rem;
     border-radius: 9999px;
+    background-color: var(--rose-topbar-btn);
     color: var(--color-fg);
     transition: background-color 120ms;
 

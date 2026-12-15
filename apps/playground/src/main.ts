@@ -1,4 +1,6 @@
-import '@fontsource-variable/inter';
+import '@fontsource-variable/manrope';
+import '@fontsource-variable/lora';
+import '@fontsource-variable/onest';
 import './main.css';
 
 import { initRose } from '@rose-ui/js';

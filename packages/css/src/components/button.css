@@ -22,7 +22,7 @@
     height: var(--btn-h);
     padding-inline: var(--btn-px);
     border: 1px solid transparent;
-    border-radius: var(--radius-lg);
+    border-radius: var(--rose-radius-btn);
     background-color: var(--tone-solid);
     color: var(--tone-on);
     font-size: var(--btn-fs);
@@ -114,7 +114,7 @@
     --btn-px: 0.625rem;
     --btn-fs: var(--text-xs);
     --btn-icon: 0.875rem;
-    border-radius: var(--radius-md);
+    border-radius: calc(var(--rose-radius-btn) * 0.8);
   }
 
   .btn-sm {
@@ -150,13 +150,13 @@
       border-radius: 0;
 
       &:first-child {
-        border-start-start-radius: var(--radius-lg);
-        border-end-start-radius: var(--radius-lg);
+        border-start-start-radius: var(--rose-radius-btn);
+        border-end-start-radius: var(--rose-radius-btn);
       }
 
       &:last-child {
-        border-start-end-radius: var(--radius-lg);
-        border-end-end-radius: var(--radius-lg);
+        border-start-end-radius: var(--rose-radius-btn);
+        border-end-end-radius: var(--rose-radius-btn);
       }
 
       & + .btn {

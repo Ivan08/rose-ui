@@ -11,6 +11,7 @@ import { mountRange } from './modules/range';
 import { mountChips } from './modules/chips';
 import { mountDropzone } from './modules/dropzone';
 import { mountToggle } from './modules/toggle';
+import { mountStyle } from './modules/style';
 
 export type { Cleanup, Root } from './core/dom';
 export * from './modules/theme';
@@ -25,10 +26,12 @@ export * from './modules/range';
 export * from './modules/chips';
 export * from './modules/dropzone';
 export * from './modules/toggle';
+export * from './modules/style';
 export { headScript } from './head-script';
 
 export const modules = {
   theme: mountTheme,
+  style: mountStyle,
   sidebar: mountSidebar,
   dropdown: mountDropdown,
   modal: mountModal,

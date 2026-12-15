@@ -24,13 +24,13 @@
     transition: padding-left 200ms ease;
 
     @variant lg {
-      padding-left: var(--rose-sidebar-w);
+      padding-left: calc(var(--rose-sidebar-w) + var(--rose-shell-gap));
     }
   }
 
   :root[data-sidebar='collapsed'] .app-content {
     @variant lg {
-      padding-left: var(--rose-sidebar-w-collapsed);
+      padding-left: calc(var(--rose-sidebar-w-collapsed) + var(--rose-shell-gap));
     }
   }
 
@@ -56,10 +56,16 @@
   }
 
   .page-title {
-    font-size: var(--text-xl);
-    line-height: var(--text-xl--line-height);
-    font-weight: 600;
+    font-family: var(--font-display);
+    font-size: min(var(--rose-page-title-size), 1.625rem);
+    line-height: 1.15;
+    font-weight: var(--rose-display-weight);
+    letter-spacing: -0.015em;
     color: var(--color-fg);
+
+    @variant md {
+      font-size: var(--rose-page-title-size);
+    }
   }
 
   .page-subtitle {
@@ -76,7 +82,7 @@
 
   .app-footer {
     padding: 1rem 1.5rem;
-    border-top: 1px solid var(--color-line);
+    border-top: 1px solid var(--rose-footer-border);
     color: var(--color-fg-subtle);
     font-size: var(--text-xs);
   }
@@ -95,8 +101,9 @@
   }
 
   .section-title {
-    font-size: var(--text-base);
-    font-weight: 600;
+    font-family: var(--font-display);
+    font-size: var(--rose-card-title-size);
+    font-weight: var(--rose-display-weight);
     color: var(--color-fg);
   }
 

@@ -24,7 +24,7 @@
     gap: 0.75rem;
     padding: 0.875rem 1rem;
     border: 1px solid var(--color-line);
-    border-radius: var(--radius-xl);
+    border-radius: var(--rose-radius-pop);
     background-color: var(--color-surface);
     box-shadow: var(--shadow-pop);
     pointer-events: auto;

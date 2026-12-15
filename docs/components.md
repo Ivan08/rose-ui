@@ -33,4 +33,5 @@
 | Календарь | `calendar`, `calendar-head`, `calendar-day`, `calendar-date`, `calendar-event` (тонируется) | `data-outside`, `data-weekend`, `aria-current="date"` |
 | Чат | `chat`, `chat-msg`, `chat-stack`, `chat-bubble`, `chat-meta`, `chat-divider`, `chat-composer` | `data-from="me"` |
 | Палитра команд | `modal command` (`<dialog data-rose-command>`), `command-search/input/list/group/item/hint/empty/footer` | Ctrl/⌘ K, `aria-selected`, `data-keywords` |
-| Утилиты | `tone-*`, `scrollbar-none`, `numeric` | |
+| Стиль оформления | `<html data-style="petal\|rail">`, `.sidebar-card` | `data-rose-style-set` |
+| Утилиты | `tone-*`, `scrollbar-none`, `numeric`, `font-display` | |

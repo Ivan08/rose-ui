@@ -26,7 +26,7 @@ describe('sidebar', () => {
 
     click(toggle);
     expect(html.dataset.sidebar).toBeUndefined();
-    expect(localStorage.getItem(SIDEBAR_STORAGE_KEY)).toBeNull();
+    expect(localStorage.getItem(SIDEBAR_STORAGE_KEY)).toBe('expanded');
   });
 
   it('на мобильных открывает панель; закрывает фон, Esc и переход по ссылке', () => {

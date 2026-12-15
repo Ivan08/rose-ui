@@ -7,6 +7,9 @@
   можно поправить утилитой прямо в разметке.
 - **Не привязана к фреймворку.** Работает с чистым HTML, серверными шаблонами (Blade, Twig, Jinja, Go
   templates), htmx, React/Vue — разметка одинаковая.
+- **Два стиля оформления** — «Лепесток» (парящие панели, засечки, таблетки) и «Рельс» (тёмная панель-рельс,
+  строгие рамки, Ctrl K). Выбирается в конфигурации атрибутом `<html data-style="petal|rail">`, по желанию —
+  пользователем.
 - **Тема из двух чисел.** Палитры считаются в OKLCH из оттенка и насыщенности; ребрендинг —
   это `--rose-brand-h` / `--rose-brand-c`. Светлая и тёмная темы — из коробки.
 - **JS без зависимостей** : меню, выпадашки, модалки, вкладки, тема, тосты, палитра команд (Ctrl K), чипы, загрузка файлов — на data-атрибутах и
@@ -18,7 +21,7 @@
 | Пакет | Что внутри |
 | --- | --- |
 | [`@rose-ui/css`](packages/css) | Токены (`theme.css`), базовые стили, компоненты, утилиты `tone-*` |
-| [`@rose-ui/js`](packages/js) | Поведения: theme, sidebar, dropdown, modal, tabs, dismiss, toast, command, range, chips, dropzone, toggle |
+| [`@rose-ui/js`](packages/js) | Поведения: theme, style, sidebar, dropdown, modal, tabs, dismiss, toast, command, range, chips, dropzone, toggle |
 | [`@rose-ui/icons`](packages/icons) | Rose Icons: SVG-исходники, ESM-модуль, спрайт |
 | [`apps/playground`](apps/playground) | Демо-страницы: дашборд, витрина компонентов, формы, таблица, канбан, календарь, чат, настройки, счёт, тарифы, вход, 404, иконки; `preview.html` — просмотр в рамке телефона/планшета/ноутбука |
 

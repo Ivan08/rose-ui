@@ -2,10 +2,12 @@
  * Предпросмотр демо-страниц в рамках устройств (только для плейграунда).
  * Состояние — в адресе: /preview.html?page=table.html&device=phone&landscape=1
  */
-import '@fontsource-variable/inter';
+import '@fontsource-variable/manrope';
+import '@fontsource-variable/lora';
+import '@fontsource-variable/onest';
 import './main.css';
 
-import { initRose, setTheme, type ThemeMode } from '@rose-ui/js';
+import { initRose, setStyle, setTheme, type RoseStyle, type ThemeMode } from '@rose-ui/js';
 import { renderIcons } from '@rose-ui/icons';
 
 renderIcons();
@@ -110,8 +112,17 @@ document.addEventListener('rose:theme:change', (e) => {
   const doc = frame.contentDocument;
   if (doc) doc.documentElement.dataset.theme = theme;
 });
+// Стиль оформления — так же, в обе стороны.
+document.addEventListener('rose:style:change', (e) => {
+  const style = (e as CustomEvent<{ style: RoseStyle }>).detail.style;
+  const doc = frame.contentDocument;
+  if (doc) doc.documentElement.dataset.style = style;
+});
 // Переходы внутри рамки отражаются в селекторе страниц.
 frame.addEventListener('load', () => {
+  frame.contentDocument?.addEventListener('rose:style:change', (e) => {
+    setStyle((e as CustomEvent<{ style: RoseStyle }>).detail.style, { persist: false });
+  });
   // И наоборот: тему, переключённую внутри рамки, подхватывает панель.
   frame.contentDocument?.addEventListener('rose:theme:change', (e) => {
     const { mode } = (e as CustomEvent<{ mode: ThemeMode }>).detail;

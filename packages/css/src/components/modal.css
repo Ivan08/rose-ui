@@ -23,7 +23,7 @@
     overflow: hidden;
     background-color: var(--color-surface);
     border: 1px solid var(--color-line);
-    border-radius: var(--radius-2xl);
+    border-radius: calc(var(--rose-radius-pop) * 1.25);
     box-shadow: var(--shadow-pop);
     color: var(--color-fg);
 

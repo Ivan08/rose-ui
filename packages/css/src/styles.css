@@ -1,0 +1,132 @@
+/*
+ * Стили оформления. Один набор компонентов, два характера:
+ *
+ *   petal — «Лепесток» (по умолчанию): парящие скруглённые панели, заголовки с засечками,
+ *           навигация таблетками, графитовый активный пункт.
+ *   rail  — «Рельс»: тёмный графитовый рельс навигации, строгая геометрия, тонкие рамки,
+ *           поиск-командная строка по центру шапки.
+ *
+ * Выбор — атрибутом на <html> (его ставит сервер из конфигурации приложения):
+ *   <html data-style="rail">
+ * Пользователь может переключать стиль сам: кнопки data-rose-style-set (см. @rose-ui/js).
+ *
+ * Компоненты читают только токены ниже — свой стиль = ещё один блок [data-style='…'].
+ */
+@layer base {
+  /* ── petal (по умолчанию) ── */
+  :root,
+  [data-style='petal'] {
+    --rose-font-body:
+      'Manrope Variable', 'Manrope', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
+      sans-serif;
+    --rose-font-display: 'Lora Variable', 'Lora', Georgia, 'Times New Roman', serif;
+    --rose-display-weight: 500;
+    --rose-page-title-size: 2rem;
+    --rose-card-title-size: 1.1875rem;
+
+    --rose-radius-btn: 9999px;
+    --rose-radius-input: 0.875rem;
+    --rose-radius-card: 1.5rem;
+    --rose-radius-pop: 1.125rem;
+
+    --rose-card-border: transparent;
+    --rose-card-shadow: none;
+    --rose-card-divider: transparent;
+
+    /* Каркас: панели «парят» с отступом от края окна */
+    --rose-shell-gap: 1rem;
+    --rose-sidebar-radius: 1.75rem;
+    --rose-sidebar-bg: var(--color-surface);
+    --rose-sidebar-border: transparent;
+    --rose-sidebar-fg: var(--color-fg);
+    --rose-sidebar-muted: var(--color-fg);
+    --rose-sidebar-subtle: var(--color-fg-subtle);
+    --rose-sidebar-hover: var(--color-surface-3);
+    --rose-sidebar-active-bg: var(--rose-neutral-solid);
+    --rose-sidebar-active-fg: var(--rose-neutral-on);
+    --rose-sidebar-indicator: transparent;
+    --rose-sidebar-line: var(--color-line);
+    --rose-sidebar-card: var(--color-surface-3);
+    --rose-nav-radius: 9999px;
+    --rose-logo-bg: transparent;
+    --rose-logo-fg: var(--rose-brand-solid);
+
+    --rose-topbar-bg: color-mix(in oklab, var(--color-canvas) 88%, transparent);
+    --rose-topbar-border: transparent;
+    --rose-topbar-control: var(--color-surface);
+    --rose-topbar-btn: var(--color-surface);
+    --rose-search-max: 26rem;
+    --rose-search-margin: 0;
+    --rose-footer-border: transparent;
+    --rose-well: var(--color-surface-3);
+  }
+
+  /* В светлой теме фон «Лепестка» — камень, панели на нём белые */
+  :root:not([data-style='rail']):not([data-theme='dark']),
+  [data-style='petal']:not([data-theme='dark']) {
+    --color-canvas: var(--color-gray-100);
+    --rose-well: color-mix(in oklab, var(--color-gray-200) 70%, var(--color-gray-100));
+  }
+
+  /* ── rail ── */
+  [data-style='rail'] {
+    --rose-font-body:
+      'Onest Variable', 'Onest', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
+      sans-serif;
+    --rose-font-display: var(--rose-font-body);
+    --rose-display-weight: 700;
+    --rose-page-title-size: 1.5rem;
+    --rose-card-title-size: 1rem;
+
+    --rose-radius-btn: 0.625rem;
+    --rose-radius-input: 0.625rem;
+    --rose-radius-card: 0.875rem;
+    --rose-radius-pop: 0.75rem;
+
+    --rose-card-border: var(--color-line);
+    --rose-card-shadow: none;
+    --rose-card-divider: var(--color-line);
+
+    --rose-shell-gap: 0rem;
+    --rose-sidebar-radius: 0;
+    /* Рельс тёмный в обеих темах; в тёмной — темнее фона страницы */
+    --rose-sidebar-bg: oklch(0.205 0.004 var(--rose-gray-h));
+    --rose-sidebar-border: transparent;
+    --rose-sidebar-fg: oklch(0.97 0.002 var(--rose-gray-h));
+    --rose-sidebar-muted: oklch(0.8 0.006 var(--rose-gray-h));
+    --rose-sidebar-subtle: oklch(0.64 0.008 var(--rose-gray-h));
+    --rose-sidebar-hover: oklch(1 0 0 / 0.07);
+    --rose-sidebar-active-bg: oklch(1 0 0 / 0.12);
+    --rose-sidebar-active-fg: oklch(1 0 0);
+    --rose-sidebar-indicator: var(--color-brand-300);
+    --rose-sidebar-line: oklch(1 0 0 / 0.09);
+    --rose-sidebar-card: oklch(1 0 0 / 0.06);
+    --rose-nav-radius: 0.625rem;
+    --rose-logo-bg: oklch(1 0 0 / 0.08);
+    --rose-logo-fg: var(--color-brand-300);
+
+    --rose-topbar-bg: var(--color-surface);
+    --rose-topbar-border: var(--color-line);
+    --rose-topbar-control: var(--color-canvas);
+    --rose-topbar-btn: transparent;
+    --rose-search-max: 36rem;
+    --rose-search-margin: auto;
+    --rose-footer-border: var(--color-line);
+    --rose-well: var(--color-surface-3);
+  }
+
+  [data-style='rail'][data-theme='dark'],
+  [data-theme='dark'] [data-style='rail'],
+  [data-style='rail'] [data-theme='dark'] {
+    --rose-sidebar-bg: oklch(0.125 0.004 var(--rose-gray-h));
+    --rose-sidebar-border: var(--color-line);
+  }
+}
+
+@layer components {
+  /* Бейджи на тёмном рельсе — полупрозрачные, а не светлые пятна */
+  [data-style='rail'] .sidebar .badge:not(.badge-solid) {
+    --tone-soft: oklch(1 0 0 / 0.1);
+    --tone-soft-fg: var(--rose-sidebar-fg);
+  }
+}

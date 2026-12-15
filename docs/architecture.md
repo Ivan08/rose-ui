@@ -69,6 +69,35 @@ npm workspaces; сборка: `icons → js → css → playground`.
 тон родителя **не протекает** во вложенные компоненты. Свой элемент можно окрасить так же:
 `<div class="tone-info bg-(--tone-soft) text-(--tone-soft-fg)">`.
 
+### Стили оформления: «Лепесток» и «Рельс»
+
+Один набор компонентов, два характера (`src/styles.css`). Выбор — атрибутом на `<html>`, который
+сервер ставит из конфигурации приложения:
+
+```html
+<html data-style="petal">                         <!-- «Лепесток», по умолчанию -->
+<html data-style="rail" data-sidebar="collapsed"> <!-- «Рельс», по умолчанию свёрнут в иконки -->
+```
+
+| | `petal` — «Лепесток» | `rail` — «Рельс» |
+| --- | --- | --- |
+| Каркас | сайдбар и карточки «парят» над фоном-камнем | тёмный графитовый рельс, шапка с поиском по центру |
+| Шрифты | Manrope + Lora для заголовков | Onest |
+| Геометрия | таблетки, скругление карточек 1.5rem, без рамок | скругление 0.625–0.875rem, тонкие рамки |
+| Активный пункт меню | графитовая таблетка | светлая подложка + винная метка слева |
+
+Компоненты читают только токены стиля (`--rose-radius-btn/-input/-card/-pop`, `--rose-card-*`,
+`--rose-sidebar-*`, `--rose-topbar-*`, `--rose-font-body/-display`, `--rose-shell-gap` …), поэтому
+третий стиль — это ещё один блок `[data-style='…']` в своём CSS. Шрифты подключает приложение
+(в плейграунде — `@fontsource-variable/manrope`, `lora`, `onest`).
+
+Пользователю можно разрешить менять стиль: кнопки `data-rose-style-set="petal|rail"` (пустое значение —
+сброс к конфигурации). Выбор хранится в `localStorage` (`rose:style`) и применяется `headScript` до
+первой отрисовки; исходное значение из конфигурации остаётся в `data-style-config`.
+
+Красного мало намеренно: винный бренд — только у главных кнопок, фокуса и логотипа; прогресс,
+переключатели, чекбоксы, иконки-плитки и активное меню по умолчанию графитовые (`tone.css`).
+
 ### Тёмная тема
 
 `@custom-variant dark` переключён на атрибут: `<html data-theme="dark">`. Это работает и для
@@ -95,12 +124,14 @@ npm workspaces; сборка: `icons → js → css → playground`.
   подменю сайдбара — `<details>`, подсказки — чистый CSS.
 - События `rose:<модуль>:<действие>` (`rose:dropdown:open`, `rose:tabs:change`, `rose:dismiss` …).
   Отменяемые — через `preventDefault()`.
-- Состояние сайдбара и темы хранится в `localStorage` (`rose:sidebar`, `rose:theme`);
-  `headScript` применяет его до первой отрисовки.
+- Состояние сайдбара, темы и стиля хранится в `localStorage` (`rose:sidebar` = `collapsed|expanded`,
+  `rose:theme`, `rose:style`); `headScript` применяет его до первой отрисовки. Явный выбор
+  пользователя перекрывает значения по умолчанию из разметки.
 
 | Атрибут | Действие |
 | --- | --- |
 | `data-rose-theme-toggle` / `data-rose-theme-set="light\|dark\|system"` | тема |
+| `data-rose-style-set="petal\|rail"` | стиль оформления (`setStyle()`, событие `rose:style:change`) |
 | `data-rose-sidebar-toggle` / `data-rose-sidebar-close` | сайдбар (≥ lg — свернуть, < lg — выдвинуть) |
 | `data-rose-dropdown` + `data-rose-dropdown-trigger` | выпадающее меню, клавиатура, клик вне |
 | `data-rose-modal-open="id"` / `data-rose-modal-close[="value"]` / `data-rose-static` | `<dialog>` |

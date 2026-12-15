@@ -48,7 +48,7 @@
     padding-inline: 0.875rem;
     background-color: var(--color-surface);
     border: 1px solid var(--color-line-strong);
-    border-radius: var(--radius-lg);
+    border-radius: var(--rose-radius-input);
     color: var(--color-fg);
     font-size: var(--text-sm);
     box-shadow: var(--shadow-card);
@@ -159,12 +159,12 @@
 
       &:first-child {
         border-right: 0;
-        border-radius: var(--radius-lg) 0 0 var(--radius-lg);
+        border-radius: var(--rose-radius-input) 0 0 var(--rose-radius-input);
       }
 
       &:last-child {
         border-left: 0;
-        border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+        border-radius: 0 var(--rose-radius-input) var(--rose-radius-input) 0;
       }
     }
 

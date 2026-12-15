@@ -15,8 +15,17 @@
     display: flex;
     flex-direction: column;
     width: var(--rose-sidebar-w);
-    background-color: var(--color-surface);
-    border-right: 1px solid var(--color-line);
+    background-color: var(--rose-sidebar-bg);
+    color: var(--rose-sidebar-fg);
+    --nav-fg: var(--rose-sidebar-fg);
+    --nav-muted: var(--rose-sidebar-muted);
+    --nav-subtle: var(--rose-sidebar-subtle);
+    --nav-hover: var(--rose-sidebar-hover);
+    --nav-active-bg: var(--rose-sidebar-active-bg);
+    --nav-active-fg: var(--rose-sidebar-active-fg);
+    --nav-indicator: var(--rose-sidebar-indicator);
+    --nav-line: var(--rose-sidebar-line);
+    border-right: 1px solid var(--rose-sidebar-border);
     transform: translateX(-100%);
     transition:
       transform 220ms ease,
@@ -25,6 +34,11 @@
 
     @variant lg {
       transform: none;
+      /* «Парящая» панель: отступ от края окна и скругление (в rail — 0) */
+      inset-block: var(--rose-shell-gap);
+      left: var(--rose-shell-gap);
+      border-radius: var(--rose-sidebar-radius);
+      border: 1px solid var(--rose-sidebar-border);
     }
   }
 
@@ -69,7 +83,7 @@
     font-size: var(--text-base);
     font-weight: 700;
     letter-spacing: -0.01em;
-    color: var(--color-fg);
+    color: var(--rose-sidebar-fg);
     text-decoration: none;
   }
 
@@ -80,16 +94,12 @@
     height: 2.25rem;
     flex-shrink: 0;
     border-radius: 0.625rem;
-    background: linear-gradient(
-      140deg,
-      var(--color-brand-500),
-      oklch(0.42 calc(var(--rose-brand-c) * 0.9) calc(var(--rose-brand-h) - 12))
-    );
-    color: var(--color-white);
+    background: var(--rose-logo-bg);
+    color: var(--rose-logo-fg);
 
     & > svg {
-      width: 1.25rem;
-      height: 1.25rem;
+      width: 1.5rem;
+      height: 1.5rem;
     }
   }
 
@@ -109,7 +119,19 @@
   .sidebar-footer {
     flex-shrink: 0;
     padding: 0.75rem;
-    border-top: 1px solid var(--color-line);
+    border-top: 1px solid var(--rose-sidebar-line);
+  }
+
+  /* Блок-подсказка внизу меню */
+  .sidebar-card {
+    padding: 0.875rem;
+    border-radius: min(var(--rose-nav-radius), 1.25rem);
+    background-color: var(--rose-sidebar-card);
+    color: var(--rose-sidebar-fg);
+
+    & p + p {
+      color: var(--rose-sidebar-subtle);
+    }
   }
 
   /* ── Навигация ── */
@@ -123,7 +145,7 @@
     font-weight: 600;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: var(--color-fg-subtle);
+    color: var(--nav-subtle, var(--color-fg-subtle));
     white-space: nowrap;
   }
 
@@ -137,10 +159,10 @@
     align-items: center;
     gap: 0.75rem;
     height: 2.5rem;
-    padding-inline: 0.75rem;
-    border-radius: var(--radius-lg);
+    padding-inline: 0.875rem;
+    border-radius: var(--rose-nav-radius);
     font-weight: 500;
-    color: var(--color-fg-muted);
+    color: var(--nav-muted, var(--color-fg-muted));
     text-decoration: none;
     white-space: nowrap;
     cursor: pointer;
@@ -153,27 +175,33 @@
       width: 1.25rem;
       height: 1.25rem;
       flex-shrink: 0;
-      color: var(--color-fg-subtle);
+      color: var(--nav-subtle, var(--color-fg-subtle));
       transition: color 120ms;
     }
 
     &:hover {
-      background-color: var(--color-surface-2);
-      color: var(--color-fg);
+      background-color: var(--nav-hover, var(--color-surface-2));
+      color: var(--nav-fg, var(--color-fg));
 
       & > svg {
-        color: var(--color-fg-muted);
+        color: var(--nav-fg, var(--color-fg));
       }
     }
 
     &[aria-current='page'],
     &[aria-selected='true'],
     &.is-active {
-      background-color: var(--rose-brand-soft);
-      color: var(--rose-brand-soft-fg);
+      background-color: var(--nav-active-bg, var(--rose-neutral-soft));
+      color: var(--nav-active-fg, var(--color-fg));
+      box-shadow: inset 3px 0 0 var(--nav-indicator, transparent);
 
       & > svg {
-        color: var(--rose-brand-solid);
+        color: currentColor;
+      }
+
+      & > .badge:not([class*='tone-']) {
+        --tone-soft: color-mix(in oklab, currentColor 18%, transparent);
+        --tone-soft-fg: currentColor;
       }
     }
 
@@ -209,10 +237,11 @@
   }
 
   .nav-group:has([aria-current='page']) > summary {
-    color: var(--color-fg);
+    color: var(--nav-fg, var(--color-fg));
+    font-weight: 600;
 
     & > svg:first-child {
-      color: var(--rose-brand-solid);
+      color: var(--nav-fg, var(--color-fg));
     }
   }
 
@@ -221,7 +250,7 @@
     gap: 2px;
     margin: 0.25rem 0 0.25rem 1.375rem;
     padding-left: 0.75rem;
-    border-left: 1px solid var(--color-line);
+    border-left: 1px solid var(--nav-line, var(--color-line));
   }
 
   .nav-sublink {
@@ -230,8 +259,8 @@
     gap: 0.5rem;
     height: 2.125rem;
     padding-inline: 0.75rem;
-    border-radius: var(--radius-md);
-    color: var(--color-fg-muted);
+    border-radius: var(--rose-nav-radius);
+    color: var(--nav-subtle, var(--color-fg-subtle));
     text-decoration: none;
     white-space: nowrap;
     transition:
@@ -239,14 +268,14 @@
       color 120ms;
 
     &:hover {
-      background-color: var(--color-surface-2);
-      color: var(--color-fg);
+      background-color: var(--nav-hover, var(--color-surface-2));
+      color: var(--nav-fg, var(--color-fg));
     }
 
     &[aria-current='page'],
     &.is-active {
-      color: var(--rose-brand-soft-fg);
-      font-weight: 500;
+      color: var(--nav-fg, var(--color-fg));
+      font-weight: 600;
     }
 
     & > .badge {
@@ -287,7 +316,7 @@
           width: 1rem;
           height: 1px;
           margin: 0.5rem auto 0;
-          background-color: var(--color-line-strong);
+          background-color: var(--nav-line, var(--color-line));
         }
       }
     }

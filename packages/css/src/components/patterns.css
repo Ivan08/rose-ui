@@ -26,8 +26,8 @@
     gap: 0.75rem;
     min-width: 0;
     padding: 0.75rem;
-    border-radius: var(--radius-xl);
-    background-color: var(--color-surface-3);
+    border-radius: var(--rose-radius-card);
+    background-color: var(--rose-well);
     scroll-snap-align: start;
   }
 
@@ -67,7 +67,7 @@
     gap: 0.625rem;
     padding: 0.875rem;
     border: 1px solid var(--color-line);
-    border-radius: var(--radius-lg);
+    border-radius: calc(var(--rose-radius-card) * 0.6);
     background-color: var(--color-surface);
     box-shadow: var(--shadow-card);
     cursor: grab;
@@ -279,7 +279,7 @@
     gap: 0.5rem;
     padding: 0.5rem;
     border: 1px solid var(--color-line-strong);
-    border-radius: var(--radius-xl);
+    border-radius: var(--rose-radius-input);
     background-color: var(--color-surface);
 
     &:focus-within {

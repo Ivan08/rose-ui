@@ -13,7 +13,7 @@
     gap: 0.75rem;
     padding: 0.875rem 1rem;
     border: 1px solid var(--tone-line);
-    border-radius: var(--radius-lg);
+    border-radius: calc(var(--rose-radius-card) * 0.75);
     background-color: var(--tone-soft);
     color: var(--color-fg);
 

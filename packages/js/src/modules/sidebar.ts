@@ -21,11 +21,15 @@ function syncToggles(): void {
   }
 }
 
-/** Свернуть/развернуть закреплённый сайдбар (≥ lg). Состояние сохраняется. */
+/**
+ * Свернуть/развернуть закреплённый сайдбар (≥ lg). Выбор сохраняется явно ('collapsed' или
+ * 'expanded'), поэтому перекрывает значение по умолчанию из разметки — например,
+ * <html data-style="rail" data-sidebar="collapsed">, где рельс по умолчанию свёрнут.
+ */
 export function setSidebarCollapsed(collapsed: boolean): void {
   if (collapsed) html().dataset.sidebar = 'collapsed';
   else delete html().dataset.sidebar;
-  storage.set(SIDEBAR_STORAGE_KEY, collapsed ? 'collapsed' : null);
+  storage.set(SIDEBAR_STORAGE_KEY, collapsed ? 'collapsed' : 'expanded');
   syncToggles();
   emit(document, 'sidebar:collapse', { collapsed });
 }
@@ -50,7 +54,9 @@ export function toggleSidebar(): void {
 }
 
 export function mountSidebar(root: Root): Cleanup {
-  if (storage.get(SIDEBAR_STORAGE_KEY) === 'collapsed') html().dataset.sidebar = 'collapsed';
+  const saved = storage.get(SIDEBAR_STORAGE_KEY);
+  if (saved === 'collapsed') html().dataset.sidebar = 'collapsed';
+  else if (saved === 'expanded') delete html().dataset.sidebar;
   syncToggles();
 
   const cleanups = [

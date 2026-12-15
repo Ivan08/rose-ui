@@ -10,6 +10,7 @@
  * (и tone-* из этого пакета) их переопределяет без !important.
  */
 @import './theme.css';
+@import './styles.css';
 @import './base.css';
 @import './components.css';
 @import './utilities.css';

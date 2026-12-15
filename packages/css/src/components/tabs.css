@@ -71,15 +71,15 @@
     gap: 0.125rem;
     padding: 0.25rem;
     border: 0;
-    border-radius: var(--radius-lg);
-    background-color: var(--color-surface-3);
+    border-radius: var(--rose-radius-btn);
+    background-color: var(--rose-well);
 
     & > .tab {
       height: 2rem;
       margin: 0;
       padding-inline: 0.875rem;
       border: 0;
-      border-radius: var(--radius-md);
+      border-radius: calc(var(--rose-radius-btn) * 0.8);
 
       &[aria-selected='true'] {
         background-color: var(--color-surface);

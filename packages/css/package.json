@@ -15,7 +15,9 @@
     "./components.css": "./src/components.css",
     "./utilities.css": "./src/utilities.css",
     "./components/*": "./src/components/*",
-    "./dist/*": "./dist/*"
+    "./dist/*": "./dist/*",
+    "./styles/*": "./src/styles/*",
+    "./styles.css": "./src/styles.css"
   },
   "files": [
     "src",

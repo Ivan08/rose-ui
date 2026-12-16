@@ -1,0 +1,494 @@
+/*
+ * «Лепесток» — форма компонентов. Мягкий, тактильный, «бумажный» характер:
+ * таблетки и круги, заливки вместо рамок, крупные касательные зоны, заголовки с засечками.
+ *
+ * Подключается после components.css (index.css), поэтому перекрывает базовые правила.
+ * «Лепесток» — стиль по умолчанию: действует, пока на <html> не стоит data-style="rail".
+ */
+@layer components {
+  :root:not([data-style='rail']) {
+    /* ── Кнопки ── */
+    & .btn {
+      letter-spacing: -0.005em;
+    }
+
+    /* Вторичная кнопка — прозрачная с графитовой обводкой, без тени */
+    & .btn-outline:not([aria-pressed='true']) {
+      background-color: transparent;
+      border-color: color-mix(in oklab, var(--color-fg) 18%, transparent);
+      box-shadow: none;
+
+      &:hover {
+        background-color: color-mix(in oklab, var(--color-fg) 5%, transparent);
+        border-color: color-mix(in oklab, var(--color-fg) 30%, transparent);
+      }
+    }
+
+    /* ── Поля: залитые таблетки без рамки, фокус — графитовое кольцо ── */
+    & .field > .label {
+      padding-inline-start: 1rem;
+    }
+
+    & .label {
+      font-size: 0.8125rem;
+      color: var(--color-fg-muted);
+    }
+
+    & .field > .hint {
+      padding-inline-start: 1rem;
+    }
+
+    & .input,
+    & .select {
+      border-radius: 9999px;
+      padding-inline: 1.125rem;
+      font-size: 0.9375rem;
+    }
+
+    & .select {
+      padding-right: 2.75rem;
+      background-position: right 1rem center;
+    }
+
+    & .textarea {
+      border-radius: 1.375rem;
+      padding: 0.875rem 1.125rem;
+      font-size: 0.9375rem;
+    }
+
+    & :is(.input, .select, .textarea) {
+      &:hover:not(:disabled, :focus) {
+        border-color: transparent;
+        background-color: color-mix(in oklab, var(--color-fg) 4%, var(--rose-input-bg));
+      }
+
+      &:focus {
+        border-color: transparent;
+        background-color: var(--color-surface);
+        box-shadow:
+          0 0 0 1.5px var(--control-ring),
+          0 0 0 6px color-mix(in oklab, var(--control-ring) 10%, transparent);
+      }
+
+      &[aria-invalid='true'] {
+        background-color: var(--rose-danger-soft);
+      }
+    }
+
+    & :is(.input, .select, .textarea, .chip-input) {
+      --control-ring: var(--color-fg);
+    }
+
+    & :is(.input, .select, .textarea)[aria-invalid='true'] {
+      --control-ring: var(--rose-danger-solid);
+    }
+
+    & .input-group {
+      & > svg:first-child {
+        left: 1.125rem;
+      }
+
+      & > svg:first-child ~ .input {
+        padding-left: 2.875rem;
+      }
+
+      & > .input-addon:first-child + .input {
+        border-top-left-radius: 0;
+        border-bottom-left-radius: 0;
+      }
+
+      & > .input:has(+ .input-addon) {
+        border-top-right-radius: 0;
+        border-bottom-right-radius: 0;
+      }
+
+      & > .input-addon {
+        padding-inline: 1.125rem;
+        border: 0;
+        background-color: color-mix(in oklab, var(--color-fg) 7%, var(--rose-input-bg));
+
+        &:first-child {
+          border-radius: 9999px 0 0 9999px;
+        }
+
+        &:last-child {
+          border-radius: 0 9999px 9999px 0;
+        }
+      }
+    }
+
+    & .chip-input {
+      border-color: transparent;
+      border-radius: 1.375rem;
+      background-color: var(--rose-input-bg);
+    }
+
+    /* Флажки — круги; радио — «бублик»; переключатель — крупная таблетка */
+    & .checkbox,
+    & .radio {
+      width: 1.375rem;
+      height: 1.375rem;
+      border: 1.5px solid color-mix(in oklab, var(--color-fg) 22%, transparent);
+      border-radius: 9999px;
+    }
+
+    & .checkbox::before {
+      width: 0.8125rem;
+      height: 0.8125rem;
+    }
+
+    & .radio {
+      background-color: var(--color-surface);
+
+      &::before {
+        display: none;
+      }
+
+      &:checked {
+        background-color: var(--color-surface);
+        border: 0.4375rem solid var(--tone-solid);
+      }
+    }
+
+    & .choice {
+      gap: 0.75rem;
+    }
+
+    & .switch {
+      width: 3rem;
+      height: 1.75rem;
+      background-color: color-mix(in oklab, var(--color-fg) 14%, transparent);
+
+      &::before {
+        top: 0.1875rem;
+        left: 0.1875rem;
+        width: 1.375rem;
+        height: 1.375rem;
+        box-shadow:
+          0 1px 3px oklch(0 0 0 / 0.18),
+          0 0 0 0.5px oklch(0 0 0 / 0.04);
+      }
+
+      &:checked {
+        background-color: var(--tone-solid);
+      }
+
+      &:checked::before {
+        translate: 1.25rem 0;
+      }
+    }
+
+    & .range {
+      &::-webkit-slider-runnable-track {
+        height: 0.5rem;
+      }
+
+      &::-webkit-slider-thumb {
+        width: 1.375rem;
+        height: 1.375rem;
+        margin-top: -0.4375rem;
+        border: 0;
+        background-color: var(--color-white);
+        box-shadow:
+          0 1px 4px oklch(0 0 0 / 0.25),
+          0 0 0 0.5px oklch(0 0 0 / 0.06);
+      }
+    }
+
+    /* ── Вкладки: подчёркивания нет, выбранная — мягкая таблетка ── */
+    & .tab-list:not(.tab-list-pills) {
+      gap: 0.375rem;
+      padding-bottom: 0.25rem;
+      border-bottom: 0;
+
+      & > .tab {
+        height: 2.5rem;
+        margin: 0;
+        padding-inline: 1.125rem;
+        border: 0;
+        border-radius: 9999px;
+
+        &:hover {
+          background-color: color-mix(in oklab, var(--color-fg) 5%, transparent);
+        }
+
+        &[aria-selected='true'] {
+          background-color: var(--rose-well);
+          color: var(--color-fg);
+        }
+      }
+    }
+
+    /* ── Бейджи, чипы, аватары, прогресс ── */
+    & .badge {
+      height: 1.5rem;
+      padding-inline: 0.625rem;
+    }
+
+    & .chip {
+      height: 2.125rem;
+      border-color: transparent;
+    }
+
+    & .progress {
+      height: 0.625rem;
+      background-color: var(--rose-well);
+    }
+
+    & .progress-sm {
+      height: 0.375rem;
+    }
+
+    & .step-marker {
+      width: 2.25rem;
+      height: 2.25rem;
+      border: 0;
+      background-color: var(--rose-well);
+
+      [data-state='done'] > & {
+        background-color: var(--rose-neutral-solid);
+        color: var(--rose-neutral-on);
+      }
+
+      [data-state='current'] > & {
+        background-color: var(--color-surface);
+        box-shadow:
+          0 0 0 1.5px var(--rose-neutral-solid),
+          0 0 0 6px var(--rose-neutral-soft);
+      }
+    }
+
+    & .step:not(:last-child)::after {
+      height: 0;
+      border-top: 2px dotted var(--color-line-strong);
+      background: none;
+    }
+
+    & .step[data-state='done']:not(:last-child)::after {
+      border-top-style: solid;
+      border-color: var(--rose-neutral-solid);
+    }
+
+    /* ── Меню, модальные окна, пагинация ── */
+    & .dropdown-menu {
+      padding: 0.5rem;
+      border-color: transparent;
+      box-shadow:
+        0 18px 48px -12px oklch(0.2 0.02 var(--rose-gray-h) / 0.22),
+        0 0 0 1px oklch(0.2 0.02 var(--rose-gray-h) / 0.05);
+    }
+
+    & .dropdown-item {
+      min-height: 2.5rem;
+      padding-inline: 0.875rem;
+      border-radius: 9999px;
+    }
+
+    & .dropdown-label {
+      padding-inline: 0.875rem;
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 0.8125rem;
+      font-weight: 400;
+    }
+
+    & .dropdown-divider {
+      margin-inline: 0.5rem;
+    }
+
+    & .modal {
+      border: 0;
+      border-radius: 1.75rem;
+    }
+
+    & .modal-header {
+      padding: 1.75rem 1.75rem 0;
+    }
+
+    & .modal-title {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      line-height: 1.25;
+      font-weight: var(--rose-display-weight);
+    }
+
+    & .modal-close {
+      border-radius: 9999px;
+      background-color: var(--rose-well);
+    }
+
+    & .modal-body {
+      padding: 1.25rem 1.75rem;
+    }
+
+    & .modal-footer {
+      padding: 0.5rem 1.75rem 1.75rem;
+      border-top: 0;
+      background-color: transparent;
+    }
+
+    & .pagination {
+      gap: 0.375rem;
+    }
+
+    & .page-link {
+      min-width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 9999px;
+    }
+
+    & .toast {
+      border: 0;
+      border-radius: 1.25rem;
+    }
+
+    /* ── Календарь: дни — отдельные плитки, сегодня обведено ── */
+    & .calendar {
+      gap: 0.375rem;
+      padding: 0 calc(var(--rose-card-pad) * 0.6) calc(var(--rose-card-pad) * 0.6);
+      border: 0;
+    }
+
+    & .calendar-head {
+      padding: 0.25rem 0.5rem 0.375rem;
+      border: 0;
+      background: none;
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 0.8125rem;
+      color: var(--color-fg-subtle);
+      text-align: left;
+    }
+
+    & .calendar-day {
+      gap: 0.3125rem;
+      padding: 0.5rem;
+      border: 0;
+      border-radius: 1rem;
+      background-color: var(--rose-well);
+
+      &[data-weekend] {
+        background-color: color-mix(in oklab, var(--rose-well) 55%, transparent);
+      }
+
+      &[data-outside] {
+        background-color: transparent;
+        box-shadow: inset 0 0 0 1px var(--color-line);
+      }
+
+      &[aria-current='date'] {
+        background-color: var(--color-surface);
+        box-shadow: inset 0 0 0 1.5px var(--color-fg);
+      }
+    }
+
+    & .calendar-date {
+      align-self: flex-start;
+      min-width: 1.875rem;
+      height: 1.875rem;
+      font-family: var(--font-display);
+      font-size: 0.9375rem;
+      color: var(--color-fg);
+      font-variant-numeric: lining-nums proportional-nums;
+
+      [aria-current='date'] > & {
+        background-color: var(--rose-neutral-solid);
+        color: var(--rose-neutral-on);
+      }
+    }
+
+    & .calendar-event {
+      display: flex;
+      align-items: center;
+      gap: 0.375rem;
+      padding: 0.25rem 0.5rem;
+      border-left: 0;
+      border-radius: 9999px;
+      background-color: var(--color-surface);
+      color: var(--color-fg);
+
+      &::before {
+        content: '';
+        flex-shrink: 0;
+        width: 0.4375rem;
+        height: 0.4375rem;
+        border-radius: 9999px;
+        background-color: var(--tone-solid, var(--rose-neutral-solid));
+      }
+    }
+
+    /* ── Чат ── */
+    & .chat-bubble {
+      padding: 0.75rem 1rem;
+      border-radius: 1.375rem 1.375rem 1.375rem 0.375rem;
+
+      [data-from='me'] & {
+        border-radius: 1.375rem 1.375rem 0.375rem 1.375rem;
+      }
+    }
+
+    & .chat-composer {
+      border-color: transparent;
+      border-radius: 1.75rem;
+      background-color: var(--rose-input-bg);
+
+      &:focus-within {
+        border-color: transparent;
+        background-color: var(--color-surface);
+        box-shadow: 0 0 0 1.5px var(--color-fg);
+      }
+    }
+
+    /* ── KPI: подпись, крупное число с засечками и дельта текстом ── */
+    & .stat-icon {
+      border-radius: 9999px;
+    }
+
+    & .stat-spark {
+      display: none;
+    }
+
+    & .stat-delta,
+    & .stat-delta[data-trend] {
+      padding-inline: 0;
+      background-color: transparent;
+    }
+
+    /* Статусы в таблицах — цветная точка и текст, без плашки */
+    & .table .badge-dot {
+      height: auto;
+      padding-inline: 0;
+      background-color: transparent;
+      font-size: 0.8125rem;
+    }
+
+    /* Уведомление — мягкая плашка без рамки, иконка в белом круге */
+    & .alert:not(.alert-solid) {
+      border-color: transparent;
+      padding: 1rem 1.125rem;
+
+      & > svg {
+        box-sizing: content-box;
+        padding: 0.5rem;
+        margin-block: -0.375rem;
+        border-radius: 9999px;
+        background-color: var(--color-surface);
+      }
+    }
+
+    /* Подзаголовки меню — курсив с засечками, а не капитель */
+    & .nav-heading {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 0.875rem;
+      font-weight: 400;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+  }
+
+  /* Акцентная карточка в тёмной теме — чуть винная, чтобы отличаться от прочих */
+  :root[data-theme='dark']:not([data-style='rail']) .card-feature {
+    --rose-feature-bg: color-mix(in oklab, var(--color-brand-800) 12%, var(--color-gray-800));
+  }
+}

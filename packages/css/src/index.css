@@ -13,4 +13,7 @@
 @import './styles.css';
 @import './base.css';
 @import './components.css';
+/* Форма компонентов в каждом стиле оформления — после компонентов, чтобы перекрывать их */
+@import './styles/petal.css';
+@import './styles/rail.css';
 @import './utilities.css';

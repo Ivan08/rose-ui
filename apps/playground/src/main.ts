@@ -33,12 +33,4 @@ function markActiveNav() {
   if (!active) return;
   active.setAttribute('aria-current', 'page');
   active.closest('details')?.setAttribute('open', '');
-  // Активный пункт внизу длинного меню не должен прятаться под карточкой в подвале
-  const body = active.closest<HTMLElement>('.sidebar-body');
-  if (body) {
-    const top = active.offsetTop - body.offsetTop;
-    if (top + active.offsetHeight > body.scrollTop + body.clientHeight) {
-      body.scrollTop = top - body.clientHeight / 2;
-    }
-  }
 }

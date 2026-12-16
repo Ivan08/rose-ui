@@ -146,5 +146,9 @@
       <a class="mt-2.5 inline-flex items-center gap-1.5 text-sm font-semibold" href="/components.html">Витрина <i data-icon="arrow-right" class="size-4"></i></a>
     </div>
   </div>
+  <!-- Прокрутку меню восстанавливаем до первой отрисовки, иначе оно «прыгает» уже на глазах -->
+  <script>
+    (function(){try{var b=document.currentScript.parentNode.querySelector('.sidebar-body');if(!b)return;var y=sessionStorage.getItem('rose:sidebar-scroll');if(y)b.scrollTop=+y;var a=b.querySelector('[aria-current="page"]');if(a){var t=a.offsetTop-b.offsetTop;if(t<b.scrollTop||t+a.offsetHeight>b.scrollTop+b.clientHeight)b.scrollTop=t-b.clientHeight/2}addEventListener('pagehide',function(){sessionStorage.setItem('rose:sidebar-scroll',b.scrollTop)})}catch(e){}})()
+  </script>
 </aside>
 <div class="sidebar-backdrop" data-rose-sidebar-close></div>

@@ -24,7 +24,8 @@
  *   <p class="auth-links-title">Возможно, вам сюда</p>
  *   <ul class="auth-links"><li><a class="auth-link-row" href="#"><span class="icon-tile">…</span>…</a></li></ul>
  *
- * Страница ошибки: вместо .auth-quote — <p class="auth-code">404</p> в панели, а в карточке —
+ * Страница ошибки: панель .auth-aside.error-aside — .error-aside-body со значком (.error-aside-icon), кодом
+ * (<p class="auth-code">404</p>) и заголовком (.error-aside-title) вместо .auth-quote; в карточке —
  * <div class="error-code" role="img" aria-label="Ошибка 404">4 <svg/> 4</div> (цифры «Лепестка»).
  * Содержимое страницы ошибки (действия, подсказки, таймер) — в error-page.css; каркас страниц в плейграунде — partials/error.html.
  *

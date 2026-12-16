@@ -25,6 +25,8 @@
     --nav-active-fg: var(--rose-sidebar-active-fg);
     --nav-indicator: var(--rose-sidebar-indicator);
     --nav-line: var(--rose-sidebar-line);
+    --nav-logo-bg: var(--rose-logo-bg);
+    --nav-logo-fg: var(--rose-logo-fg);
     border-right: 1px solid var(--rose-sidebar-border);
     transform: translateX(-100%);
     transition:
@@ -84,7 +86,7 @@
     font-size: var(--rose-brand-size, var(--text-base));
     font-weight: var(--rose-display-weight, 700);
     letter-spacing: -0.01em;
-    color: var(--rose-sidebar-fg);
+    color: var(--nav-fg, var(--color-fg));
     text-decoration: none;
   }
 
@@ -95,8 +97,9 @@
     height: 2.25rem;
     flex-shrink: 0;
     border-radius: 0.625rem;
-    background: var(--rose-logo-bg);
-    color: var(--rose-logo-fg);
+    /* Вне меню (например, в шапке отдельной страницы) — цвета страницы, а не тёмного рельса */
+    background: var(--nav-logo-bg, transparent);
+    color: var(--nav-logo-fg, var(--rose-brand-solid));
 
     & > svg {
       width: 1.5rem;

@@ -17,8 +17,8 @@
 | Бейдж | `badge` + `badge-solid/outline/dot/square` | |
 | Уведомление | `alert(-solid)`, `alert-content/title/text/close` | `data-rose-dismissible` |
 | Аватар | `avatar` + `avatar-xs/sm/lg/xl/square`, `avatar-group` | `data-status="online\|away\|busy"` |
-| Таблица | `table-wrap`, `table` + `table-compact/striped/bordered`, `th-sort`, `cell-num/actions/check/muted/user/title/sub` | `aria-sort`, `tr[aria-selected]` |
-| Выпадающее меню | `dropdown`, `dropdown-menu`, `dropdown-item(-danger)`, `dropdown-label/divider/header` | `data-state="open"`, `data-align="end"`, `data-side="top"`, `data-rose-keep-open` |
+| Таблица | `table-wrap`, `table` + `table-compact/striped/bordered`, `th-sort`, `cell-num/actions/check/muted/user/title/sub`; панель массовых действий `table-bulk` (`-count/-actions/-clear`) | `aria-sort`, `tr[aria-selected]` (отмечена флажком), `tr[aria-current="true"]` (открыта в панели деталей), `tr[data-rose-table-empty]` (заглушка «Ничего не найдено», внутри `.empty`) |
+| Выпадающее меню | `dropdown`, `dropdown-menu`, `dropdown-item(-danger)`, `dropdown-label/divider/header` | `data-state="open"`, `data-align="end"`, `data-side="top"`, `data-rose-keep-open`; `role="dialog"` вместо `role="menu"` — панель с полями (Tab ходит по полям); за край окна меню не выходит |
 | Модальное окно | `modal` (`<dialog>`) + `modal-sm/lg/xl/drawer`, `modal-header/title/description/close/body/footer`, `icon-tile` | `data-rose-static` |
 | Вкладки | `tabs`, `tab-list(-pills)`, `tab`, `tab-panel` | `aria-selected`, `hidden` |
 | Навигация | `breadcrumb`, `pagination`, `page-link`, `page-gap` | `aria-current`, `aria-disabled` |
@@ -32,12 +32,12 @@
 | Ползунок | `range` (`<input type="range">`) + `<output for="id">` | `--value` ставит JS |
 | Загрузка файлов | `dropzone` (`<label>` с `<input type="file" class="sr-only">`) | `data-dragover`, `data-filled`; имена файлов — в `[data-rose-dropzone-files]` |
 | Список «ключ — значение» | `desc-list` (`<dl>` > `<div>` > `dt` + `dd`) | |
-| Канбан | `board`, `board-column`, `board-column-header`, `board-column-dot`, `board-column-count` (+ `board-column-limit`), `board-cards`, `board-card`, `board-card-title`, `board-card-text`, `board-card-meta`, `board-labels` > `board-label` (тонируется), `board-progress` (+ `board-progress-label`, внутри `.progress`), `board-drop` (место под перетаскиваемую задачу); шапка спринта `sprint-meter` | `data-overdue` (просрочена), `data-done` (готова; заголовок зачёркнут), `data-over` на `board-column-count` (превышен лимит WIP) |
-| Календарь | `calendar`, `calendar-head`, `calendar-day`, `calendar-date`, `calendar-event` (тонируется); мини-месяц `calendar-mini(-head/-title/-grid/-dow/-day)`; неделя/день `calendar-week(-head/-allday/-body/-hours/-gutter/-day/-dow/-num/-cell/-col/-event/-event-title/-event-time/-event-meta/-now)`; список событий `event-list(-title)`, `event-row` (тонируется), `event-date(-day/-dow)`, `event-body/title/meta` | `data-outside`, `data-weekend`, `data-events`, `data-short`, `aria-current="date"`; `--calendar-days/-hour/-hours` на `.calendar-week`, `--from/--span/--lane/--lanes` на событии; сетка месяца при ширине < 42rem сама сворачивается в точки событий (`@container`) |
-| Чат | `chat`, `chat-msg`, `chat-stack`, `chat-bubble`, `chat-meta`, `chat-author` (виден в «Рельсе»), `chat-divider`, `chat-composer`; раскладка `messenger`, `messenger-main`, `chat-head(-info/-name/-status)`, `chat-log`, `chat-foot`, `chat-hint`; вложение `chat-file(-icon/-body/-name/-size)`; список диалогов `chat-list`, `chat-item`, `chat-item-body/row/name/time/text`; карточка собеседника `chat-profile(-head/-name/-role/-actions/-title/-facts)` | `data-from="me"`, `aria-current="true"` и `data-unread` на `.chat-item`; профиль виден от 90rem; < lg список диалогов — строка аватаров |
+| Канбан | `board`, `board-column`, `board-column-header`, `board-column-dot`, `board-column-count` (+ `board-column-limit`), `board-cards`, `board-card`, `board-card-title`, `board-card-text`, `board-card-meta`, `board-labels` > `board-label` (тонируется), `board-progress` (+ `board-progress-label`, внутри `.progress`), `board-drop` (место под перетаскиваемую задачу); шапка спринта `sprint-meter`; виды «Список» и «Таймлайн»: `task-dot` (точка статуса), `gantt` > `gantt-grid`, `gantt-columns`, `gantt-corner`, `gantt-day` (+ `gantt-month`), `gantt-group`, `gantt-label` (+ `-title/-meta`), `gantt-track` > `gantt-bar` (тонируется), `gantt-nodue` | `data-overdue` (просрочена), `data-done` (готова; заголовок зачёркнут), `data-over` на `board-column-count` (превышен лимит WIP); перенос — `data-rose-kanban*` (ниже); `--from/--span/--progress` на `gantt-bar`, `--days` на `gantt-grid`, `data-weekend` / `data-today` на днях шкалы |
+| Календарь | `calendar`, `calendar-head`, `calendar-day`, `calendar-date`, `calendar-event` (тонируется), `calendar-more` («+2 ещё»); мини-месяц `calendar-mini(-head/-title/-grid/-dow/-day)`; неделя/день `calendar-week(-head/-allday/-body/-hours/-gutter/-day/-dow/-num/-cell/-col/-event/-event-title/-event-time/-event-meta/-now)`; список событий `event-list(-title)`, `event-row` (тонируется), `event-date(-day/-dow)`, `event-body/title/meta` | `data-outside`, `data-weekend`, `data-events`, `data-short`, `data-selected` (выбранный день), `data-range` (дни открытой недели в мини-месяце), `aria-current="date"`; `--calendar-days/-hour/-hours` на `.calendar-week`, `--from/--span/--lane/--lanes` на событии; сетка месяца при ширине < 42rem сама сворачивается в точки событий (`@container`) |
+| Чат | `chat`, `chat-msg`, `chat-stack`, `chat-bubble`, `chat-meta`, `chat-author` (виден в «Рельсе»), `chat-divider`, `chat-composer`; раскладка `messenger`, `messenger-main`, `chat-head(-info/-name/-status)`, `chat-log`, `chat-foot`, `chat-hint`; вложение `chat-file(-icon/-body/-name/-size)`; список диалогов `chat-list`, `chat-item`, `chat-item-body/row/name/time/text`; карточка собеседника `chat-profile(-pane/-head/-name/-role/-actions/-title/-facts)`; собеседник в шапке `chat-head-who`, кнопка `chat-back`; «печатает…» `chat-typing(-label/-dot)` | `data-from="me"`, `aria-current="true"` и `data-unread` на `.chat-item`; профиль виден от 90rem; < lg список и диалог показываются по очереди (`data-view` на `.app-body`, переключает модуль `chat`) |
 | Палитра команд | `modal command` (`<dialog data-rose-command>`), `command-search/input/list/group/item/hint/empty/footer` | Ctrl/⌘ K, `aria-selected`, `data-keywords` |
 | Панель раздела | `app-body` > `subnav` (+ `main.page`), `subnav-title`, `subnav-header` (заголовок с действием), `subnav-search`, `nav`/`nav-link`, `nav-heading`, `nav-meta`, `nav-swatch` (тонируется) | `aria-current="page"`, `aria-pressed` на `.nav-link` (пункт-переключатель с `data-rose-toggle="multiple"` на `.nav`); < lg — полоса таблеток |
-| Быстрые фильтры | `filter-chips` (ряд, `data-rose-toggle`), `filter-chip` (`<button>`), `filter-chip-count` | `aria-pressed="true"`; `data-rose-toggle="multiple"` — несколько сразу |
+| Быстрые фильтры | `filter-chips` (ряд, `data-rose-toggle`), `filter-chip` (`<button>`), `filter-chip-count`; панель фильтров (выпадающая) `dropdown-menu filter-panel` > `filter-group` (+ `dropdown-label`, `dropdown-item` с флажком/радио, `filter-option-count`), `filter-panel-footer`, счётчик на кнопке `filter-badge` | `aria-pressed="true"`; `data-rose-toggle="multiple"` — несколько сразу; панель — `role="dialog"` и `data-rose-keep-open`, на кнопке `aria-haspopup="dialog"` |
 | Панель деталей | `detail-layout` > `detail-layout-body` (список + панель; раскладка по ширине контейнера), `detail` (`<aside>`), `detail-header/eyebrow/close`, `detail-summary/client/title/sub/value/status`, `detail-section(-title)`, `detail-lines` + `detail-line-sum`, `detail-actions`; внутри — `desc-list` и `timeline` | `data-rose-dismissible` + `data-rose-dismiss-mode="hide"` — закрытие скрывает панель, список растягивается; `data-state="pending"` у пункта истории |
 | Карточка товара | `product-grid` (сетка-контейнер), `card` + `product-card` (тонируется), `product-media` (плашка с иконкой или `<img>`), `product-flags` (метки «Мало», «Нет в наличии»), `product-body`, `product-info`, `product-category`, `product-title`, `product-sku`, `product-price-row`, `product-price`, `product-price-old`, `product-meta` (`product-rating`, `product-stock`), `product-actions` | `data-stock="low\|out"` на карточке; `data-view="grid\|list"` на сетке (вид ставит приложение, например по `rose:toggle:change`); построчный вид раскладывается по ширине сетки (`@container`) |
 | Акция и промокод | `promo-card` (на `.card`), `promo-top`, `promo-period`, `promo-value` + `promo-unit`, `promo-title`, `promo-text`, `promo-usage` + `promo-usage-label` (внутри `.progress`); `promo-code` (`<code>` + кнопка `promo-code-copy`) | `data-copy` на кнопке хранит текст для копирования (буфер — на стороне приложения), `card-feature` делает акцию тёмной плиткой в «Лепестке» |
@@ -46,7 +46,197 @@
 | Опасная зона | `card` + `card-danger` (рамка и заголовок тона danger; строки — `setting-list`) | |
 | Тарифы | `plans-intro` (`plans-intro-text`, `plans-title`, `plans-lead`), `plans` (сетка), `article.card.plan` (+ `plan-featured card-feature` — рекомендуемый), `plan-head/name/flag/desc/price/amount/currency/period/note/features` | `li[data-off]` — недоступная возможность; `data-rose-toggle` + `[data-month][data-year]` — цена по периоду |
 | Таблица сравнения | `table compare` + `<colgroup>` (`col[data-featured]` — столбец рекомендуемого плана, `th[data-featured]`), `compare-group` (строка-раздел, `<th colspan>`) | в ячейках иконки `check` / `minus` |
-| Документ (счёт, акт) | `doc` (лист), `doc-head`, `doc-brand`, `doc-id`, `doc-kind`, `doc-title`, `doc-label`, `doc-parties`, `doc-party/-name/-line`, `doc-meta` (`<dl>`), `doc-table` (`table` в листе), `doc-summary`, `doc-words`, `doc-totals`/`doc-total`, `doc-note`, `doc-sign`/`doc-sign-item/-line`, `doc-foot` | печать: всегда светлая бумага (тему на время печати переключает `@rose-ui/js`), плотнее, чтобы счёт умещался на A4 |
+| Документ (счёт, акт) | `doc` (лист), `doc-head`, `doc-brand`, `doc-id`, `doc-kind`, `doc-title`, `doc-label`, `doc-parties`, `doc-party`, `doc-party-name`, `doc-line`, `doc-meta` (`<dl>`), `doc-table` (`table` в листе), `doc-summary`, `doc-words`, `doc-totals`/`doc-total`, `doc-note`, `doc-sign`/`doc-sign-item/-line`, `doc-foot` | печать: всегда светлая бумага (тему на время печати переключает `@rose-ui/js`), плотнее, чтобы счёт умещался на A4 |
 | Стиль оформления | `<html data-style="petal\|rail">`, `.sidebar-card` | `data-rose-style-set` |
 | Утилиты | `tone-*`, `scrollbar-none`, `numeric`, `font-display` | |
 | Каталог значков | `glyph-grid` (сетка), `glyph` (плитка: значок + `glyph-name`), `glyph-empty` (ничего не найдено) | |
+
+## Переписка (`data-rose-chat`)
+
+Модуль `chat` из `@rose-ui/js` оживляет разметку мессенджера (`chat.html`). Корень — элемент
+`[data-rose-chat]` (обычно `.app-body`, в нём и список диалогов, и страница с лентой); на нём же
+`data-view="list|dialog"`. Пункт списка — `<a class="chat-item" href="#" data-rose-chat-open="ключ">`.
+Диалог состоит из нескольких частей (собеседник в шапке, лента, карточка собеседника), у всех
+частей одного диалога одинаковый `data-rose-chat-panel="ключ"`; части не выбранных диалогов — `hidden`.
+Клик по пункту показывает части диалога, ставит `aria-current="true"` и снимает счётчик
+непрочитанных (`data-unread` и `.badge`). На узком экране (< lg) показывается либо список, либо
+диалог: разметка приходит с `data-view="list"`, после выбора модуль ставит `dialog`, а кнопка
+`[data-rose-chat-back]` (класс `chat-back`, виден только < lg) возвращает к списку; фокус
+переносится в ленту и обратно на пункт списка.
+
+Композер — `form[data-rose-chat-form]` с `<textarea>`: Enter отправляет, Shift+Enter переносит строку,
+пустое и состоящее из пробелов не уходит. Сообщение добавляется в конец ленты открытого диалога
+(`[data-rose-chat-log]`), подряд идущие свои реплики склеиваются в одну группу, при необходимости
+появляется разделитель «Сегодня»; поле очищается, лента прокручивается вниз, превью и время в
+списке обновляются. У каждого диалога свой черновик. Событие `rose:chat:send` (`{ text, key }`)
+отменяемое: тогда ленту наполняет приложение. Для ответов — `appendChatMessage(chat, key, { text,
+from: 'them', author })` (чужая реплика в невидимом диалоге увеличивает счётчик и шлёт
+`rose:chat:unread`) и `setChatTyping(chat, key, true, author)` для индикатора «печатает…».
+`[data-rose-chat-read-all]` отмечает все диалоги прочитанными. Реплики, добавленные скриптом,
+не требуют Tailwind-утилит: их выравнивание и значки статуса оформляет `messenger.css`. Автоответ
+в `chat.html` — демонстрация (`apps/playground/src/pages/chat.ts`), в библиотеку он не входит.
+
+Поиск по диалогам — поле `[data-rose-chat-search]` (в `chat.html` это `input` в `.subnav-search`): список
+фильтруется по имени и последнему сообщению (регистр и «ё/е» не важны, должны совпасть все слова запроса),
+Enter открывает первый найденный диалог, Escape очищает поле. Если ничего не найдено, показывается
+`[data-rose-chat-empty]` («Ничего не найдено»), а `[data-rose-chat-status]` (`role="status"`, невидимый) озвучивает
+число найденных; событие `rose:chat:search` (`{ query, found }`). Фильтр можно вызвать из кода: `filterChats(chat, query?)`.
+Новый диалог создаёт `createChat(chat, { key, name, initials?, avatarClass?, status?, presence?, role? })`: пункт встаёт в начало списка,
+к нему достраиваются шапка, пустая лента с подсказкой и карточка собеседника; повторный вызов с тем же ключом
+ничего не дублирует. Событие `rose:chat:create` (`{ key, item }`). Выбор собеседника — окно `<dialog>` на странице
+(`#chat-new`, открывается `data-rose-modal-open="chat-new"` от «+» и «Новое сообщение»): список людей и поиск по ним
+собирает `src/pages/chat.ts`, готовый диалог открывается через `openChat()`. Первое сообщение в пустом
+диалоге получает разделитель «Сегодня».
+
+На узком экране диалог занимает отдельную запись в истории браузера (`history.pushState`, ключ `roseChat`):
+системная кнопка «Назад» и кнопка `[data-rose-chat-back]` возвращают к списку, «Вперёд» — снова в диалог, а лишний
+шаг «Назад» уходит со страницы, как обычно. После перезагрузки запись приводится в порядок, а не остаётся «висеть».
+
+## Диаграмма с периодом (`data-rose-chart`)
+
+Модуль `chart` переключает данные столбчатой диаграммы. Столбики — обычные элементы
+`[data-rose-chart-bar]` в колонках, дочерних для `[data-rose-chart-plot]`; в каждой колонке подпись
+`[data-rose-chart-label]`. Данные периодов лежат в разметке, внутри корня `[data-rose-chart]`:
+`<script type="application/json" data-rose-chart-data>` с `{ names, unit, periods: { year: { labels,
+series, max, label, fields } } }` (`series[i][j]` — значение i-го столбика в j-й колонке, `max` — значение
+для полной высоты, `fields` — тексты для `[data-rose-chart-field="имя"]`: заголовок, итоги, динамика).
+Периоды выбираются кнопками или вкладками (`data-rose-tabs`) с `data-rose-chart-period="ключ"` —
+в том числе стрелками. Колонок столько, сколько подписей: лишние убираются, новые копируют первую
+и вырастают от нуля; высота меняется плавно за счёт `transition-[height]` на столбиках, а
+`motion-reduce:transition-none` отключает анимацию при `prefers-reduced-motion`. Разметка уже нарисована для
+периода по умолчанию (`data-period` на корне), поэтому страница не мигает. Событие
+`rose:chart:change` (`{ period, previous }`); JS — `setChartPeriod(chart, period)`.
+
+## Календарь (`data-rose-calendar`)
+
+Модуль `calendar` оживляет месяц, неделю, день, мини-месяц и список ближайших событий
+(`calendar.html`). Корень — `[data-rose-calendar]` (обычно `.app-body`: в нём и панель с мини-месяцем,
+и страница); «сегодня» задаёт `data-today="2026-12-16"` (с временем — `2026-12-16T13:40`, тогда на
+сегодняшнем дне рисуется линия «сейчас»), без атрибута берётся текущая дата. События лежат в разметке:
+`<script type="application/json" data-rose-calendar-events>` (или `data-events` на корне) —
+`{ "calendars": { "team": "neutral" }, "events": [{ "date", "from", "to", "title", "short", "calendar",
+"place", "icon" }] }`; без `from` событие длится весь день, `short` — подпись для ячейки месяца,
+тон берётся из `calendars` по ключу `calendar`. Панели видов — `[data-rose-calendar-view="month|week|day"]`
+(они же `role="tabpanel"` вкладок `data-rose-tabs`); в них `[data-rose-calendar-title]`,
+`[data-rose-calendar-sub]` и `[data-rose-calendar-count="today"]`.
+
+Кнопки `[data-rose-calendar-nav="prev|next|today"]` листают текущий вид (месяц, неделя, день), подписи
+стрелок меняются вместе с видом; заголовок, номер ISO-недели, «Сегодня: N событий», подзаголовок страницы
+(`[data-rose-calendar-summary]`) и счётчики у календарей пересчитываются из данных и сходятся с тем, что в
+сетке. Мини-месяц (`[data-rose-calendar-mini]`) следует за основным видом, его стрелки
+(`[data-rose-calendar-mini-nav]`) листают только мини-месяц, а день (`[data-rose-calendar-date]`) открывает
+этот день, неделю или месяц — смотря на каком виде страница. Переключатели `[data-rose-calendar-filter="ключ"]`
+(`aria-pressed`, `data-rose-toggle`) скрывают календари. Форма `form[data-rose-calendar-form]` в `<dialog>`
+(поля `title`, `calendar`, `date`, `from`, `to`, `place`, `allDay`) создаёт событие: оно попадает в данные, в
+сетки и в список ближайших (`[data-rose-calendar-upcoming]`), показывается тост; неверное поле не даёт
+закрыть диалог. Изменения объявляет `[data-rose-calendar-live]` (`role="status"`). События на корне:
+`rose:calendar:change` (`{ date, view }`) и `rose:calendar:add` (`{ event }`); JS — `showCalendar(root, { date, view })`
+и `addCalendarEvent(root, event)`.
+
+События в сетках и в списке ближайших — кнопки `[data-rose-calendar-event="id"]` (`aria-haspopup="dialog"`), а не ссылки:
+страница не прыгает вверх и не меняет адрес. Клик открывает карточку события рядом с ним (на телефоне — шторка снизу):
+название, дата и время, место, календарь (цветная точка и название — из `calendars` в данных, где значением может
+быть и `{ "tone", "name" }`, либо из подписи фильтра), участники (поле `attendees: ["Анна Ковалёва", …]`). Кнопки
+«Удалить» (событие уходит из данных, сеток, счётчиков и списка, показывается тост с «Отменить» — отмена возвращает
+событие на то же место) и «Закрыть»; Escape, клик снаружи, листание и смена вида закрывают карточку, фокус возвращается
+на событие, Tab не выходит за карточку. Идентификатор `id` можно задать в данных, иначе это `e0`, `e1`… по порядку
+загрузки. События на корне: `rose:calendar:card-open` (`{ id, event }`) / `rose:calendar:card-close` (`{ id }`) и `rose:calendar:remove`
+(`{ event }`); JS — `openCalendarEvent(root, id)`, `closeCalendarEvent()` и `removeCalendarEvent(root, id)`. Кнопка
+`[data-rose-calendar-more="Свернуть"]` («Весь список») разворачивает список ближайших событий без лимита и сворачивает
+обратно (`aria-expanded`, подпись меняется на значение атрибута); если событий не больше лимита, кнопка скрыта.
+
+Разметку первого экрана отдаёт сервер, и модуль её не трогает: перестраивается только то, что изменили
+действия пользователя, поэтому страница не «прыгает» при загрузке (если контейнеры пусты, модуль построит их
+сам). Сервер должен выдавать ту же разметку, что строит модуль, — в плейграунде это проверено тестом и сравнением
+снимков.
+
+## Таблица-список (`data-rose-table`)
+
+Модуль `table` из `@rose-ui/js` оживляет списки на страницах «Пользователи», «Заказы», «Скидки» и «Товары»
+(`table.html`, `orders.html`, `discounts.html`, `products.html`) и карточку «Последние заказы» на дашборде
+(`index.html`). Корень — `[data-rose-table]` (таблица, карточка или вся `.app-body`, если фильтры стоят в боковой
+панели); строки — `tbody tr`, для сетки карточек селектор
+пишется в значении: `data-rose-table=".product-card"`. Размер страницы — `data-rose-table-page-size="7"` на корне.
+Фильтр — любой элемент с `data-rose-filter="поле:значение"`: вкладка (`role="tab"`), таблетка (`aria-pressed`),
+пункт меню (`aria-current`) или `<select data-rose-filter="поле">`. Значение сравнивается с `data-<поле>` строки
+(там может быть несколько слов: `data-status="expired ended"`), значение `all` сбрасывает поле, разные поля
+сочетаются по «И»; у поля без «Все» (например, «Сохранённые фильтры» в меню) повторный клик снимает фильтр.
+Поиск — `<input type="search" data-rose-table-search>`: слова в любом порядке, без учёта регистра и «ё», по
+тексту строки без меню действий (или по `data-search`). Текст «Показано 1–7 из 24» — элемент
+`[data-rose-table-range]` (шаблон в значении: `{from}–{to} из {total}`), номера страниц модуль рисует в
+`nav[data-rose-table-pagination]`; при единственной странице пагинация скрывается, при пустой выдаче под таблицей
+остаётся «Нет результатов». «Выбрать все» в шапке (`thead .cell-check input`) отмечает строки текущей страницы с
+учётом фильтров и показывает `indeterminate`, когда отмечена часть; строки, ушедшие из выдачи, теряют выбор.
+Панель `[data-rose-table-bulk]` (`hidden` по умолчанию) показывает «Выбрано: `[data-rose-table-selected]`», пока что-то
+отмечено, кнопка `[data-rose-table-clear]` снимает выбор. Заглушка — `[data-rose-table-empty]` (для таблицы модуль
+нарисует `<tr>` сам); кнопка `[data-rose-table-reset]` сбрасывает фильтры и поиск. После любого изменения на корне
+срабатывает `rose:table:change` (`{ selected, visible, total, page, pages, selectedRows, sort }`); `refreshTable(корень)`
+перечитывает строки, добавленные из кода.
+
+**Флажки и панель фильтров.** `<input type="checkbox" data-rose-filter="role:admin">` — флажок: несколько флажков одного
+поля складываются по «ИЛИ» (строка проходит, если у неё есть любое из значений), разные поля — по «И»; радио
+(`<input type="radio" data-rose-filter="group:sales">`), вкладки, таблетки и ссылки выбирают ровно одно значение поля.
+Все элементы одного поля синхронизируются: флажок «Админ» и пункт меню «Админы» — одно состояние; когда выбрано
+несколько значений, вкладки и ссылки поля ничего не показывают выбранным. Панель — выпадающий блок
+(`.dropdown[data-rose-dropdown]`, меню с `role="dialog"` и `data-rose-keep-open`, на кнопке `aria-haspopup="dialog"`):
+внутри групп `.filter-group` — строки `label.dropdown-item` с флажком или радио и необязательным `.filter-option-count`.
+Элемент `[data-rose-table-filters]` вокруг кнопки и панели включает счётчик: `[data-rose-table-filter-count]`
+показывает, сколько значений выбрано в полях панели, и прячется, когда их нет; `[data-rose-table-filters-clear]` —
+«Сбросить», он снимает только поля этой панели (поиск и остальные фильтры остаются) и отключён, пока сбрасывать
+нечего. В плейграунде панели стоят на «Пользователях» (роль, группа, активность), «Заказах» (статус, сегмент) и
+на дашборде (статус последних заказов).
+
+**Сортировка.** Заголовок — `<th>` с кнопкой `.th-sort` (или сам `th.th-sort` — модуль сделает его фокусируемым и
+повесит Enter и Пробел). Столбец определяется так: `data-rose-sort="поле"` на `<th>` → значение берётся из
+`data-sort-<поле>` (или `data-<поле>`) строки; без атрибута — из ячейки того же столбца: её `data-sort`, `<time datetime>`
+или текст (аватары и меню не считаются). Значения разбираются сами: числа и суммы («24 900 ₽», «−15%», «#1048»), даты
+(«12 дек 2026», «12 дек», «12.12.2026», ISO, «14:30») — как числа, остальное — как строки по правилам русского языка
+(без учёта регистра и «ё»); числа идут перед текстом, пустое и «—» — всегда в конце. Равные значения остаются в исходном
+порядке. Клик переключает: по возрастанию → по убыванию → исходный порядок; если в разметке уже стоит
+`aria-sort` (строки должны прийти отсортированными так же — страница не «прыгает»), третий клик возвращает к нему, а
+по самому этому столбцу — только туда и обратно. У `<th>` ставится `aria-sort` (у остальных снимается), стрелка в кнопке
+меняется с «вверх-вниз» на «вверх» (по убыванию её переворачивает CSS). `<select data-rose-table-sort>` с
+`<option value="price:asc">` / `value="sales:desc"` сортирует по `data-sort-<поле>` (пустое значение — исходный
+порядок); он и заголовки отражают одну и ту же сортировку. Порядок работы: фильтр → сортировка → страница; смена
+сортировки возвращает на первую страницу. Строки переставляются в DOM на месте, остальные узлы между ними остаются.
+
+Первый экран — серверная разметка: строки за пределами первой страницы приходят с `hidden`, пагинация и счётчики —
+готовые (на `nav` стоит `data-rose-table-rendered="1/4"` — модуль не перерисовывает её, пока страница не сменилась),
+поэтому страница не «прыгает» при загрузке; сервер должен отдавать ту же разметку, что рисует модуль.
+Счётчики во вкладках и в меню — обычный текст: в плейграунде они сверены с данными скриптом, а не вычисляются. Полосы `table-striped` считаются по всем строкам, включая скрытые, — вместе с фильтрами их лучше не включать.
+
+## Канбан: перенос карточек (`data-rose-kanban`)
+
+Модуль `kanban` из `@rose-ui/js` делает доску живой (`kanban.html`). Корень — `.board[data-rose-kanban]`,
+колонка — `.board-column[data-rose-kanban-column="id"]` (необязательный `data-rose-kanban-limit="3"` — лимит
+WIP), список карточек — `.board-cards[data-rose-kanban-cards]`, карточка — `.board-card[data-rose-kanban-card]`
+(с `tabindex="0"`; модуль добавит его сам, если забыли). Карточку можно взять мышью или пальцем: она
+«отрывается» и летит за курсором, на месте вставки стоит пунктирный плейсхолдер (`.board-drop[data-placeholder]`),
+колонка под курсором получает `data-dragover`, у края доски включается автопрокрутка. Палец сначала задерживается
+на карточке (250 мс) — так прокрутка доски и страницы не мешает переносу; пока карточка «в руке», страница под
+пальцем не прокручивается. Перенос начинается не на ссылках, кнопках и полях внутри карточки. Без анимаций —
+при `prefers-reduced-motion`. С клавиатуры: фокус на карточке, Пробел или Enter — взять, ←/→ — в соседнюю колонку,
+↑/↓ — вверх и вниз, Home/End — в начало и конец колонки, Пробел или Enter — положить, Escape — вернуть на место;
+уход фокуса кладёт карточку там, где она стоит. Каждый шаг озвучивается через `aria-live` (невидимая область
+`[data-rose-kanban-live]`, создаётся при первом использовании), в том числе превышение лимита.
+
+Счётчик колонки (`.board-column-count`) пересчитывается сам — меняется только первый текстовый узел, поэтому
+`.board-column-limit` внутри остаётся; `data-over` ставится, когда карточек больше лимита (из
+`data-rose-kanban-limit` или, если атрибута нет, из числа в `.board-column-limit`). Считаются все карточки
+колонки, в том числе скрытые фильтром (`hidden`): лимит про реальную работу, а не про то, что показано.
+Скрытые карточки при переносе не занимают места и пропускаются стрелками. Подсказка `.board-drop` в конце
+колонки остаётся последней. После переноса приходит событие `rose:kanban:move` на карточке (всплывает):
+`{ board, card, from, to, index, fromIndex }` — `from`/`to` — элементы колонок, `index` — позиция среди всех
+карточек колонки назначения; если карточка осталась на месте, события нет. Из кода: `moveKanbanCard(card,
+column, index?)` и `refreshKanban(root?)` (после того как скрипт добавил, убрал или скрыл карточки).
+
+Фильтры, поиск, сортировка, создание задач и виды «Список» / «Таймлайн» — не часть модуля, а код страницы
+(`apps/playground/src/pages/kanban.ts`): он ставит `hidden` на карточки, переставляет их и строит списки из тех же
+карточек по `data-assignee`, `data-due`, `data-start`, `data-priority`. Образец, как связать свою доску с модулем.
+Левая панель страницы — тоже код страницы: проекты (`.subnav .nav-link[data-project]`, адрес `?project=…`) переключают
+доску — у каждого проекта свои карточки, а карточки уходящего проекта сохраняются и возвращаются при возврате, — меняют
+хлебную крошку, прогресс спринта и счётчики; быстрые фильтры «Мои» (`[data-scope="mine|unassigned|overdue"]`, адрес
+`?filter=…`) включают соответствующую вкладку панели инструментов и наоборот, повторный клик возвращает «Все». Текущий
+пункт отмечается `aria-current="page"`, адрес обновляется через `replaceState`, а открытие по прямой ссылке (в том числе
+в новой вкладке, Ctrl/Cmd+клик оставлен браузеру) выбирает проект и фильтр сразу. Проекты кроме «Сайт 2.0» — демо-данные
+в `PROJECTS` в `kanban.ts`.

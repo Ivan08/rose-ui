@@ -12,16 +12,17 @@
           <aside class="subnav" aria-label="Проекты">
             <p class="subnav-title">Проекты</p>
             <ul class="nav">
-              <li><a class="nav-link" href="/kanban.html" aria-current="page"><span class="nav-swatch tone-info"></span><span class="nav-text">Сайт 2.0</span><span class="nav-meta">13</span></a></li>
-              <li><a class="nav-link" href="#"><span class="nav-swatch tone-neutral"></span><span class="nav-text">Мобильное приложение</span><span class="nav-meta">21</span></a></li>
-              <li><a class="nav-link" href="#"><span class="nav-swatch tone-warning"></span><span class="nav-text">Интеграции</span><span class="nav-meta">6</span></a></li>
-              <li><a class="nav-link" href="#"><span class="nav-swatch tone-success"></span><span class="nav-text">Внутренние</span><span class="nav-meta">4</span></a></li>
+              <li><a class="nav-link" href="/kanban.html" data-project="site" aria-current="page"><span class="nav-swatch tone-info"></span><span class="nav-text">Сайт 2.0</span><span class="nav-meta">13</span></a></li>
+              <li><a class="nav-link" href="/kanban.html?project=mobile" data-project="mobile"><span class="nav-swatch tone-neutral"></span><span class="nav-text">Мобильное приложение</span><span class="nav-meta" data-project-count="mobile">6</span></a></li>
+              <li><a class="nav-link" href="/kanban.html?project=integrations" data-project="integrations"><span class="nav-swatch tone-warning"></span><span class="nav-text">Интеграции</span><span class="nav-meta" data-project-count="integrations">4</span></a></li>
+              <li><a class="nav-link" href="/kanban.html?project=internal" data-project="internal"><span class="nav-swatch tone-success"></span><span class="nav-text">Внутренние</span><span class="nav-meta" data-project-count="internal">3</span></a></li>
             </ul>
             <p class="nav-heading">Мои</p>
+            <!-- Те же фильтры, что во вкладках над доской, но для текущего проекта -->
             <ul class="nav">
-              <li><a class="nav-link" href="#"><i data-icon="check"></i><span class="nav-text">Назначены мне</span><span class="nav-meta">8</span></a></li>
-              <li><a class="nav-link" href="#"><i data-icon="inbox"></i><span class="nav-text">Входящие</span><span class="nav-meta">3</span></a></li>
-              <li><a class="nav-link" href="#"><i data-icon="flag"></i><span class="nav-text">Просроченные</span><span class="nav-meta">1</span></a></li>
+              <li><a class="nav-link" href="/kanban.html?filter=mine" data-scope="mine"><i data-icon="check"></i><span class="nav-text">Назначены мне</span><span class="nav-meta" data-scope-count="mine">3</span></a></li>
+              <li><a class="nav-link" href="/kanban.html?filter=unassigned" data-scope="unassigned"><i data-icon="inbox"></i><span class="nav-text">Входящие</span><span class="nav-meta" data-scope-count="unassigned">1</span></a></li>
+              <li><a class="nav-link" href="/kanban.html?filter=overdue" data-scope="overdue"><i data-icon="flag"></i><span class="nav-text">Просроченные</span><span class="nav-meta" data-scope-count="overdue">1</span></a></li>
             </ul>
           </aside>
           <main class="page">
@@ -31,14 +32,14 @@
                 <ol class="breadcrumb mb-2">
                   <li><a href="/index.html">Главная</a></li>
                   <li><a href="/kanban.html">Задачи</a></li>
-                  <li aria-current="page">Сайт 2.0</li>
+                  <li aria-current="page" data-board-project>Сайт 2.0</li>
                 </ol>
               </nav>
               <h1 class="page-title">Спринт 24</h1>
               <div class="sprint-meter">
-                <span>1–18 декабря · 13 задач</span>
-                <div class="progress progress-sm" role="progressbar" aria-label="Выполнено в спринте" aria-valuenow="62" aria-valuemin="0" aria-valuemax="100" style="--value: 62%"><div class="progress-bar"></div></div>
-                <span class="numeric">62%</span>
+                <span>1–18 декабря · <span data-board-total>13 задач</span></span>
+                <div class="progress progress-sm" role="progressbar" aria-label="Выполнено в спринте" aria-valuenow="62" aria-valuemin="0" aria-valuemax="100" style="--value: 62%" data-board-progress><div class="progress-bar"></div></div>
+                <span class="numeric" data-board-progress-text>62%</span>
                 <div class="avatar-group" role="group" aria-label="Участники спринта">
                   <span class="avatar avatar-sm" data-status="online" title="Анна Ковалёва">АК</span>
                   <span class="avatar avatar-sm bg-(--rose-success-soft) text-(--rose-success-soft-fg)" data-status="away" title="Дмитрий Орлов">ДО</span>
@@ -49,10 +50,10 @@
               </div>
             </div>
             <div class="page-actions">
-              <div class="btn-group" role="group" aria-label="Вид отображения" data-rose-toggle>
-                <button class="btn btn-outline btn-sm tone-neutral" aria-pressed="true"><i data-icon="kanban"></i>Доска</button>
-                <button class="btn btn-outline btn-sm tone-neutral" aria-pressed="false"><i data-icon="list"></i>Список</button>
-                <button class="btn btn-outline btn-sm tone-neutral" aria-pressed="false"><i data-icon="chart-bar"></i>Таймлайн</button>
+              <div class="btn-group" role="group" aria-label="Вид отображения" data-rose-toggle id="board-views">
+                <button class="btn btn-outline btn-sm tone-neutral" aria-pressed="true" data-value="board" aria-controls="view-board"><i data-icon="kanban"></i>Доска</button>
+                <button class="btn btn-outline btn-sm tone-neutral" aria-pressed="false" data-value="list" aria-controls="view-list"><i data-icon="list"></i>Список</button>
+                <button class="btn btn-outline btn-sm tone-neutral" aria-pressed="false" data-value="timeline" aria-controls="view-timeline"><i data-icon="chart-bar"></i>Таймлайн</button>
               </div>
               <button
                 class="btn btn-outline btn-icon tone-neutral"
@@ -71,48 +72,48 @@
             <div class="toolbar-group min-w-0">
               <div class="tabs min-w-0 max-w-full" data-rose-tabs>
                 <div class="tab-list tab-list-pills" role="tablist" aria-label="Фильтр задач">
-                  <button class="tab" role="tab" aria-selected="true">Все <span class="badge">13</span></button>
-                  <button class="tab" role="tab">Мои</button>
-                  <button class="tab" role="tab">Просроченные <span class="badge tone-danger">1</span></button>
-                  <button class="tab" role="tab">Без исполнителя</button>
+                  <button class="tab" role="tab" aria-selected="true" data-filter="all">Все <span class="badge" data-filter-count="all">13</span></button>
+                  <button class="tab" role="tab" data-filter="mine">Мои</button>
+                  <button class="tab" role="tab" data-filter="overdue">Просроченные <span class="badge tone-danger" data-filter-count="overdue">1</span></button>
+                  <button class="tab" role="tab" data-filter="unassigned">Без исполнителя</button>
                 </div>
               </div>
             </div>
             <div class="toolbar-group">
               <div class="input-group toolbar-search">
                 <i data-icon="search"></i>
-                <input class="input input-sm" type="search" placeholder="Поиск по задачам" aria-label="Поиск по задачам" />
+                <input class="input input-sm" type="search" id="board-search" placeholder="Поиск по задачам" aria-label="Поиск по задачам" autocomplete="off" />
               </div>
               <div class="dropdown" data-rose-dropdown>
                 <button class="btn btn-outline btn-sm tone-neutral" data-rose-dropdown-trigger>
                   <i data-icon="arrow-up-down"></i>Сортировка<i data-icon="chevron-down"></i>
                 </button>
                 <div class="dropdown-menu" role="menu" data-align="end">
-                  <button class="dropdown-item" role="menuitem"><i data-icon="calendar"></i>По сроку</button>
-                  <button class="dropdown-item" role="menuitem"><i data-icon="flag"></i>По приоритету</button>
-                  <button class="dropdown-item" role="menuitem"><i data-icon="user"></i>По исполнителю</button>
+                  <button class="dropdown-item" role="menuitemradio" aria-checked="false" data-sort="due"><i data-icon="calendar"></i>По сроку<i data-icon="check" class="ml-auto hidden [[aria-checked=true]>&]:block"></i></button>
+                  <button class="dropdown-item" role="menuitemradio" aria-checked="false" data-sort="priority"><i data-icon="flag"></i>По приоритету<i data-icon="check" class="ml-auto hidden [[aria-checked=true]>&]:block"></i></button>
+                  <button class="dropdown-item" role="menuitemradio" aria-checked="false" data-sort="assignee"><i data-icon="user"></i>По исполнителю<i data-icon="check" class="ml-auto hidden [[aria-checked=true]>&]:block"></i></button>
                 </div>
               </div>
             </div>
           </div>
 
-          <div class="board" aria-label="Доска задач">
-            <section class="board-column" aria-labelledby="col-backlog">
+          <div class="board" id="view-board" role="group" aria-label="Доска задач" aria-describedby="board-help" data-rose-kanban>
+            <section class="board-column" aria-labelledby="col-backlog" data-rose-kanban-column="backlog">
               <header class="board-column-header">
                 <span class="board-column-dot tone-neutral"></span>
                 <h3 id="col-backlog">Бэклог</h3>
                 <span class="board-column-count">3</span>
                 <button class="btn btn-ghost btn-icon btn-sm tone-neutral" aria-label="Добавить задачу в колонку «Бэклог»" data-rose-modal-open="new-task"><i data-icon="plus"></i></button>
               </header>
-              <div class="board-cards">
-                <article class="board-card">
+              <div class="board-cards" data-rose-kanban-cards>
+                <article class="board-card" data-rose-kanban-card tabindex="0" data-assignee="dmitry" data-start="2026-12-14" data-due="2026-12-24">
                   <div class="board-labels">
                     <span class="board-label tone-warning">Аналитика</span>
                   </div>
                   <h4 class="board-card-title">Выгрузка отчёта по возвратам в CSV</h4>
                   <p class="board-card-text">Добавить фильтр по периоду и статусу, ограничить выгрузку 50 000 строк.</p>
                   <div class="board-card-meta">
-                    <span><i data-icon="calendar"></i>24 дек</span>
+                    <span data-card-due><i data-icon="calendar"></i>24 дек</span>
                     <span><i data-icon="message"></i>2</span>
                     <div class="avatar-group">
                       <span class="avatar avatar-sm bg-(--rose-success-soft) text-(--rose-success-soft-fg)" title="Дмитрий Орлов">ДО</span>
@@ -120,7 +121,7 @@
                   </div>
                 </article>
 
-                <article class="board-card">
+                <article class="board-card" data-rose-kanban-card tabindex="0" data-assignee="elena" data-start="2026-12-16" data-due="2026-12-28">
                   <div class="board-labels">
                     <span class="board-label tone-success">Дизайн</span>
                   </div>
@@ -130,7 +131,7 @@
                     <div class="progress progress-sm" role="progressbar" aria-label="Выполнено 0 из 4 пунктов" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" style="--value: 0%"><div class="progress-bar"></div></div>
                   </div>
                   <div class="board-card-meta">
-                    <span><i data-icon="calendar"></i>28 дек</span>
+                    <span data-card-due><i data-icon="calendar"></i>28 дек</span>
                     <span><i data-icon="paperclip"></i>3</span>
                     <div class="avatar-group">
                       <span class="avatar avatar-sm bg-(--rose-info-soft) text-(--rose-info-soft-fg)" title="Елена Белова">ЕБ</span>
@@ -138,32 +139,32 @@
                   </div>
                 </article>
 
-                <article class="board-card">
+                <article class="board-card" data-rose-kanban-card tabindex="0" data-assignee="">
                   <div class="board-labels">
                     <span class="board-label tone-warning">Интеграции</span>
                   </div>
                   <h4 class="board-card-title">Подключить СБП для оплаты в мобильной версии</h4>
                   <p class="board-card-text">Ждём тестовые доступы от банка-эквайера.</p>
                   <div class="board-card-meta">
-                    <span><i data-icon="hourglass"></i>Без срока</span>
+                    <span data-card-due><i data-icon="hourglass"></i>Без срока</span>
                     <span><i data-icon="message"></i>5</span>
                     <div class="avatar-group">
-                      <span class="avatar avatar-sm bg-(--rose-warning-soft) text-(--rose-warning-soft-fg)" title="Михаил Смирнов">МС</span>
+                      <span class="avatar avatar-sm border border-dashed border-(--color-line-strong) bg-transparent text-fg-subtle" title="Не назначена" data-unassigned><i data-icon="user" class="size-3.5"></i></span>
                     </div>
                   </div>
                 </article>
               </div>
             </section>
 
-            <section class="board-column" aria-labelledby="col-progress">
+            <section class="board-column" aria-labelledby="col-progress" data-rose-kanban-column="progress" data-rose-kanban-limit="3">
               <header class="board-column-header">
                 <span class="board-column-dot tone-info"></span>
                 <h3 id="col-progress">В работе</h3>
                 <span class="board-column-count" data-over>4<span class="board-column-limit"> / 3</span></span>
                 <button class="btn btn-ghost btn-icon btn-sm tone-neutral" aria-label="Добавить задачу в колонку «В работе»" data-rose-modal-open="new-task"><i data-icon="plus"></i></button>
               </header>
-              <div class="board-cards">
-                <article class="board-card">
+              <div class="board-cards" data-rose-kanban-cards>
+                <article class="board-card" data-rose-kanban-card tabindex="0" data-assignee="anna dmitry" data-start="2026-12-07" data-due="2026-12-18" data-priority="high">
                   <div class="board-labels">
                     <span class="board-label tone-info">Фронтенд</span>
                     <span class="board-label tone-warning"><i data-icon="flag"></i>Высокий</span>
@@ -175,7 +176,7 @@
                     <div class="progress progress-sm" role="progressbar" aria-label="Выполнено 3 из 5 пунктов" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" style="--value: 60%"><div class="progress-bar"></div></div>
                   </div>
                   <div class="board-card-meta">
-                    <span><i data-icon="calendar"></i>18 дек</span>
+                    <span data-card-due><i data-icon="calendar"></i>18 дек</span>
                     <span><i data-icon="message"></i>7</span>
                     <span><i data-icon="paperclip"></i>4</span>
                     <div class="avatar-group">
@@ -185,7 +186,7 @@
                   </div>
                 </article>
 
-                <article class="board-card">
+                <article class="board-card" data-rose-kanban-card tabindex="0" data-assignee="mikhail" data-start="2026-12-09" data-due="2026-12-21">
                   <div class="board-labels">
                     <span class="board-label tone-neutral">Бэкенд</span>
                   </div>
@@ -195,7 +196,7 @@
                     <div class="progress progress-sm tone-info" role="progressbar" aria-label="Выполнено 2 из 5 пунктов" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100" style="--value: 40%"><div class="progress-bar"></div></div>
                   </div>
                   <div class="board-card-meta">
-                    <span><i data-icon="calendar"></i>21 дек</span>
+                    <span data-card-due><i data-icon="calendar"></i>21 дек</span>
                     <span><i data-icon="message"></i>3</span>
                     <div class="avatar-group">
                       <span class="avatar avatar-sm bg-(--rose-warning-soft) text-(--rose-warning-soft-fg)" title="Михаил Смирнов">МС</span>
@@ -203,9 +204,10 @@
                   </div>
                 </article>
 
-                <article class="board-card" data-overdue>
+                <article class="board-card" data-rose-kanban-card tabindex="0" data-assignee="ivan elena" data-start="2026-12-03" data-due="2026-12-14" data-priority="urgent" data-overdue>
                   <div class="board-labels">
                     <span class="board-label tone-neutral">Финансы</span>
+                    <span class="board-label tone-danger"><i data-icon="flag"></i>Срочный</span>
                   </div>
                   <h4 class="board-card-title">Исправить расчёт НДС в счетах для юрлиц</h4>
                   <p class="board-card-text">Сумма с НДС расходится с учётной системой на копейки при скидке по промокоду.</p>
@@ -214,16 +216,17 @@
                     <div class="progress progress-sm tone-danger" role="progressbar" aria-label="Выполнено 4 из 5 пунктов" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100" style="--value: 80%"><div class="progress-bar"></div></div>
                   </div>
                   <div class="board-card-meta">
-                    <span class="font-medium text-(--rose-danger-soft-fg)"><i data-icon="clock"></i>Просрочено на 2 дня</span>
+                    <span class="font-medium text-(--rose-danger-soft-fg)" data-card-due><i data-icon="clock"></i>Просрочено на 2 дня</span>
                     <span><i data-icon="message"></i>11</span>
                     <span><i data-icon="paperclip"></i>2</span>
                     <div class="avatar-group">
+                      <span class="avatar avatar-sm bg-(--rose-neutral-solid) text-(--rose-neutral-on)" title="Иван Петров">ИП</span>
                       <span class="avatar avatar-sm bg-(--rose-info-soft) text-(--rose-info-soft-fg)" title="Елена Белова">ЕБ</span>
                     </div>
                   </div>
                 </article>
 
-                <article class="board-card">
+                <article class="board-card" data-rose-kanban-card tabindex="0" data-assignee="alexey" data-start="2026-12-11" data-due="2026-12-23">
                   <div class="board-labels">
                     <span class="board-label tone-success">Дизайн</span>
                   </div>
@@ -234,7 +237,7 @@
                     <div class="progress progress-sm tone-info" role="progressbar" aria-label="Выполнено 1 из 3 пунктов" aria-valuenow="33" aria-valuemin="0" aria-valuemax="100" style="--value: 33%"><div class="progress-bar"></div></div>
                   </div>
                   <div class="board-card-meta">
-                    <span><i data-icon="calendar"></i>23 дек</span>
+                    <span data-card-due><i data-icon="calendar"></i>23 дек</span>
                     <span><i data-icon="paperclip"></i>6</span>
                     <div class="avatar-group">
                       <span class="avatar avatar-sm bg-surface-3 text-fg-muted" title="Алексей Соколов">АС</span>
@@ -244,15 +247,15 @@
               </div>
             </section>
 
-            <section class="board-column" aria-labelledby="col-review">
+            <section class="board-column" aria-labelledby="col-review" data-rose-kanban-column="review">
               <header class="board-column-header">
                 <span class="board-column-dot tone-warning"></span>
                 <h3 id="col-review">На проверке</h3>
                 <span class="board-column-count">3</span>
                 <button class="btn btn-ghost btn-icon btn-sm tone-neutral" aria-label="Добавить задачу в колонку «На проверке»" data-rose-modal-open="new-task"><i data-icon="plus"></i></button>
               </header>
-              <div class="board-cards">
-                <article class="board-card">
+              <div class="board-cards" data-rose-kanban-cards>
+                <article class="board-card" data-rose-kanban-card tabindex="0" data-assignee="dmitry anna" data-start="2026-12-08" data-due="2026-12-17">
                   <div class="board-labels">
                     <span class="board-label tone-info">Фронтенд</span>
                   </div>
@@ -263,7 +266,7 @@
                     <div class="progress progress-sm tone-success" role="progressbar" aria-label="Выполнено 5 из 5 пунктов" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" style="--value: 100%"><div class="progress-bar"></div></div>
                   </div>
                   <div class="board-card-meta">
-                    <span><i data-icon="calendar"></i>17 дек</span>
+                    <span data-card-due><i data-icon="calendar"></i>17 дек</span>
                     <span><i data-icon="message"></i>9</span>
                     <span><i data-icon="paperclip"></i>1</span>
                     <div class="avatar-group">
@@ -273,7 +276,7 @@
                   </div>
                 </article>
 
-                <article class="board-card">
+                <article class="board-card" data-rose-kanban-card tabindex="0" data-assignee="ivan mikhail" data-start="2026-12-04" data-due="2026-12-18" data-priority="high">
                   <div class="board-labels">
                     <span class="board-label tone-danger">Безопасность</span>
                     <span class="board-label tone-warning"><i data-icon="flag"></i>Высокий</span>
@@ -284,22 +287,23 @@
                     <div class="progress progress-sm tone-warning" role="progressbar" aria-label="Выполнено 4 из 5 пунктов" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100" style="--value: 80%"><div class="progress-bar"></div></div>
                   </div>
                   <div class="board-card-meta">
-                    <span><i data-icon="calendar"></i>18 дек</span>
+                    <span data-card-due><i data-icon="calendar"></i>18 дек</span>
                     <span><i data-icon="message"></i>12</span>
                     <div class="avatar-group">
+                      <span class="avatar avatar-sm bg-(--rose-neutral-solid) text-(--rose-neutral-on)" title="Иван Петров">ИП</span>
                       <span class="avatar avatar-sm bg-(--rose-warning-soft) text-(--rose-warning-soft-fg)" title="Михаил Смирнов">МС</span>
                     </div>
                   </div>
                 </article>
 
-                <article class="board-card">
+                <article class="board-card" data-rose-kanban-card tabindex="0" data-assignee="vera" data-start="2026-12-10" data-due="2026-12-20">
                   <div class="board-labels">
                     <span class="board-label tone-success">Контент</span>
                   </div>
                   <h4 class="board-card-title">Тексты писем о смене тарифа</h4>
                   <p class="board-card-text">Три варианта: повышение, понижение и автопродление.</p>
                   <div class="board-card-meta">
-                    <span><i data-icon="calendar"></i>20 дек</span>
+                    <span data-card-due><i data-icon="calendar"></i>20 дек</span>
                     <span><i data-icon="message"></i>2</span>
                     <span><i data-icon="paperclip"></i>2</span>
                     <div class="avatar-group">
@@ -310,15 +314,15 @@
               </div>
             </section>
 
-            <section class="board-column" aria-labelledby="col-done">
+            <section class="board-column" aria-labelledby="col-done" data-rose-kanban-column="done">
               <header class="board-column-header">
                 <span class="board-column-dot tone-success"></span>
                 <h3 id="col-done">Готово</h3>
                 <span class="board-column-count">3</span>
                 <button class="btn btn-ghost btn-icon btn-sm tone-neutral" aria-label="Добавить задачу в колонку «Готово»" data-rose-modal-open="new-task"><i data-icon="plus"></i></button>
               </header>
-              <div class="board-cards">
-                <article class="board-card" data-done>
+              <div class="board-cards" data-rose-kanban-cards>
+                <article class="board-card" data-rose-kanban-card tabindex="0" data-assignee="ivan mikhail" data-start="2026-12-02" data-due="2026-12-12" data-closed="2026-12-12" data-done>
                   <div class="board-labels">
                     <span class="board-label tone-neutral">Бэкенд</span>
                   </div>
@@ -329,21 +333,22 @@
                     <div class="progress progress-sm tone-success" role="progressbar" aria-label="Выполнено 6 из 6 пунктов" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" style="--value: 100%"><div class="progress-bar"></div></div>
                   </div>
                   <div class="board-card-meta">
-                    <span class="text-(--rose-success-soft-fg)"><i data-icon="circle-check"></i>12 дек</span>
+                    <span class="text-(--rose-success-soft-fg)" data-card-due><i data-icon="circle-check"></i>12 дек</span>
                     <span><i data-icon="message"></i>8</span>
                     <div class="avatar-group">
+                      <span class="avatar avatar-sm bg-(--rose-neutral-solid) text-(--rose-neutral-on)" title="Иван Петров">ИП</span>
                       <span class="avatar avatar-sm bg-(--rose-warning-soft) text-(--rose-warning-soft-fg)" title="Михаил Смирнов">МС</span>
                     </div>
                   </div>
                 </article>
 
-                <article class="board-card" data-done>
+                <article class="board-card" data-rose-kanban-card tabindex="0" data-assignee="anna" data-start="2026-12-03" data-due="2026-12-10" data-closed="2026-12-10" data-done>
                   <div class="board-labels">
                     <span class="board-label tone-info">Фронтенд</span>
                   </div>
                   <h4 class="board-card-title">Адаптивная вёрстка боковой панели</h4>
                   <div class="board-card-meta">
-                    <span class="text-(--rose-success-soft-fg)"><i data-icon="circle-check"></i>10 дек</span>
+                    <span class="text-(--rose-success-soft-fg)" data-card-due><i data-icon="circle-check"></i>10 дек</span>
                     <span><i data-icon="message"></i>4</span>
                     <span><i data-icon="paperclip"></i>2</span>
                     <div class="avatar-group">
@@ -352,14 +357,14 @@
                   </div>
                 </article>
 
-                <article class="board-card" data-done>
+                <article class="board-card" data-rose-kanban-card tabindex="0" data-assignee="vera" data-start="2026-12-01" data-due="2026-12-09" data-closed="2026-12-09" data-done>
                   <div class="board-labels">
                     <span class="board-label tone-success">Контент</span>
                   </div>
                   <h4 class="board-card-title">Руководство по импорту товаров</h4>
                   <p class="board-card-text">Пошаговая инструкция с шаблоном файла для загрузки.</p>
                   <div class="board-card-meta">
-                    <span class="text-(--rose-success-soft-fg)"><i data-icon="circle-check"></i>9 дек</span>
+                    <span class="text-(--rose-success-soft-fg)" data-card-due><i data-icon="circle-check"></i>9 дек</span>
                     <span><i data-icon="paperclip"></i>1</span>
                     <div class="avatar-group">
                       <span class="avatar avatar-sm bg-(--rose-danger-soft) text-(--rose-danger-soft-fg)" title="Вера Крылова">ВК</span>
@@ -371,6 +376,21 @@
               </div>
             </section>
           </div>
+
+          <div class="card" id="view-list" hidden></div>
+          <div class="card" id="view-timeline" hidden></div>
+
+          <div class="rounded-lg border border-dashed" id="board-empty" hidden>
+            <div class="empty">
+              <i data-icon="search"></i>
+              <p class="empty-title">Ничего не найдено</p>
+              <p class="empty-text">Под выбранный фильтр и запрос не подошла ни одна задача.</p>
+              <button class="btn btn-outline btn-sm tone-neutral mt-2" type="button" data-board-reset>Показать все задачи</button>
+            </div>
+          </div>
+
+          <p class="sr-only" id="board-help">Чтобы перенести задачу с клавиатуры: перейдите на карточку, нажмите Пробел или Enter, стрелками выберите место, снова Пробел или Enter — положить, Escape — отменить.</p>
+          <p class="sr-only" id="board-status" role="status" aria-live="polite"></p>
           </main>
         </div>
         <!-- @include footer.html -->
@@ -389,40 +409,41 @@
         <div class="modal-body grid gap-4">
           <div class="field">
             <label class="label" for="nt-title">Название</label>
-            <input class="input" id="nt-title" placeholder="Например, обновить тарифную сетку" autofocus required />
+            <input class="input" id="nt-title" name="title" placeholder="Например, обновить тарифную сетку" autocomplete="off" autofocus required />
           </div>
           <div class="grid gap-4 sm:grid-cols-2">
             <div class="field">
               <label class="label" for="nt-column">Колонка</label>
-              <select class="select" id="nt-column">
-                <option>Бэклог</option>
-                <option>В работе</option>
-                <option>На проверке</option>
-                <option>Готово</option>
+              <select class="select" id="nt-column" name="column">
+                <option value="backlog">Бэклог</option>
+                <option value="progress">В работе</option>
+                <option value="review">На проверке</option>
+                <option value="done">Готово</option>
               </select>
             </div>
             <div class="field">
               <label class="label" for="nt-assignee">Исполнитель</label>
-              <select class="select" id="nt-assignee">
-                <option>Анна Ковалёва</option>
-                <option>Дмитрий Орлов</option>
-                <option>Елена Белова</option>
-                <option>Михаил Смирнов</option>
-                <option>Не назначен</option>
+              <select class="select" id="nt-assignee" name="assignee">
+                <option value="ivan" selected>Иван Петров (вы)</option>
+                <option value="anna">Анна Ковалёва</option>
+                <option value="dmitry">Дмитрий Орлов</option>
+                <option value="elena">Елена Белова</option>
+                <option value="mikhail">Михаил Смирнов</option>
+                <option value="">Не назначен</option>
               </select>
             </div>
             <div class="field">
               <label class="label" for="nt-priority">Приоритет</label>
-              <select class="select" id="nt-priority">
-                <option>Низкий</option>
-                <option selected>Обычный</option>
-                <option>Высокий</option>
-                <option>Срочный</option>
+              <select class="select" id="nt-priority" name="priority">
+                <option value="low">Низкий</option>
+                <option value="normal" selected>Обычный</option>
+                <option value="high">Высокий</option>
+                <option value="urgent">Срочный</option>
               </select>
             </div>
             <div class="field">
               <label class="label" for="nt-due">Срок</label>
-              <input class="input" id="nt-due" type="date" value="2026-12-23" />
+              <input class="input" id="nt-due" name="due" type="date" value="2026-12-23" />
             </div>
           </div>
         </div>
@@ -432,5 +453,7 @@
         </div>
       </form>
     </dialog>
+
+    <script type="module" src="/src/pages/kanban.ts"></script>
   </body>
 </html>

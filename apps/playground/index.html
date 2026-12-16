@@ -50,7 +50,7 @@
             </div>
             <div class="card stat">
               <p class="stat-label">Заказы</p>
-              <p class="stat-value">1 284</p>
+              <p class="stat-value">48</p>
               <div class="stat-footer">
                 <span class="stat-delta" data-trend="up"><i data-icon="trending-up"></i>8,1%</span>
                 к прошлому месяцу
@@ -59,7 +59,7 @@
             </div>
             <div class="card stat">
               <p class="stat-label">Новые клиенты</p>
-              <p class="stat-value">312</p>
+              <p class="stat-value">31</p>
               <div class="stat-footer">
                 <span class="stat-delta" data-trend="down"><i data-icon="trending-down"></i>3,2%</span>
                 к прошлому месяцу
@@ -78,111 +78,115 @@
           </div>
 
           <div class="mt-4 grid gap-4 md:mt-6 md:gap-6 xl:grid-cols-3">
-            <div class="card xl:col-span-2">
+            <div class="card xl:col-span-2" data-rose-chart data-period="year">
               <div class="card-header">
                 <div>
-                  <h2 class="card-title">Продажи по месяцам</h2>
-                  <p class="card-description">2026 год в сравнении с 2025</p>
+                  <h2 class="card-title" data-rose-chart-field="title">Продажи по месяцам</h2>
+                  <p class="card-description" data-rose-chart-field="description" aria-live="polite">2026 год в сравнении с 2025</p>
                 </div>
                 <div class="tabs" data-rose-tabs>
                   <div class="tab-list tab-list-pills" role="tablist" aria-label="Период">
-                    <button class="tab" role="tab" aria-selected="true">Год</button>
-                    <button class="tab" role="tab">Квартал</button>
-                    <button class="tab" role="tab">Месяц</button>
+                    <button class="tab" role="tab" aria-selected="true" data-rose-chart-period="year">Год</button>
+                    <button class="tab" role="tab" data-rose-chart-period="quarter">Квартал</button>
+                    <button class="tab" role="tab" data-rose-chart-period="month">Месяц</button>
                   </div>
                 </div>
               </div>
               <div class="card-body">
-                <div class="mb-4 flex flex-wrap gap-4 text-xs text-fg-muted">
-                  <span class="inline-flex items-center gap-1.5"><span class="size-2.5 rounded-sm bg-fg"></span>2026</span>
-                  <span class="inline-flex items-center gap-1.5"><span class="size-2.5 rounded-sm bg-line-strong"></span>2025</span>
+                <div class="mb-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-fg-muted">
+                  <span class="inline-flex items-center gap-1.5"><span class="size-2.5 rounded-sm bg-fg"></span>2026<b class="numeric font-semibold text-fg" data-rose-chart-field="total-2026">21,9 млн ₽</b></span>
+                  <span class="inline-flex items-center gap-1.5"><span class="size-2.5 rounded-sm bg-line-strong"></span>2025<b class="numeric font-semibold text-fg" data-rose-chart-field="total-2025">17,7 млн ₽</b></span>
+                  <span class="stat-delta" data-trend="up"><i data-icon="trending-up"></i><span data-rose-chart-field="delta">+23,6%</span></span>
                 </div>
-                <div class="flex h-64 items-stretch gap-1.5 sm:gap-3" role="img" aria-label="Столбчатая диаграмма продаж по месяцам">
+                <div class="flex h-64 items-stretch gap-1.5 sm:gap-3" role="img" aria-label="Столбчатая диаграмма продаж по месяцам, 2026 год в сравнении с 2025" data-rose-chart-plot>
                 <div class="flex flex-1 flex-col items-center gap-2">
                   <div class="flex h-full w-full items-end justify-center gap-1">
-                    <div class="w-full max-w-3 rounded-t-sm bg-line-strong" style="height: 35%"></div>
-                    <div class="w-full max-w-3 rounded-t-sm bg-fg" style="height: 42%"></div>
+                    <div class="w-full max-w-3 rounded-t-sm transition-[height] duration-500 ease-out motion-reduce:transition-none bg-line-strong" data-rose-chart-bar style="height: 35%"></div>
+                    <div class="w-full max-w-3 rounded-t-sm transition-[height] duration-500 ease-out motion-reduce:transition-none bg-fg" data-rose-chart-bar style="height: 42%"></div>
                   </div>
-                  <span class="text-xs text-fg-subtle">Янв</span>
-                </div>
-                <div class="flex flex-1 flex-col items-center gap-2">
-                  <div class="flex h-full w-full items-end justify-center gap-1">
-                    <div class="w-full max-w-3 rounded-t-sm bg-line-strong" style="height: 40%"></div>
-                    <div class="w-full max-w-3 rounded-t-sm bg-fg" style="height: 55%"></div>
-                  </div>
-                  <span class="text-xs text-fg-subtle">Фев</span>
+                  <span class="text-xs text-fg-subtle" data-rose-chart-label>Янв</span>
                 </div>
                 <div class="flex flex-1 flex-col items-center gap-2">
                   <div class="flex h-full w-full items-end justify-center gap-1">
-                    <div class="w-full max-w-3 rounded-t-sm bg-line-strong" style="height: 44%"></div>
-                    <div class="w-full max-w-3 rounded-t-sm bg-fg" style="height: 48%"></div>
+                    <div class="w-full max-w-3 rounded-t-sm transition-[height] duration-500 ease-out motion-reduce:transition-none bg-line-strong" data-rose-chart-bar style="height: 40%"></div>
+                    <div class="w-full max-w-3 rounded-t-sm transition-[height] duration-500 ease-out motion-reduce:transition-none bg-fg" data-rose-chart-bar style="height: 55%"></div>
                   </div>
-                  <span class="text-xs text-fg-subtle">Мар</span>
+                  <span class="text-xs text-fg-subtle" data-rose-chart-label>Фев</span>
                 </div>
                 <div class="flex flex-1 flex-col items-center gap-2">
                   <div class="flex h-full w-full items-end justify-center gap-1">
-                    <div class="w-full max-w-3 rounded-t-sm bg-line-strong" style="height: 50%"></div>
-                    <div class="w-full max-w-3 rounded-t-sm bg-fg" style="height: 62%"></div>
+                    <div class="w-full max-w-3 rounded-t-sm transition-[height] duration-500 ease-out motion-reduce:transition-none bg-line-strong" data-rose-chart-bar style="height: 44%"></div>
+                    <div class="w-full max-w-3 rounded-t-sm transition-[height] duration-500 ease-out motion-reduce:transition-none bg-fg" data-rose-chart-bar style="height: 48%"></div>
                   </div>
-                  <span class="text-xs text-fg-subtle">Апр</span>
+                  <span class="text-xs text-fg-subtle" data-rose-chart-label>Мар</span>
                 </div>
                 <div class="flex flex-1 flex-col items-center gap-2">
                   <div class="flex h-full w-full items-end justify-center gap-1">
-                    <div class="w-full max-w-3 rounded-t-sm bg-line-strong" style="height: 47%"></div>
-                    <div class="w-full max-w-3 rounded-t-sm bg-fg" style="height: 58%"></div>
+                    <div class="w-full max-w-3 rounded-t-sm transition-[height] duration-500 ease-out motion-reduce:transition-none bg-line-strong" data-rose-chart-bar style="height: 50%"></div>
+                    <div class="w-full max-w-3 rounded-t-sm transition-[height] duration-500 ease-out motion-reduce:transition-none bg-fg" data-rose-chart-bar style="height: 62%"></div>
                   </div>
-                  <span class="text-xs text-fg-subtle">Май</span>
+                  <span class="text-xs text-fg-subtle" data-rose-chart-label>Апр</span>
                 </div>
                 <div class="flex flex-1 flex-col items-center gap-2">
                   <div class="flex h-full w-full items-end justify-center gap-1">
-                    <div class="w-full max-w-3 rounded-t-sm bg-line-strong" style="height: 55%"></div>
-                    <div class="w-full max-w-3 rounded-t-sm bg-fg" style="height: 71%"></div>
+                    <div class="w-full max-w-3 rounded-t-sm transition-[height] duration-500 ease-out motion-reduce:transition-none bg-line-strong" data-rose-chart-bar style="height: 47%"></div>
+                    <div class="w-full max-w-3 rounded-t-sm transition-[height] duration-500 ease-out motion-reduce:transition-none bg-fg" data-rose-chart-bar style="height: 58%"></div>
                   </div>
-                  <span class="text-xs text-fg-subtle">Июн</span>
+                  <span class="text-xs text-fg-subtle" data-rose-chart-label>Май</span>
                 </div>
                 <div class="flex flex-1 flex-col items-center gap-2">
                   <div class="flex h-full w-full items-end justify-center gap-1">
-                    <div class="w-full max-w-3 rounded-t-sm bg-line-strong" style="height: 52%"></div>
-                    <div class="w-full max-w-3 rounded-t-sm bg-fg" style="height: 66%"></div>
+                    <div class="w-full max-w-3 rounded-t-sm transition-[height] duration-500 ease-out motion-reduce:transition-none bg-line-strong" data-rose-chart-bar style="height: 55%"></div>
+                    <div class="w-full max-w-3 rounded-t-sm transition-[height] duration-500 ease-out motion-reduce:transition-none bg-fg" data-rose-chart-bar style="height: 71%"></div>
                   </div>
-                  <span class="text-xs text-fg-subtle">Июл</span>
+                  <span class="text-xs text-fg-subtle" data-rose-chart-label>Июн</span>
                 </div>
                 <div class="flex flex-1 flex-col items-center gap-2">
                   <div class="flex h-full w-full items-end justify-center gap-1">
-                    <div class="w-full max-w-3 rounded-t-sm bg-line-strong" style="height: 60%"></div>
-                    <div class="w-full max-w-3 rounded-t-sm bg-fg" style="height: 78%"></div>
+                    <div class="w-full max-w-3 rounded-t-sm transition-[height] duration-500 ease-out motion-reduce:transition-none bg-line-strong" data-rose-chart-bar style="height: 52%"></div>
+                    <div class="w-full max-w-3 rounded-t-sm transition-[height] duration-500 ease-out motion-reduce:transition-none bg-fg" data-rose-chart-bar style="height: 66%"></div>
                   </div>
-                  <span class="text-xs text-fg-subtle">Авг</span>
+                  <span class="text-xs text-fg-subtle" data-rose-chart-label>Июл</span>
                 </div>
                 <div class="flex flex-1 flex-col items-center gap-2">
                   <div class="flex h-full w-full items-end justify-center gap-1">
-                    <div class="w-full max-w-3 rounded-t-sm bg-line-strong" style="height: 63%"></div>
-                    <div class="w-full max-w-3 rounded-t-sm bg-fg" style="height: 74%"></div>
+                    <div class="w-full max-w-3 rounded-t-sm transition-[height] duration-500 ease-out motion-reduce:transition-none bg-line-strong" data-rose-chart-bar style="height: 60%"></div>
+                    <div class="w-full max-w-3 rounded-t-sm transition-[height] duration-500 ease-out motion-reduce:transition-none bg-fg" data-rose-chart-bar style="height: 78%"></div>
                   </div>
-                  <span class="text-xs text-fg-subtle">Сен</span>
+                  <span class="text-xs text-fg-subtle" data-rose-chart-label>Авг</span>
                 </div>
                 <div class="flex flex-1 flex-col items-center gap-2">
                   <div class="flex h-full w-full items-end justify-center gap-1">
-                    <div class="w-full max-w-3 rounded-t-sm bg-line-strong" style="height: 66%"></div>
-                    <div class="w-full max-w-3 rounded-t-sm bg-fg" style="height: 85%"></div>
+                    <div class="w-full max-w-3 rounded-t-sm transition-[height] duration-500 ease-out motion-reduce:transition-none bg-line-strong" data-rose-chart-bar style="height: 63%"></div>
+                    <div class="w-full max-w-3 rounded-t-sm transition-[height] duration-500 ease-out motion-reduce:transition-none bg-fg" data-rose-chart-bar style="height: 74%"></div>
                   </div>
-                  <span class="text-xs text-fg-subtle">Окт</span>
+                  <span class="text-xs text-fg-subtle" data-rose-chart-label>Сен</span>
                 </div>
                 <div class="flex flex-1 flex-col items-center gap-2">
                   <div class="flex h-full w-full items-end justify-center gap-1">
-                    <div class="w-full max-w-3 rounded-t-sm bg-line-strong" style="height: 70%"></div>
-                    <div class="w-full max-w-3 rounded-t-sm bg-fg" style="height: 80%"></div>
+                    <div class="w-full max-w-3 rounded-t-sm transition-[height] duration-500 ease-out motion-reduce:transition-none bg-line-strong" data-rose-chart-bar style="height: 66%"></div>
+                    <div class="w-full max-w-3 rounded-t-sm transition-[height] duration-500 ease-out motion-reduce:transition-none bg-fg" data-rose-chart-bar style="height: 85%"></div>
                   </div>
-                  <span class="text-xs text-fg-subtle">Ноя</span>
+                  <span class="text-xs text-fg-subtle" data-rose-chart-label>Окт</span>
                 </div>
                 <div class="flex flex-1 flex-col items-center gap-2">
                   <div class="flex h-full w-full items-end justify-center gap-1">
-                    <div class="w-full max-w-3 rounded-t-sm bg-line-strong" style="height: 74%"></div>
-                    <div class="w-full max-w-3 rounded-t-sm bg-fg" style="height: 92%"></div>
+                    <div class="w-full max-w-3 rounded-t-sm transition-[height] duration-500 ease-out motion-reduce:transition-none bg-line-strong" data-rose-chart-bar style="height: 70%"></div>
+                    <div class="w-full max-w-3 rounded-t-sm transition-[height] duration-500 ease-out motion-reduce:transition-none bg-fg" data-rose-chart-bar style="height: 80%"></div>
                   </div>
-                  <span class="text-xs text-fg-subtle">Дек</span>
+                  <span class="text-xs text-fg-subtle" data-rose-chart-label>Ноя</span>
+                </div>
+                <div class="flex flex-1 flex-col items-center gap-2">
+                  <div class="flex h-full w-full items-end justify-center gap-1">
+                    <div class="w-full max-w-3 rounded-t-sm transition-[height] duration-500 ease-out motion-reduce:transition-none bg-line-strong" data-rose-chart-bar style="height: 74%"></div>
+                    <div class="w-full max-w-3 rounded-t-sm transition-[height] duration-500 ease-out motion-reduce:transition-none bg-fg" data-rose-chart-bar style="height: 92%"></div>
+                  </div>
+                  <span class="text-xs text-fg-subtle" data-rose-chart-label>Дек</span>
                 </div>
                 </div>
+                <script type="application/json" data-rose-chart-data>
+                  {"names":["2025","2026"],"unit":"тыс. ₽","periods":{"year":{"labels":["Янв","Фев","Мар","Апр","Май","Июн","Июл","Авг","Сен","Окт","Ноя","Дек"],"series":[[945,1080,1188,1350,1269,1485,1404,1620,1701,1782,1890,1998],[1134,1485,1296,1674,1566,1917,1782,2106,1998,2295,2160,2484]],"max":2700,"label":"Столбчатая диаграмма продаж по месяцам, 2026 год в сравнении с 2025","fields":{"title":"Продажи по месяцам","description":"2026 год в сравнении с 2025","total-2026":"21,9 млн ₽","total-2025":"17,7 млн ₽","delta":"+23,6%"}},"quarter":{"labels":["40","41","42","43","44","45","46","47","48","49","50","51","52"],"series":[[421,405,413,410,422,410,489,497,483,405,402,443,470],[473,476,531,515,504,497,576,633,567,517,488,540,622]],"max":690,"label":"Столбчатая диаграмма продаж по неделям IV квартала, 2026 год в сравнении с 2025","fields":{"title":"Продажи по неделям","description":"IV квартал, номера недель, 2026 к 2025","total-2026":"6,94 млн ₽","total-2025":"5,67 млн ₽","delta":"+22,4%"}},"month":{"labels":["1","2","3","4","5","6","7","8","9","10","11","12","13","14","15","16"],"series":[[148,122,129,130,136,92,78,139,147,153,123,132,91,78,152,148],[175,187,182,147,121,109,157,168,190,193,151,114,94,147,188,161]],"max":210,"label":"Столбчатая диаграмма продаж по дням декабря, 2026 год в сравнении с 2025","fields":{"title":"Продажи по дням","description":"1–16 декабря, 2026 к 2025","total-2026":"2,48 млн ₽","total-2025":"2,00 млн ₽","delta":"+24,3%"}}}}
+                </script>
               </div>
             </div>
 
@@ -206,15 +210,30 @@
           </div>
 
           <div class="mt-4 grid gap-4 md:mt-6 md:gap-6 xl:grid-cols-3">
-            <div class="card xl:col-span-2">
+            <div class="card xl:col-span-2" data-rose-table>
               <div class="card-header">
                 <div>
                   <h2 class="card-title">Последние заказы</h2>
-                  <p class="card-description">5 из 1 284</p>
+                  <p class="card-description" aria-live="polite" data-rose-table-range="Показано {total} из 5 последних">Показано 5 из 5 последних</p>
                 </div>
                 <div class="card-actions">
-                  <button class="btn btn-outline btn-sm tone-neutral"><i data-icon="list-filter"></i>Фильтр</button>
-                  <a class="btn btn-ghost btn-sm" href="/table.html">Все заказы</a>
+                  <div class="dropdown" data-rose-dropdown data-rose-table-filters>
+                    <button type="button" class="btn btn-outline btn-sm tone-neutral" data-rose-dropdown-trigger aria-haspopup="dialog"><i data-icon="list-filter"></i>Фильтр<span class="badge badge-solid tone-neutral filter-badge" data-rose-table-filter-count hidden>0</span></button>
+                    <div class="dropdown-menu filter-panel" role="dialog" aria-label="Фильтр последних заказов" data-align="end" data-rose-keep-open>
+                      <div class="filter-group" role="radiogroup" aria-labelledby="dash-status">
+                        <p class="dropdown-label" id="dash-status">Статус заказа</p>
+                        <label class="dropdown-item"><input type="radio" class="radio" name="dash-status" data-rose-filter="status:all" checked /><span>Все</span><span class="filter-option-count">5</span></label>
+                        <label class="dropdown-item"><input type="radio" class="radio" name="dash-status" data-rose-filter="status:paid" /><span>Оплачен</span><span class="filter-option-count">2</span></label>
+                        <label class="dropdown-item"><input type="radio" class="radio" name="dash-status" data-rose-filter="status:waiting" /><span>Ожидает</span><span class="filter-option-count">1</span></label>
+                        <label class="dropdown-item"><input type="radio" class="radio" name="dash-status" data-rose-filter="status:work" /><span>В работе</span><span class="filter-option-count">1</span></label>
+                        <label class="dropdown-item"><input type="radio" class="radio" name="dash-status" data-rose-filter="status:refund" /><span>Возврат</span><span class="filter-option-count">1</span></label>
+                      </div>
+                      <div class="filter-panel-footer">
+                        <button type="button" class="btn btn-ghost btn-sm tone-neutral" data-rose-table-filters-clear disabled>Сбросить</button>
+                      </div>
+                    </div>
+                  </div>
+                  <a class="btn btn-ghost btn-sm" href="/orders.html">Все заказы</a>
                 </div>
               </div>
               <div class="table-wrap">
@@ -229,7 +248,7 @@
                     </tr>
                   </thead>
                   <tbody>
-                  <tr>
+                  <tr data-status="paid">
                     <td class="cell-muted">#1048</td>
                     <td>
                       <div class="cell-user">
@@ -241,7 +260,7 @@
                     <td class="cell-num font-medium">24 900 ₽</td>
                     <td><span class="badge badge-dot tone-success">Оплачен</span></td>
                   </tr>
-                  <tr>
+                  <tr data-status="waiting">
                     <td class="cell-muted">#1047</td>
                     <td>
                       <div class="cell-user">
@@ -253,7 +272,7 @@
                     <td class="cell-num font-medium">118 000 ₽</td>
                     <td><span class="badge badge-dot tone-warning">Ожидает</span></td>
                   </tr>
-                  <tr>
+                  <tr data-status="paid">
                     <td class="cell-muted">#1046</td>
                     <td>
                       <div class="cell-user">
@@ -265,7 +284,7 @@
                     <td class="cell-num font-medium">4 900 ₽</td>
                     <td><span class="badge badge-dot tone-success">Оплачен</span></td>
                   </tr>
-                  <tr>
+                  <tr data-status="work">
                     <td class="cell-muted">#1045</td>
                     <td>
                       <div class="cell-user">
@@ -277,7 +296,7 @@
                     <td class="cell-num font-medium">65 000 ₽</td>
                     <td><span class="badge badge-dot tone-info">В работе</span></td>
                   </tr>
-                  <tr>
+                  <tr data-status="refund">
                     <td class="cell-muted">#1044</td>
                     <td>
                       <div class="cell-user">

@@ -11,7 +11,12 @@ import { mountRange } from './modules/range';
 import { mountChips } from './modules/chips';
 import { mountDropzone } from './modules/dropzone';
 import { mountToggle } from './modules/toggle';
+import { mountCalendar } from './modules/calendar';
+import { mountTable } from './modules/table';
 import { mountStyle } from './modules/style';
+import { mountChat } from './modules/chat';
+import { mountChart } from './modules/chart';
+import { mountKanban } from './modules/kanban';
 
 export type { Cleanup, Root } from './core/dom';
 export * from './modules/theme';
@@ -26,7 +31,12 @@ export * from './modules/range';
 export * from './modules/chips';
 export * from './modules/dropzone';
 export * from './modules/toggle';
+export * from './modules/calendar';
+export * from './modules/table';
 export * from './modules/style';
+export * from './modules/chat';
+export * from './modules/chart';
+export * from './modules/kanban';
 export { headScript } from './head-script';
 
 export const modules = {
@@ -43,6 +53,11 @@ export const modules = {
   chips: mountChips,
   dropzone: mountDropzone,
   toggle: mountToggle,
+  calendar: mountCalendar,
+  chat: mountChat,
+  chart: mountChart,
+  table: mountTable,
+  kanban: mountKanban,
 } satisfies Record<string, (root: Root) => Cleanup>;
 
 export type ModuleName = keyof typeof modules;

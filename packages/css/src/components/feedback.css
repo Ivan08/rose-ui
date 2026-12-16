@@ -82,8 +82,10 @@
   [data-tooltip] {
     position: relative;
 
+    /* Скрытая подсказка не существует (content: none): иначе у края экрана она, даже
+       невидимая, растягивает страницу и даёт горизонтальную прокрутку */
     &::after {
-      content: attr(data-tooltip);
+      content: none;
       position: absolute;
       bottom: calc(100% + 0.5rem);
       left: 50%;
@@ -105,9 +107,15 @@
     }
 
     &:is(:hover, :focus-visible)::after {
+      content: attr(data-tooltip);
       opacity: 1;
       translate: -50% 0;
       transition-delay: 300ms;
+
+      @starting-style {
+        opacity: 0;
+        translate: -50% 2px;
+      }
     }
   }
 

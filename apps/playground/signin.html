@@ -35,7 +35,7 @@
             <div class="field">
               <div class="label-row">
                 <label class="label" for="s-pass">Пароль</label>
-                <a class="auth-link text-xs" href="#">Забыли пароль?</a>
+                <button type="button" class="auth-link text-xs" data-rose-modal-open="forgot">Забыли пароль?</button>
               </div>
               <input class="input" id="s-pass" type="password" autocomplete="current-password" placeholder="••••••••" required />
             </div>
@@ -44,17 +44,100 @@
             <div class="flex items-center gap-3 text-xs text-fg-subtle">
               <span class="divider flex-1"></span>или<span class="divider flex-1"></span>
             </div>
-            <button type="button" class="btn btn-outline btn-block tone-neutral"><i data-icon="key"></i>Войти через SSO</button>
+            <button type="button" class="btn btn-outline btn-block tone-neutral" data-rose-modal-open="sso"><i data-icon="key"></i>Войти через SSO</button>
           </form>
         </div>
 
         <div class="auth-footer">
-          <p>Нет аккаунта? <a class="auth-link" href="#">Запросить доступ</a></p>
+          <p>Нет аккаунта? <button type="button" class="auth-link" data-rose-modal-open="request-access">Запросить доступ</button></p>
           <button class="btn btn-ghost btn-sm tone-neutral" data-rose-theme-toggle>
             <i data-icon="moon" class="dark:hidden"></i><i data-icon="sun" class="hidden dark:block"></i>Сменить тему
           </button>
         </div>
       </div>
     </main>
+    <dialog id="forgot" class="modal modal-sm" aria-labelledby="forgot-title">
+      <form method="dialog" data-toast='{"title":"Письмо отправлено","text":"Проверьте почту — ссылка действует 30 минут","tone":"success"}'>
+        <div class="modal-header">
+          <div>
+            <h2 class="modal-title" id="forgot-title">Восстановление пароля</h2>
+            <p class="modal-description">Пришлём ссылку для сброса пароля — она действует 30 минут.</p>
+          </div>
+          <button type="button" class="modal-close" data-rose-modal-close aria-label="Закрыть"><i data-icon="x"></i></button>
+        </div>
+        <div class="modal-body grid gap-4">
+          <div class="field">
+            <label class="label" for="f-email">E-mail</label>
+            <input class="input" id="f-email" type="email" autocomplete="email" placeholder="you@company.ru" required autofocus />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline tone-neutral" data-rose-modal-close>Отмена</button>
+          <button class="btn"><i data-icon="send"></i>Отправить ссылку</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="sso" class="modal modal-sm" aria-labelledby="sso-title">
+      <form method="dialog" data-toast='{"title":"Перенаправляем к провайдеру","text":"В демо единый вход не настроен","tone":"info"}'>
+        <div class="modal-header">
+          <div>
+            <h2 class="modal-title" id="sso-title">Вход через SSO</h2>
+            <p class="modal-description">Введите рабочий домен — перенаправим к провайдеру вашей компании.</p>
+          </div>
+          <button type="button" class="modal-close" data-rose-modal-close aria-label="Закрыть"><i data-icon="x"></i></button>
+        </div>
+        <div class="modal-body grid gap-4">
+          <div class="field">
+            <label class="label" for="sso-domain">Домен компании</label>
+            <input class="input" id="sso-domain" placeholder="company.ru" required autofocus />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline tone-neutral" data-rose-modal-close>Отмена</button>
+          <button class="btn"><i data-icon="arrow-right"></i>Продолжить</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="request-access" class="modal modal-sm" aria-labelledby="request-access-title">
+      <form method="dialog" data-toast='{"title":"Заявка отправлена","text":"Мы сообщим, когда доступ откроют","tone":"success"}'>
+        <div class="modal-header">
+          <div>
+            <h2 class="modal-title" id="request-access-title">Запросить доступ</h2>
+            <p class="modal-description">Заявку рассмотрит администратор организации, ответ придёт на почту.</p>
+          </div>
+          <button type="button" class="modal-close" data-rose-modal-close aria-label="Закрыть"><i data-icon="x"></i></button>
+        </div>
+        <div class="modal-body grid gap-4">
+          <div class="field">
+            <label class="label" for="ra-name">Имя и фамилия</label>
+            <input class="input" id="ra-name" autocomplete="name" required autofocus />
+          </div>
+          <div class="field">
+            <label class="label" for="ra-email">Рабочий e-mail</label>
+            <input class="input" id="ra-email" type="email" autocomplete="email" placeholder="you@company.ru" required />
+          </div>
+          <div class="field">
+            <label class="label" for="ra-note">Зачем нужен доступ</label>
+            <textarea class="textarea" id="ra-note" rows="3" placeholder="Например: веду отдел продаж"></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline tone-neutral" data-rose-modal-close>Отмена</button>
+          <button class="btn"><i data-icon="send"></i>Отправить заявку</button>
+        </div>
+      </form>
+    </dialog>
+    <script type="module">
+      import { toast } from '@rose-ui/js';
+      // Тост — после успешной отправки (браузер сначала проверит обязательные поля), а не по клику
+      for (const form of document.querySelectorAll('form[method="dialog"][data-toast]')) {
+        form.addEventListener('submit', () => {
+          toast(JSON.parse(form.dataset.toast));
+          form.reset();
+        });
+      }
+    </script>
   </body>
 </html>

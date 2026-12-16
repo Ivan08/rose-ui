@@ -8,95 +8,365 @@
       <!-- @include sidebar.html -->
       <div class="app-content">
         <!-- @include topbar.html -->
-        <div class="app-body">
+        <div class="app-body" id="calendar" data-rose-calendar data-today="2026-12-16T13:40">
+          <!-- prettier-ignore -->
+          <script type="application/json" data-rose-calendar-events>
+{
+  "calendars": { "team": "neutral", "releases": "success", "marketing": "info", "deadlines": "danger", "vacations": "warning", "personal": "neutral" },
+  "events": [
+    { "date": "2026-12-01", "title": "Старт спринта 24", "short": "Старт спринта", "calendar": "team" },
+    { "date": "2026-12-03", "title": "Релиз 4.2", "calendar": "releases" },
+    { "date": "2026-12-04", "from": "10:00", "to": "10:30", "title": "Ежедневный стендап", "short": "Стендап", "calendar": "team", "attendees": ["Иван Петров", "Анна Ковалёва", "Дмитрий Орлов", "Алексей Смирнов"] },
+    { "date": "2026-12-04", "from": "12:00", "to": "13:00", "title": "Обед команды", "short": "Обед", "calendar": "team" },
+    { "date": "2026-12-04", "from": "14:00", "to": "15:00", "title": "Ретро спринта", "short": "Ретро", "calendar": "team", "attendees": ["Иван Петров", "Анна Ковалёва", "Дмитрий Орлов", "Елена Белова", "Алексей Смирнов"] },
+    { "date": "2026-12-08", "from": "15:00", "to": "16:00", "title": "Вебинар для партнёров", "short": "Вебинар", "calendar": "marketing", "place": "Онлайн", "icon": "globe", "attendees": ["Иван Петров", "Мария Соколова", "Ольга Фёдорова"] },
+    { "date": "2026-12-10", "title": "Отчёт за ноябрь", "short": "Отчёт: ноябрь", "calendar": "deadlines" },
+    { "date": "2026-12-11", "title": "Отпуск: Е. Белова", "short": "Отпуск: Белова", "calendar": "vacations" },
+    { "date": "2026-12-12", "from": "11:00", "to": "13:00", "title": "Подарки к празднику", "short": "Подарки", "calendar": "personal" },
+    { "date": "2026-12-14", "title": "Срок: расчёт НДС в счетах", "short": "Срок: НДС", "calendar": "deadlines" },
+    { "date": "2026-12-14", "from": "13:00", "to": "14:30", "title": "Бриф по рассылке", "short": "Бриф", "calendar": "marketing", "attendees": ["Иван Петров", "Елена Белова", "Мария Соколова"] },
+    { "date": "2026-12-15", "from": "11:30", "to": "12:30", "title": "Интервью с кандидатом", "short": "Интервью", "calendar": "team", "attendees": ["Иван Петров", "Анна Ковалёва"] },
+    { "date": "2026-12-16", "from": "10:00", "to": "10:30", "title": "Ежедневный стендап", "short": "Стендап", "calendar": "team", "attendees": ["Иван Петров", "Анна Ковалёва", "Дмитрий Орлов", "Алексей Смирнов"] },
+    { "date": "2026-12-16", "from": "12:30", "to": "13:30", "title": "Обед с Верой", "short": "Обед", "calendar": "team", "place": "Кафе «Бахрома»", "attendees": ["Иван Петров", "Вера Крылова"] },
+    { "date": "2026-12-16", "from": "15:00", "to": "16:00", "title": "Ревью дизайна оформления заказа", "short": "Ревью дизайна", "calendar": "team", "place": "Переговорная «Роза»", "attendees": ["Иван Петров", "Анна Ковалёва", "Дмитрий Орлов", "Елена Белова"] },
+    { "date": "2026-12-16", "from": "17:30", "to": "18:30", "title": "Синк с бухгалтерией по НДС", "short": "Синк по НДС", "calendar": "deadlines", "place": "Видеозвонок", "icon": "globe", "attendees": ["Иван Петров", "Мария Соколова", "Ольга Фёдорова"] },
+    { "date": "2026-12-17", "from": "11:00", "to": "12:30", "title": "Демо клиентам", "short": "Демо", "calendar": "team", "place": "Большая переговорная", "attendees": ["Иван Петров", "Анна Ковалёва", "Дмитрий Орлов", "Елена Белова", "Мария Соколова", "Алексей Смирнов"] },
+    { "date": "2026-12-17", "from": "15:00", "to": "16:00", "title": "Вебинар для партнёров", "short": "Вебинар", "calendar": "marketing", "place": "Онлайн", "icon": "globe", "attendees": ["Иван Петров", "Мария Соколова", "Ольга Фёдорова"] },
+    { "date": "2026-12-18", "title": "Релиз 4.3", "calendar": "releases", "place": "Релизная команда", "icon": "users", "attendees": ["Дмитрий Орлов", "Алексей Смирнов", "Иван Петров"] },
+    { "date": "2026-12-18", "title": "Конец спринта 24", "short": "Конец спринта", "calendar": "team" },
+    { "date": "2026-12-18", "from": "14:00", "to": "15:00", "title": "Ретро спринта", "short": "Ретро", "calendar": "team", "attendees": ["Иван Петров", "Анна Ковалёва", "Дмитрий Орлов", "Елена Белова", "Алексей Смирнов"] },
+    { "date": "2026-12-20", "from": "15:00", "to": "16:30", "title": "Семейный обед", "short": "Семья", "calendar": "personal" },
+    { "date": "2026-12-22", "from": "11:00", "to": "13:00", "title": "Планирование Q1", "short": "План Q1", "calendar": "team", "place": "Переговорная «Пион»", "attendees": ["Иван Петров", "Анна Ковалёва", "Дмитрий Орлов", "Елена Белова", "Алексей Смирнов", "Вера Крылова"] },
+    { "date": "2026-12-22", "from": "16:00", "to": "17:00", "title": "Рассылка «Итоги года»", "short": "Рассылка", "calendar": "marketing", "attendees": ["Мария Соколова", "Елена Белова"] },
+    { "date": "2026-12-27", "title": "Поездка к родителям", "short": "Поездка", "calendar": "personal" },
+    { "date": "2026-12-29", "title": "Закрытие года", "calendar": "deadlines" },
+    { "date": "2026-12-31", "title": "Новогодний выходной", "short": "Выходной", "calendar": "vacations" }
+  ]
+}
+          </script>
           <aside class="subnav" aria-label="Календарь">
             <p class="subnav-title">Календарь</p>
-            <div class="calendar-mini" role="group" aria-label="Декабрь 2026">
+            <div
+              class="calendar-mini"
+              role="group"
+              aria-label="Декабрь 2026"
+              data-rose-calendar-mini
+            >
               <div class="calendar-mini-head">
                 <button
+                  type="button"
                   class="btn btn-ghost btn-icon btn-sm tone-neutral"
                   aria-label="Предыдущий месяц"
+                  data-rose-calendar-mini-nav="prev"
                 >
                   <i data-icon="chevron-left"></i>
                 </button>
                 <p class="calendar-mini-title">Декабрь 2026</p>
                 <button
+                  type="button"
                   class="btn btn-ghost btn-icon btn-sm tone-neutral"
                   aria-label="Следующий месяц"
+                  data-rose-calendar-mini-nav="next"
                 >
                   <i data-icon="chevron-right"></i>
                 </button>
               </div>
               <div class="calendar-mini-grid">
-                <span class="calendar-mini-dow">Пн</span>
-                <span class="calendar-mini-dow">Вт</span>
-                <span class="calendar-mini-dow">Ср</span>
-                <span class="calendar-mini-dow">Чт</span>
-                <span class="calendar-mini-dow">Пт</span>
-                <span class="calendar-mini-dow">Сб</span>
-                <span class="calendar-mini-dow">Вс</span>
-                <button type="button" class="calendar-mini-day" data-outside>30</button>
-                <button type="button" class="calendar-mini-day" data-events>1</button>
-                <button type="button" class="calendar-mini-day">2</button>
-                <button type="button" class="calendar-mini-day" data-events>3</button>
-                <button type="button" class="calendar-mini-day" data-events>4</button>
-                <button type="button" class="calendar-mini-day">5</button>
-                <button type="button" class="calendar-mini-day">6</button>
-                <button type="button" class="calendar-mini-day">7</button>
-                <button type="button" class="calendar-mini-day" data-events>8</button>
-                <button type="button" class="calendar-mini-day">9</button>
-                <button type="button" class="calendar-mini-day" data-events>10</button>
-                <button type="button" class="calendar-mini-day" data-events>11</button>
-                <button type="button" class="calendar-mini-day">12</button>
-                <button type="button" class="calendar-mini-day">13</button>
-                <button type="button" class="calendar-mini-day" data-events>14</button>
-                <button type="button" class="calendar-mini-day" data-events>15</button>
-                <button type="button" class="calendar-mini-day" data-events aria-current="date">
-                  16
+                <span class="calendar-mini-dow">Пн</span><span class="calendar-mini-dow">Вт</span
+                ><span class="calendar-mini-dow">Ср</span><span class="calendar-mini-dow">Чт</span
+                ><span class="calendar-mini-dow">Пт</span><span class="calendar-mini-dow">Сб</span
+                ><span class="calendar-mini-dow">Вс</span
+                ><button
+                  type="button"
+                  class="calendar-mini-day"
+                  data-outside=""
+                  data-rose-calendar-date="2026-11-30"
+                  aria-label="30 ноября 2026"
+                >
+                  30</button
+                ><button
+                  type="button"
+                  class="calendar-mini-day"
+                  data-events=""
+                  data-rose-calendar-date="2026-12-01"
+                  aria-label="1 декабря 2026, 1 событие"
+                >
+                  1</button
+                ><button
+                  type="button"
+                  class="calendar-mini-day"
+                  data-rose-calendar-date="2026-12-02"
+                  aria-label="2 декабря 2026"
+                >
+                  2</button
+                ><button
+                  type="button"
+                  class="calendar-mini-day"
+                  data-events=""
+                  data-rose-calendar-date="2026-12-03"
+                  aria-label="3 декабря 2026, 1 событие"
+                >
+                  3</button
+                ><button
+                  type="button"
+                  class="calendar-mini-day"
+                  data-events=""
+                  data-rose-calendar-date="2026-12-04"
+                  aria-label="4 декабря 2026, 3 события"
+                >
+                  4</button
+                ><button
+                  type="button"
+                  class="calendar-mini-day"
+                  data-rose-calendar-date="2026-12-05"
+                  aria-label="5 декабря 2026"
+                >
+                  5</button
+                ><button
+                  type="button"
+                  class="calendar-mini-day"
+                  data-rose-calendar-date="2026-12-06"
+                  aria-label="6 декабря 2026"
+                >
+                  6</button
+                ><button
+                  type="button"
+                  class="calendar-mini-day"
+                  data-rose-calendar-date="2026-12-07"
+                  aria-label="7 декабря 2026"
+                >
+                  7</button
+                ><button
+                  type="button"
+                  class="calendar-mini-day"
+                  data-events=""
+                  data-rose-calendar-date="2026-12-08"
+                  aria-label="8 декабря 2026, 1 событие"
+                >
+                  8</button
+                ><button
+                  type="button"
+                  class="calendar-mini-day"
+                  data-rose-calendar-date="2026-12-09"
+                  aria-label="9 декабря 2026"
+                >
+                  9</button
+                ><button
+                  type="button"
+                  class="calendar-mini-day"
+                  data-events=""
+                  data-rose-calendar-date="2026-12-10"
+                  aria-label="10 декабря 2026, 1 событие"
+                >
+                  10</button
+                ><button
+                  type="button"
+                  class="calendar-mini-day"
+                  data-events=""
+                  data-rose-calendar-date="2026-12-11"
+                  aria-label="11 декабря 2026, 1 событие"
+                >
+                  11</button
+                ><button
+                  type="button"
+                  class="calendar-mini-day"
+                  data-rose-calendar-date="2026-12-12"
+                  aria-label="12 декабря 2026"
+                >
+                  12</button
+                ><button
+                  type="button"
+                  class="calendar-mini-day"
+                  data-rose-calendar-date="2026-12-13"
+                  aria-label="13 декабря 2026"
+                >
+                  13</button
+                ><button
+                  type="button"
+                  class="calendar-mini-day"
+                  data-events=""
+                  data-rose-calendar-date="2026-12-14"
+                  aria-label="14 декабря 2026, 2 события"
+                >
+                  14</button
+                ><button
+                  type="button"
+                  class="calendar-mini-day"
+                  data-events=""
+                  data-rose-calendar-date="2026-12-15"
+                  aria-label="15 декабря 2026, 1 событие"
+                >
+                  15</button
+                ><button
+                  type="button"
+                  class="calendar-mini-day"
+                  data-events=""
+                  aria-current="date"
+                  data-selected=""
+                  data-rose-calendar-date="2026-12-16"
+                  aria-label="16 декабря 2026, 4 события"
+                >
+                  16</button
+                ><button
+                  type="button"
+                  class="calendar-mini-day"
+                  data-events=""
+                  data-rose-calendar-date="2026-12-17"
+                  aria-label="17 декабря 2026, 2 события"
+                >
+                  17</button
+                ><button
+                  type="button"
+                  class="calendar-mini-day"
+                  data-events=""
+                  data-rose-calendar-date="2026-12-18"
+                  aria-label="18 декабря 2026, 3 события"
+                >
+                  18</button
+                ><button
+                  type="button"
+                  class="calendar-mini-day"
+                  data-rose-calendar-date="2026-12-19"
+                  aria-label="19 декабря 2026"
+                >
+                  19</button
+                ><button
+                  type="button"
+                  class="calendar-mini-day"
+                  data-rose-calendar-date="2026-12-20"
+                  aria-label="20 декабря 2026"
+                >
+                  20</button
+                ><button
+                  type="button"
+                  class="calendar-mini-day"
+                  data-rose-calendar-date="2026-12-21"
+                  aria-label="21 декабря 2026"
+                >
+                  21</button
+                ><button
+                  type="button"
+                  class="calendar-mini-day"
+                  data-events=""
+                  data-rose-calendar-date="2026-12-22"
+                  aria-label="22 декабря 2026, 2 события"
+                >
+                  22</button
+                ><button
+                  type="button"
+                  class="calendar-mini-day"
+                  data-rose-calendar-date="2026-12-23"
+                  aria-label="23 декабря 2026"
+                >
+                  23</button
+                ><button
+                  type="button"
+                  class="calendar-mini-day"
+                  data-rose-calendar-date="2026-12-24"
+                  aria-label="24 декабря 2026"
+                >
+                  24</button
+                ><button
+                  type="button"
+                  class="calendar-mini-day"
+                  data-rose-calendar-date="2026-12-25"
+                  aria-label="25 декабря 2026"
+                >
+                  25</button
+                ><button
+                  type="button"
+                  class="calendar-mini-day"
+                  data-rose-calendar-date="2026-12-26"
+                  aria-label="26 декабря 2026"
+                >
+                  26</button
+                ><button
+                  type="button"
+                  class="calendar-mini-day"
+                  data-rose-calendar-date="2026-12-27"
+                  aria-label="27 декабря 2026"
+                >
+                  27</button
+                ><button
+                  type="button"
+                  class="calendar-mini-day"
+                  data-rose-calendar-date="2026-12-28"
+                  aria-label="28 декабря 2026"
+                >
+                  28</button
+                ><button
+                  type="button"
+                  class="calendar-mini-day"
+                  data-events=""
+                  data-rose-calendar-date="2026-12-29"
+                  aria-label="29 декабря 2026, 1 событие"
+                >
+                  29</button
+                ><button
+                  type="button"
+                  class="calendar-mini-day"
+                  data-rose-calendar-date="2026-12-30"
+                  aria-label="30 декабря 2026"
+                >
+                  30</button
+                ><button
+                  type="button"
+                  class="calendar-mini-day"
+                  data-events=""
+                  data-rose-calendar-date="2026-12-31"
+                  aria-label="31 декабря 2026, 1 событие"
+                >
+                  31</button
+                ><button
+                  type="button"
+                  class="calendar-mini-day"
+                  data-outside=""
+                  data-rose-calendar-date="2027-01-01"
+                  aria-label="1 января 2027"
+                >
+                  1</button
+                ><button
+                  type="button"
+                  class="calendar-mini-day"
+                  data-outside=""
+                  data-rose-calendar-date="2027-01-02"
+                  aria-label="2 января 2027"
+                >
+                  2</button
+                ><button
+                  type="button"
+                  class="calendar-mini-day"
+                  data-outside=""
+                  data-rose-calendar-date="2027-01-03"
+                  aria-label="3 января 2027"
+                >
+                  3
                 </button>
-                <button type="button" class="calendar-mini-day" data-events>17</button>
-                <button type="button" class="calendar-mini-day" data-events>18</button>
-                <button type="button" class="calendar-mini-day">19</button>
-                <button type="button" class="calendar-mini-day">20</button>
-                <button type="button" class="calendar-mini-day">21</button>
-                <button type="button" class="calendar-mini-day" data-events>22</button>
-                <button type="button" class="calendar-mini-day">23</button>
-                <button type="button" class="calendar-mini-day">24</button>
-                <button type="button" class="calendar-mini-day">25</button>
-                <button type="button" class="calendar-mini-day">26</button>
-                <button type="button" class="calendar-mini-day">27</button>
-                <button type="button" class="calendar-mini-day">28</button>
-                <button type="button" class="calendar-mini-day" data-events>29</button>
-                <button type="button" class="calendar-mini-day">30</button>
-                <button type="button" class="calendar-mini-day" data-events>31</button>
-                <button type="button" class="calendar-mini-day" data-outside>1</button>
-                <button type="button" class="calendar-mini-day" data-outside>2</button>
-                <button type="button" class="calendar-mini-day" data-outside>3</button>
               </div>
             </div>
             <p class="nav-heading">Мои календари</p>
             <div class="nav" role="group" aria-label="Мои календари" data-rose-toggle="multiple">
-              <button class="nav-link" aria-pressed="true">
+              <button class="nav-link" aria-pressed="true" data-rose-calendar-filter="team">
                 <span class="nav-swatch tone-neutral"></span><span class="nav-text">Команда</span
                 ><span class="nav-meta">12</span>
               </button>
-              <button class="nav-link" aria-pressed="true">
+              <button class="nav-link" aria-pressed="true" data-rose-calendar-filter="releases">
                 <span class="nav-swatch tone-success"></span><span class="nav-text">Релизы</span
                 ><span class="nav-meta">2</span>
               </button>
-              <button class="nav-link" aria-pressed="true">
+              <button class="nav-link" aria-pressed="true" data-rose-calendar-filter="marketing">
                 <span class="nav-swatch tone-info"></span><span class="nav-text">Маркетинг</span
                 ><span class="nav-meta">4</span>
               </button>
-              <button class="nav-link" aria-pressed="true">
+              <button class="nav-link" aria-pressed="true" data-rose-calendar-filter="deadlines">
                 <span class="nav-swatch tone-danger"></span><span class="nav-text">Дедлайны</span
                 ><span class="nav-meta">4</span>
               </button>
-              <button class="nav-link" aria-pressed="true">
+              <button class="nav-link" aria-pressed="true" data-rose-calendar-filter="vacations">
                 <span class="nav-swatch tone-warning"></span><span class="nav-text">Отпуска</span
                 ><span class="nav-meta">2</span>
               </button>
-              <button class="nav-link" aria-pressed="false">
+              <button class="nav-link" aria-pressed="false" data-rose-calendar-filter="personal">
                 <span class="nav-swatch"></span><span class="nav-text">Личное</span
                 ><span class="nav-meta">3</span>
               </button>
@@ -120,15 +390,33 @@
                   </ol>
                 </nav>
                 <h1 class="page-title">Календарь</h1>
-                <p class="page-subtitle">24 события в декабре · сегодня среда, 16 декабря</p>
+                <p class="page-subtitle" data-rose-calendar-summary>
+                  24 события в декабре · сегодня среда, 16 декабря
+                </p>
               </div>
               <div class="page-actions">
                 <div class="btn-group" role="group" aria-label="Навигация по датам">
-                  <button class="btn btn-outline btn-icon tone-neutral" aria-label="Назад">
+                  <button
+                    type="button"
+                    class="btn btn-outline btn-icon tone-neutral"
+                    aria-label="Предыдущий месяц"
+                    data-rose-calendar-nav="prev"
+                  >
                     <i data-icon="chevron-left"></i>
                   </button>
-                  <button class="btn btn-outline tone-neutral">Сегодня</button>
-                  <button class="btn btn-outline btn-icon tone-neutral" aria-label="Вперёд">
+                  <button
+                    type="button"
+                    class="btn btn-outline tone-neutral"
+                    data-rose-calendar-nav="today"
+                  >
+                    Сегодня
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-outline btn-icon tone-neutral"
+                    aria-label="Следующий месяц"
+                    data-rose-calendar-nav="next"
+                  >
                     <i data-icon="chevron-right"></i>
                   </button>
                 </div>
@@ -169,17 +457,29 @@
               </div>
             </div>
 
+            <!-- Скринридер услышит новый период и число событий в нём -->
+            <p class="sr-only" role="status" aria-live="polite" data-rose-calendar-live></p>
+
             <div class="grid grid-cols-[minmax(0,1fr)] gap-4 md:gap-6">
               <!-- Месяц: на узкой ширине вместо подписей — точки событий -->
-              <div role="tabpanel" id="cal-view-month" aria-labelledby="cal-tab-month">
+              <div
+                role="tabpanel"
+                id="cal-view-month"
+                aria-labelledby="cal-tab-month"
+                data-rose-calendar-view="month"
+              >
                 <section class="card" aria-labelledby="cal-month">
                   <div class="card-header">
                     <div>
-                      <h2 class="card-title" id="cal-month">Декабрь 2026</h2>
+                      <h2 class="card-title" id="cal-month" data-rose-calendar-title>
+                        Декабрь 2026
+                      </h2>
                       <p class="card-description">Неделя начинается с понедельника</p>
                     </div>
                     <div class="card-actions">
-                      <span class="badge badge-dot tone-brand">Сегодня: 4 события</span>
+                      <span class="badge badge-dot tone-brand" data-rose-calendar-count="today"
+                        >Сегодня: 4 события</span
+                      >
                     </div>
                   </div>
                   <div class="card-body-flush overflow-hidden rounded-b-(--rose-radius-card)">
@@ -195,204 +495,312 @@
                       <div class="calendar-head">Пт</div>
                       <div class="calendar-head">Сб</div>
                       <div class="calendar-head">Вс</div>
-                      <div class="calendar-day" data-outside>
+                      <div class="calendar-day" data-outside="" data-date="2026-11-30">
                         <span class="calendar-date">30</span>
                       </div>
-                      <div class="calendar-day">
-                        <span class="calendar-date">1</span>
-                        <a class="calendar-event tone-neutral" href="#" title="Старт спринта 24"
-                          >Старт спринта</a
+                      <div class="calendar-day" data-date="2026-12-01">
+                        <span class="calendar-date">1</span
+                        ><button
+                          type="button"
+                          class="calendar-event tone-neutral"
+                          data-rose-calendar-event="e0"
+                          aria-haspopup="dialog"
+                          title="Старт спринта 24"
                         >
+                          Старт спринта
+                        </button>
                       </div>
-                      <div class="calendar-day">
+                      <div class="calendar-day" data-date="2026-12-02">
                         <span class="calendar-date">2</span>
                       </div>
-                      <div class="calendar-day">
-                        <span class="calendar-date">3</span>
-                        <a class="calendar-event tone-success" href="#" title="Релиз 4.2"
-                          >Релиз 4.2</a
+                      <div class="calendar-day" data-date="2026-12-03">
+                        <span class="calendar-date">3</span
+                        ><button
+                          type="button"
+                          class="calendar-event tone-success"
+                          data-rose-calendar-event="e1"
+                          aria-haspopup="dialog"
+                          title="Релиз 4.2"
                         >
+                          Релиз 4.2
+                        </button>
                       </div>
-                      <div class="calendar-day">
-                        <span class="calendar-date">4</span>
-                        <a
+                      <div class="calendar-day" data-date="2026-12-04">
+                        <span class="calendar-date">4</span
+                        ><button
+                          type="button"
                           class="calendar-event tone-neutral"
-                          href="#"
-                          title="10:00 Ежедневный стендап"
-                          >10:00 Стендап</a
+                          data-rose-calendar-event="e2"
+                          aria-haspopup="dialog"
+                          title="10:00–10:30 Ежедневный стендап"
                         >
-                        <a class="calendar-event tone-neutral" href="#" title="12:00 Обед команды"
-                          >12:00 Обед</a
+                          10:00 Стендап</button
+                        ><button
+                          type="button"
+                          class="calendar-event tone-neutral"
+                          data-rose-calendar-event="e3"
+                          aria-haspopup="dialog"
+                          title="12:00–13:00 Обед команды"
                         >
-                        <a class="calendar-event tone-neutral" href="#" title="14:00 Ретро спринта"
-                          >14:00 Ретро</a
+                          12:00 Обед</button
+                        ><button
+                          type="button"
+                          class="calendar-event tone-neutral"
+                          data-rose-calendar-event="e4"
+                          aria-haspopup="dialog"
+                          title="14:00–15:00 Ретро спринта"
                         >
+                          14:00 Ретро
+                        </button>
                       </div>
-                      <div class="calendar-day" data-weekend>
+                      <div class="calendar-day" data-weekend="" data-date="2026-12-05">
                         <span class="calendar-date">5</span>
                       </div>
-                      <div class="calendar-day" data-weekend>
+                      <div class="calendar-day" data-weekend="" data-date="2026-12-06">
                         <span class="calendar-date">6</span>
                       </div>
-                      <div class="calendar-day">
+                      <div class="calendar-day" data-date="2026-12-07">
                         <span class="calendar-date">7</span>
                       </div>
-                      <div class="calendar-day">
-                        <span class="calendar-date">8</span>
-                        <a
+                      <div class="calendar-day" data-date="2026-12-08">
+                        <span class="calendar-date">8</span
+                        ><button
+                          type="button"
                           class="calendar-event tone-info"
-                          href="#"
-                          title="15:00 Вебинар для партнёров"
-                          >15:00 Вебинар</a
+                          data-rose-calendar-event="e5"
+                          aria-haspopup="dialog"
+                          title="15:00–16:00 Вебинар для партнёров"
                         >
+                          15:00 Вебинар
+                        </button>
                       </div>
-                      <div class="calendar-day">
+                      <div class="calendar-day" data-date="2026-12-09">
                         <span class="calendar-date">9</span>
                       </div>
-                      <div class="calendar-day">
-                        <span class="calendar-date">10</span>
-                        <a class="calendar-event tone-danger" href="#" title="Отчёт за ноябрь"
-                          >Отчёт: ноябрь</a
+                      <div class="calendar-day" data-date="2026-12-10">
+                        <span class="calendar-date">10</span
+                        ><button
+                          type="button"
+                          class="calendar-event tone-danger"
+                          data-rose-calendar-event="e6"
+                          aria-haspopup="dialog"
+                          title="Отчёт за ноябрь"
                         >
+                          Отчёт: ноябрь
+                        </button>
                       </div>
-                      <div class="calendar-day">
-                        <span class="calendar-date">11</span>
-                        <a class="calendar-event tone-warning" href="#" title="Отпуск: Е. Белова"
-                          >Отпуск: Белова</a
+                      <div class="calendar-day" data-date="2026-12-11">
+                        <span class="calendar-date">11</span
+                        ><button
+                          type="button"
+                          class="calendar-event tone-warning"
+                          data-rose-calendar-event="e7"
+                          aria-haspopup="dialog"
+                          title="Отпуск: Е. Белова"
                         >
+                          Отпуск: Белова
+                        </button>
                       </div>
-                      <div class="calendar-day" data-weekend>
+                      <div class="calendar-day" data-weekend="" data-date="2026-12-12">
                         <span class="calendar-date">12</span>
                       </div>
-                      <div class="calendar-day" data-weekend>
+                      <div class="calendar-day" data-weekend="" data-date="2026-12-13">
                         <span class="calendar-date">13</span>
                       </div>
-                      <div class="calendar-day">
-                        <span class="calendar-date">14</span>
-                        <a
+                      <div class="calendar-day" data-date="2026-12-14">
+                        <span class="calendar-date">14</span
+                        ><button
+                          type="button"
                           class="calendar-event tone-danger"
-                          href="#"
+                          data-rose-calendar-event="e9"
+                          aria-haspopup="dialog"
                           title="Срок: расчёт НДС в счетах"
-                          >Срок: НДС</a
                         >
-                        <a class="calendar-event tone-info" href="#" title="13:00 Бриф по рассылке"
-                          >13:00 Бриф</a
+                          Срок: НДС</button
+                        ><button
+                          type="button"
+                          class="calendar-event tone-info"
+                          data-rose-calendar-event="e10"
+                          aria-haspopup="dialog"
+                          title="13:00–14:30 Бриф по рассылке"
                         >
+                          13:00 Бриф
+                        </button>
                       </div>
-                      <div class="calendar-day">
-                        <span class="calendar-date">15</span>
-                        <a
+                      <div class="calendar-day" data-date="2026-12-15">
+                        <span class="calendar-date">15</span
+                        ><button
+                          type="button"
                           class="calendar-event tone-neutral"
-                          href="#"
-                          title="11:30 Интервью с кандидатом"
-                          >11:30 Интервью</a
+                          data-rose-calendar-event="e11"
+                          aria-haspopup="dialog"
+                          title="11:30–12:30 Интервью с кандидатом"
                         >
+                          11:30 Интервью
+                        </button>
                       </div>
-                      <div class="calendar-day" aria-current="date">
-                        <span class="calendar-date">16</span>
-                        <a
+                      <div
+                        class="calendar-day"
+                        aria-current="date"
+                        data-selected=""
+                        data-date="2026-12-16"
+                      >
+                        <span class="calendar-date">16</span
+                        ><button
+                          type="button"
                           class="calendar-event tone-neutral"
-                          href="#"
-                          title="10:00 Ежедневный стендап"
-                          >10:00 Стендап</a
+                          data-rose-calendar-event="e12"
+                          aria-haspopup="dialog"
+                          title="10:00–10:30 Ежедневный стендап"
                         >
-                        <a class="calendar-event tone-neutral" href="#" title="12:30 Обед с Верой"
-                          >12:30 Обед</a
+                          10:00 Стендап</button
+                        ><button
+                          type="button"
+                          class="calendar-event tone-neutral"
+                          data-rose-calendar-event="e13"
+                          aria-haspopup="dialog"
+                          title="12:30–13:30 Обед с Верой"
                         >
-                        <button
-                          class="rounded-sm px-1.5 text-left text-xs font-medium text-fg-muted hover:text-fg"
+                          12:30 Обед</button
+                        ><button
+                          type="button"
+                          class="calendar-more"
+                          data-rose-calendar-date="2026-12-16"
+                          data-rose-calendar-show="day"
+                          aria-label="Открыть день: ещё 2 события"
                         >
                           +2 ещё
                         </button>
                       </div>
-                      <div class="calendar-day">
-                        <span class="calendar-date">17</span>
-                        <a class="calendar-event tone-neutral" href="#" title="11:00 Демо клиентам"
-                          >11:00 Демо</a
+                      <div class="calendar-day" data-date="2026-12-17">
+                        <span class="calendar-date">17</span
+                        ><button
+                          type="button"
+                          class="calendar-event tone-neutral"
+                          data-rose-calendar-event="e16"
+                          aria-haspopup="dialog"
+                          title="11:00–12:30 Демо клиентам"
                         >
-                        <a
+                          11:00 Демо</button
+                        ><button
+                          type="button"
                           class="calendar-event tone-info"
-                          href="#"
-                          title="15:00 Вебинар для партнёров"
-                          >15:00 Вебинар</a
+                          data-rose-calendar-event="e17"
+                          aria-haspopup="dialog"
+                          title="15:00–16:00 Вебинар для партнёров"
                         >
+                          15:00 Вебинар
+                        </button>
                       </div>
-                      <div class="calendar-day">
-                        <span class="calendar-date">18</span>
-                        <a class="calendar-event tone-success" href="#" title="Релиз 4.3"
-                          >Релиз 4.3</a
+                      <div class="calendar-day" data-date="2026-12-18">
+                        <span class="calendar-date">18</span
+                        ><button
+                          type="button"
+                          class="calendar-event tone-success"
+                          data-rose-calendar-event="e18"
+                          aria-haspopup="dialog"
+                          title="Релиз 4.3"
                         >
-                        <a class="calendar-event tone-neutral" href="#" title="Конец спринта 24"
-                          >Конец спринта</a
+                          Релиз 4.3</button
+                        ><button
+                          type="button"
+                          class="calendar-event tone-neutral"
+                          data-rose-calendar-event="e19"
+                          aria-haspopup="dialog"
+                          title="Конец спринта 24"
                         >
-                        <a class="calendar-event tone-neutral" href="#" title="14:00 Ретро спринта"
-                          >14:00 Ретро</a
+                          Конец спринта</button
+                        ><button
+                          type="button"
+                          class="calendar-event tone-neutral"
+                          data-rose-calendar-event="e20"
+                          aria-haspopup="dialog"
+                          title="14:00–15:00 Ретро спринта"
                         >
+                          14:00 Ретро
+                        </button>
                       </div>
-                      <div class="calendar-day" data-weekend>
+                      <div class="calendar-day" data-weekend="" data-date="2026-12-19">
                         <span class="calendar-date">19</span>
                       </div>
-                      <div class="calendar-day" data-weekend>
+                      <div class="calendar-day" data-weekend="" data-date="2026-12-20">
                         <span class="calendar-date">20</span>
                       </div>
-                      <div class="calendar-day">
+                      <div class="calendar-day" data-date="2026-12-21">
                         <span class="calendar-date">21</span>
                       </div>
-                      <div class="calendar-day">
-                        <span class="calendar-date">22</span>
-                        <a
+                      <div class="calendar-day" data-date="2026-12-22">
+                        <span class="calendar-date">22</span
+                        ><button
+                          type="button"
                           class="calendar-event tone-neutral"
-                          href="#"
-                          title="11:00 Планирование Q1"
-                          >11:00 План Q1</a
+                          data-rose-calendar-event="e22"
+                          aria-haspopup="dialog"
+                          title="11:00–13:00 Планирование Q1"
                         >
-                        <a
+                          11:00 План Q1</button
+                        ><button
+                          type="button"
                           class="calendar-event tone-info"
-                          href="#"
-                          title="16:00 Рассылка «Итоги года»"
-                          >16:00 Рассылка</a
+                          data-rose-calendar-event="e23"
+                          aria-haspopup="dialog"
+                          title="16:00–17:00 Рассылка «Итоги года»"
                         >
+                          16:00 Рассылка
+                        </button>
                       </div>
-                      <div class="calendar-day">
+                      <div class="calendar-day" data-date="2026-12-23">
                         <span class="calendar-date">23</span>
                       </div>
-                      <div class="calendar-day">
+                      <div class="calendar-day" data-date="2026-12-24">
                         <span class="calendar-date">24</span>
                       </div>
-                      <div class="calendar-day">
+                      <div class="calendar-day" data-date="2026-12-25">
                         <span class="calendar-date">25</span>
                       </div>
-                      <div class="calendar-day" data-weekend>
+                      <div class="calendar-day" data-weekend="" data-date="2026-12-26">
                         <span class="calendar-date">26</span>
                       </div>
-                      <div class="calendar-day" data-weekend>
+                      <div class="calendar-day" data-weekend="" data-date="2026-12-27">
                         <span class="calendar-date">27</span>
                       </div>
-                      <div class="calendar-day">
+                      <div class="calendar-day" data-date="2026-12-28">
                         <span class="calendar-date">28</span>
                       </div>
-                      <div class="calendar-day">
-                        <span class="calendar-date">29</span>
-                        <a class="calendar-event tone-danger" href="#" title="Закрытие года"
-                          >Закрытие года</a
+                      <div class="calendar-day" data-date="2026-12-29">
+                        <span class="calendar-date">29</span
+                        ><button
+                          type="button"
+                          class="calendar-event tone-danger"
+                          data-rose-calendar-event="e25"
+                          aria-haspopup="dialog"
+                          title="Закрытие года"
                         >
+                          Закрытие года
+                        </button>
                       </div>
-                      <div class="calendar-day">
+                      <div class="calendar-day" data-date="2026-12-30">
                         <span class="calendar-date">30</span>
                       </div>
-                      <div class="calendar-day">
-                        <span class="calendar-date">31</span>
-                        <a class="calendar-event tone-warning" href="#" title="Новогодний выходной"
-                          >Выходной</a
+                      <div class="calendar-day" data-date="2026-12-31">
+                        <span class="calendar-date">31</span
+                        ><button
+                          type="button"
+                          class="calendar-event tone-warning"
+                          data-rose-calendar-event="e26"
+                          aria-haspopup="dialog"
+                          title="Новогодний выходной"
                         >
+                          Выходной
+                        </button>
                       </div>
-                      <div class="calendar-day" data-outside>
+                      <div class="calendar-day" data-outside="" data-date="2027-01-01">
                         <span class="calendar-date">1 янв</span>
                       </div>
-                      <div class="calendar-day" data-outside>
+                      <div class="calendar-day" data-outside="" data-date="2027-01-02">
                         <span class="calendar-date">2</span>
                       </div>
-                      <div class="calendar-day" data-outside>
+                      <div class="calendar-day" data-outside="" data-date="2027-01-03">
                         <span class="calendar-date">3</span>
                       </div>
                     </div>
@@ -401,15 +809,27 @@
               </div>
 
               <!-- Неделя: шкала часов, события позиционируются по --from и --span -->
-              <div role="tabpanel" id="cal-view-week" aria-labelledby="cal-tab-week" hidden>
+              <div
+                role="tabpanel"
+                id="cal-view-week"
+                aria-labelledby="cal-tab-week"
+                data-rose-calendar-view="week"
+                hidden
+              >
                 <section class="card" aria-labelledby="cal-week">
                   <div class="card-header">
                     <div>
-                      <h2 class="card-title" id="cal-week">14–20 декабря 2026</h2>
-                      <p class="card-description">51-я неделя года · 8 событий</p>
+                      <h2 class="card-title" id="cal-week" data-rose-calendar-title>
+                        14–20 декабря 2026
+                      </h2>
+                      <p class="card-description" data-rose-calendar-sub>
+                        51-я неделя года · 12 событий
+                      </p>
                     </div>
                     <div class="card-actions">
-                      <span class="badge badge-dot tone-brand">Сегодня: 4 события</span>
+                      <span class="badge badge-dot tone-brand" data-rose-calendar-count="today"
+                        >Сегодня: 4 события</span
+                      >
                     </div>
                   </div>
                   <div class="card-body-flush overflow-x-auto rounded-b-(--rose-radius-card)">
@@ -453,140 +873,160 @@
                       <div class="calendar-week-allday">
                         <span class="calendar-week-gutter">весь день</span>
                         <div class="calendar-week-cell">
-                          <a class="calendar-event tone-danger" href="#" title="Срок: НДС"
-                            >Срок: НДС</a
+                          <button
+                            type="button"
+                            class="calendar-event tone-danger"
+                            data-rose-calendar-event="e9"
+                            aria-haspopup="dialog"
+                            title="Срок: расчёт НДС в счетах"
                           >
+                            Срок: НДС
+                          </button>
                         </div>
                         <div class="calendar-week-cell"></div>
                         <div class="calendar-week-cell"></div>
                         <div class="calendar-week-cell"></div>
                         <div class="calendar-week-cell">
-                          <a class="calendar-event tone-success" href="#" title="Релиз 4.3"
-                            >Релиз 4.3</a
+                          <button
+                            type="button"
+                            class="calendar-event tone-success"
+                            data-rose-calendar-event="e18"
+                            aria-haspopup="dialog"
+                            title="Релиз 4.3"
                           >
-                          <a class="calendar-event tone-neutral" href="#" title="Конец спринта"
-                            >Конец спринта</a
+                            Релиз 4.3</button
+                          ><button
+                            type="button"
+                            class="calendar-event tone-neutral"
+                            data-rose-calendar-event="e19"
+                            aria-haspopup="dialog"
+                            title="Конец спринта 24"
                           >
+                            Конец спринта
+                          </button>
                         </div>
                         <div class="calendar-week-cell"></div>
                         <div class="calendar-week-cell"></div>
                       </div>
                       <div class="calendar-week-body">
                         <div class="calendar-week-hours" aria-hidden="true">
-                          <span>09:00</span>
-                          <span>10:00</span>
-                          <span>11:00</span>
-                          <span>12:00</span>
-                          <span>13:00</span>
-                          <span>14:00</span>
-                          <span>15:00</span>
-                          <span>16:00</span>
-                          <span>17:00</span>
-                          <span>18:00</span>
+                          <span>09:00</span><span>10:00</span><span>11:00</span><span>12:00</span
+                          ><span>13:00</span><span>14:00</span><span>15:00</span><span>16:00</span
+                          ><span>17:00</span><span>18:00</span>
                         </div>
                         <div class="calendar-week-col">
-                          <a
+                          <button
+                            type="button"
                             class="calendar-week-event tone-info"
-                            href="#"
+                            data-rose-calendar-event="e10"
+                            aria-haspopup="dialog"
                             style="--from: 4; --span: 1.5"
                             title="13:00–14:30 Бриф по рассылке"
                           >
-                            <span class="calendar-week-event-title">Бриф по рассылке</span>
-                            <span class="calendar-week-event-time">13:00–14:30</span>
-                          </a>
+                            <span class="calendar-week-event-title">Бриф по рассылке</span
+                            ><span class="calendar-week-event-time">13:00–14:30</span>
+                          </button>
                         </div>
                         <div class="calendar-week-col">
-                          <a
+                          <button
+                            type="button"
                             class="calendar-week-event tone-neutral"
-                            href="#"
+                            data-rose-calendar-event="e11"
+                            aria-haspopup="dialog"
                             style="--from: 2.5; --span: 1"
                             title="11:30–12:30 Интервью с кандидатом"
                           >
-                            <span class="calendar-week-event-title">Интервью с кандидатом</span>
-                            <span class="calendar-week-event-time">11:30–12:30</span>
-                          </a>
+                            <span class="calendar-week-event-title">Интервью с кандидатом</span
+                            ><span class="calendar-week-event-time">11:30–12:30</span>
+                          </button>
                         </div>
                         <div class="calendar-week-col" aria-current="date">
-                          <a
+                          <button
+                            type="button"
                             class="calendar-week-event tone-neutral"
-                            data-short
-                            href="#"
+                            data-short=""
+                            data-rose-calendar-event="e12"
+                            aria-haspopup="dialog"
                             style="--from: 1; --span: 0.5"
-                            title="10:00 Стендап"
+                            title="10:00–10:30 Ежедневный стендап"
                           >
-                            <span class="calendar-week-event-title">Стендап</span>
-                            <span class="calendar-week-event-time">10:00</span>
-                          </a>
-                          <a
+                            <span class="calendar-week-event-title">Стендап</span
+                            ><span class="calendar-week-event-time">10:00</span></button
+                          ><button
+                            type="button"
                             class="calendar-week-event tone-neutral"
-                            href="#"
+                            data-rose-calendar-event="e13"
+                            aria-haspopup="dialog"
                             style="--from: 3.5; --span: 1"
                             title="12:30–13:30 Обед с Верой"
                           >
-                            <span class="calendar-week-event-title">Обед с Верой</span>
-                            <span class="calendar-week-event-time">12:30–13:30</span>
-                          </a>
-                          <a
+                            <span class="calendar-week-event-title">Обед с Верой</span
+                            ><span class="calendar-week-event-time">12:30–13:30</span></button
+                          ><button
+                            type="button"
                             class="calendar-week-event tone-neutral"
-                            href="#"
+                            data-rose-calendar-event="e14"
+                            aria-haspopup="dialog"
                             style="--from: 6; --span: 1"
                             title="15:00–16:00 Ревью дизайна оформления заказа"
                           >
                             <span class="calendar-week-event-title"
                               >Ревью дизайна оформления заказа</span
-                            >
-                            <span class="calendar-week-event-time">15:00–16:00</span>
-                          </a>
-                          <a
+                            ><span class="calendar-week-event-time">15:00–16:00</span></button
+                          ><button
+                            type="button"
                             class="calendar-week-event tone-danger"
-                            href="#"
+                            data-rose-calendar-event="e15"
+                            aria-haspopup="dialog"
                             style="--from: 8.5; --span: 1"
                             title="17:30–18:30 Синк с бухгалтерией по НДС"
                           >
-                            <span class="calendar-week-event-title"
-                              >Синк с бухгалтерией по НДС</span
-                            >
-                            <span class="calendar-week-event-time">17:30–18:30</span>
-                          </a>
-                          <span
+                            <span class="calendar-week-event-title">Синк с бухгалтерией по НДС</span
+                            ><span class="calendar-week-event-time">17:30–18:30</span></button
+                          ><span
                             class="calendar-week-now"
                             style="--from: 4.67"
                             title="Сейчас 13:40"
                           ></span>
                         </div>
                         <div class="calendar-week-col">
-                          <a
+                          <button
+                            type="button"
                             class="calendar-week-event tone-neutral"
-                            href="#"
+                            data-rose-calendar-event="e16"
+                            aria-haspopup="dialog"
                             style="--from: 2; --span: 1.5"
                             title="11:00–12:30 Демо клиентам"
                           >
-                            <span class="calendar-week-event-title">Демо клиентам</span>
-                            <span class="calendar-week-event-time">11:00–12:30</span>
-                          </a>
-                          <a
+                            <span class="calendar-week-event-title">Демо клиентам</span
+                            ><span class="calendar-week-event-time">11:00–12:30</span></button
+                          ><button
+                            type="button"
                             class="calendar-week-event tone-info"
-                            href="#"
+                            data-rose-calendar-event="e17"
+                            aria-haspopup="dialog"
                             style="--from: 6; --span: 1"
                             title="15:00–16:00 Вебинар для партнёров"
                           >
-                            <span class="calendar-week-event-title">Вебинар для партнёров</span>
-                            <span class="calendar-week-event-time">15:00–16:00</span>
-                          </a>
+                            <span class="calendar-week-event-title">Вебинар для партнёров</span
+                            ><span class="calendar-week-event-time">15:00–16:00</span>
+                          </button>
                         </div>
                         <div class="calendar-week-col">
-                          <a
+                          <button
+                            type="button"
                             class="calendar-week-event tone-neutral"
-                            href="#"
+                            data-rose-calendar-event="e20"
+                            aria-haspopup="dialog"
                             style="--from: 5; --span: 1"
                             title="14:00–15:00 Ретро спринта"
                           >
-                            <span class="calendar-week-event-title">Ретро спринта</span>
-                            <span class="calendar-week-event-time">14:00–15:00</span>
-                          </a>
+                            <span class="calendar-week-event-title">Ретро спринта</span
+                            ><span class="calendar-week-event-time">14:00–15:00</span>
+                          </button>
                         </div>
-                        <div class="calendar-week-col" data-weekend></div>
-                        <div class="calendar-week-col" data-weekend></div>
+                        <div class="calendar-week-col" data-weekend=""></div>
+                        <div class="calendar-week-col" data-weekend=""></div>
                       </div>
                     </div>
                   </div>
@@ -594,12 +1034,20 @@
               </div>
 
               <!-- День: тот же компонент с одной колонкой -->
-              <div role="tabpanel" id="cal-view-day" aria-labelledby="cal-tab-day" hidden>
+              <div
+                role="tabpanel"
+                id="cal-view-day"
+                aria-labelledby="cal-tab-day"
+                data-rose-calendar-view="day"
+                hidden
+              >
                 <section class="card" aria-labelledby="cal-day">
                   <div class="card-header">
                     <div>
-                      <h2 class="card-title" id="cal-day">Среда, 16 декабря</h2>
-                      <p class="card-description">Сегодня · 4 события</p>
+                      <h2 class="card-title" id="cal-day" data-rose-calendar-title>
+                        Среда, 16 декабря 2026
+                      </h2>
+                      <p class="card-description" data-rose-calendar-sub>Сегодня · 4 события</p>
                     </div>
                     <div class="card-actions">
                       <button
@@ -630,63 +1078,59 @@
                       </div>
                       <div class="calendar-week-body">
                         <div class="calendar-week-hours" aria-hidden="true">
-                          <span>09:00</span>
-                          <span>10:00</span>
-                          <span>11:00</span>
-                          <span>12:00</span>
-                          <span>13:00</span>
-                          <span>14:00</span>
-                          <span>15:00</span>
-                          <span>16:00</span>
-                          <span>17:00</span>
-                          <span>18:00</span>
+                          <span>09:00</span><span>10:00</span><span>11:00</span><span>12:00</span
+                          ><span>13:00</span><span>14:00</span><span>15:00</span><span>16:00</span
+                          ><span>17:00</span><span>18:00</span>
                         </div>
                         <div class="calendar-week-col" aria-current="date">
-                          <a
+                          <button
+                            type="button"
                             class="calendar-week-event tone-neutral"
-                            data-short
-                            href="#"
+                            data-short=""
+                            data-rose-calendar-event="e12"
+                            aria-haspopup="dialog"
                             style="--from: 1; --span: 0.5"
-                            title="10:00 Стендап"
+                            title="10:00–10:30 Ежедневный стендап"
                           >
-                            <span class="calendar-week-event-title">Стендап</span>
-                            <span class="calendar-week-event-time">10:00</span>
-                          </a>
-                          <a
+                            <span class="calendar-week-event-title">Стендап</span
+                            ><span class="calendar-week-event-time">10:00</span></button
+                          ><button
+                            type="button"
                             class="calendar-week-event tone-neutral"
-                            href="#"
+                            data-rose-calendar-event="e13"
+                            aria-haspopup="dialog"
                             style="--from: 3.5; --span: 1"
                             title="12:30–13:30 Обед с Верой"
                           >
-                            <span class="calendar-week-event-title">Обед с Верой</span>
-                            <span class="calendar-week-event-time">12:30–13:30</span>
-                            <span class="calendar-week-event-meta">Кафе «Бахрома»</span>
-                          </a>
-                          <a
+                            <span class="calendar-week-event-title">Обед с Верой</span
+                            ><span class="calendar-week-event-time">12:30–13:30</span
+                            ><span class="calendar-week-event-meta">Кафе «Бахрома»</span></button
+                          ><button
+                            type="button"
                             class="calendar-week-event tone-neutral"
-                            href="#"
+                            data-rose-calendar-event="e14"
+                            aria-haspopup="dialog"
                             style="--from: 6; --span: 1"
                             title="15:00–16:00 Ревью дизайна оформления заказа"
                           >
                             <span class="calendar-week-event-title"
                               >Ревью дизайна оформления заказа</span
-                            >
-                            <span class="calendar-week-event-time">15:00–16:00</span>
-                            <span class="calendar-week-event-meta">Переговорная «Роза»</span>
-                          </a>
-                          <a
+                            ><span class="calendar-week-event-time">15:00–16:00</span
+                            ><span class="calendar-week-event-meta"
+                              >Переговорная «Роза»</span
+                            ></button
+                          ><button
+                            type="button"
                             class="calendar-week-event tone-danger"
-                            href="#"
+                            data-rose-calendar-event="e15"
+                            aria-haspopup="dialog"
                             style="--from: 8.5; --span: 1"
                             title="17:30–18:30 Синк с бухгалтерией по НДС"
                           >
-                            <span class="calendar-week-event-title"
-                              >Синк с бухгалтерией по НДС</span
-                            >
-                            <span class="calendar-week-event-time">17:30–18:30</span>
-                            <span class="calendar-week-event-meta">Видеозвонок</span>
-                          </a>
-                          <span
+                            <span class="calendar-week-event-title">Синк с бухгалтерией по НДС</span
+                            ><span class="calendar-week-event-time">17:30–18:30</span
+                            ><span class="calendar-week-event-meta">Видеозвонок</span></button
+                          ><span
                             class="calendar-week-now"
                             style="--from: 4.67"
                             title="Сейчас 13:40"
@@ -702,12 +1146,22 @@
                 <div class="card-header">
                   <div class="flex items-center gap-3">
                     <h2 class="card-title" id="cal-upcoming">Ближайшие события</h2>
-                    <span class="badge">6</span>
+                    <span class="badge" data-rose-calendar-count="upcoming">6</span>
                   </div>
-                  <a class="link-arrow" href="#">Весь список<i data-icon="arrow-right"></i></a>
+                  <button
+                    type="button"
+                    class="link-arrow"
+                    data-rose-calendar-more="Свернуть"
+                    aria-expanded="false"
+                  >
+                    Весь список<i data-icon="arrow-right"></i>
+                  </button>
                 </div>
                 <div class="card-body @container">
-                  <div class="grid gap-x-8 gap-y-6 @2xl:grid-cols-2">
+                  <div
+                    class="grid gap-x-8 gap-y-6 @2xl:grid-cols-2"
+                    data-rose-calendar-upcoming="6"
+                  >
                     <div>
                       <p class="event-list-title">Сегодня и завтра</p>
                       <ul class="event-list">
@@ -717,7 +1171,16 @@
                             ><span class="event-date-dow">ср</span></time
                           >
                           <div class="event-body">
-                            <p class="event-title">Ревью дизайна оформления заказа</p>
+                            <p class="event-title">
+                              <button
+                                type="button"
+                                class="event-link"
+                                data-rose-calendar-event="e14"
+                                aria-haspopup="dialog"
+                              >
+                                Ревью дизайна оформления заказа
+                              </button>
+                            </p>
                             <p class="event-meta">
                               <span><i data-icon="clock"></i>15:00–16:00</span
                               ><span><i data-icon="map-pin"></i>Переговорная «Роза»</span>
@@ -730,7 +1193,16 @@
                             ><span class="event-date-dow">ср</span></time
                           >
                           <div class="event-body">
-                            <p class="event-title">Синк с бухгалтерией по НДС</p>
+                            <p class="event-title">
+                              <button
+                                type="button"
+                                class="event-link"
+                                data-rose-calendar-event="e15"
+                                aria-haspopup="dialog"
+                              >
+                                Синк с бухгалтерией по НДС
+                              </button>
+                            </p>
                             <p class="event-meta">
                               <span><i data-icon="clock"></i>17:30–18:30</span
                               ><span><i data-icon="globe"></i>Видеозвонок</span>
@@ -743,10 +1215,41 @@
                             ><span class="event-date-dow">чт</span></time
                           >
                           <div class="event-body">
-                            <p class="event-title">Демо для клиентов</p>
+                            <p class="event-title">
+                              <button
+                                type="button"
+                                class="event-link"
+                                data-rose-calendar-event="e16"
+                                aria-haspopup="dialog"
+                              >
+                                Демо клиентам
+                              </button>
+                            </p>
                             <p class="event-meta">
                               <span><i data-icon="clock"></i>11:00–12:30</span
-                              ><span><i data-icon="users"></i>12 участников</span>
+                              ><span><i data-icon="map-pin"></i>Большая переговорная</span>
+                            </p>
+                          </div>
+                        </li>
+                        <li class="event-row tone-info">
+                          <time class="event-date" datetime="2026-12-17"
+                            ><span class="event-date-day">17</span
+                            ><span class="event-date-dow">чт</span></time
+                          >
+                          <div class="event-body">
+                            <p class="event-title">
+                              <button
+                                type="button"
+                                class="event-link"
+                                data-rose-calendar-event="e17"
+                                aria-haspopup="dialog"
+                              >
+                                Вебинар для партнёров
+                              </button>
+                            </p>
+                            <p class="event-meta">
+                              <span><i data-icon="clock"></i>15:00–16:00</span
+                              ><span><i data-icon="globe"></i>Онлайн</span>
                             </p>
                           </div>
                         </li>
@@ -755,26 +1258,22 @@
                     <div>
                       <p class="event-list-title">Позже на неделе и дальше</p>
                       <ul class="event-list">
-                        <li class="event-row tone-info">
-                          <time class="event-date" datetime="2026-12-17"
-                            ><span class="event-date-day">17</span
-                            ><span class="event-date-dow">чт</span></time
-                          >
-                          <div class="event-body">
-                            <p class="event-title">Вебинар для партнёров</p>
-                            <p class="event-meta">
-                              <span><i data-icon="clock"></i>15:00–16:00</span
-                              ><span><i data-icon="globe"></i>Онлайн</span>
-                            </p>
-                          </div>
-                        </li>
                         <li class="event-row tone-success">
                           <time class="event-date" datetime="2026-12-18"
                             ><span class="event-date-day">18</span
                             ><span class="event-date-dow">пт</span></time
                           >
                           <div class="event-body">
-                            <p class="event-title">Релиз 4.3</p>
+                            <p class="event-title">
+                              <button
+                                type="button"
+                                class="event-link"
+                                data-rose-calendar-event="e18"
+                                aria-haspopup="dialog"
+                              >
+                                Релиз 4.3
+                              </button>
+                            </p>
                             <p class="event-meta">
                               <span><i data-icon="calendar-check"></i>весь день</span
                               ><span><i data-icon="users"></i>Релизная команда</span>
@@ -782,15 +1281,23 @@
                           </div>
                         </li>
                         <li class="event-row tone-neutral">
-                          <time class="event-date" datetime="2026-12-22"
-                            ><span class="event-date-day">22</span
-                            ><span class="event-date-dow">пн</span></time
+                          <time class="event-date" datetime="2026-12-18"
+                            ><span class="event-date-day">18</span
+                            ><span class="event-date-dow">пт</span></time
                           >
                           <div class="event-body">
-                            <p class="event-title">Планирование Q1</p>
+                            <p class="event-title">
+                              <button
+                                type="button"
+                                class="event-link"
+                                data-rose-calendar-event="e19"
+                                aria-haspopup="dialog"
+                              >
+                                Конец спринта 24
+                              </button>
+                            </p>
                             <p class="event-meta">
-                              <span><i data-icon="clock"></i>11:00–13:00</span
-                              ><span><i data-icon="map-pin"></i>Переговорная «Пион»</span>
+                              <span><i data-icon="calendar-check"></i>весь день</span>
                             </p>
                           </div>
                         </li>
@@ -807,7 +1314,7 @@
     </div>
 
     <dialog id="new-event" class="modal" aria-labelledby="new-event-title">
-      <form method="dialog" class="contents">
+      <form method="dialog" class="contents" data-rose-calendar-form="calendar">
         <div class="modal-header">
           <div>
             <h2 class="modal-title" id="new-event-title">Новое событие</h2>
@@ -825,6 +1332,7 @@
             <input
               class="input"
               id="ev-title"
+              name="title"
               placeholder="Например, планёрка команды"
               autofocus
               required
@@ -833,26 +1341,33 @@
           <div class="grid gap-4 sm:grid-cols-2">
             <div class="field">
               <label class="label" for="ev-cal">Календарь</label>
-              <select class="select" id="ev-cal">
-                <option>Команда</option>
-                <option>Релизы</option>
-                <option>Маркетинг</option>
-                <option>Дедлайны</option>
-                <option>Отпуска и выходные</option>
-                <option>Личное</option>
+              <select class="select" id="ev-cal" name="calendar">
+                <option value="team">Команда</option>
+                <option value="releases">Релизы</option>
+                <option value="marketing">Маркетинг</option>
+                <option value="deadlines">Дедлайны</option>
+                <option value="vacations">Отпуска и выходные</option>
+                <option value="personal">Личное</option>
               </select>
             </div>
             <div class="field">
               <label class="label" for="ev-date">Дата</label>
-              <input class="input" id="ev-date" type="date" value="2026-12-17" />
+              <input
+                class="input"
+                id="ev-date"
+                name="date"
+                type="date"
+                value="2026-12-16"
+                required
+              />
             </div>
             <div class="field">
               <label class="label" for="ev-from">Начало</label>
-              <input class="input" id="ev-from" type="time" value="11:00" />
+              <input class="input" id="ev-from" name="from" type="time" value="11:00" />
             </div>
             <div class="field">
               <label class="label" for="ev-to">Окончание</label>
-              <input class="input" id="ev-to" type="time" value="12:00" />
+              <input class="input" id="ev-to" name="to" type="time" value="12:00" />
             </div>
           </div>
           <div class="field">
@@ -862,12 +1377,14 @@
               <input
                 class="input"
                 id="ev-place"
+                name="place"
                 placeholder="Переговорная или ссылка на видеозвонок"
               />
             </div>
           </div>
           <label class="choice justify-between"
-            ><span>Весь день</span><input type="checkbox" role="switch" class="switch"
+            ><span>Весь день</span
+            ><input type="checkbox" role="switch" class="switch" name="allDay"
           /></label>
         </div>
         <div class="modal-footer">

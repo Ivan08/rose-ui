@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { mountDropdown } from '../src/modules/dropdown';
 import { click, key, render } from './setup';
 
@@ -80,5 +80,93 @@ describe('dropdown', () => {
     d1().addEventListener('rose:dropdown:open', (e) => e.preventDefault());
     click(trigger(d1()));
     expect(d1().dataset.state).not.toBe('open');
+  });
+
+  it('сдвигает меню, если оно вылезает за край окна', () => {
+    vi.spyOn(document.documentElement, 'clientWidth', 'get').mockReturnValue(390);
+    const menu = d1().querySelector<HTMLElement>('.dropdown-menu')!;
+    Object.defineProperty(menu, 'offsetWidth', { value: 280 });
+    const rect = (left: number, right: number) =>
+      vi.spyOn(menu, 'getBoundingClientRect').mockReturnValue({ left, right } as DOMRect);
+
+    rect(-100, 180); // ушло влево
+    click(trigger(d1()));
+    expect(menu.style.translate).toBe('108px');
+    click(trigger(d1()));
+
+    rect(200, 480); // вправо
+    click(trigger(d1()));
+    expect(menu.style.translate).toBe('-98px');
+    click(trigger(d1()));
+
+    rect(40, 300); // помещается — сдвига нет, прежний сдвиг сброшен
+    click(trigger(d1()));
+    expect(menu.style.translate).toBe('');
+  });
+
+  describe('панель с полями (role="dialog")', () => {
+    const panel = () => document.getElementById('p1')!;
+    const boxes = () => [...panel().querySelectorAll<HTMLInputElement>('input')];
+
+    beforeEach(() => {
+      cleanup();
+      render(`
+        <div class="dropdown" data-rose-dropdown id="p1">
+          <button data-rose-dropdown-trigger>Фильтры</button>
+          <div class="dropdown-menu" role="dialog" aria-label="Фильтры" data-rose-keep-open>
+            <label class="dropdown-item"><input type="checkbox" /> Один</label>
+            <label class="dropdown-item"><input type="checkbox" /> Два</label>
+            <button>Сбросить</button>
+          </div>
+        </div>
+        <button id="after">Дальше</button>`);
+      cleanup = mountDropdown(document);
+    });
+
+    const focusOut = (from: Element, to: Element | null) =>
+      from.dispatchEvent(new FocusEvent('focusout', { bubbles: true, relatedTarget: to }));
+
+    it('называет всплывающий элемент диалогом и не закрывается по клику на поле', () => {
+      expect(trigger(panel()).getAttribute('aria-haspopup')).toBe('dialog');
+      click(trigger(panel()));
+      click(boxes()[0]!.closest('label'));
+      expect(panel().dataset.state).toBe('open');
+    });
+
+    it('Tab и стрелки не закрывают панель и не перехватываются', () => {
+      click(trigger(panel()));
+      const tab = new KeyboardEvent('keydown', { key: 'Tab', bubbles: true, cancelable: true });
+      boxes()[0]!.dispatchEvent(tab);
+      const arrow = new KeyboardEvent('keydown', {
+        key: 'ArrowDown',
+        bubbles: true,
+        cancelable: true,
+      });
+      boxes()[0]!.dispatchEvent(arrow);
+      expect(panel().dataset.state).toBe('open');
+      expect(arrow.defaultPrevented).toBe(false);
+    });
+
+    it('ArrowDown на кнопке открывает панель и ставит фокус на первое поле', () => {
+      key(trigger(panel()), 'ArrowDown');
+      expect(panel().dataset.state).toBe('open');
+      expect(document.activeElement).toBe(boxes()[0]);
+    });
+
+    it('закрывается, когда фокус уходит за пределы панели, и остаётся при переходе внутри', () => {
+      click(trigger(panel()));
+      focusOut(boxes()[0]!, boxes()[1]!);
+      expect(panel().dataset.state).toBe('open');
+      focusOut(boxes()[1]!, document.getElementById('after'));
+      expect(panel().dataset.state).toBe('closed');
+    });
+
+    it('Escape возвращает фокус на кнопку', () => {
+      click(trigger(panel()));
+      boxes()[0]!.focus();
+      key(boxes()[0]!, 'Escape');
+      expect(panel().dataset.state).toBe('closed');
+      expect(document.activeElement).toBe(trigger(panel()));
+    });
   });
 });

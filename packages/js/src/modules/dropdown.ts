@@ -6,13 +6,20 @@ const MENU = '.dropdown-menu, [role="menu"]';
 const ITEM = '[role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradio"], .dropdown-item';
 
 const isOpen = (dropdown: HTMLElement) => dropdown.dataset.state === 'open';
+/**
+ * Панель с полями (фильтры и т. п.), а не меню пунктов: role="dialog". В ней клавиши работают
+ * как в обычной форме (Tab и стрелки ходят по полям), а закрывается она Escape, кликом вне
+ * или когда фокус уходит наружу.
+ */
+const isPanel = (menu: Element | null) => menu?.getAttribute('role') === 'dialog';
+const FIELD = 'input, select, textarea, button, a[href]';
 const triggerOf = (dropdown: HTMLElement) => dropdown.querySelector<HTMLElement>(TRIGGER);
 const menuOf = (dropdown: HTMLElement) => dropdown.querySelector<HTMLElement>(MENU);
 
 function itemsOf(dropdown: HTMLElement): HTMLElement[] {
   const menu = menuOf(dropdown);
   if (!menu) return [];
-  return [...menu.querySelectorAll<HTMLElement>(ITEM)].filter(
+  return [...menu.querySelectorAll<HTMLElement>(isPanel(menu) ? FIELD : ITEM)].filter(
     (item) =>
       item.getAttribute('aria-disabled') !== 'true' && !(item as HTMLButtonElement).disabled,
   );
@@ -20,6 +27,26 @@ function itemsOf(dropdown: HTMLElement): HTMLElement[] {
 
 function openDropdowns(root: Root): HTMLElement[] {
   return [...root.querySelectorAll<HTMLElement>(`${DROPDOWN}[data-state="open"]`)];
+}
+
+const EDGE = 8;
+
+/**
+ * Меню не должно вылезать за край окна: на узком экране кнопка бывает у любого края, а выравнивание
+ * (data-align) одно на все размеры. Если вылезает — сдвигаем по горизонтали, чтобы остаться в окне.
+ */
+function keepInView(dropdown: HTMLElement): void {
+  const menu = menuOf(dropdown);
+  if (!menu) return;
+  menu.style.translate = '';
+  // Анимация появления чуть «сжимает» меню (scale) к закреплённому краю, поэтому из rect берём
+  // только его, а второй край достраиваем по настоящей ширине
+  const box = menu.getBoundingClientRect();
+  const left = menu.getAttribute('data-align') === 'end' ? box.right - menu.offsetWidth : box.left;
+  const right = left + menu.offsetWidth;
+  const edge = document.documentElement.clientWidth - EDGE;
+  const shift = left < EDGE ? EDGE - left : right > edge ? edge - right : 0;
+  if (shift) menu.style.translate = `${Math.round(shift)}px`;
 }
 
 export function openDropdown(dropdown: HTMLElement, focus: 'first' | 'last' | false = false): void {
@@ -30,6 +57,7 @@ export function openDropdown(dropdown: HTMLElement, focus: 'first' | 'last' | fa
     }
     dropdown.dataset.state = 'open';
     triggerOf(dropdown)?.setAttribute('aria-expanded', 'true');
+    keepInView(dropdown);
   }
   if (focus) {
     const items = itemsOf(dropdown);
@@ -72,7 +100,7 @@ export function mountDropdown(root: Root): Cleanup {
       trigger.setAttribute('aria-expanded', String(isOpen(dropdown)));
     }
     if (trigger && !trigger.hasAttribute('aria-haspopup'))
-      trigger.setAttribute('aria-haspopup', 'menu');
+      trigger.setAttribute('aria-haspopup', isPanel(menuOf(dropdown)) ? 'dialog' : 'menu');
   }
 
   const onClick = (event: Event) => {
@@ -117,7 +145,8 @@ export function mountDropdown(root: Root): Cleanup {
 
     if (!dropdown || !root.contains(dropdown)) return;
     const onTrigger = target.closest(TRIGGER) === triggerOf(dropdown);
-    const inMenu = !!target.closest(MENU);
+    const menu = target.closest(MENU);
+    const inMenu = !!menu && !isPanel(menu);
 
     if (onTrigger && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
       e.preventDefault();
@@ -142,5 +171,18 @@ export function mountDropdown(root: Root): Cleanup {
     }
   };
 
-  return combine([listen(root, 'click', onClick), listen(root, 'keydown', onKeydown)]);
+  // Фокус ушёл из панели с полями (Tab, Shift+Tab) — закрываем; клики вне закрывает onClick
+  const onFocusout = (event: Event) => {
+    const { target, relatedTarget } = event as FocusEvent;
+    if (!(target instanceof Element) || !(relatedTarget instanceof Node)) return;
+    const dropdown = target.closest<HTMLElement>(DROPDOWN);
+    if (!dropdown || !root.contains(dropdown) || !isOpen(dropdown)) return;
+    if (isPanel(menuOf(dropdown)) && !dropdown.contains(relatedTarget)) closeDropdown(dropdown);
+  };
+
+  return combine([
+    listen(root, 'click', onClick),
+    listen(root, 'keydown', onKeydown),
+    listen(root, 'focusout', onFocusout),
+  ]);
 }

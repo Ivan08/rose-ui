@@ -116,8 +116,10 @@
    *   <div class="calendar-head">Пн</div> …×7
    *   <div class="calendar-day" data-outside><span class="calendar-date">30</span></div>
    *   <div class="calendar-day" aria-current="date"><span class="calendar-date">16</span>
-   *     <a class="calendar-event tone-info" href="#">Созвон</a></div>
+   *     <button type="button" class="calendar-event tone-info">Созвон</button>
+   *     <button type="button" class="calendar-more">+2 ещё</button></div>
    * </div>
+   * data-selected — выбранный день (не «сегодня»): обводка; наполняет и листает сетку модуль calendar.
    */
   .calendar {
     container: calendar / inline-size;
@@ -160,6 +162,12 @@
       background-color: color-mix(in oklab, var(--color-surface-2) 60%, transparent);
     }
 
+    /* Выбранный день (клик по мини-месяцу); сегодняшний и так выделен */
+    &[data-selected]:not([aria-current='date']) {
+      outline: 2px solid var(--color-line-strong);
+      outline-offset: -2px;
+    }
+
     @media (width < 40rem) {
       min-height: 4rem;
     }
@@ -187,6 +195,7 @@
 
   .calendar-event {
     display: block;
+    width: 100%;
     padding: 0.1875rem 0.375rem;
     border-left: 3px solid var(--tone-solid, var(--rose-neutral-solid));
     border-radius: var(--radius-sm);
@@ -195,13 +204,30 @@
     font-size: 0.6875rem;
     font-weight: 500;
     line-height: 1.35;
+    text-align: left;
     text-decoration: none;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+    cursor: pointer;
 
     &:hover {
       filter: brightness(0.97);
+    }
+  }
+
+  /* «+2 ещё»: открывает день целиком */
+  .calendar-more {
+    padding-inline: 0.375rem;
+    border-radius: var(--radius-sm);
+    color: var(--color-fg-muted);
+    font-size: var(--text-xs);
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+
+    &:hover {
+      color: var(--color-fg);
     }
   }
 
@@ -244,6 +270,7 @@
     }
 
     .calendar-event {
+      position: relative;
       width: 0.4375rem;
       height: 0.4375rem;
       padding: 0;
@@ -254,6 +281,13 @@
       font-size: 0;
       line-height: 0;
       text-indent: 1rem; /* текст уезжает за точку: min-font-size браузера его не прячет */
+
+      /* Точка мала для пальца: нажимаемая область шире самой точки */
+      &::after {
+        content: '';
+        position: absolute;
+        inset: -0.25rem;
+      }
     }
   }
 

@@ -8,20 +8,20 @@
       <!-- @include sidebar.html -->
       <div class="app-content">
         <!-- @include topbar.html -->
-        <div class="app-body">
+        <div class="app-body" data-rose-table=".product-card" data-rose-table-page-size="12">
           <aside class="subnav" aria-label="Категории">
             <p class="subnav-title">Категории</p>
             <ul class="nav">
-              <li><a class="nav-link" href="/products.html" aria-current="page"><i data-icon="layout-grid"></i><span class="nav-text">Все товары</span><span class="nav-meta">48</span></a></li>
-              <li><a class="nav-link" href="#"><span class="nav-swatch tone-neutral"></span><span class="nav-text">Электроника</span><span class="nav-meta">14</span></a></li>
-              <li><a class="nav-link" href="#"><span class="nav-swatch tone-info"></span><span class="nav-text">Аудио</span><span class="nav-meta">9</span></a></li>
-              <li><a class="nav-link" href="#"><span class="nav-swatch tone-success"></span><span class="nav-text">Умный дом</span><span class="nav-meta">11</span></a></li>
-              <li><a class="nav-link" href="#"><span class="nav-swatch tone-warning"></span><span class="nav-text">Аксессуары</span><span class="nav-meta">14</span></a></li>
+              <li><a class="nav-link" href="/products.html" aria-current="page" data-rose-filter="category:all"><i data-icon="layout-grid"></i><span class="nav-text">Все товары</span><span class="nav-meta">48</span></a></li>
+              <li><a class="nav-link" href="#" data-rose-filter="category:electronics"><span class="nav-swatch tone-neutral"></span><span class="nav-text">Электроника</span><span class="nav-meta">14</span></a></li>
+              <li><a class="nav-link" href="#" data-rose-filter="category:audio"><span class="nav-swatch tone-info"></span><span class="nav-text">Аудио</span><span class="nav-meta">9</span></a></li>
+              <li><a class="nav-link" href="#" data-rose-filter="category:smart"><span class="nav-swatch tone-success"></span><span class="nav-text">Умный дом</span><span class="nav-meta">11</span></a></li>
+              <li><a class="nav-link" href="#" data-rose-filter="category:accessories"><span class="nav-swatch tone-warning"></span><span class="nav-text">Аксессуары</span><span class="nav-meta">14</span></a></li>
             </ul>
             <p class="nav-heading">Склад</p>
             <ul class="nav">
-              <li><a class="nav-link" href="#"><i data-icon="alert-triangle"></i><span class="nav-text">Мало на складе</span><span class="nav-meta">7</span></a></li>
-              <li><a class="nav-link" href="#"><i data-icon="ban"></i><span class="nav-text">Нет в наличии</span><span class="nav-meta">4</span></a></li>
+              <li><a class="nav-link" href="#" data-rose-filter="stock:low"><i data-icon="alert-triangle"></i><span class="nav-text">Мало на складе</span><span class="nav-meta">7</span></a></li>
+              <li><a class="nav-link" href="#" data-rose-filter="stock:out"><i data-icon="ban"></i><span class="nav-text">Нет в наличии</span><span class="nav-meta">4</span></a></li>
             </ul>
           </aside>
           <main class="page">
@@ -47,16 +47,17 @@
               <div class="toolbar-group w-full sm:w-auto">
                 <div class="input-group toolbar-search">
                   <i data-icon="search"></i>
-                  <input class="input input-sm" type="search" placeholder="Название или артикул" aria-label="Поиск товаров" />
+                  <input class="input input-sm" type="search" placeholder="Название или артикул" aria-label="Поиск товаров" data-rose-table-search />
                 </div>
               </div>
               <div class="toolbar-group w-full flex-nowrap sm:w-auto">
-                <select class="select input-sm min-w-0 flex-1 sm:w-auto sm:flex-none" aria-label="Сортировка">
-                  <option>Сначала популярные</option>
-                  <option>Цена: по возрастанию</option>
-                  <option>Цена: по убыванию</option>
-                  <option>Сначала новые</option>
-                  <option>Остаток: по возрастанию</option>
+                <select class="select input-sm min-w-0 flex-1 sm:w-auto sm:flex-initial" aria-label="Сортировка" data-rose-table-sort>
+                  <option value="">Рекомендуемые</option>
+                  <option value="sales:desc">Сначала популярные</option>
+                  <option value="price:asc">Цена: по возрастанию</option>
+                  <option value="price:desc">Цена: по убыванию</option>
+                  <option value="added:desc">Сначала новые</option>
+                  <option value="stock:asc">Остаток: по возрастанию</option>
                 </select>
                 <div class="btn-group" role="group" aria-label="Вид каталога" data-rose-toggle>
                   <button class="btn btn-outline btn-sm tone-neutral" aria-pressed="true" data-value="grid" aria-label="Плитка"><i data-icon="layout-grid"></i><span class="hidden sm:inline">Плитка</span></button>
@@ -67,7 +68,7 @@
 
             <h2 class="sr-only">Каталог товаров</h2>
             <div class="product-grid" id="product-grid" data-view="grid">
-              <article class="card product-card tone-info">
+              <article class="card product-card tone-info" data-category="audio" data-sort-price="12990" data-sort-sales="126" data-sort-stock="34" data-sort-added="2026-12-02">
                 <div class="product-media"><i data-icon="headphones"></i></div>
                 <div class="product-body">
                   <div class="product-info">
@@ -98,7 +99,7 @@
                   </div>
                 </div>
               </article>
-              <article class="card product-card tone-neutral" data-stock="low">
+              <article class="card product-card tone-neutral" data-stock="low" data-category="electronics" data-sort-price="74900" data-sort-sales="58" data-sort-stock="6" data-sort-added="2026-10-26">
                 <div class="product-media"><i data-icon="laptop"></i></div>
                 <div class="product-body">
                   <div class="product-info">
@@ -130,7 +131,7 @@
                   </div>
                 </div>
               </article>
-              <article class="card product-card tone-success">
+              <article class="card product-card tone-success" data-category="smart" data-sort-price="1290" data-sort-sales="840" data-sort-stock="212" data-sort-added="2026-09-19">
                 <div class="product-media"><i data-icon="lightbulb"></i></div>
                 <div class="product-body">
                   <div class="product-info">
@@ -161,7 +162,7 @@
                   </div>
                 </div>
               </article>
-              <article class="card product-card tone-neutral">
+              <article class="card product-card tone-neutral" data-category="electronics" data-sort-price="32490" data-sort-sales="300" data-sort-stock="18" data-sort-added="2026-08-13">
                 <div class="product-media"><i data-icon="smartphone"></i></div>
                 <div class="product-body">
                   <div class="product-info">
@@ -192,7 +193,7 @@
                   </div>
                 </div>
               </article>
-              <article class="card product-card tone-neutral" data-stock="out">
+              <article class="card product-card tone-neutral" data-stock="out" data-category="electronics" data-sort-price="21900" data-sort-sales="95" data-sort-stock="0" data-sort-added="2026-07-07">
                 <div class="product-media"><i data-icon="tablet"></i></div>
                 <div class="product-body">
                   <div class="product-info">
@@ -224,7 +225,7 @@
                   </div>
                 </div>
               </article>
-              <article class="card product-card tone-warning">
+              <article class="card product-card tone-warning" data-category="accessories" data-sort-price="2490" data-sort-sales="215" data-sort-stock="48" data-sort-added="2026-05-31">
                 <div class="product-media"><i data-icon="shopping-bag"></i></div>
                 <div class="product-body">
                   <div class="product-info">
@@ -255,7 +256,7 @@
                   </div>
                 </div>
               </article>
-              <article class="card product-card tone-success" data-stock="low">
+              <article class="card product-card tone-success" data-stock="low" data-category="smart" data-sort-price="5490" data-sort-sales="64" data-sort-stock="4" data-sort-added="2026-04-24">
                 <div class="product-media"><i data-icon="key"></i></div>
                 <div class="product-body">
                   <div class="product-info">
@@ -287,7 +288,7 @@
                   </div>
                 </div>
               </article>
-              <article class="card product-card tone-neutral">
+              <article class="card product-card tone-neutral" data-category="electronics" data-sort-price="18990" data-sort-sales="110" data-sort-stock="11" data-sort-added="2026-03-18">
                 <div class="product-media"><i data-icon="monitor"></i></div>
                 <div class="product-body">
                   <div class="product-info">
@@ -318,7 +319,7 @@
                   </div>
                 </div>
               </article>
-              <article class="card product-card tone-info">
+              <article class="card product-card tone-info" data-category="audio" data-sort-price="3990" data-sort-sales="1205" data-sort-stock="76" data-sort-added="2026-12-06">
                 <div class="product-media"><i data-icon="headphones"></i></div>
                 <div class="product-body">
                   <div class="product-info">
@@ -349,7 +350,7 @@
                   </div>
                 </div>
               </article>
-              <article class="card product-card tone-neutral">
+              <article class="card product-card tone-neutral" data-category="electronics" data-sort-price="9990" data-sort-sales="185" data-sort-stock="27" data-sort-added="2026-10-30">
                 <div class="product-media"><i data-icon="clock"></i></div>
                 <div class="product-body">
                   <div class="product-info">
@@ -380,7 +381,7 @@
                   </div>
                 </div>
               </article>
-              <article class="card product-card tone-success">
+              <article class="card product-card tone-success" data-category="smart" data-sort-price="4290" data-sort-sales="240" data-sort-stock="39" data-sort-added="2026-09-23">
                 <div class="product-media"><i data-icon="eye"></i></div>
                 <div class="product-body">
                   <div class="product-info">
@@ -411,7 +412,7 @@
                   </div>
                 </div>
               </article>
-              <article class="card product-card tone-warning" data-stock="low">
+              <article class="card product-card tone-warning" data-stock="low" data-category="accessories" data-sort-price="3490" data-sort-sales="70" data-sort-stock="3" data-sort-added="2026-08-17">
                 <div class="product-media"><i data-icon="gift"></i></div>
                 <div class="product-body">
                   <div class="product-info">
@@ -442,17 +443,1149 @@
                     </div>
                   </div>
                 </div>
-              </article>            </div>
+              </article>
+              <article class="card product-card tone-neutral" data-category="electronics" hidden data-sort-price="109900" data-sort-sales="41" data-sort-stock="9" data-sort-added="2026-07-11">
+                <div class="product-media"><i data-icon="laptop"></i></div>
+                <div class="product-body">
+                  <div class="product-info">
+                    <p class="product-category">Электроника</p>
+                    <h3 class="product-title"><a href="#">Ноутбук Vertex 16 Pro</a></h3>
+                    <p class="product-sku">NB-3321</p>
+                  </div>
+                  <p class="product-price-row">
+                    <span class="product-price">109&nbsp;900&nbsp;₽</span>
+                  </p>
+                  <div class="product-meta">
+                    <span class="product-rating"><i data-icon="star"></i><b>4,9</b><small>рейтинг</small></span>
+                    <span><b>41</b><small>продаж</small></span>
+                    <span class="product-stock"><b>9</b><small>в наличии</small></span>
+                  </div>
+                </div>
+                <div class="product-actions">
+                  <button class="btn btn-outline btn-sm tone-neutral"><i data-icon="pencil"></i>Изменить</button>
+                  <div class="dropdown" data-rose-dropdown>
+                    <button class="btn btn-outline btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: Ноутбук Vertex 16 Pro"><i data-icon="ellipsis"></i></button>
+                    <div class="dropdown-menu" role="menu" data-align="end">
+                      <button class="dropdown-item" role="menuitem"><i data-icon="eye"></i>Открыть на витрине</button>
+                      <button class="dropdown-item" role="menuitem"><i data-icon="copy"></i>Дублировать</button>
+                      <button class="dropdown-item" role="menuitem"><i data-icon="archive"></i>В архив</button>
+                      <div class="dropdown-divider"></div>
+                      <button class="dropdown-item dropdown-item-danger" role="menuitem"><i data-icon="trash"></i>Удалить</button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+              <article class="card product-card tone-neutral" data-category="electronics" hidden data-sort-price="24900" data-sort-sales="212" data-sort-stock="48" data-sort-added="2026-06-04">
+                <div class="product-media"><i data-icon="smartphone"></i></div>
+                <div class="product-body">
+                  <div class="product-info">
+                    <p class="product-category">Электроника</p>
+                    <h3 class="product-title"><a href="#">Смартфон Nord S3</a></h3>
+                    <p class="product-sku">SP-1103</p>
+                  </div>
+                  <p class="product-price-row">
+                    <span class="product-price">24&nbsp;900&nbsp;₽</span><s class="product-price-old">27&nbsp;900&nbsp;₽</s>
+                  </p>
+                  <div class="product-meta">
+                    <span class="product-rating"><i data-icon="star"></i><b>4,6</b><small>рейтинг</small></span>
+                    <span><b>212</b><small>продаж</small></span>
+                    <span class="product-stock"><b>48</b><small>в наличии</small></span>
+                  </div>
+                </div>
+                <div class="product-actions">
+                  <button class="btn btn-outline btn-sm tone-neutral"><i data-icon="pencil"></i>Изменить</button>
+                  <div class="dropdown" data-rose-dropdown>
+                    <button class="btn btn-outline btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: Смартфон Nord S3"><i data-icon="ellipsis"></i></button>
+                    <div class="dropdown-menu" role="menu" data-align="end">
+                      <button class="dropdown-item" role="menuitem"><i data-icon="eye"></i>Открыть на витрине</button>
+                      <button class="dropdown-item" role="menuitem"><i data-icon="copy"></i>Дублировать</button>
+                      <button class="dropdown-item" role="menuitem"><i data-icon="archive"></i>В архив</button>
+                      <div class="dropdown-divider"></div>
+                      <button class="dropdown-item dropdown-item-danger" role="menuitem"><i data-icon="trash"></i>Удалить</button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+              <article class="card product-card tone-neutral" data-stock="out" data-category="electronics" hidden data-sort-price="15900" data-sort-sales="130" data-sort-stock="0" data-sort-added="2026-04-28">
+                <div class="product-media"><i data-icon="tablet"></i></div>
+                <div class="product-body">
+                  <div class="product-info">
+                    <div class="product-flags"><span class="badge badge-dot tone-danger">Нет в наличии</span></div>
+                    <p class="product-category">Электроника</p>
+                    <h3 class="product-title"><a href="#">Планшет Slate 8</a></h3>
+                    <p class="product-sku">TB-2208</p>
+                  </div>
+                  <p class="product-price-row">
+                    <span class="product-price">15&nbsp;900&nbsp;₽</span>
+                  </p>
+                  <div class="product-meta">
+                    <span class="product-rating"><i data-icon="star"></i><b>4,4</b><small>рейтинг</small></span>
+                    <span><b>130</b><small>продаж</small></span>
+                    <span class="product-stock"><b>0</b><small>в наличии</small></span>
+                  </div>
+                </div>
+                <div class="product-actions">
+                  <button class="btn btn-outline btn-sm tone-neutral"><i data-icon="pencil"></i>Изменить</button>
+                  <div class="dropdown" data-rose-dropdown>
+                    <button class="btn btn-outline btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: Планшет Slate 8"><i data-icon="ellipsis"></i></button>
+                    <div class="dropdown-menu" role="menu" data-align="end">
+                      <button class="dropdown-item" role="menuitem"><i data-icon="eye"></i>Открыть на витрине</button>
+                      <button class="dropdown-item" role="menuitem"><i data-icon="copy"></i>Дублировать</button>
+                      <button class="dropdown-item" role="menuitem"><i data-icon="archive"></i>В архив</button>
+                      <div class="dropdown-divider"></div>
+                      <button class="dropdown-item dropdown-item-danger" role="menuitem"><i data-icon="trash"></i>Удалить</button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+              <article class="card product-card tone-neutral" data-category="electronics" hidden data-sort-price="38900" data-sort-sales="64" data-sort-stock="17" data-sort-added="2026-03-22">
+                <div class="product-media"><i data-icon="monitor"></i></div>
+                <div class="product-body">
+                  <div class="product-info">
+                    <p class="product-category">Электроника</p>
+                    <h3 class="product-title"><a href="#">Монитор Pixel 32″</a></h3>
+                    <p class="product-sku">MN-4032</p>
+                  </div>
+                  <p class="product-price-row">
+                    <span class="product-price">38&nbsp;900&nbsp;₽</span>
+                  </p>
+                  <div class="product-meta">
+                    <span class="product-rating"><i data-icon="star"></i><b>4,7</b><small>рейтинг</small></span>
+                    <span><b>64</b><small>продаж</small></span>
+                    <span class="product-stock"><b>17</b><small>в наличии</small></span>
+                  </div>
+                </div>
+                <div class="product-actions">
+                  <button class="btn btn-outline btn-sm tone-neutral"><i data-icon="pencil"></i>Изменить</button>
+                  <div class="dropdown" data-rose-dropdown>
+                    <button class="btn btn-outline btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: Монитор Pixel 32″"><i data-icon="ellipsis"></i></button>
+                    <div class="dropdown-menu" role="menu" data-align="end">
+                      <button class="dropdown-item" role="menuitem"><i data-icon="eye"></i>Открыть на витрине</button>
+                      <button class="dropdown-item" role="menuitem"><i data-icon="copy"></i>Дублировать</button>
+                      <button class="dropdown-item" role="menuitem"><i data-icon="archive"></i>В архив</button>
+                      <div class="dropdown-divider"></div>
+                      <button class="dropdown-item dropdown-item-danger" role="menuitem"><i data-icon="trash"></i>Удалить</button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+              <article class="card product-card tone-neutral" data-category="electronics" hidden data-sort-price="11900" data-sort-sales="177" data-sort-stock="27" data-sort-added="2026-12-10">
+                <div class="product-media"><i data-icon="clock"></i></div>
+                <div class="product-body">
+                  <div class="product-info">
+                    <p class="product-category">Электроника</p>
+                    <h3 class="product-title"><a href="#">Умные часы Tick Sport</a></h3>
+                    <p class="product-sku">WT-5510</p>
+                  </div>
+                  <p class="product-price-row">
+                    <span class="product-price">11&nbsp;900&nbsp;₽</span>
+                  </p>
+                  <div class="product-meta">
+                    <span class="product-rating"><i data-icon="star"></i><b>4,5</b><small>рейтинг</small></span>
+                    <span><b>177</b><small>продаж</small></span>
+                    <span class="product-stock"><b>27</b><small>в наличии</small></span>
+                  </div>
+                </div>
+                <div class="product-actions">
+                  <button class="btn btn-outline btn-sm tone-neutral"><i data-icon="pencil"></i>Изменить</button>
+                  <div class="dropdown" data-rose-dropdown>
+                    <button class="btn btn-outline btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: Умные часы Tick Sport"><i data-icon="ellipsis"></i></button>
+                    <div class="dropdown-menu" role="menu" data-align="end">
+                      <button class="dropdown-item" role="menuitem"><i data-icon="eye"></i>Открыть на витрине</button>
+                      <button class="dropdown-item" role="menuitem"><i data-icon="copy"></i>Дублировать</button>
+                      <button class="dropdown-item" role="menuitem"><i data-icon="archive"></i>В архив</button>
+                      <div class="dropdown-divider"></div>
+                      <button class="dropdown-item dropdown-item-danger" role="menuitem"><i data-icon="trash"></i>Удалить</button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+              <article class="card product-card tone-neutral" data-stock="low" data-category="electronics" hidden data-sort-price="3990" data-sort-sales="389" data-sort-stock="5" data-sort-added="2026-11-03">
+                <div class="product-media"><i data-icon="activity"></i></div>
+                <div class="product-body">
+                  <div class="product-info">
+                    <div class="product-flags"><span class="badge badge-dot tone-warning">Мало</span></div>
+                    <p class="product-category">Электроника</p>
+                    <h3 class="product-title"><a href="#">Фитнес-браслет Pulse 5</a></h3>
+                    <p class="product-sku">WT-5522</p>
+                  </div>
+                  <p class="product-price-row">
+                    <span class="product-price">3&nbsp;990&nbsp;₽</span><s class="product-price-old">4&nbsp;490&nbsp;₽</s>
+                  </p>
+                  <div class="product-meta">
+                    <span class="product-rating"><i data-icon="star"></i><b>4,3</b><small>рейтинг</small></span>
+                    <span><b>389</b><small>продаж</small></span>
+                    <span class="product-stock"><b>5</b><small>в наличии</small></span>
+                  </div>
+                </div>
+                <div class="product-actions">
+                  <button class="btn btn-outline btn-sm tone-neutral"><i data-icon="pencil"></i>Изменить</button>
+                  <div class="dropdown" data-rose-dropdown>
+                    <button class="btn btn-outline btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: Фитнес-браслет Pulse 5"><i data-icon="ellipsis"></i></button>
+                    <div class="dropdown-menu" role="menu" data-align="end">
+                      <button class="dropdown-item" role="menuitem"><i data-icon="eye"></i>Открыть на витрине</button>
+                      <button class="dropdown-item" role="menuitem"><i data-icon="copy"></i>Дублировать</button>
+                      <button class="dropdown-item" role="menuitem"><i data-icon="archive"></i>В архив</button>
+                      <div class="dropdown-divider"></div>
+                      <button class="dropdown-item dropdown-item-danger" role="menuitem"><i data-icon="trash"></i>Удалить</button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+              <article class="card product-card tone-neutral" data-category="electronics" hidden data-sort-price="9490" data-sort-sales="88" data-sort-stock="21" data-sort-added="2026-09-27">
+                <div class="product-media"><i data-icon="file-text"></i></div>
+                <div class="product-body">
+                  <div class="product-info">
+                    <p class="product-category">Электроника</p>
+                    <h3 class="product-title"><a href="#">Электронная книга Page 6</a></h3>
+                    <p class="product-sku">RD-6001</p>
+                  </div>
+                  <p class="product-price-row">
+                    <span class="product-price">9&nbsp;490&nbsp;₽</span>
+                  </p>
+                  <div class="product-meta">
+                    <span class="product-rating"><i data-icon="star"></i><b>4,7</b><small>рейтинг</small></span>
+                    <span><b>88</b><small>продаж</small></span>
+                    <span class="product-stock"><b>21</b><small>в наличии</small></span>
+                  </div>
+                </div>
+                <div class="product-actions">
+                  <button class="btn btn-outline btn-sm tone-neutral"><i data-icon="pencil"></i>Изменить</button>
+                  <div class="dropdown" data-rose-dropdown>
+                    <button class="btn btn-outline btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: Электронная книга Page 6"><i data-icon="ellipsis"></i></button>
+                    <div class="dropdown-menu" role="menu" data-align="end">
+                      <button class="dropdown-item" role="menuitem"><i data-icon="eye"></i>Открыть на витрине</button>
+                      <button class="dropdown-item" role="menuitem"><i data-icon="copy"></i>Дублировать</button>
+                      <button class="dropdown-item" role="menuitem"><i data-icon="archive"></i>В архив</button>
+                      <div class="dropdown-divider"></div>
+                      <button class="dropdown-item dropdown-item-danger" role="menuitem"><i data-icon="trash"></i>Удалить</button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+              <article class="card product-card tone-neutral" data-stock="out" data-category="electronics" hidden data-sort-price="42990" data-sort-sales="52" data-sort-stock="0" data-sort-added="2026-08-21">
+                <div class="product-media"><i data-icon="sparkles"></i></div>
+                <div class="product-body">
+                  <div class="product-info">
+                    <div class="product-flags"><span class="badge badge-dot tone-danger">Нет в наличии</span></div>
+                    <p class="product-category">Электроника</p>
+                    <h3 class="product-title"><a href="#">Игровая консоль Hexa</a></h3>
+                    <p class="product-sku">GM-7007</p>
+                  </div>
+                  <p class="product-price-row">
+                    <span class="product-price">42&nbsp;990&nbsp;₽</span>
+                  </p>
+                  <div class="product-meta">
+                    <span class="product-rating"><i data-icon="star"></i><b>4,8</b><small>рейтинг</small></span>
+                    <span><b>52</b><small>продаж</small></span>
+                    <span class="product-stock"><b>0</b><small>в наличии</small></span>
+                  </div>
+                </div>
+                <div class="product-actions">
+                  <button class="btn btn-outline btn-sm tone-neutral"><i data-icon="pencil"></i>Изменить</button>
+                  <div class="dropdown" data-rose-dropdown>
+                    <button class="btn btn-outline btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: Игровая консоль Hexa"><i data-icon="ellipsis"></i></button>
+                    <div class="dropdown-menu" role="menu" data-align="end">
+                      <button class="dropdown-item" role="menuitem"><i data-icon="eye"></i>Открыть на витрине</button>
+                      <button class="dropdown-item" role="menuitem"><i data-icon="copy"></i>Дублировать</button>
+                      <button class="dropdown-item" role="menuitem"><i data-icon="archive"></i>В архив</button>
+                      <div class="dropdown-divider"></div>
+                      <button class="dropdown-item dropdown-item-danger" role="menuitem"><i data-icon="trash"></i>Удалить</button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+              <article class="card product-card tone-neutral" data-category="electronics" hidden data-sort-price="29900" data-sort-sales="37" data-sort-stock="12" data-sort-added="2026-07-15">
+                <div class="product-media"><i data-icon="image"></i></div>
+                <div class="product-body">
+                  <div class="product-info">
+                    <p class="product-category">Электроника</p>
+                    <h3 class="product-title"><a href="#">Проектор Beam 1080</a></h3>
+                    <p class="product-sku">PR-8120</p>
+                  </div>
+                  <p class="product-price-row">
+                    <span class="product-price">29&nbsp;900&nbsp;₽</span>
+                  </p>
+                  <div class="product-meta">
+                    <span class="product-rating"><i data-icon="star"></i><b>4,4</b><small>рейтинг</small></span>
+                    <span><b>37</b><small>продаж</small></span>
+                    <span class="product-stock"><b>12</b><small>в наличии</small></span>
+                  </div>
+                </div>
+                <div class="product-actions">
+                  <button class="btn btn-outline btn-sm tone-neutral"><i data-icon="pencil"></i>Изменить</button>
+                  <div class="dropdown" data-rose-dropdown>
+                    <button class="btn btn-outline btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: Проектор Beam 1080"><i data-icon="ellipsis"></i></button>
+                    <div class="dropdown-menu" role="menu" data-align="end">
+                      <button class="dropdown-item" role="menuitem"><i data-icon="eye"></i>Открыть на витрине</button>
+                      <button class="dropdown-item" role="menuitem"><i data-icon="copy"></i>Дублировать</button>
+                      <button class="dropdown-item" role="menuitem"><i data-icon="archive"></i>В архив</button>
+                      <div class="dropdown-divider"></div>
+                      <button class="dropdown-item dropdown-item-danger" role="menuitem"><i data-icon="trash"></i>Удалить</button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+              <article class="card product-card tone-info" data-category="audio" hidden data-sort-price="18990" data-sort-sales="74" data-sort-stock="22" data-sort-added="2026-06-08">
+                <div class="product-media"><i data-icon="headphones"></i></div>
+                <div class="product-body">
+                  <div class="product-info">
+                    <p class="product-category">Аудио</p>
+                    <h3 class="product-title"><a href="#">Наушники Aura Studio</a></h3>
+                    <p class="product-sku">AU-2042</p>
+                  </div>
+                  <p class="product-price-row">
+                    <span class="product-price">18&nbsp;990&nbsp;₽</span>
+                  </p>
+                  <div class="product-meta">
+                    <span class="product-rating"><i data-icon="star"></i><b>4,8</b><small>рейтинг</small></span>
+                    <span><b>74</b><small>продаж</small></span>
+                    <span class="product-stock"><b>22</b><small>в наличии</small></span>
+                  </div>
+                </div>
+                <div class="product-actions">
+                  <button class="btn btn-outline btn-sm tone-neutral"><i data-icon="pencil"></i>Изменить</button>
+                  <div class="dropdown" data-rose-dropdown>
+                    <button class="btn btn-outline btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: Наушники Aura Studio"><i data-icon="ellipsis"></i></button>
+                    <div class="dropdown-menu" role="menu" data-align="end">
+                      <button class="dropdown-item" role="menuitem"><i data-icon="eye"></i>Открыть на витрине</button>
+                      <button class="dropdown-item" role="menuitem"><i data-icon="copy"></i>Дублировать</button>
+                      <button class="dropdown-item" role="menuitem"><i data-icon="archive"></i>В архив</button>
+                      <div class="dropdown-divider"></div>
+                      <button class="dropdown-item dropdown-item-danger" role="menuitem"><i data-icon="trash"></i>Удалить</button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+              <article class="card product-card tone-info" data-category="audio" hidden data-sort-price="3490" data-sort-sales="301" data-sort-stock="58" data-sort-added="2026-05-02">
+                <div class="product-media"><i data-icon="megaphone"></i></div>
+                <div class="product-body">
+                  <div class="product-info">
+                    <p class="product-category">Аудио</p>
+                    <h3 class="product-title"><a href="#">Колонка Boom Mini</a></h3>
+                    <p class="product-sku">SP-2210</p>
+                  </div>
+                  <p class="product-price-row">
+                    <span class="product-price">3&nbsp;490&nbsp;₽</span>
+                  </p>
+                  <div class="product-meta">
+                    <span class="product-rating"><i data-icon="star"></i><b>4,5</b><small>рейтинг</small></span>
+                    <span><b>301</b><small>продаж</small></span>
+                    <span class="product-stock"><b>58</b><small>в наличии</small></span>
+                  </div>
+                </div>
+                <div class="product-actions">
+                  <button class="btn btn-outline btn-sm tone-neutral"><i data-icon="pencil"></i>Изменить</button>
+                  <div class="dropdown" data-rose-dropdown>
+                    <button class="btn btn-outline btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: Колонка Boom Mini"><i data-icon="ellipsis"></i></button>
+                    <div class="dropdown-menu" role="menu" data-align="end">
+                      <button class="dropdown-item" role="menuitem"><i data-icon="eye"></i>Открыть на витрине</button>
+                      <button class="dropdown-item" role="menuitem"><i data-icon="copy"></i>Дублировать</button>
+                      <button class="dropdown-item" role="menuitem"><i data-icon="archive"></i>В архив</button>
+                      <div class="dropdown-divider"></div>
+                      <button class="dropdown-item dropdown-item-danger" role="menuitem"><i data-icon="trash"></i>Удалить</button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+              <article class="card product-card tone-info" data-stock="low" data-category="audio" hidden data-sort-price="9990" data-sort-sales="142" data-sort-stock="4" data-sort-added="2026-03-26">
+                <div class="product-media"><i data-icon="megaphone"></i></div>
+                <div class="product-body">
+                  <div class="product-info">
+                    <div class="product-flags"><span class="badge badge-dot tone-warning">Мало</span></div>
+                    <p class="product-category">Аудио</p>
+                    <h3 class="product-title"><a href="#">Колонка Boom Max</a></h3>
+                    <p class="product-sku">SP-2211</p>
+                  </div>
+                  <p class="product-price-row">
+                    <span class="product-price">9&nbsp;990&nbsp;₽</span><s class="product-price-old">11&nbsp;990&nbsp;₽</s>
+                  </p>
+                  <div class="product-meta">
+                    <span class="product-rating"><i data-icon="star"></i><b>4,7</b><small>рейтинг</small></span>
+                    <span><b>142</b><small>продаж</small></span>
+                    <span class="product-stock"><b>4</b><small>в наличии</small></span>
+                  </div>
+                </div>
+                <div class="product-actions">
+                  <button class="btn btn-outline btn-sm tone-neutral"><i data-icon="pencil"></i>Изменить</button>
+                  <div class="dropdown" data-rose-dropdown>
+                    <button class="btn btn-outline btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: Колонка Boom Max"><i data-icon="ellipsis"></i></button>
+                    <div class="dropdown-menu" role="menu" data-align="end">
+                      <button class="dropdown-item" role="menuitem"><i data-icon="eye"></i>Открыть на витрине</button>
+                      <button class="dropdown-item" role="menuitem"><i data-icon="copy"></i>Дублировать</button>
+                      <button class="dropdown-item" role="menuitem"><i data-icon="archive"></i>В архив</button>
+                      <div class="dropdown-divider"></div>
+                      <button class="dropdown-item dropdown-item-danger" role="menuitem"><i data-icon="trash"></i>Удалить</button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+              <article class="card product-card tone-info" data-category="audio" hidden data-sort-price="14990" data-sort-sales="66" data-sort-stock="15" data-sort-added="2026-02-17">
+                <div class="product-media"><i data-icon="activity"></i></div>
+                <div class="product-body">
+                  <div class="product-info">
+                    <p class="product-category">Аудио</p>
+                    <h3 class="product-title"><a href="#">Саундбар Wave 2.1</a></h3>
+                    <p class="product-sku">SB-2305</p>
+                  </div>
+                  <p class="product-price-row">
+                    <span class="product-price">14&nbsp;990&nbsp;₽</span>
+                  </p>
+                  <div class="product-meta">
+                    <span class="product-rating"><i data-icon="star"></i><b>4,6</b><small>рейтинг</small></span>
+                    <span><b>66</b><small>продаж</small></span>
+                    <span class="product-stock"><b>15</b><small>в наличии</small></span>
+                  </div>
+                </div>
+                <div class="product-actions">
+                  <button class="btn btn-outline btn-sm tone-neutral"><i data-icon="pencil"></i>Изменить</button>
+                  <div class="dropdown" data-rose-dropdown>
+                    <button class="btn btn-outline btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: Саундбар Wave 2.1"><i data-icon="ellipsis"></i></button>
+                    <div class="dropdown-menu" role="menu" data-align="end">
+                      <button class="dropdown-item" role="menuitem"><i data-icon="eye"></i>Открыть на витрине</button>
+                      <button class="dropdown-item" role="menuitem"><i data-icon="copy"></i>Дублировать</button>
+                      <button class="dropdown-item" role="menuitem"><i data-icon="archive"></i>В архив</button>
+                      <div class="dropdown-divider"></div>
+                      <button class="dropdown-item dropdown-item-danger" role="menuitem"><i data-icon="trash"></i>Удалить</button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+              <article class="card product-card tone-info" data-category="audio" hidden data-sort-price="5490" data-sort-sales="93" data-sort-stock="31" data-sort-added="2026-11-07">
+                <div class="product-media"><i data-icon="megaphone"></i></div>
+                <div class="product-body">
+                  <div class="product-info">
+                    <p class="product-category">Аудио</p>
+                    <h3 class="product-title"><a href="#">Микрофон Voice USB</a></h3>
+                    <p class="product-sku">MC-2410</p>
+                  </div>
+                  <p class="product-price-row">
+                    <span class="product-price">5&nbsp;490&nbsp;₽</span>
+                  </p>
+                  <div class="product-meta">
+                    <span class="product-rating"><i data-icon="star"></i><b>4,4</b><small>рейтинг</small></span>
+                    <span><b>93</b><small>продаж</small></span>
+                    <span class="product-stock"><b>31</b><small>в наличии</small></span>
+                  </div>
+                </div>
+                <div class="product-actions">
+                  <button class="btn btn-outline btn-sm tone-neutral"><i data-icon="pencil"></i>Изменить</button>
+                  <div class="dropdown" data-rose-dropdown>
+                    <button class="btn btn-outline btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: Микрофон Voice USB"><i data-icon="ellipsis"></i></button>
+                    <div class="dropdown-menu" role="menu" data-align="end">
+                      <button class="dropdown-item" role="menuitem"><i data-icon="eye"></i>Открыть на витрине</button>
+                      <button class="dropdown-item" role="menuitem"><i data-icon="copy"></i>Дублировать</button>
+                      <button class="dropdown-item" role="menuitem"><i data-icon="archive"></i>В архив</button>
+                      <div class="dropdown-divider"></div>
+                      <button class="dropdown-item dropdown-item-danger" role="menuitem"><i data-icon="trash"></i>Удалить</button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+              <article class="card product-card tone-info" data-stock="out" data-category="audio" hidden data-sort-price="7990" data-sort-sales="158" data-sort-stock="0" data-sort-added="2026-10-01">
+                <div class="product-media"><i data-icon="headphones"></i></div>
+                <div class="product-body">
+                  <div class="product-info">
+                    <div class="product-flags"><span class="badge badge-dot tone-danger">Нет в наличии</span></div>
+                    <p class="product-category">Аудио</p>
+                    <h3 class="product-title"><a href="#">Вкладыши Beat Pro</a></h3>
+                    <p class="product-sku">AU-2043</p>
+                  </div>
+                  <p class="product-price-row">
+                    <span class="product-price">7&nbsp;990&nbsp;₽</span>
+                  </p>
+                  <div class="product-meta">
+                    <span class="product-rating"><i data-icon="star"></i><b>4,7</b><small>рейтинг</small></span>
+                    <span><b>158</b><small>продаж</small></span>
+                    <span class="product-stock"><b>0</b><small>в наличии</small></span>
+                  </div>
+                </div>
+                <div class="product-actions">
+                  <button class="btn btn-outline btn-sm tone-neutral"><i data-icon="pencil"></i>Изменить</button>
+                  <div class="dropdown" data-rose-dropdown>
+                    <button class="btn btn-outline btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: Вкладыши Beat Pro"><i data-icon="ellipsis"></i></button>
+                    <div class="dropdown-menu" role="menu" data-align="end">
+                      <button class="dropdown-item" role="menuitem"><i data-icon="eye"></i>Открыть на витрине</button>
+                      <button class="dropdown-item" role="menuitem"><i data-icon="copy"></i>Дублировать</button>
+                      <button class="dropdown-item" role="menuitem"><i data-icon="archive"></i>В архив</button>
+                      <div class="dropdown-divider"></div>
+                      <button class="dropdown-item dropdown-item-danger" role="menuitem"><i data-icon="trash"></i>Удалить</button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+              <article class="card product-card tone-info" data-category="audio" hidden data-sort-price="21900" data-sort-sales="19" data-sort-stock="7" data-sort-added="2026-08-25">
+                <div class="product-media"><i data-icon="rotate"></i></div>
+                <div class="product-body">
+                  <div class="product-info">
+                    <p class="product-category">Аудио</p>
+                    <h3 class="product-title"><a href="#">Проигрыватель Groove</a></h3>
+                    <p class="product-sku">TT-2509</p>
+                  </div>
+                  <p class="product-price-row">
+                    <span class="product-price">21&nbsp;900&nbsp;₽</span>
+                  </p>
+                  <div class="product-meta">
+                    <span class="product-rating"><i data-icon="star"></i><b>4,6</b><small>рейтинг</small></span>
+                    <span><b>19</b><small>продаж</small></span>
+                    <span class="product-stock"><b>7</b><small>в наличии</small></span>
+                  </div>
+                </div>
+                <div class="product-actions">
+                  <button class="btn btn-outline btn-sm tone-neutral"><i data-icon="pencil"></i>Изменить</button>
+                  <div class="dropdown" data-rose-dropdown>
+                    <button class="btn btn-outline btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: Проигрыватель Groove"><i data-icon="ellipsis"></i></button>
+                    <div class="dropdown-menu" role="menu" data-align="end">
+                      <button class="dropdown-item" role="menuitem"><i data-icon="eye"></i>Открыть на витрине</button>
+                      <button class="dropdown-item" role="menuitem"><i data-icon="copy"></i>Дублировать</button>
+                      <button class="dropdown-item" role="menuitem"><i data-icon="archive"></i>В архив</button>
+                      <div class="dropdown-divider"></div>
+                      <button class="dropdown-item dropdown-item-danger" role="menuitem"><i data-icon="trash"></i>Удалить</button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+              <article class="card product-card tone-success" data-category="smart" hidden data-sort-price="790" data-sort-sales="540" data-sort-stock="120" data-sort-added="2026-07-19">
+                <div class="product-media"><i data-icon="lightbulb"></i></div>
+                <div class="product-body">
+                  <div class="product-info">
+                    <p class="product-category">Умный дом</p>
+                    <h3 class="product-title"><a href="#">Умная лампа Lumo GU10</a></h3>
+                    <p class="product-sku">LM-1108</p>
+                  </div>
+                  <p class="product-price-row">
+                    <span class="product-price">790&nbsp;₽</span>
+                  </p>
+                  <div class="product-meta">
+                    <span class="product-rating"><i data-icon="star"></i><b>4,6</b><small>рейтинг</small></span>
+                    <span><b>540</b><small>продаж</small></span>
+                    <span class="product-stock"><b>120</b><small>в наличии</small></span>
+                  </div>
+                </div>
+                <div class="product-actions">
+                  <button class="btn btn-outline btn-sm tone-neutral"><i data-icon="pencil"></i>Изменить</button>
+                  <div class="dropdown" data-rose-dropdown>
+                    <button class="btn btn-outline btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: Умная лампа Lumo GU10"><i data-icon="ellipsis"></i></button>
+                    <div class="dropdown-menu" role="menu" data-align="end">
+                      <button class="dropdown-item" role="menuitem"><i data-icon="eye"></i>Открыть на витрине</button>
+                      <button class="dropdown-item" role="menuitem"><i data-icon="copy"></i>Дублировать</button>
+                      <button class="dropdown-item" role="menuitem"><i data-icon="archive"></i>В архив</button>
+                      <div class="dropdown-divider"></div>
+                      <button class="dropdown-item dropdown-item-danger" role="menuitem"><i data-icon="trash"></i>Удалить</button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+              <article class="card product-card tone-success" data-category="smart" hidden data-sort-price="1290" data-sort-sales="410" data-sort-stock="76" data-sort-added="2026-06-12">
+                <div class="product-media"><i data-icon="link"></i></div>
+                <div class="product-body">
+                  <div class="product-info">
+                    <p class="product-category">Умный дом</p>
+                    <h3 class="product-title"><a href="#">Умная розетка Plug 16A</a></h3>
+                    <p class="product-sku">PL-3101</p>
+                  </div>
+                  <p class="product-price-row">
+                    <span class="product-price">1&nbsp;290&nbsp;₽</span>
+                  </p>
+                  <div class="product-meta">
+                    <span class="product-rating"><i data-icon="star"></i><b>4,5</b><small>рейтинг</small></span>
+                    <span><b>410</b><small>продаж</small></span>
+                    <span class="product-stock"><b>76</b><small>в наличии</small></span>
+                  </div>
+                </div>
+                <div class="product-actions">
+                  <button class="btn btn-outline btn-sm tone-neutral"><i data-icon="pencil"></i>Изменить</button>
+                  <div class="dropdown" data-rose-dropdown>
+                    <button class="btn btn-outline btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: Умная розетка Plug 16A"><i data-icon="ellipsis"></i></button>
+                    <div class="dropdown-menu" role="menu" data-align="end">
+                      <button class="dropdown-item" role="menuitem"><i data-icon="eye"></i>Открыть на витрине</button>
+                      <button class="dropdown-item" role="menuitem"><i data-icon="copy"></i>Дублировать</button>
+                      <button class="dropdown-item" role="menuitem"><i data-icon="archive"></i>В архив</button>
+                      <div class="dropdown-divider"></div>
+                      <button class="dropdown-item dropdown-item-danger" role="menuitem"><i data-icon="trash"></i>Удалить</button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+              <article class="card product-card tone-success" data-category="smart" hidden data-sort-price="1490" data-sort-sales="205" data-sort-stock="64" data-sort-added="2026-05-06">
+                <div class="product-media"><i data-icon="activity"></i></div>
+                <div class="product-body">
+                  <div class="product-info">
+                    <p class="product-category">Умный дом</p>
+                    <h3 class="product-title"><a href="#">Датчик движения Sense</a></h3>
+                    <p class="product-sku">SN-3202</p>
+                  </div>
+                  <p class="product-price-row">
+                    <span class="product-price">1&nbsp;490&nbsp;₽</span>
+                  </p>
+                  <div class="product-meta">
+                    <span class="product-rating"><i data-icon="star"></i><b>4,4</b><small>рейтинг</small></span>
+                    <span><b>205</b><small>продаж</small></span>
+                    <span class="product-stock"><b>64</b><small>в наличии</small></span>
+                  </div>
+                </div>
+                <div class="product-actions">
+                  <button class="btn btn-outline btn-sm tone-neutral"><i data-icon="pencil"></i>Изменить</button>
+                  <div class="dropdown" data-rose-dropdown>
+                    <button class="btn btn-outline btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: Датчик движения Sense"><i data-icon="ellipsis"></i></button>
+                    <div class="dropdown-menu" role="menu" data-align="end">
+                      <button class="dropdown-item" role="menuitem"><i data-icon="eye"></i>Открыть на витрине</button>
+                      <button class="dropdown-item" role="menuitem"><i data-icon="copy"></i>Дублировать</button>
+                      <button class="dropdown-item" role="menuitem"><i data-icon="archive"></i>В архив</button>
+                      <div class="dropdown-divider"></div>
+                      <button class="dropdown-item dropdown-item-danger" role="menuitem"><i data-icon="trash"></i>Удалить</button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+              <article class="card product-card tone-success" data-stock="low" data-category="smart" hidden data-sort-price="1790" data-sort-sales="160" data-sort-stock="3" data-sort-added="2026-03-30">
+                <div class="product-media"><i data-icon="cloud"></i></div>
+                <div class="product-body">
+                  <div class="product-info">
+                    <div class="product-flags"><span class="badge badge-dot tone-warning">Мало</span></div>
+                    <p class="product-category">Умный дом</p>
+                    <h3 class="product-title"><a href="#">Датчик протечки Aqua</a></h3>
+                    <p class="product-sku">SN-3203</p>
+                  </div>
+                  <p class="product-price-row">
+                    <span class="product-price">1&nbsp;790&nbsp;₽</span>
+                  </p>
+                  <div class="product-meta">
+                    <span class="product-rating"><i data-icon="star"></i><b>4,7</b><small>рейтинг</small></span>
+                    <span><b>160</b><small>продаж</small></span>
+                    <span class="product-stock"><b>3</b><small>в наличии</small></span>
+                  </div>
+                </div>
+                <div class="product-actions">
+                  <button class="btn btn-outline btn-sm tone-neutral"><i data-icon="pencil"></i>Изменить</button>
+                  <div class="dropdown" data-rose-dropdown>
+                    <button class="btn btn-outline btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: Датчик протечки Aqua"><i data-icon="ellipsis"></i></button>
+                    <div class="dropdown-menu" role="menu" data-align="end">
+                      <button class="dropdown-item" role="menuitem"><i data-icon="eye"></i>Открыть на витрине</button>
+                      <button class="dropdown-item" role="menuitem"><i data-icon="copy"></i>Дублировать</button>
+                      <button class="dropdown-item" role="menuitem"><i data-icon="archive"></i>В архив</button>
+                      <div class="dropdown-divider"></div>
+                      <button class="dropdown-item dropdown-item-danger" role="menuitem"><i data-icon="trash"></i>Удалить</button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+              <article class="card product-card tone-success" data-category="smart" hidden data-sort-price="6990" data-sort-sales="87" data-sort-stock="25" data-sort-added="2026-02-21">
+                <div class="product-media"><i data-icon="home"></i></div>
+                <div class="product-body">
+                  <div class="product-info">
+                    <p class="product-category">Умный дом</p>
+                    <h3 class="product-title"><a href="#">Хаб Home Hub</a></h3>
+                    <p class="product-sku">HB-3300</p>
+                  </div>
+                  <p class="product-price-row">
+                    <span class="product-price">6&nbsp;990&nbsp;₽</span>
+                  </p>
+                  <div class="product-meta">
+                    <span class="product-rating"><i data-icon="star"></i><b>4,6</b><small>рейтинг</small></span>
+                    <span><b>87</b><small>продаж</small></span>
+                    <span class="product-stock"><b>25</b><small>в наличии</small></span>
+                  </div>
+                </div>
+                <div class="product-actions">
+                  <button class="btn btn-outline btn-sm tone-neutral"><i data-icon="pencil"></i>Изменить</button>
+                  <div class="dropdown" data-rose-dropdown>
+                    <button class="btn btn-outline btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: Хаб Home Hub"><i data-icon="ellipsis"></i></button>
+                    <div class="dropdown-menu" role="menu" data-align="end">
+                      <button class="dropdown-item" role="menuitem"><i data-icon="eye"></i>Открыть на витрине</button>
+                      <button class="dropdown-item" role="menuitem"><i data-icon="copy"></i>Дублировать</button>
+                      <button class="dropdown-item" role="menuitem"><i data-icon="archive"></i>В архив</button>
+                      <div class="dropdown-divider"></div>
+                      <button class="dropdown-item dropdown-item-danger" role="menuitem"><i data-icon="trash"></i>Удалить</button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+              <article class="card product-card tone-success" data-category="smart" hidden data-sort-price="8490" data-sort-sales="59" data-sort-stock="11" data-sort-added="2026-11-11">
+                <div class="product-media"><i data-icon="sun"></i></div>
+                <div class="product-body">
+                  <div class="product-info">
+                    <p class="product-category">Умный дом</p>
+                    <h3 class="product-title"><a href="#">Термостат Warm</a></h3>
+                    <p class="product-sku">TH-3410</p>
+                  </div>
+                  <p class="product-price-row">
+                    <span class="product-price">8&nbsp;490&nbsp;₽</span>
+                  </p>
+                  <div class="product-meta">
+                    <span class="product-rating"><i data-icon="star"></i><b>4,5</b><small>рейтинг</small></span>
+                    <span><b>59</b><small>продаж</small></span>
+                    <span class="product-stock"><b>11</b><small>в наличии</small></span>
+                  </div>
+                </div>
+                <div class="product-actions">
+                  <button class="btn btn-outline btn-sm tone-neutral"><i data-icon="pencil"></i>Изменить</button>
+                  <div class="dropdown" data-rose-dropdown>
+                    <button class="btn btn-outline btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: Термостат Warm"><i data-icon="ellipsis"></i></button>
+                    <div class="dropdown-menu" role="menu" data-align="end">
+                      <button class="dropdown-item" role="menuitem"><i data-icon="eye"></i>Открыть на витрине</button>
+                      <button class="dropdown-item" role="menuitem"><i data-icon="copy"></i>Дублировать</button>
+                      <button class="dropdown-item" role="menuitem"><i data-icon="archive"></i>В архив</button>
+                      <div class="dropdown-divider"></div>
+                      <button class="dropdown-item dropdown-item-danger" role="menuitem"><i data-icon="trash"></i>Удалить</button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+              <article class="card product-card tone-success" data-stock="low" data-category="smart" hidden data-sort-price="12900" data-sort-sales="33" data-sort-stock="6" data-sort-added="2026-10-05">
+                <div class="product-media"><i data-icon="eye"></i></div>
+                <div class="product-body">
+                  <div class="product-info">
+                    <div class="product-flags"><span class="badge badge-dot tone-warning">Мало</span></div>
+                    <p class="product-category">Умный дом</p>
+                    <h3 class="product-title"><a href="#">Видеодомофон Door View</a></h3>
+                    <p class="product-sku">DB-3520</p>
+                  </div>
+                  <p class="product-price-row">
+                    <span class="product-price">12&nbsp;900&nbsp;₽</span>
+                  </p>
+                  <div class="product-meta">
+                    <span class="product-rating"><i data-icon="star"></i><b>4,3</b><small>рейтинг</small></span>
+                    <span><b>33</b><small>продаж</small></span>
+                    <span class="product-stock"><b>6</b><small>в наличии</small></span>
+                  </div>
+                </div>
+                <div class="product-actions">
+                  <button class="btn btn-outline btn-sm tone-neutral"><i data-icon="pencil"></i>Изменить</button>
+                  <div class="dropdown" data-rose-dropdown>
+                    <button class="btn btn-outline btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: Видеодомофон Door View"><i data-icon="ellipsis"></i></button>
+                    <div class="dropdown-menu" role="menu" data-align="end">
+                      <button class="dropdown-item" role="menuitem"><i data-icon="eye"></i>Открыть на витрине</button>
+                      <button class="dropdown-item" role="menuitem"><i data-icon="copy"></i>Дублировать</button>
+                      <button class="dropdown-item" role="menuitem"><i data-icon="archive"></i>В архив</button>
+                      <div class="dropdown-divider"></div>
+                      <button class="dropdown-item dropdown-item-danger" role="menuitem"><i data-icon="trash"></i>Удалить</button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+              <article class="card product-card tone-success" data-category="smart" hidden data-sort-price="27900" data-sort-sales="71" data-sort-stock="14" data-sort-added="2026-08-29">
+                <div class="product-media"><i data-icon="rotate"></i></div>
+                <div class="product-body">
+                  <div class="product-info">
+                    <p class="product-category">Умный дом</p>
+                    <h3 class="product-title"><a href="#">Робот-пылесос Sweep</a></h3>
+                    <p class="product-sku">RB-3630</p>
+                  </div>
+                  <p class="product-price-row">
+                    <span class="product-price">27&nbsp;900&nbsp;₽</span><s class="product-price-old">32&nbsp;900&nbsp;₽</s>
+                  </p>
+                  <div class="product-meta">
+                    <span class="product-rating"><i data-icon="star"></i><b>4,7</b><small>рейтинг</small></span>
+                    <span><b>71</b><small>продаж</small></span>
+                    <span class="product-stock"><b>14</b><small>в наличии</small></span>
+                  </div>
+                </div>
+                <div class="product-actions">
+                  <button class="btn btn-outline btn-sm tone-neutral"><i data-icon="pencil"></i>Изменить</button>
+                  <div class="dropdown" data-rose-dropdown>
+                    <button class="btn btn-outline btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: Робот-пылесос Sweep"><i data-icon="ellipsis"></i></button>
+                    <div class="dropdown-menu" role="menu" data-align="end">
+                      <button class="dropdown-item" role="menuitem"><i data-icon="eye"></i>Открыть на витрине</button>
+                      <button class="dropdown-item" role="menuitem"><i data-icon="copy"></i>Дублировать</button>
+                      <button class="dropdown-item" role="menuitem"><i data-icon="archive"></i>В архив</button>
+                      <div class="dropdown-divider"></div>
+                      <button class="dropdown-item dropdown-item-danger" role="menuitem"><i data-icon="trash"></i>Удалить</button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+              <article class="card product-card tone-warning" data-category="accessories" hidden data-sort-price="990" data-sort-sales="640" data-sort-stock="210" data-sort-added="2026-07-23">
+                <div class="product-media"><i data-icon="smartphone"></i></div>
+                <div class="product-body">
+                  <div class="product-info">
+                    <p class="product-category">Аксессуары</p>
+                    <h3 class="product-title"><a href="#">Чехол для смартфона Nord</a></h3>
+                    <p class="product-sku">CS-9001</p>
+                  </div>
+                  <p class="product-price-row">
+                    <span class="product-price">990&nbsp;₽</span>
+                  </p>
+                  <div class="product-meta">
+                    <span class="product-rating"><i data-icon="star"></i><b>4,5</b><small>рейтинг</small></span>
+                    <span><b>640</b><small>продаж</small></span>
+                    <span class="product-stock"><b>210</b><small>в наличии</small></span>
+                  </div>
+                </div>
+                <div class="product-actions">
+                  <button class="btn btn-outline btn-sm tone-neutral"><i data-icon="pencil"></i>Изменить</button>
+                  <div class="dropdown" data-rose-dropdown>
+                    <button class="btn btn-outline btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: Чехол для смартфона Nord"><i data-icon="ellipsis"></i></button>
+                    <div class="dropdown-menu" role="menu" data-align="end">
+                      <button class="dropdown-item" role="menuitem"><i data-icon="eye"></i>Открыть на витрине</button>
+                      <button class="dropdown-item" role="menuitem"><i data-icon="copy"></i>Дублировать</button>
+                      <button class="dropdown-item" role="menuitem"><i data-icon="archive"></i>В архив</button>
+                      <div class="dropdown-divider"></div>
+                      <button class="dropdown-item dropdown-item-danger" role="menuitem"><i data-icon="trash"></i>Удалить</button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+              <article class="card product-card tone-warning" data-category="accessories" hidden data-sort-price="590" data-sort-sales="880" data-sort-stock="340" data-sort-added="2026-06-16">
+                <div class="product-media"><i data-icon="paperclip"></i></div>
+                <div class="product-body">
+                  <div class="product-info">
+                    <p class="product-category">Аксессуары</p>
+                    <h3 class="product-title"><a href="#">Кабель USB-C Braid 2 м</a></h3>
+                    <p class="product-sku">CB-9102</p>
+                  </div>
+                  <p class="product-price-row">
+                    <span class="product-price">590&nbsp;₽</span>
+                  </p>
+                  <div class="product-meta">
+                    <span class="product-rating"><i data-icon="star"></i><b>4,6</b><small>рейтинг</small></span>
+                    <span><b>880</b><small>продаж</small></span>
+                    <span class="product-stock"><b>340</b><small>в наличии</small></span>
+                  </div>
+                </div>
+                <div class="product-actions">
+                  <button class="btn btn-outline btn-sm tone-neutral"><i data-icon="pencil"></i>Изменить</button>
+                  <div class="dropdown" data-rose-dropdown>
+                    <button class="btn btn-outline btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: Кабель USB-C Braid 2 м"><i data-icon="ellipsis"></i></button>
+                    <div class="dropdown-menu" role="menu" data-align="end">
+                      <button class="dropdown-item" role="menuitem"><i data-icon="eye"></i>Открыть на витрине</button>
+                      <button class="dropdown-item" role="menuitem"><i data-icon="copy"></i>Дублировать</button>
+                      <button class="dropdown-item" role="menuitem"><i data-icon="archive"></i>В архив</button>
+                      <div class="dropdown-divider"></div>
+                      <button class="dropdown-item dropdown-item-danger" role="menuitem"><i data-icon="trash"></i>Удалить</button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+              <article class="card product-card tone-warning" data-category="accessories" hidden data-sort-price="2490" data-sort-sales="420" data-sort-stock="88" data-sort-added="2026-05-10">
+                <div class="product-media"><i data-icon="activity"></i></div>
+                <div class="product-body">
+                  <div class="product-info">
+                    <p class="product-category">Аксессуары</p>
+                    <h3 class="product-title"><a href="#">Зарядка GaN 65 Вт</a></h3>
+                    <p class="product-sku">CH-9203</p>
+                  </div>
+                  <p class="product-price-row">
+                    <span class="product-price">2&nbsp;490&nbsp;₽</span>
+                  </p>
+                  <div class="product-meta">
+                    <span class="product-rating"><i data-icon="star"></i><b>4,8</b><small>рейтинг</small></span>
+                    <span><b>420</b><small>продаж</small></span>
+                    <span class="product-stock"><b>88</b><small>в наличии</small></span>
+                  </div>
+                </div>
+                <div class="product-actions">
+                  <button class="btn btn-outline btn-sm tone-neutral"><i data-icon="pencil"></i>Изменить</button>
+                  <div class="dropdown" data-rose-dropdown>
+                    <button class="btn btn-outline btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: Зарядка GaN 65 Вт"><i data-icon="ellipsis"></i></button>
+                    <div class="dropdown-menu" role="menu" data-align="end">
+                      <button class="dropdown-item" role="menuitem"><i data-icon="eye"></i>Открыть на витрине</button>
+                      <button class="dropdown-item" role="menuitem"><i data-icon="copy"></i>Дублировать</button>
+                      <button class="dropdown-item" role="menuitem"><i data-icon="archive"></i>В архив</button>
+                      <div class="dropdown-divider"></div>
+                      <button class="dropdown-item dropdown-item-danger" role="menuitem"><i data-icon="trash"></i>Удалить</button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+              <article class="card product-card tone-warning" data-category="accessories" hidden data-sort-price="3290" data-sort-sales="260" data-sort-stock="54" data-sort-added="2026-04-03">
+                <div class="product-media"><i data-icon="coins"></i></div>
+                <div class="product-body">
+                  <div class="product-info">
+                    <p class="product-category">Аксессуары</p>
+                    <h3 class="product-title"><a href="#">Power Bank Volt 20 000</a></h3>
+                    <p class="product-sku">PB-9304</p>
+                  </div>
+                  <p class="product-price-row">
+                    <span class="product-price">3&nbsp;290&nbsp;₽</span><s class="product-price-old">3&nbsp;990&nbsp;₽</s>
+                  </p>
+                  <div class="product-meta">
+                    <span class="product-rating"><i data-icon="star"></i><b>4,6</b><small>рейтинг</small></span>
+                    <span><b>260</b><small>продаж</small></span>
+                    <span class="product-stock"><b>54</b><small>в наличии</small></span>
+                  </div>
+                </div>
+                <div class="product-actions">
+                  <button class="btn btn-outline btn-sm tone-neutral"><i data-icon="pencil"></i>Изменить</button>
+                  <div class="dropdown" data-rose-dropdown>
+                    <button class="btn btn-outline btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: Power Bank Volt 20 000"><i data-icon="ellipsis"></i></button>
+                    <div class="dropdown-menu" role="menu" data-align="end">
+                      <button class="dropdown-item" role="menuitem"><i data-icon="eye"></i>Открыть на витрине</button>
+                      <button class="dropdown-item" role="menuitem"><i data-icon="copy"></i>Дублировать</button>
+                      <button class="dropdown-item" role="menuitem"><i data-icon="archive"></i>В архив</button>
+                      <div class="dropdown-divider"></div>
+                      <button class="dropdown-item dropdown-item-danger" role="menuitem"><i data-icon="trash"></i>Удалить</button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+              <article class="card product-card tone-warning" data-category="accessories" hidden data-sort-price="2190" data-sort-sales="118" data-sort-stock="36" data-sort-added="2026-02-25">
+                <div class="product-media"><i data-icon="laptop"></i></div>
+                <div class="product-body">
+                  <div class="product-info">
+                    <p class="product-category">Аксессуары</p>
+                    <h3 class="product-title"><a href="#">Подставка для ноутбука Lift</a></h3>
+                    <p class="product-sku">ST-9405</p>
+                  </div>
+                  <p class="product-price-row">
+                    <span class="product-price">2&nbsp;190&nbsp;₽</span>
+                  </p>
+                  <div class="product-meta">
+                    <span class="product-rating"><i data-icon="star"></i><b>4,4</b><small>рейтинг</small></span>
+                    <span><b>118</b><small>продаж</small></span>
+                    <span class="product-stock"><b>36</b><small>в наличии</small></span>
+                  </div>
+                </div>
+                <div class="product-actions">
+                  <button class="btn btn-outline btn-sm tone-neutral"><i data-icon="pencil"></i>Изменить</button>
+                  <div class="dropdown" data-rose-dropdown>
+                    <button class="btn btn-outline btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: Подставка для ноутбука Lift"><i data-icon="ellipsis"></i></button>
+                    <div class="dropdown-menu" role="menu" data-align="end">
+                      <button class="dropdown-item" role="menuitem"><i data-icon="eye"></i>Открыть на витрине</button>
+                      <button class="dropdown-item" role="menuitem"><i data-icon="copy"></i>Дублировать</button>
+                      <button class="dropdown-item" role="menuitem"><i data-icon="archive"></i>В архив</button>
+                      <div class="dropdown-divider"></div>
+                      <button class="dropdown-item dropdown-item-danger" role="menuitem"><i data-icon="trash"></i>Удалить</button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+              <article class="card product-card tone-warning" data-category="accessories" hidden data-sort-price="1990" data-sort-sales="305" data-sort-stock="72" data-sort-added="2026-11-15">
+                <div class="product-media"><i data-icon="component"></i></div>
+                <div class="product-body">
+                  <div class="product-info">
+                    <p class="product-category">Аксессуары</p>
+                    <h3 class="product-title"><a href="#">Мышь Glide</a></h3>
+                    <p class="product-sku">MS-9506</p>
+                  </div>
+                  <p class="product-price-row">
+                    <span class="product-price">1&nbsp;990&nbsp;₽</span>
+                  </p>
+                  <div class="product-meta">
+                    <span class="product-rating"><i data-icon="star"></i><b>4,5</b><small>рейтинг</small></span>
+                    <span><b>305</b><small>продаж</small></span>
+                    <span class="product-stock"><b>72</b><small>в наличии</small></span>
+                  </div>
+                </div>
+                <div class="product-actions">
+                  <button class="btn btn-outline btn-sm tone-neutral"><i data-icon="pencil"></i>Изменить</button>
+                  <div class="dropdown" data-rose-dropdown>
+                    <button class="btn btn-outline btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: Мышь Glide"><i data-icon="ellipsis"></i></button>
+                    <div class="dropdown-menu" role="menu" data-align="end">
+                      <button class="dropdown-item" role="menuitem"><i data-icon="eye"></i>Открыть на витрине</button>
+                      <button class="dropdown-item" role="menuitem"><i data-icon="copy"></i>Дублировать</button>
+                      <button class="dropdown-item" role="menuitem"><i data-icon="archive"></i>В архив</button>
+                      <div class="dropdown-divider"></div>
+                      <button class="dropdown-item dropdown-item-danger" role="menuitem"><i data-icon="trash"></i>Удалить</button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+              <article class="card product-card tone-warning" data-category="accessories" hidden data-sort-price="4490" data-sort-sales="189" data-sort-stock="29" data-sort-added="2026-10-09">
+                <div class="product-media"><i data-icon="layout-grid"></i></div>
+                <div class="product-body">
+                  <div class="product-info">
+                    <p class="product-category">Аксессуары</p>
+                    <h3 class="product-title"><a href="#">Клавиатура Tap</a></h3>
+                    <p class="product-sku">KB-9607</p>
+                  </div>
+                  <p class="product-price-row">
+                    <span class="product-price">4&nbsp;490&nbsp;₽</span>
+                  </p>
+                  <div class="product-meta">
+                    <span class="product-rating"><i data-icon="star"></i><b>4,6</b><small>рейтинг</small></span>
+                    <span><b>189</b><small>продаж</small></span>
+                    <span class="product-stock"><b>29</b><small>в наличии</small></span>
+                  </div>
+                </div>
+                <div class="product-actions">
+                  <button class="btn btn-outline btn-sm tone-neutral"><i data-icon="pencil"></i>Изменить</button>
+                  <div class="dropdown" data-rose-dropdown>
+                    <button class="btn btn-outline btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: Клавиатура Tap"><i data-icon="ellipsis"></i></button>
+                    <div class="dropdown-menu" role="menu" data-align="end">
+                      <button class="dropdown-item" role="menuitem"><i data-icon="eye"></i>Открыть на витрине</button>
+                      <button class="dropdown-item" role="menuitem"><i data-icon="copy"></i>Дублировать</button>
+                      <button class="dropdown-item" role="menuitem"><i data-icon="archive"></i>В архив</button>
+                      <div class="dropdown-divider"></div>
+                      <button class="dropdown-item dropdown-item-danger" role="menuitem"><i data-icon="trash"></i>Удалить</button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+              <article class="card product-card tone-warning" data-category="accessories" hidden data-sort-price="4990" data-sort-sales="150" data-sort-stock="42" data-sort-added="2026-09-02">
+                <div class="product-media"><i data-icon="shopping-bag"></i></div>
+                <div class="product-body">
+                  <div class="product-info">
+                    <p class="product-category">Аксессуары</p>
+                    <h3 class="product-title"><a href="#">Рюкзак Urban</a></h3>
+                    <p class="product-sku">BG-9708</p>
+                  </div>
+                  <p class="product-price-row">
+                    <span class="product-price">4&nbsp;990&nbsp;₽</span>
+                  </p>
+                  <div class="product-meta">
+                    <span class="product-rating"><i data-icon="star"></i><b>4,7</b><small>рейтинг</small></span>
+                    <span><b>150</b><small>продаж</small></span>
+                    <span class="product-stock"><b>42</b><small>в наличии</small></span>
+                  </div>
+                </div>
+                <div class="product-actions">
+                  <button class="btn btn-outline btn-sm tone-neutral"><i data-icon="pencil"></i>Изменить</button>
+                  <div class="dropdown" data-rose-dropdown>
+                    <button class="btn btn-outline btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: Рюкзак Urban"><i data-icon="ellipsis"></i></button>
+                    <div class="dropdown-menu" role="menu" data-align="end">
+                      <button class="dropdown-item" role="menuitem"><i data-icon="eye"></i>Открыть на витрине</button>
+                      <button class="dropdown-item" role="menuitem"><i data-icon="copy"></i>Дублировать</button>
+                      <button class="dropdown-item" role="menuitem"><i data-icon="archive"></i>В архив</button>
+                      <div class="dropdown-divider"></div>
+                      <button class="dropdown-item dropdown-item-danger" role="menuitem"><i data-icon="trash"></i>Удалить</button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+              <article class="card product-card tone-warning" data-category="accessories" hidden data-sort-price="890" data-sort-sales="276" data-sort-stock="118" data-sort-added="2026-07-27">
+                <div class="product-media"><i data-icon="file"></i></div>
+                <div class="product-body">
+                  <div class="product-info">
+                    <p class="product-category">Аксессуары</p>
+                    <h3 class="product-title"><a href="#">Коврик для мыши Desk XL</a></h3>
+                    <p class="product-sku">DM-9809</p>
+                  </div>
+                  <p class="product-price-row">
+                    <span class="product-price">890&nbsp;₽</span>
+                  </p>
+                  <div class="product-meta">
+                    <span class="product-rating"><i data-icon="star"></i><b>4,3</b><small>рейтинг</small></span>
+                    <span><b>276</b><small>продаж</small></span>
+                    <span class="product-stock"><b>118</b><small>в наличии</small></span>
+                  </div>
+                </div>
+                <div class="product-actions">
+                  <button class="btn btn-outline btn-sm tone-neutral"><i data-icon="pencil"></i>Изменить</button>
+                  <div class="dropdown" data-rose-dropdown>
+                    <button class="btn btn-outline btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: Коврик для мыши Desk XL"><i data-icon="ellipsis"></i></button>
+                    <div class="dropdown-menu" role="menu" data-align="end">
+                      <button class="dropdown-item" role="menuitem"><i data-icon="eye"></i>Открыть на витрине</button>
+                      <button class="dropdown-item" role="menuitem"><i data-icon="copy"></i>Дублировать</button>
+                      <button class="dropdown-item" role="menuitem"><i data-icon="archive"></i>В архив</button>
+                      <div class="dropdown-divider"></div>
+                      <button class="dropdown-item dropdown-item-danger" role="menuitem"><i data-icon="trash"></i>Удалить</button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+              <article class="card product-card tone-warning" data-category="accessories" hidden data-sort-price="890" data-sort-sales="230" data-sort-stock="95" data-sort-added="2026-06-20">
+                <div class="product-media"><i data-icon="phone"></i></div>
+                <div class="product-body">
+                  <div class="product-info">
+                    <p class="product-category">Аксессуары</p>
+                    <h3 class="product-title"><a href="#">Держатель для телефона Grip</a></h3>
+                    <p class="product-sku">HD-9910</p>
+                  </div>
+                  <p class="product-price-row">
+                    <span class="product-price">890&nbsp;₽</span>
+                  </p>
+                  <div class="product-meta">
+                    <span class="product-rating"><i data-icon="star"></i><b>4,3</b><small>рейтинг</small></span>
+                    <span><b>230</b><small>продаж</small></span>
+                    <span class="product-stock"><b>95</b><small>в наличии</small></span>
+                  </div>
+                </div>
+                <div class="product-actions">
+                  <button class="btn btn-outline btn-sm tone-neutral"><i data-icon="pencil"></i>Изменить</button>
+                  <div class="dropdown" data-rose-dropdown>
+                    <button class="btn btn-outline btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: Держатель для телефона Grip"><i data-icon="ellipsis"></i></button>
+                    <div class="dropdown-menu" role="menu" data-align="end">
+                      <button class="dropdown-item" role="menuitem"><i data-icon="eye"></i>Открыть на витрине</button>
+                      <button class="dropdown-item" role="menuitem"><i data-icon="copy"></i>Дублировать</button>
+                      <button class="dropdown-item" role="menuitem"><i data-icon="archive"></i>В архив</button>
+                      <div class="dropdown-divider"></div>
+                      <button class="dropdown-item dropdown-item-danger" role="menuitem"><i data-icon="trash"></i>Удалить</button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+              <article class="card product-card tone-warning" data-category="accessories" hidden data-sort-price="490" data-sort-sales="720" data-sort-stock="260" data-sort-added="2026-05-14">
+                <div class="product-media"><i data-icon="shield"></i></div>
+                <div class="product-body">
+                  <div class="product-info">
+                    <p class="product-category">Аксессуары</p>
+                    <h3 class="product-title"><a href="#">Защитное стекло Clear</a></h3>
+                    <p class="product-sku">GL-9011</p>
+                  </div>
+                  <p class="product-price-row">
+                    <span class="product-price">490&nbsp;₽</span>
+                  </p>
+                  <div class="product-meta">
+                    <span class="product-rating"><i data-icon="star"></i><b>4,5</b><small>рейтинг</small></span>
+                    <span><b>720</b><small>продаж</small></span>
+                    <span class="product-stock"><b>260</b><small>в наличии</small></span>
+                  </div>
+                </div>
+                <div class="product-actions">
+                  <button class="btn btn-outline btn-sm tone-neutral"><i data-icon="pencil"></i>Изменить</button>
+                  <div class="dropdown" data-rose-dropdown>
+                    <button class="btn btn-outline btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: Защитное стекло Clear"><i data-icon="ellipsis"></i></button>
+                    <div class="dropdown-menu" role="menu" data-align="end">
+                      <button class="dropdown-item" role="menuitem"><i data-icon="eye"></i>Открыть на витрине</button>
+                      <button class="dropdown-item" role="menuitem"><i data-icon="copy"></i>Дублировать</button>
+                      <button class="dropdown-item" role="menuitem"><i data-icon="archive"></i>В архив</button>
+                      <div class="dropdown-divider"></div>
+                      <button class="dropdown-item dropdown-item-danger" role="menuitem"><i data-icon="trash"></i>Удалить</button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+              <article class="card product-card tone-warning" data-category="accessories" hidden data-sort-price="1190" data-sort-sales="175" data-sort-stock="47" data-sort-added="2026-04-07">
+                <div class="product-media"><i data-icon="headphones"></i></div>
+                <div class="product-body">
+                  <div class="product-info">
+                    <p class="product-category">Аксессуары</p>
+                    <h3 class="product-title"><a href="#">Кейс для наушников Shell</a></h3>
+                    <p class="product-sku">CS-9112</p>
+                  </div>
+                  <p class="product-price-row">
+                    <span class="product-price">1&nbsp;190&nbsp;₽</span>
+                  </p>
+                  <div class="product-meta">
+                    <span class="product-rating"><i data-icon="star"></i><b>4,4</b><small>рейтинг</small></span>
+                    <span><b>175</b><small>продаж</small></span>
+                    <span class="product-stock"><b>47</b><small>в наличии</small></span>
+                  </div>
+                </div>
+                <div class="product-actions">
+                  <button class="btn btn-outline btn-sm tone-neutral"><i data-icon="pencil"></i>Изменить</button>
+                  <div class="dropdown" data-rose-dropdown>
+                    <button class="btn btn-outline btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: Кейс для наушников Shell"><i data-icon="ellipsis"></i></button>
+                    <div class="dropdown-menu" role="menu" data-align="end">
+                      <button class="dropdown-item" role="menuitem"><i data-icon="eye"></i>Открыть на витрине</button>
+                      <button class="dropdown-item" role="menuitem"><i data-icon="copy"></i>Дублировать</button>
+                      <button class="dropdown-item" role="menuitem"><i data-icon="archive"></i>В архив</button>
+                      <div class="dropdown-divider"></div>
+                      <button class="dropdown-item dropdown-item-danger" role="menuitem"><i data-icon="trash"></i>Удалить</button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+            <div class="card" data-rose-table-empty hidden>
+              <div class="empty" role="status">
+                <i data-icon="search"></i>
+                <p class="empty-title">Ничего не найдено</p>
+                <p class="empty-text">Измените запрос или сбросьте фильтры.</p>
+                <button type="button" class="btn btn-outline btn-sm tone-neutral" data-rose-table-reset>Сбросить фильтры</button>
+              </div>
+            </div>
 
             <div class="mt-6 flex flex-wrap items-center justify-between gap-3">
-              <p class="text-fg-muted">Показано 1–12 из 48</p>
-              <nav class="pagination" aria-label="Страницы">
-                <a class="page-link" href="#" aria-disabled="true" aria-label="Назад"><i data-icon="chevron-left"></i></a>
-                <a class="page-link" href="#" aria-current="page">1</a>
-                <a class="page-link" href="#">2</a>
-                <a class="page-link" href="#">3</a>
-                <a class="page-link" href="#">4</a>
-                <a class="page-link" href="#" aria-label="Вперёд"><i data-icon="chevron-right"></i></a>
+              <p class="text-fg-muted" data-rose-table-range aria-live="polite">Показано 1–12 из 48</p>
+              <nav class="pagination" aria-label="Страницы" data-rose-table-pagination data-rose-table-rendered="1/4">
+                <button type="button" class="page-link" data-key="prev" data-page="0" aria-label="Назад" aria-disabled="true"><i data-icon="chevron-left"></i></button>
+                <button type="button" class="page-link" data-key="1" data-page="1" aria-label="Страница 1" aria-current="page">1</button>
+                <button type="button" class="page-link" data-key="2" data-page="2" aria-label="Страница 2">2</button>
+                <button type="button" class="page-link" data-key="3" data-page="3" aria-label="Страница 3">3</button>
+                <button type="button" class="page-link" data-key="4" data-page="4" aria-label="Страница 4">4</button>
+                <button type="button" class="page-link" data-key="next" data-page="2" aria-label="Вперёд"><i data-icon="chevron-right"></i></button>
               </nav>
             </div>
           </main>

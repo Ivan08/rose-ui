@@ -14,7 +14,7 @@
               <nav aria-label="Хлебные крошки">
                 <ol class="breadcrumb mb-2">
                   <li><a href="/index.html">Главная</a></li>
-                  <li><a href="#">Счета</a></li>
+                  <li><a href="/orders.html">Заказы</a></li>
                   <li aria-current="page">INV-2026-0142</li>
                 </ol>
               </nav>
@@ -42,7 +42,7 @@
                 <div class="doc-id">
                   <p class="doc-kind">Счёт на оплату</p>
                   <h2 class="doc-title" id="inv-title">№ INV-2026-0142</h2>
-                  <span class="badge badge-dot tone-warning">Ожидает оплаты</span>
+                  <span class="badge badge-dot tone-warning">Оплачен частично</span>
                 </div>
               </header>
 
@@ -169,7 +169,7 @@
                 <p class="font-medium text-fg">Р/с 40702810400000012345 в АО «Роза-Банк», БИК 044525999, к/с 30101810400000000999.</p>
                 <p class="text-xs">
                   В назначении платежа укажите номер счёта и договора. Счёт действителен до 24 декабря 2026 года;
-                  стоимость указана в рублях, включая НДС 20%.
+                  цены позиций указаны без НДС, НДС 20% начислен сверху и входит в итог к оплате.
                 </p>
               </section>
 
@@ -226,15 +226,23 @@
               <section class="card" aria-labelledby="hist-title">
                 <div class="card-header">
                   <h2 class="card-title" id="hist-title">История</h2>
-                  <a class="btn btn-link btn-sm" href="#">Все события</a>
+                  <button type="button" class="btn btn-link btn-sm" aria-expanded="false" aria-controls="hist-list" data-history-toggle="Свернуть">Все события</button>
                 </div>
                 <div class="card-body">
-                  <ol class="timeline">
+                  <p class="sr-only" role="status" data-history-status></p>
+                  <ol class="timeline" id="hist-list">
                     <li class="timeline-item tone-neutral">
                       <span class="timeline-dot"><i data-icon="file-text"></i></span>
                       <div class="timeline-body">
                         <p class="timeline-title">Счёт создан</p>
                         <p class="timeline-meta">10 дек 2026, 11:24 · Иван Петров</p>
+                      </div>
+                    </li>
+                    <li class="timeline-item tone-neutral" hidden data-history-more>
+                      <span class="timeline-dot"><i data-icon="shield-check"></i></span>
+                      <div class="timeline-body">
+                        <p class="timeline-title">Реквизиты проверены</p>
+                        <p class="timeline-meta">10 дек 2026, 11:27 · Иван Петров</p>
                       </div>
                     </li>
                     <li class="timeline-item tone-info">
@@ -244,6 +252,13 @@
                         <p class="timeline-meta">10 дек 2026, 11:30 · billing@vector.ru</p>
                       </div>
                     </li>
+                    <li class="timeline-item tone-info" hidden data-history-more>
+                      <span class="timeline-dot"><i data-icon="mail"></i></span>
+                      <div class="timeline-body">
+                        <p class="timeline-title">Письмо доставлено</p>
+                        <p class="timeline-meta">10 дек 2026, 11:31 · billing@vector.ru</p>
+                      </div>
+                    </li>
                     <li class="timeline-item tone-info">
                       <span class="timeline-dot"><i data-icon="eye"></i></span>
                       <div class="timeline-body">
@@ -251,11 +266,39 @@
                         <p class="timeline-meta">11 дек 2026, 09:12 · Санкт-Петербург</p>
                       </div>
                     </li>
+                    <li class="timeline-item tone-info" hidden data-history-more>
+                      <span class="timeline-dot"><i data-icon="download"></i></span>
+                      <div class="timeline-body">
+                        <p class="timeline-title">Скачан PDF</p>
+                        <p class="timeline-meta">11 дек 2026, 09:15 · Санкт-Петербург</p>
+                      </div>
+                    </li>
+                    <li class="timeline-item tone-info" hidden data-history-more>
+                      <span class="timeline-dot"><i data-icon="link"></i></span>
+                      <div class="timeline-body">
+                        <p class="timeline-title">Открыта ссылка на оплату</p>
+                        <p class="timeline-meta">12 дек 2026, 15:40 · Санкт-Петербург</p>
+                      </div>
+                    </li>
                     <li class="timeline-item tone-success">
                       <span class="timeline-dot"><i data-icon="ruble"></i></span>
                       <div class="timeline-body">
                         <p class="timeline-title">Частичная оплата 40%</p>
                         <p class="timeline-meta numeric">12 дек 2026, 15:47 · 91&#8239;921,92&nbsp;₽</p>
+                      </div>
+                    </li>
+                    <li class="timeline-item tone-success" hidden data-history-more>
+                      <span class="timeline-dot"><i data-icon="circle-check"></i></span>
+                      <div class="timeline-body">
+                        <p class="timeline-title">Платёж подтверждён банком</p>
+                        <p class="timeline-meta">12 дек 2026, 15:48 · АО «Роза-Банк»</p>
+                      </div>
+                    </li>
+                    <li class="timeline-item tone-neutral" hidden data-history-more>
+                      <span class="timeline-dot"><i data-icon="bell"></i></span>
+                      <div class="timeline-body">
+                        <p class="timeline-title">Автоматическое напоминание</p>
+                        <p class="timeline-meta">15 дек 2026, 10:00 · billing@vector.ru</p>
                       </div>
                     </li>
                     <li class="timeline-item tone-warning">
@@ -289,5 +332,6 @@
         <button class="btn tone-success" data-rose-modal-close="paid" data-rose-toast='{"title":"Счёт отмечен оплаченным","text":"INV-2026-0142 · 229&#8239;804,80&nbsp;₽","tone":"success"}'>Подтвердить</button>
       </div>
     </dialog>
+    <script type="module" src="/src/pages/invoice.ts"></script>
   </body>
 </html>

@@ -5,6 +5,7 @@ import { renderIcons } from '@rose-ui/icons';
 renderIcons(document, { selector: 'i[data-icon]' });
 markActiveNav();
 setupDevicePreview();
+setupShortcuts();
 initRose();
 
 /** Ссылки «на устройствах» ведут на текущую страницу; внутри рамки предпросмотра — скрыты. */
@@ -17,20 +18,36 @@ function setupDevicePreview() {
   }
 }
 
-/** Подсвечивает текущий пункт меню (в реальном приложении это делает бэкенд/роутер). */
+/**
+ * Подсвечивает текущий пункт меню (в реальном приложении это делает бэкенд/роутер).
+ * Обычные ссылки отмечены уже при сборке (html-includes.ts); здесь — пункты-якоря
+ * вроде /components.html#buttons, которые зависят от адреса и меняются при переходе по якорю.
+ */
 function markActiveNav() {
   const normalize = (path: string) => (path.endsWith('/') ? `${path}index.html` : path);
-  const here = normalize(location.pathname);
-  const links = document.querySelectorAll<HTMLAnchorElement>('.sidebar .nav a[href]');
-  const candidates = [...links].filter(
-    // href="#" — заглушки, а не ссылки на текущую страницу
-    (a) => !a.getAttribute('href')!.startsWith('#') && normalize(new URL(a.href).pathname) === here,
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.sidebar .nav a[href]')].filter(
+    // href="#" — заглушки, а не ссылки на страницы
+    (a) => !a.getAttribute('href')!.startsWith('#'),
   );
-  const active =
-    candidates.find((a) => a.hash && a.hash === location.hash) ??
-    candidates.find((a) => !a.hash) ??
-    candidates[0];
-  if (!active) return;
-  active.setAttribute('aria-current', 'page');
-  active.closest('details')?.setAttribute('open', '');
+  const update = () => {
+    const here = normalize(location.pathname);
+    const candidates = links.filter((a) => normalize(new URL(a.href).pathname) === here);
+    const active =
+      candidates.find((a) => !a.hash) ?? candidates.find((a) => a.hash && a.hash === location.hash);
+    for (const a of links) if (a !== active) a.removeAttribute('aria-current');
+    if (!active) return;
+    active.setAttribute('aria-current', 'page');
+    active.closest('details')?.setAttribute('open', '');
+  };
+  update();
+  addEventListener('hashchange', update);
+}
+
+/** Ctrl/⌘ + , — настройки (подсказка есть в меню профиля). */
+function setupShortcuts() {
+  addEventListener('keydown', (event) => {
+    if (event.key !== ',' || !(event.ctrlKey || event.metaKey) || event.altKey || event.shiftKey) return;
+    event.preventDefault();
+    location.href = '/settings.html';
+  });
 }

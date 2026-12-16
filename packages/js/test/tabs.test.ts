@@ -49,4 +49,18 @@ describe('tabs', () => {
     key($('t1'), 'ArrowLeft');
     expect(document.activeElement).toBe($('t2'));
   });
+
+  it('открывает вкладку по якорю адреса — #id панели или вкладки', () => {
+    location.hash = '#p1';
+    window.dispatchEvent(new HashChangeEvent('hashchange'));
+    expect($('t1').getAttribute('aria-selected')).toBe('true');
+    expect($('p2').hidden).toBe(true);
+    location.hash = '#t2';
+    window.dispatchEvent(new HashChangeEvent('hashchange'));
+    expect($('p2').hidden).toBe(false);
+    location.hash = '#p3'; // отключённая вкладка не открывается
+    window.dispatchEvent(new HashChangeEvent('hashchange'));
+    expect($('p2').hidden).toBe(false);
+    history.replaceState(null, '', location.pathname);
+  });
 });

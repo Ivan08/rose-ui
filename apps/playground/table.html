@@ -8,20 +8,20 @@
       <!-- @include sidebar.html -->
       <div class="app-content">
         <!-- @include topbar.html -->
-        <div class="app-body">
+        <div class="app-body" data-rose-table data-rose-table-page-size="7">
           <aside class="subnav" aria-label="Группы">
             <p class="subnav-title">Группы</p>
             <ul class="nav">
-              <li><a class="nav-link" href="/table.html" aria-current="page"><i data-icon="users"></i><span class="nav-text">Все участники</span><span class="nav-meta">24</span></a></li>
-              <li><a class="nav-link" href="#"><i data-icon="shield"></i><span class="nav-text">Администраторы</span><span class="nav-meta">3</span></a></li>
-              <li><a class="nav-link" href="#"><i data-icon="store"></i><span class="nav-text">Продажи</span><span class="nav-meta">9</span></a></li>
-              <li><a class="nav-link" href="#"><i data-icon="package"></i><span class="nav-text">Склад</span><span class="nav-meta">7</span></a></li>
-              <li><a class="nav-link" href="#"><i data-icon="headphones"></i><span class="nav-text">Поддержка</span><span class="nav-meta">5</span></a></li>
+              <li><a class="nav-link" href="/table.html" aria-current="page" data-rose-filter="group:all"><i data-icon="users"></i><span class="nav-text">Все участники</span><span class="nav-meta">24</span></a></li>
+              <li><a class="nav-link" href="#" data-rose-filter="group:admin"><i data-icon="shield"></i><span class="nav-text">Администраторы</span><span class="nav-meta">3</span></a></li>
+              <li><a class="nav-link" href="#" data-rose-filter="group:sales"><i data-icon="store"></i><span class="nav-text">Продажи</span><span class="nav-meta">9</span></a></li>
+              <li><a class="nav-link" href="#" data-rose-filter="group:warehouse"><i data-icon="package"></i><span class="nav-text">Склад</span><span class="nav-meta">7</span></a></li>
+              <li><a class="nav-link" href="#" data-rose-filter="group:support"><i data-icon="headphones"></i><span class="nav-text">Поддержка</span><span class="nav-meta">5</span></a></li>
             </ul>
             <p class="nav-heading">Сохранённые фильтры</p>
             <ul class="nav">
-              <li><a class="nav-link" href="#"><span class="nav-swatch tone-warning"></span><span class="nav-text">Без входа 30 дней</span><span class="nav-meta">4</span></a></li>
-              <li><a class="nav-link" href="#"><span class="nav-swatch tone-info"></span><span class="nav-text">Приглашённые</span><span class="nav-meta">3</span></a></li>
+              <li><a class="nav-link" href="#" data-rose-filter="flags:stale"><span class="nav-swatch tone-warning"></span><span class="nav-text">Без входа 30 дней</span><span class="nav-meta">4</span></a></li>
+              <li><a class="nav-link" href="#" data-rose-filter="status:invited"><span class="nav-swatch tone-info"></span><span class="nav-text">Приглашённые</span><span class="nav-meta">3</span></a></li>
             </ul>
           </aside>
           <main class="page">
@@ -46,26 +46,61 @@
             <div class="card-header">
               <div class="tabs" data-rose-tabs>
                 <div class="tab-list tab-list-pills" role="tablist" aria-label="Фильтр по статусу">
-                  <button class="tab" role="tab" aria-selected="true">Все <span class="badge">24</span></button>
-                  <button class="tab" role="tab">Активные</button>
-                  <button class="tab" role="tab">Приглашённые</button>
-                  <button class="tab" role="tab">Отключённые</button>
+                  <button class="tab" role="tab" aria-selected="true" data-rose-filter="status:all">Все <span class="badge">24</span></button>
+                  <button class="tab" role="tab" data-rose-filter="status:active">Активные <span class="badge">16</span></button>
+                  <button class="tab" role="tab" data-rose-filter="status:invited">Приглашённые <span class="badge">3</span></button>
+                  <button class="tab" role="tab" data-rose-filter="status:disabled">Отключённые <span class="badge">5</span></button>
                 </div>
               </div>
               <div class="card-actions">
                 <div class="input-group w-full sm:w-64">
                   <i data-icon="search"></i>
-                  <input class="input input-sm" type="search" placeholder="Имя или e-mail" aria-label="Поиск пользователей" />
+                  <input class="input input-sm" type="search" placeholder="Имя или e-mail" aria-label="Поиск пользователей" data-rose-table-search />
                 </div>
-                <button class="btn btn-outline btn-sm tone-neutral"><i data-icon="list-filter"></i>Фильтры</button>
+                <div class="dropdown" data-rose-dropdown data-rose-table-filters>
+                  <button type="button" class="btn btn-outline btn-sm tone-neutral" data-rose-dropdown-trigger aria-haspopup="dialog"><i data-icon="list-filter"></i>Фильтры<span class="badge badge-solid tone-neutral filter-badge" data-rose-table-filter-count hidden>0</span></button>
+                  <div class="dropdown-menu filter-panel" role="dialog" aria-label="Фильтры пользователей" data-align="end" data-rose-keep-open>
+                    <div class="filter-group" role="group" aria-labelledby="tf-role">
+                      <p class="dropdown-label" id="tf-role">Роль</p>
+                      <label class="dropdown-item"><input type="checkbox" class="checkbox" data-rose-filter="role:admin" /><span>Администратор</span><span class="filter-option-count">3</span></label>
+                      <label class="dropdown-item"><input type="checkbox" class="checkbox" data-rose-filter="role:editor" /><span>Редактор</span><span class="filter-option-count">12</span></label>
+                      <label class="dropdown-item"><input type="checkbox" class="checkbox" data-rose-filter="role:viewer" /><span>Наблюдатель</span><span class="filter-option-count">9</span></label>
+                    </div>
+                    <div class="dropdown-divider"></div>
+                    <div class="filter-group" role="group" aria-labelledby="tf-group">
+                      <p class="dropdown-label" id="tf-group">Группа</p>
+                      <label class="dropdown-item"><input type="checkbox" class="checkbox" data-rose-filter="group:admin" /><span>Администраторы</span><span class="filter-option-count">3</span></label>
+                      <label class="dropdown-item"><input type="checkbox" class="checkbox" data-rose-filter="group:sales" /><span>Продажи</span><span class="filter-option-count">9</span></label>
+                      <label class="dropdown-item"><input type="checkbox" class="checkbox" data-rose-filter="group:warehouse" /><span>Склад</span><span class="filter-option-count">7</span></label>
+                      <label class="dropdown-item"><input type="checkbox" class="checkbox" data-rose-filter="group:support" /><span>Поддержка</span><span class="filter-option-count">5</span></label>
+                    </div>
+                    <div class="dropdown-divider"></div>
+                    <div class="filter-group" role="group" aria-labelledby="tf-activity">
+                      <p class="dropdown-label" id="tf-activity">Активность</p>
+                      <label class="dropdown-item"><input type="checkbox" class="checkbox" data-rose-filter="flags:stale" /><span>Без входа 30 дней</span><span class="filter-option-count">4</span></label>
+                    </div>
+                    <div class="filter-panel-footer">
+                      <button type="button" class="btn btn-ghost btn-sm tone-neutral" data-rose-table-filters-clear disabled>Сбросить</button>
+                    </div>
+                  </div>
+                </div>
               </div>
+            </div>
+            <div class="table-bulk" data-rose-table-bulk hidden>
+              <p class="table-bulk-count">Выбрано: <b data-rose-table-selected aria-live="polite">0</b></p>
+              <div class="table-bulk-actions">
+                <button type="button" class="btn btn-outline btn-sm tone-neutral" data-rose-toast='{"title":"Письмо готово к отправке","text":"Адресаты — выбранные пользователи.","tone":"info"}'><i data-icon="mail"></i>Написать</button>
+                <button type="button" class="btn btn-outline btn-sm tone-neutral" data-rose-toast='{"title":"Выберите новую роль","text":"Она применится ко всем выбранным.","tone":"info"}'><i data-icon="pencil"></i>Изменить роль</button>
+                <button type="button" class="btn btn-outline btn-sm tone-danger" data-rose-toast='{"title":"Подтвердите блокировку","text":"Доступ будет закрыт для выбранных пользователей.","tone":"warning"}'><i data-icon="ban"></i>Заблокировать</button>
+              </div>
+              <button type="button" class="btn btn-ghost btn-sm tone-neutral table-bulk-clear" data-rose-table-clear>Снять выделение</button>
             </div>
             <div class="table-wrap">
               <table class="table">
                 <thead>
                   <tr>
                     <th class="cell-check"><input type="checkbox" class="checkbox" aria-label="Выбрать все" /></th>
-                    <th aria-sort="ascending"><button class="th-sort">Пользователь<i data-icon="arrow-up"></i></button></th>
+                    <th><button class="th-sort">Пользователь<i data-icon="arrow-up-down"></i></button></th>
                     <th><button class="th-sort">Роль<i data-icon="arrow-up-down"></i></button></th>
                     <th>Статус</th>
                     <th><button class="th-sort">Последний вход<i data-icon="arrow-up-down"></i></button></th>
@@ -73,7 +108,7 @@
                   </tr>
                 </thead>
                 <tbody>
-                  <tr>
+                  <tr data-status="active" data-role="admin" data-group="admin" data-search="Анна Ковалёва anna@rose.ru">
                     <td class="cell-check"><input type="checkbox" class="checkbox" aria-label="Выбрать Анна Ковалёва" /></td>
                     <td>
                       <div class="cell-user">
@@ -99,8 +134,8 @@
                       </div>
                     </td>
                   </tr>
-                  <tr aria-selected="true">
-                    <td class="cell-check"><input type="checkbox" class="checkbox" aria-label="Выбрать Дмитрий Орлов" checked /></td>
+                  <tr data-status="active" data-role="editor" data-group="sales" data-search="Дмитрий Орлов d.orlov@rose.ru">
+                    <td class="cell-check"><input type="checkbox" class="checkbox" aria-label="Выбрать Дмитрий Орлов" /></td>
                     <td>
                       <div class="cell-user">
                         <span class="avatar avatar-sm bg-(--rose-success-soft) text-(--rose-success-soft-fg)" data-status="away">ДО</span>
@@ -125,7 +160,7 @@
                       </div>
                     </td>
                   </tr>
-                  <tr>
+                  <tr data-status="invited" data-role="viewer" data-group="sales" data-search="Елена Белова belova@partner.ru">
                     <td class="cell-check"><input type="checkbox" class="checkbox" aria-label="Выбрать Елена Белова" /></td>
                     <td>
                       <div class="cell-user">
@@ -151,7 +186,7 @@
                       </div>
                     </td>
                   </tr>
-                  <tr>
+                  <tr data-status="disabled" data-role="editor" data-group="warehouse" data-flags="stale" data-search="Алексей Смирнов a.smirnov@rose.ru">
                     <td class="cell-check"><input type="checkbox" class="checkbox" aria-label="Выбрать Алексей Смирнов" /></td>
                     <td>
                       <div class="cell-user">
@@ -177,7 +212,7 @@
                       </div>
                     </td>
                   </tr>
-                  <tr>
+                  <tr data-status="active" data-role="admin" data-group="admin" data-search="Мария Соколова m.sokolova@rose.ru">
                     <td class="cell-check"><input type="checkbox" class="checkbox" aria-label="Выбрать Мария Соколова" /></td>
                     <td>
                       <div class="cell-user">
@@ -203,7 +238,7 @@
                       </div>
                     </td>
                   </tr>
-                  <tr>
+                  <tr data-status="disabled" data-role="viewer" data-group="support" data-flags="stale" data-search="Павел Никитин nikitin@vector.ru">
                     <td class="cell-check"><input type="checkbox" class="checkbox" aria-label="Выбрать Павел Никитин" /></td>
                     <td>
                       <div class="cell-user">
@@ -229,7 +264,7 @@
                       </div>
                     </td>
                   </tr>
-                  <tr>
+                  <tr data-status="active" data-role="editor" data-group="sales" data-search="Ольга Фёдорова o.fedorova@rose.ru">
                     <td class="cell-check"><input type="checkbox" class="checkbox" aria-label="Выбрать Ольга Фёдорова" /></td>
                     <td>
                       <div class="cell-user">
@@ -255,19 +290,470 @@
                       </div>
                     </td>
                   </tr>
+                  <tr data-status="active" data-role="admin" data-group="admin" data-search="Сергей Кузнецов s.kuznetsov@rose.ru" hidden>
+                    <td class="cell-check"><input type="checkbox" class="checkbox" aria-label="Выбрать Сергей Кузнецов" /></td>
+                    <td>
+                      <div class="cell-user">
+                        <span class="avatar avatar-sm ">СК</span>
+                        <div class="min-w-0">
+                          <p class="cell-title">Сергей Кузнецов</p>
+                          <p class="cell-sub">s.kuznetsov@rose.ru</p>
+                        </div>
+                      </div>
+                    </td>
+                    <td>Администратор</td>
+                    <td><span class="badge badge-dot tone-success">Активен</span></td>
+                    <td class="cell-muted">16 дек 2026</td>
+                    <td class="cell-actions">
+                      <div class="dropdown" data-rose-dropdown>
+                        <button class="btn btn-ghost btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: Сергей Кузнецов"><i data-icon="ellipsis"></i></button>
+                        <div class="dropdown-menu" role="menu" data-align="end">
+                          <button class="dropdown-item" role="menuitem"><i data-icon="eye"></i>Открыть</button>
+                          <button class="dropdown-item" role="menuitem"><i data-icon="pencil"></i>Изменить роль</button>
+                          <div class="dropdown-divider"></div>
+                          <button class="dropdown-item dropdown-item-danger" role="menuitem"><i data-icon="ban"></i>Заблокировать</button>
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr data-status="active" data-role="editor" data-group="sales" data-search="Наталья Морозова n.morozova@rose.ru" hidden>
+                    <td class="cell-check"><input type="checkbox" class="checkbox" aria-label="Выбрать Наталья Морозова" /></td>
+                    <td>
+                      <div class="cell-user">
+                        <span class="avatar avatar-sm bg-(--rose-success-soft) text-(--rose-success-soft-fg)">НМ</span>
+                        <div class="min-w-0">
+                          <p class="cell-title">Наталья Морозова</p>
+                          <p class="cell-sub">n.morozova@rose.ru</p>
+                        </div>
+                      </div>
+                    </td>
+                    <td>Редактор</td>
+                    <td><span class="badge badge-dot tone-success">Активна</span></td>
+                    <td class="cell-muted">15 дек 2026</td>
+                    <td class="cell-actions">
+                      <div class="dropdown" data-rose-dropdown>
+                        <button class="btn btn-ghost btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: Наталья Морозова"><i data-icon="ellipsis"></i></button>
+                        <div class="dropdown-menu" role="menu" data-align="end">
+                          <button class="dropdown-item" role="menuitem"><i data-icon="eye"></i>Открыть</button>
+                          <button class="dropdown-item" role="menuitem"><i data-icon="pencil"></i>Изменить роль</button>
+                          <div class="dropdown-divider"></div>
+                          <button class="dropdown-item dropdown-item-danger" role="menuitem"><i data-icon="ban"></i>Заблокировать</button>
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr data-status="active" data-role="editor" data-group="warehouse" data-search="Игорь Васильев i.vasiliev@rose.ru" hidden>
+                    <td class="cell-check"><input type="checkbox" class="checkbox" aria-label="Выбрать Игорь Васильев" /></td>
+                    <td>
+                      <div class="cell-user">
+                        <span class="avatar avatar-sm bg-(--rose-info-soft) text-(--rose-info-soft-fg)">ИВ</span>
+                        <div class="min-w-0">
+                          <p class="cell-title">Игорь Васильев</p>
+                          <p class="cell-sub">i.vasiliev@rose.ru</p>
+                        </div>
+                      </div>
+                    </td>
+                    <td>Редактор</td>
+                    <td><span class="badge badge-dot tone-success">Активен</span></td>
+                    <td class="cell-muted">14 дек 2026</td>
+                    <td class="cell-actions">
+                      <div class="dropdown" data-rose-dropdown>
+                        <button class="btn btn-ghost btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: Игорь Васильев"><i data-icon="ellipsis"></i></button>
+                        <div class="dropdown-menu" role="menu" data-align="end">
+                          <button class="dropdown-item" role="menuitem"><i data-icon="eye"></i>Открыть</button>
+                          <button class="dropdown-item" role="menuitem"><i data-icon="pencil"></i>Изменить роль</button>
+                          <div class="dropdown-divider"></div>
+                          <button class="dropdown-item dropdown-item-danger" role="menuitem"><i data-icon="ban"></i>Заблокировать</button>
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr data-status="active" data-role="editor" data-group="support" data-search="Татьяна Лебедева t.lebedeva@rose.ru" hidden>
+                    <td class="cell-check"><input type="checkbox" class="checkbox" aria-label="Выбрать Татьяна Лебедева" /></td>
+                    <td>
+                      <div class="cell-user">
+                        <span class="avatar avatar-sm " data-status="online">ТЛ</span>
+                        <div class="min-w-0">
+                          <p class="cell-title">Татьяна Лебедева</p>
+                          <p class="cell-sub">t.lebedeva@rose.ru</p>
+                        </div>
+                      </div>
+                    </td>
+                    <td>Редактор</td>
+                    <td><span class="badge badge-dot tone-success">Активна</span></td>
+                    <td class="cell-muted">16 дек 2026</td>
+                    <td class="cell-actions">
+                      <div class="dropdown" data-rose-dropdown>
+                        <button class="btn btn-ghost btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: Татьяна Лебедева"><i data-icon="ellipsis"></i></button>
+                        <div class="dropdown-menu" role="menu" data-align="end">
+                          <button class="dropdown-item" role="menuitem"><i data-icon="eye"></i>Открыть</button>
+                          <button class="dropdown-item" role="menuitem"><i data-icon="pencil"></i>Изменить роль</button>
+                          <div class="dropdown-divider"></div>
+                          <button class="dropdown-item dropdown-item-danger" role="menuitem"><i data-icon="ban"></i>Заблокировать</button>
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr data-status="active" data-role="viewer" data-group="sales" data-search="Артём Новиков a.novikov@rose.ru" hidden>
+                    <td class="cell-check"><input type="checkbox" class="checkbox" aria-label="Выбрать Артём Новиков" /></td>
+                    <td>
+                      <div class="cell-user">
+                        <span class="avatar avatar-sm ">АН</span>
+                        <div class="min-w-0">
+                          <p class="cell-title">Артём Новиков</p>
+                          <p class="cell-sub">a.novikov@rose.ru</p>
+                        </div>
+                      </div>
+                    </td>
+                    <td>Наблюдатель</td>
+                    <td><span class="badge badge-dot tone-success">Активен</span></td>
+                    <td class="cell-muted">13 дек 2026</td>
+                    <td class="cell-actions">
+                      <div class="dropdown" data-rose-dropdown>
+                        <button class="btn btn-ghost btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: Артём Новиков"><i data-icon="ellipsis"></i></button>
+                        <div class="dropdown-menu" role="menu" data-align="end">
+                          <button class="dropdown-item" role="menuitem"><i data-icon="eye"></i>Открыть</button>
+                          <button class="dropdown-item" role="menuitem"><i data-icon="pencil"></i>Изменить роль</button>
+                          <div class="dropdown-divider"></div>
+                          <button class="dropdown-item dropdown-item-danger" role="menuitem"><i data-icon="ban"></i>Заблокировать</button>
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr data-status="active" data-role="editor" data-group="warehouse" data-search="Юлия Захарова zakharova@rose.ru" hidden>
+                    <td class="cell-check"><input type="checkbox" class="checkbox" aria-label="Выбрать Юлия Захарова" /></td>
+                    <td>
+                      <div class="cell-user">
+                        <span class="avatar avatar-sm bg-(--rose-success-soft) text-(--rose-success-soft-fg)">ЮЗ</span>
+                        <div class="min-w-0">
+                          <p class="cell-title">Юлия Захарова</p>
+                          <p class="cell-sub">zakharova@rose.ru</p>
+                        </div>
+                      </div>
+                    </td>
+                    <td>Редактор</td>
+                    <td><span class="badge badge-dot tone-success">Активна</span></td>
+                    <td class="cell-muted">11 дек 2026</td>
+                    <td class="cell-actions">
+                      <div class="dropdown" data-rose-dropdown>
+                        <button class="btn btn-ghost btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: Юлия Захарова"><i data-icon="ellipsis"></i></button>
+                        <div class="dropdown-menu" role="menu" data-align="end">
+                          <button class="dropdown-item" role="menuitem"><i data-icon="eye"></i>Открыть</button>
+                          <button class="dropdown-item" role="menuitem"><i data-icon="pencil"></i>Изменить роль</button>
+                          <div class="dropdown-divider"></div>
+                          <button class="dropdown-item dropdown-item-danger" role="menuitem"><i data-icon="ban"></i>Заблокировать</button>
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr data-status="active" data-role="viewer" data-group="warehouse" data-search="Николай Гусев n.gusev@rose.ru" hidden>
+                    <td class="cell-check"><input type="checkbox" class="checkbox" aria-label="Выбрать Николай Гусев" /></td>
+                    <td>
+                      <div class="cell-user">
+                        <span class="avatar avatar-sm bg-(--rose-info-soft) text-(--rose-info-soft-fg)">НГ</span>
+                        <div class="min-w-0">
+                          <p class="cell-title">Николай Гусев</p>
+                          <p class="cell-sub">n.gusev@rose.ru</p>
+                        </div>
+                      </div>
+                    </td>
+                    <td>Наблюдатель</td>
+                    <td><span class="badge badge-dot tone-success">Активен</span></td>
+                    <td class="cell-muted">9 дек 2026</td>
+                    <td class="cell-actions">
+                      <div class="dropdown" data-rose-dropdown>
+                        <button class="btn btn-ghost btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: Николай Гусев"><i data-icon="ellipsis"></i></button>
+                        <div class="dropdown-menu" role="menu" data-align="end">
+                          <button class="dropdown-item" role="menuitem"><i data-icon="eye"></i>Открыть</button>
+                          <button class="dropdown-item" role="menuitem"><i data-icon="pencil"></i>Изменить роль</button>
+                          <div class="dropdown-divider"></div>
+                          <button class="dropdown-item dropdown-item-danger" role="menuitem"><i data-icon="ban"></i>Заблокировать</button>
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr data-status="active" data-role="editor" data-group="sales" data-search="Виктория Попова v.popova@rose.ru" hidden>
+                    <td class="cell-check"><input type="checkbox" class="checkbox" aria-label="Выбрать Виктория Попова" /></td>
+                    <td>
+                      <div class="cell-user">
+                        <span class="avatar avatar-sm ">ВП</span>
+                        <div class="min-w-0">
+                          <p class="cell-title">Виктория Попова</p>
+                          <p class="cell-sub">v.popova@rose.ru</p>
+                        </div>
+                      </div>
+                    </td>
+                    <td>Редактор</td>
+                    <td><span class="badge badge-dot tone-success">Активна</span></td>
+                    <td class="cell-muted">15 дек 2026</td>
+                    <td class="cell-actions">
+                      <div class="dropdown" data-rose-dropdown>
+                        <button class="btn btn-ghost btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: Виктория Попова"><i data-icon="ellipsis"></i></button>
+                        <div class="dropdown-menu" role="menu" data-align="end">
+                          <button class="dropdown-item" role="menuitem"><i data-icon="eye"></i>Открыть</button>
+                          <button class="dropdown-item" role="menuitem"><i data-icon="pencil"></i>Изменить роль</button>
+                          <div class="dropdown-divider"></div>
+                          <button class="dropdown-item dropdown-item-danger" role="menuitem"><i data-icon="ban"></i>Заблокировать</button>
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr data-status="active" data-role="editor" data-group="support" data-search="Максим Орехов m.orekhov@rose.ru" hidden>
+                    <td class="cell-check"><input type="checkbox" class="checkbox" aria-label="Выбрать Максим Орехов" /></td>
+                    <td>
+                      <div class="cell-user">
+                        <span class="avatar avatar-sm bg-(--rose-success-soft) text-(--rose-success-soft-fg)">МО</span>
+                        <div class="min-w-0">
+                          <p class="cell-title">Максим Орехов</p>
+                          <p class="cell-sub">m.orekhov@rose.ru</p>
+                        </div>
+                      </div>
+                    </td>
+                    <td>Редактор</td>
+                    <td><span class="badge badge-dot tone-success">Активен</span></td>
+                    <td class="cell-muted">12 дек 2026</td>
+                    <td class="cell-actions">
+                      <div class="dropdown" data-rose-dropdown>
+                        <button class="btn btn-ghost btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: Максим Орехов"><i data-icon="ellipsis"></i></button>
+                        <div class="dropdown-menu" role="menu" data-align="end">
+                          <button class="dropdown-item" role="menuitem"><i data-icon="eye"></i>Открыть</button>
+                          <button class="dropdown-item" role="menuitem"><i data-icon="pencil"></i>Изменить роль</button>
+                          <div class="dropdown-divider"></div>
+                          <button class="dropdown-item dropdown-item-danger" role="menuitem"><i data-icon="ban"></i>Заблокировать</button>
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr data-status="active" data-role="viewer" data-group="support" data-search="Екатерина Мельник e.melnik@rose.ru" hidden>
+                    <td class="cell-check"><input type="checkbox" class="checkbox" aria-label="Выбрать Екатерина Мельник" /></td>
+                    <td>
+                      <div class="cell-user">
+                        <span class="avatar avatar-sm bg-(--rose-info-soft) text-(--rose-info-soft-fg)">ЕМ</span>
+                        <div class="min-w-0">
+                          <p class="cell-title">Екатерина Мельник</p>
+                          <p class="cell-sub">e.melnik@rose.ru</p>
+                        </div>
+                      </div>
+                    </td>
+                    <td>Наблюдатель</td>
+                    <td><span class="badge badge-dot tone-success">Активна</span></td>
+                    <td class="cell-muted">8 дек 2026</td>
+                    <td class="cell-actions">
+                      <div class="dropdown" data-rose-dropdown>
+                        <button class="btn btn-ghost btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: Екатерина Мельник"><i data-icon="ellipsis"></i></button>
+                        <div class="dropdown-menu" role="menu" data-align="end">
+                          <button class="dropdown-item" role="menuitem"><i data-icon="eye"></i>Открыть</button>
+                          <button class="dropdown-item" role="menuitem"><i data-icon="pencil"></i>Изменить роль</button>
+                          <div class="dropdown-divider"></div>
+                          <button class="dropdown-item dropdown-item-danger" role="menuitem"><i data-icon="ban"></i>Заблокировать</button>
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr data-status="invited" data-role="viewer" data-group="sales" data-search="Роман Исаев r.isaev@vector.ru" hidden>
+                    <td class="cell-check"><input type="checkbox" class="checkbox" aria-label="Выбрать Роман Исаев" /></td>
+                    <td>
+                      <div class="cell-user">
+                        <span class="avatar avatar-sm bg-(--rose-warning-soft) text-(--rose-warning-soft-fg)">РИ</span>
+                        <div class="min-w-0">
+                          <p class="cell-title">Роман Исаев</p>
+                          <p class="cell-sub">r.isaev@vector.ru</p>
+                        </div>
+                      </div>
+                    </td>
+                    <td>Наблюдатель</td>
+                    <td><span class="badge badge-dot tone-warning">Приглашён</span></td>
+                    <td class="cell-muted">—</td>
+                    <td class="cell-actions">
+                      <div class="dropdown" data-rose-dropdown>
+                        <button class="btn btn-ghost btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: Роман Исаев"><i data-icon="ellipsis"></i></button>
+                        <div class="dropdown-menu" role="menu" data-align="end">
+                          <button class="dropdown-item" role="menuitem"><i data-icon="eye"></i>Открыть</button>
+                          <button class="dropdown-item" role="menuitem"><i data-icon="pencil"></i>Изменить роль</button>
+                          <div class="dropdown-divider"></div>
+                          <button class="dropdown-item dropdown-item-danger" role="menuitem"><i data-icon="ban"></i>Заблокировать</button>
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr data-status="invited" data-role="viewer" data-group="warehouse" data-search="Алина Крылова a.krylova@partner.ru" hidden>
+                    <td class="cell-check"><input type="checkbox" class="checkbox" aria-label="Выбрать Алина Крылова" /></td>
+                    <td>
+                      <div class="cell-user">
+                        <span class="avatar avatar-sm bg-(--rose-warning-soft) text-(--rose-warning-soft-fg)">АК</span>
+                        <div class="min-w-0">
+                          <p class="cell-title">Алина Крылова</p>
+                          <p class="cell-sub">a.krylova@partner.ru</p>
+                        </div>
+                      </div>
+                    </td>
+                    <td>Наблюдатель</td>
+                    <td><span class="badge badge-dot tone-warning">Приглашена</span></td>
+                    <td class="cell-muted">—</td>
+                    <td class="cell-actions">
+                      <div class="dropdown" data-rose-dropdown>
+                        <button class="btn btn-ghost btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: Алина Крылова"><i data-icon="ellipsis"></i></button>
+                        <div class="dropdown-menu" role="menu" data-align="end">
+                          <button class="dropdown-item" role="menuitem"><i data-icon="eye"></i>Открыть</button>
+                          <button class="dropdown-item" role="menuitem"><i data-icon="pencil"></i>Изменить роль</button>
+                          <div class="dropdown-divider"></div>
+                          <button class="dropdown-item dropdown-item-danger" role="menuitem"><i data-icon="ban"></i>Заблокировать</button>
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr data-status="active" data-role="editor" data-group="sales" data-search="Кирилл Громов k.gromov@rose.ru" hidden>
+                    <td class="cell-check"><input type="checkbox" class="checkbox" aria-label="Выбрать Кирилл Громов" /></td>
+                    <td>
+                      <div class="cell-user">
+                        <span class="avatar avatar-sm ">КГ</span>
+                        <div class="min-w-0">
+                          <p class="cell-title">Кирилл Громов</p>
+                          <p class="cell-sub">k.gromov@rose.ru</p>
+                        </div>
+                      </div>
+                    </td>
+                    <td>Редактор</td>
+                    <td><span class="badge badge-dot tone-success">Активен</span></td>
+                    <td class="cell-muted">14 дек 2026</td>
+                    <td class="cell-actions">
+                      <div class="dropdown" data-rose-dropdown>
+                        <button class="btn btn-ghost btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: Кирилл Громов"><i data-icon="ellipsis"></i></button>
+                        <div class="dropdown-menu" role="menu" data-align="end">
+                          <button class="dropdown-item" role="menuitem"><i data-icon="eye"></i>Открыть</button>
+                          <button class="dropdown-item" role="menuitem"><i data-icon="pencil"></i>Изменить роль</button>
+                          <div class="dropdown-divider"></div>
+                          <button class="dropdown-item dropdown-item-danger" role="menuitem"><i data-icon="ban"></i>Заблокировать</button>
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr data-status="active" data-role="editor" data-group="warehouse" data-search="Полина Дьячкова p.dyachkova@rose.ru" hidden>
+                    <td class="cell-check"><input type="checkbox" class="checkbox" aria-label="Выбрать Полина Дьячкова" /></td>
+                    <td>
+                      <div class="cell-user">
+                        <span class="avatar avatar-sm bg-(--rose-success-soft) text-(--rose-success-soft-fg)">ПД</span>
+                        <div class="min-w-0">
+                          <p class="cell-title">Полина Дьячкова</p>
+                          <p class="cell-sub">p.dyachkova@rose.ru</p>
+                        </div>
+                      </div>
+                    </td>
+                    <td>Редактор</td>
+                    <td><span class="badge badge-dot tone-success">Активна</span></td>
+                    <td class="cell-muted">10 дек 2026</td>
+                    <td class="cell-actions">
+                      <div class="dropdown" data-rose-dropdown>
+                        <button class="btn btn-ghost btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: Полина Дьячкова"><i data-icon="ellipsis"></i></button>
+                        <div class="dropdown-menu" role="menu" data-align="end">
+                          <button class="dropdown-item" role="menuitem"><i data-icon="eye"></i>Открыть</button>
+                          <button class="dropdown-item" role="menuitem"><i data-icon="pencil"></i>Изменить роль</button>
+                          <div class="dropdown-divider"></div>
+                          <button class="dropdown-item dropdown-item-danger" role="menuitem"><i data-icon="ban"></i>Заблокировать</button>
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr data-status="disabled" data-role="editor" data-group="sales" data-search="Станислав Белов s.belov@rose.ru" hidden>
+                    <td class="cell-check"><input type="checkbox" class="checkbox" aria-label="Выбрать Станислав Белов" /></td>
+                    <td>
+                      <div class="cell-user">
+                        <span class="avatar avatar-sm bg-surface-3 text-fg-muted">СБ</span>
+                        <div class="min-w-0">
+                          <p class="cell-title">Станислав Белов</p>
+                          <p class="cell-sub">s.belov@rose.ru</p>
+                        </div>
+                      </div>
+                    </td>
+                    <td>Редактор</td>
+                    <td><span class="badge badge-dot tone-neutral">Отключён</span></td>
+                    <td class="cell-muted">21 ноя 2026</td>
+                    <td class="cell-actions">
+                      <div class="dropdown" data-rose-dropdown>
+                        <button class="btn btn-ghost btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: Станислав Белов"><i data-icon="ellipsis"></i></button>
+                        <div class="dropdown-menu" role="menu" data-align="end">
+                          <button class="dropdown-item" role="menuitem"><i data-icon="eye"></i>Открыть</button>
+                          <button class="dropdown-item" role="menuitem"><i data-icon="pencil"></i>Изменить роль</button>
+                          <div class="dropdown-divider"></div>
+                          <button class="dropdown-item dropdown-item-danger" role="menuitem"><i data-icon="ban"></i>Заблокировать</button>
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr data-status="disabled" data-role="viewer" data-group="support" data-flags="stale" data-search="Валерия Титова v.titova@rose.ru" hidden>
+                    <td class="cell-check"><input type="checkbox" class="checkbox" aria-label="Выбрать Валерия Титова" /></td>
+                    <td>
+                      <div class="cell-user">
+                        <span class="avatar avatar-sm bg-surface-3 text-fg-muted">ВТ</span>
+                        <div class="min-w-0">
+                          <p class="cell-title">Валерия Титова</p>
+                          <p class="cell-sub">v.titova@rose.ru</p>
+                        </div>
+                      </div>
+                    </td>
+                    <td>Наблюдатель</td>
+                    <td><span class="badge badge-dot tone-neutral">Отключена</span></td>
+                    <td class="cell-muted">14 окт 2026</td>
+                    <td class="cell-actions">
+                      <div class="dropdown" data-rose-dropdown>
+                        <button class="btn btn-ghost btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: Валерия Титова"><i data-icon="ellipsis"></i></button>
+                        <div class="dropdown-menu" role="menu" data-align="end">
+                          <button class="dropdown-item" role="menuitem"><i data-icon="eye"></i>Открыть</button>
+                          <button class="dropdown-item" role="menuitem"><i data-icon="pencil"></i>Изменить роль</button>
+                          <div class="dropdown-divider"></div>
+                          <button class="dropdown-item dropdown-item-danger" role="menuitem"><i data-icon="ban"></i>Заблокировать</button>
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr data-status="disabled" data-role="viewer" data-group="warehouse" data-flags="stale" data-search="Георгий Лазарев g.lazarev@rose.ru" hidden>
+                    <td class="cell-check"><input type="checkbox" class="checkbox" aria-label="Выбрать Георгий Лазарев" /></td>
+                    <td>
+                      <div class="cell-user">
+                        <span class="avatar avatar-sm bg-(--rose-danger-soft) text-(--rose-danger-soft-fg)">ГЛ</span>
+                        <div class="min-w-0">
+                          <p class="cell-title">Георгий Лазарев</p>
+                          <p class="cell-sub">g.lazarev@rose.ru</p>
+                        </div>
+                      </div>
+                    </td>
+                    <td>Наблюдатель</td>
+                    <td><span class="badge badge-dot tone-danger">Заблокирован</span></td>
+                    <td class="cell-muted">9 окт 2026</td>
+                    <td class="cell-actions">
+                      <div class="dropdown" data-rose-dropdown>
+                        <button class="btn btn-ghost btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: Георгий Лазарев"><i data-icon="ellipsis"></i></button>
+                        <div class="dropdown-menu" role="menu" data-align="end">
+                          <button class="dropdown-item" role="menuitem"><i data-icon="eye"></i>Открыть</button>
+                          <button class="dropdown-item" role="menuitem"><i data-icon="pencil"></i>Изменить роль</button>
+                          <div class="dropdown-divider"></div>
+                          <button class="dropdown-item dropdown-item-danger" role="menuitem"><i data-icon="ban"></i>Заблокировать</button>
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr data-rose-table-empty hidden>
+                    <td colspan="6">
+                      <div class="empty" role="status">
+                      <i data-icon="search"></i>
+                      <p class="empty-title">Ничего не найдено</p>
+                      <p class="empty-text">Измените запрос или сбросьте фильтры.</p>
+                      <button type="button" class="btn btn-outline btn-sm tone-neutral" data-rose-table-reset>Сбросить фильтры</button>
+                    </div>
+                    </td>
+                  </tr>
                 </tbody>
               </table>
             </div>
             <div class="card-footer justify-between">
-              <p class="text-fg-muted">Показано 1–7 из 24</p>
-              <nav class="pagination" aria-label="Страницы">
-                <a class="page-link" href="#" aria-disabled="true" aria-label="Назад"><i data-icon="chevron-left"></i></a>
-                <a class="page-link" href="#" aria-current="page">1</a>
-                <a class="page-link" href="#">2</a>
-                <a class="page-link" href="#">3</a>
-                <span class="page-gap">…</span>
-                <a class="page-link" href="#">4</a>
-                <a class="page-link" href="#" aria-label="Вперёд"><i data-icon="chevron-right"></i></a>
+              <p class="text-fg-muted" data-rose-table-range aria-live="polite">Показано 1–7 из 24</p>
+              <nav class="pagination" aria-label="Страницы" data-rose-table-pagination data-rose-table-rendered="1/4">
+                <button type="button" class="page-link" data-key="prev" data-page="0" aria-label="Назад" aria-disabled="true"><i data-icon="chevron-left"></i></button>
+                <button type="button" class="page-link" data-key="1" data-page="1" aria-label="Страница 1" aria-current="page">1</button>
+                <button type="button" class="page-link" data-key="2" data-page="2" aria-label="Страница 2">2</button>
+                <button type="button" class="page-link" data-key="3" data-page="3" aria-label="Страница 3">3</button>
+                <button type="button" class="page-link" data-key="4" data-page="4" aria-label="Страница 4">4</button>
+                <button type="button" class="page-link" data-key="next" data-page="2" aria-label="Вперёд"><i data-icon="chevron-right"></i></button>
               </nav>
             </div>
           </div>

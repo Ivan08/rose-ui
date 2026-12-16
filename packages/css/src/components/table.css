@@ -2,7 +2,15 @@
  * Таблица данных.
  *   <div class="table-wrap"><table class="table">…</table></div>
  *   .table-compact, .table-striped, .table-bordered — модификаторы.
- *   <tr aria-selected="true"> — выделенная строка.
+ *   <tr aria-selected="true"> — строка, отмеченная флажком; <tr aria-current="true"> — открытая в панели деталей.
+ *
+ * Панель массовых действий — над таблицей, внутри карточки; показывается, когда что-то выбрано:
+ *   <div class="table-bulk" data-rose-table-bulk hidden>
+ *     <p class="table-bulk-count">Выбрано: <b data-rose-table-selected aria-live="polite">0</b></p>
+ *     <div class="table-bulk-actions"><button class="btn btn-outline btn-sm tone-neutral">…</button></div>
+ *     <button class="btn btn-ghost btn-sm tone-neutral table-bulk-clear" data-rose-table-clear>Снять выделение</button>
+ *   </div>
+ * Поведение — модуль table из @rose-ui/js (фильтры, поиск, пагинация, выбор строк).
  */
 @layer components {
   .table-wrap {
@@ -39,7 +47,8 @@
       vertical-align: middle;
     }
 
-    & tbody tr:last-child td {
+    /* Последняя видимая строка — без линии: строки, скрытые фильтром или пагинацией, не считаются */
+    & tbody tr:not([hidden]):not(:has(~ tr:not([hidden]))) td {
       border-bottom: 0;
     }
 
@@ -51,8 +60,15 @@
       background-color: var(--color-surface-2);
     }
 
-    & tbody tr[aria-selected='true'] td {
+    /* Выбранная флажком строка и строка, открытая в панели деталей */
+    & tbody tr:is([aria-selected='true'], [aria-current='true']) td {
       background-color: var(--rose-neutral-soft);
+    }
+
+    /* Заглушка «Ничего не найдено»: <tr data-rose-table-empty hidden><td colspan="…"><div class="empty">… */
+    & tbody tr[data-rose-table-empty] td {
+      padding: 0;
+      background-color: transparent;
     }
 
     & :is(th, td):first-child {
@@ -150,5 +166,50 @@
   .cell-sub {
     font-size: var(--text-xs);
     color: var(--color-fg-muted);
+  }
+
+  /* Панель массовых действий: появляется над таблицей, когда выбрана хотя бы одна строка */
+  .table-bulk {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    padding: 0.5rem calc(var(--rose-card-pad) * 0.85);
+    border-bottom: 1px solid var(--rose-card-divider);
+    background-color: var(--rose-neutral-soft);
+    font-size: var(--text-sm);
+
+    @variant sm {
+      padding-inline: var(--rose-card-pad);
+    }
+  }
+
+  .table-bulk-count {
+    font-weight: 500;
+    color: var(--color-fg);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* На телефоне: «Выбрано» и «Снять выделение» в одной строке, кнопки действий — под ними */
+  .table-bulk-actions {
+    display: flex;
+    flex-wrap: wrap;
+    flex-basis: 100%;
+    gap: 0.5rem;
+    order: 2;
+
+    @variant sm {
+      flex-basis: auto;
+      order: 1;
+    }
+  }
+
+  .table-bulk-clear {
+    margin-left: auto;
+    order: 1;
+
+    @variant sm {
+      order: 2;
+    }
   }
 }

@@ -47,6 +47,7 @@
 
     <script type="module">
       import { icon, iconNames } from '@rose-ui/icons';
+      import { toast } from '@rose-ui/js';
 
       const grid = document.getElementById('icon-grid');
       const filter = document.getElementById('icon-filter');
@@ -77,8 +78,14 @@
       grid.addEventListener('click', async (e) => {
         const btn = e.target.closest('[data-name]');
         if (!btn) return;
-        await navigator.clipboard?.writeText(`<i data-icon="${btn.dataset.name}"></i>`).catch(() => {});
-        btn.dataset.tooltip = 'Скопировано';
+        const code = `<i data-icon="${btn.dataset.name}"></i>`;
+        const copied = await navigator.clipboard?.writeText(code).then(
+          () => true,
+          () => false,
+        );
+        // Подсказка видна только при наведении — для клавиатуры и тача нужен ещё и тост
+        toast(copied ? { title: 'Скопировано', text: code, tone: 'success' } : { title: 'Не удалось скопировать', text: code, tone: 'danger' });
+        btn.dataset.tooltip = copied ? 'Скопировано' : 'Не удалось';
         setTimeout(() => (btn.dataset.tooltip = 'Скопировать'), 1200);
       });
       render();

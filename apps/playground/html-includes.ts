@@ -64,24 +64,28 @@ function renderIcons(html: string): string {
   });
 }
 
-/** Пункт меню текущей страницы: aria-current="page" и open у его группы <details>. */
+/**
+ * Пункт меню текущей страницы: aria-current="page" и open у его группы <details>.
+ * Ищем только внутри <nav> (логотип и карточка внизу меню тоже ссылаются на страницы).
+ * Ссылки с якорем (/components.html#buttons) при сборке не отмечаем — какой из них
+ * текущий, зависит от адреса в браузере; это делает main.ts. Группу при этом раскрываем.
+ */
 function markActiveNav(html: string, page: string): string {
-  // Ищем в самом меню, а не с начала <aside>: там логотип тоже ссылается на /index.html
   const aside = html.indexOf('<aside class="sidebar');
   const start = aside < 0 ? -1 : html.indexOf('<nav', aside);
-  if (start < 0) return html;
-  const end = html.indexOf('</aside>', start);
-  const hrefs = page === 'index.html' ? ['/index.html', '/'] : [`/${page}`];
-  for (const href of hrefs) {
-    const at = html.indexOf(`href="${href}"`, start);
-    if (at < 0 || at > end) continue;
-    const tag = html.lastIndexOf('<a ', at);
-    let out = `${html.slice(0, tag)}<a aria-current="page" ${html.slice(tag + 3)}`;
-    const group = out.lastIndexOf('<details', tag);
-    if (group > start && out.indexOf('</details>', group) > tag) {
-      out = `${out.slice(0, group)}<details open${out.slice(group + 8)}`;
-    }
-    return out;
+  const end = start < 0 ? -1 : html.indexOf('</nav>', start);
+  if (end < 0) return html;
+  const paths = page === 'index.html' ? ['/index.html', '/'] : [`/${page}`];
+  const links = [...html.slice(start, end).matchAll(/<a\s[^>]*href="([^"]*)"/g)]
+    .map((m) => ({ at: start + m.index, href: m[1] }))
+    .filter(({ href }) => paths.includes(href.split('#')[0]));
+  if (!links.length) return html;
+  const exact = links.find(({ href }) => !href.includes('#'));
+  const at = (exact ?? links[0]).at;
+  let out = exact ? `${html.slice(0, at)}<a aria-current="page" ${html.slice(at + 3)}` : html;
+  const group = out.lastIndexOf('<details', at);
+  if (group > start && out.indexOf('</details>', group) > at) {
+    out = `${out.slice(0, group)}<details open${out.slice(group + 8)}`;
   }
-  return html;
+  return out;
 }

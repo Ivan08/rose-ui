@@ -958,14 +958,14 @@
                         <p class="setting-title">Передать права владельца</p>
                         <p class="setting-hint">Новый владелец получит доступ к оплате и сможет удалить организацию</p>
                       </div>
-                      <button type="button" class="btn btn-outline tone-danger">Передать</button>
+                      <button type="button" class="btn btn-outline tone-danger" data-rose-modal-open="transfer-owner">Передать</button>
                     </div>
                     <div class="setting-row">
                       <div class="setting-text">
                         <p class="setting-title">Сбросить данные демо-организации</p>
                         <p class="setting-hint">Заказы, клиенты и документы будут удалены, участники и настройки сохранятся</p>
                       </div>
-                      <button type="button" class="btn btn-outline tone-danger">Сбросить данные</button>
+                      <button type="button" class="btn btn-outline tone-danger" data-rose-modal-open="reset-data">Сбросить данные</button>
                     </div>
                     <div class="setting-row">
                       <div class="setting-text">
@@ -993,6 +993,42 @@
       <div class="modal-footer justify-stretch [&>.btn]:flex-1">
         <button type="button" class="btn btn-outline tone-neutral" data-rose-modal-close autofocus>Отмена</button>
         <button type="button" class="btn tone-danger" data-rose-modal-close="delete" data-rose-toast='{"title":"Запрос на удаление принят","text":"Аккаунт будет удалён через 14 дней","tone":"warning"}'>Удалить</button>
+      </div>
+    </dialog>
+    <dialog id="transfer-owner" class="modal" aria-labelledby="transfer-owner-title">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title" id="transfer-owner-title">Передать права владельца</h2>
+          <p class="modal-description">Вы останетесь в организации администратором. Новый владелец подтвердит передачу по почте.</p>
+        </div>
+        <button type="button" class="modal-close" data-rose-modal-close aria-label="Закрыть"><i data-icon="x"></i></button>
+      </div>
+      <div class="modal-body grid gap-4">
+        <div class="field">
+          <label class="label" for="to-owner">Новый владелец</label>
+          <select class="select" id="to-owner" autofocus>
+            <option>Анна Ковалёва — anna@rose.ru</option>
+            <option>Дмитрий Орлов — d.orlov@rose.ru</option>
+            <option>Мария Соколова — m.sokolova@rose.ru</option>
+            <option>Алексей Смирнов — a.smirnov@rose.ru</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline tone-neutral" data-rose-modal-close>Отмена</button>
+        <button type="button" class="btn tone-danger" data-rose-modal-close="transfer" data-rose-toast='{"title":"Запрос отправлен","text":"Права перейдут после подтверждения новым владельцем","tone":"info"}'><i data-icon="key"></i>Передать права</button>
+      </div>
+    </dialog>
+
+    <dialog id="reset-data" class="modal modal-sm" aria-labelledby="reset-data-title" data-rose-static>
+      <div class="modal-body grid justify-items-center gap-3 pt-6 text-center">
+        <span class="icon-tile tone-danger"><i data-icon="refresh"></i></span>
+        <h2 class="modal-title" id="reset-data-title">Сбросить данные?</h2>
+        <p class="text-fg-muted">Заказы, клиенты и документы демо-организации будут удалены. Участники и настройки сохранятся.</p>
+      </div>
+      <div class="modal-footer justify-stretch [&>.btn]:flex-1">
+        <button type="button" class="btn btn-outline tone-neutral" data-rose-modal-close autofocus>Отмена</button>
+        <button type="button" class="btn tone-danger" data-rose-modal-close="reset" data-rose-toast='{"title":"Данные сброшены","text":"Демо-организация очищена","tone":"success"}'>Сбросить</button>
       </div>
     </dialog>
   </body>

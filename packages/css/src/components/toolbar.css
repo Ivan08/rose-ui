@@ -5,9 +5,14 @@
  *   <div class="toolbar-group"><div class="tabs">…</div></div>
  *   <div class="toolbar-group">
  *     <div class="input-group toolbar-search"><svg/><input class="input" type="search"></div>
- *     <button class="btn btn-outline btn-sm">Сортировка</button>
+ *     <select class="select input-sm" aria-label="Сортировка" data-rose-table-sort>
+ *       <option value="">Рекомендуемые</option><option value="price:asc">Цена: по возрастанию</option>
+ *     </select>
  *   </div>
  * </div>
+ *
+ * Сортировка карточек — <select data-rose-table-sort> модуля table (value="поле:asc|desc");
+ * в узком окне поле сортировки может сжиматься (flex-initial), чтобы ряд не вылезал за край.
  *
  * Панель лежит прямо на фоне страницы, поэтому поля внутри получают белую заливку:
  * в «Лепестке» поле по умолчанию окрашено цветом фона и без этого на странице не видно.

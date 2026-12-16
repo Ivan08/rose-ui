@@ -30,6 +30,15 @@ export function selectTab(tab: HTMLElement, { focus = false } = {}): void {
   if (previous !== tab) emit(tab, 'tabs:change', { tab, panel: panelOf(tab), previous });
 }
 
+/** Вкладка, на которую указывает якорь адреса: #id вкладки или #id её панели. */
+function tabFromHash(tabs: HTMLElement[]): HTMLElement | undefined {
+  const id = decodeURIComponent(location.hash.slice(1));
+  if (!id) return undefined;
+  return tabs.find(
+    (t) => !(t as HTMLButtonElement).disabled && (t.id === id || t.getAttribute('aria-controls') === id),
+  );
+}
+
 /** Приводит табы к корректному начальному состоянию (tabindex, hidden, aria-*). */
 export function initTabs(container: Root): void {
   for (const group of container.querySelectorAll<HTMLElement>(TABS)) {
@@ -43,6 +52,7 @@ export function initTabs(container: Root): void {
         if (panel && !panel.hasAttribute('tabindex')) panel.tabIndex = 0;
       }
       const selected =
+        tabFromHash(tabs) ??
         tabs.find((t) => t.getAttribute('aria-selected') === 'true') ??
         tabs.find((t) => !(t as HTMLButtonElement).disabled);
       if (selected) selectTab(selected);
@@ -53,7 +63,17 @@ export function initTabs(container: Root): void {
 export function mountTabs(root: Root): Cleanup {
   initTabs(root);
 
+  // Ссылка вида /settings.html#panel-billing открывает нужную вкладку — и при загрузке, и при переходе по якорю
+  const onHash = () => {
+    for (const list of root.querySelectorAll(`${TABS} [role="tablist"]`)) {
+      const tab = tabFromHash(tabsOf(list));
+      if (tab) selectTab(tab);
+    }
+  };
+  addEventListener('hashchange', onHash);
+
   return combine([
+    () => removeEventListener('hashchange', onHash),
     delegate(root, 'click', `${TABS} ${TAB}`, (_event, tab) => selectTab(tab)),
     delegate(root, 'keydown', `${TABS} ${TAB}`, (event, tab) => {
       const list = tab.closest('[role="tablist"]');

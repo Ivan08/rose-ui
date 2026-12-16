@@ -878,8 +878,8 @@
       border-left-color: color-mix(in oklab, currentColor 28%, transparent);
     }
 
-    /* Выбранная строка таблицы-списка — графитовая кромка слева */
-    & .detail-layout .table tbody tr[aria-selected='true'] td:first-child {
+    /* Строка таблицы-списка, открытая в панели деталей, — графитовая кромка слева (отмеченные флажком — только фон) */
+    & .detail-layout .table tbody tr[aria-current='true'] td:first-child {
       box-shadow: inset 2px 0 0 var(--rose-neutral-solid);
     }
 

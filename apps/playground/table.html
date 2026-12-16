@@ -12,16 +12,16 @@
           <aside class="subnav" aria-label="Группы">
             <p class="subnav-title">Группы</p>
             <ul class="nav">
-              <li><a class="nav-link" href="/table.html" aria-current="page" data-rose-filter="group:all"><i data-icon="users"></i><span class="nav-text">Все участники</span><span class="nav-meta">24</span></a></li>
-              <li><a class="nav-link" href="#" data-rose-filter="group:admin"><i data-icon="shield"></i><span class="nav-text">Администраторы</span><span class="nav-meta">3</span></a></li>
-              <li><a class="nav-link" href="#" data-rose-filter="group:sales"><i data-icon="store"></i><span class="nav-text">Продажи</span><span class="nav-meta">9</span></a></li>
-              <li><a class="nav-link" href="#" data-rose-filter="group:warehouse"><i data-icon="package"></i><span class="nav-text">Склад</span><span class="nav-meta">7</span></a></li>
-              <li><a class="nav-link" href="#" data-rose-filter="group:support"><i data-icon="headphones"></i><span class="nav-text">Поддержка</span><span class="nav-meta">5</span></a></li>
+              <li><a class="nav-link" href="/table.html" aria-current="page" data-rose-filter="group:all"><i data-icon="users"></i><span class="nav-text">Все участники</span><span class="nav-meta" data-rose-table-count="all">24</span></a></li>
+              <li><a class="nav-link" href="#" data-rose-filter="group:admin"><i data-icon="shield"></i><span class="nav-text">Администраторы</span><span class="nav-meta" data-rose-table-count="group:admin">3</span></a></li>
+              <li><a class="nav-link" href="#" data-rose-filter="group:sales"><i data-icon="store"></i><span class="nav-text">Продажи</span><span class="nav-meta" data-rose-table-count="group:sales">9</span></a></li>
+              <li><a class="nav-link" href="#" data-rose-filter="group:warehouse"><i data-icon="package"></i><span class="nav-text">Склад</span><span class="nav-meta" data-rose-table-count="group:warehouse">7</span></a></li>
+              <li><a class="nav-link" href="#" data-rose-filter="group:support"><i data-icon="headphones"></i><span class="nav-text">Поддержка</span><span class="nav-meta" data-rose-table-count="group:support">5</span></a></li>
             </ul>
             <p class="nav-heading">Сохранённые фильтры</p>
             <ul class="nav">
-              <li><a class="nav-link" href="#" data-rose-filter="flags:stale"><span class="nav-swatch tone-warning"></span><span class="nav-text">Без входа 30 дней</span><span class="nav-meta">4</span></a></li>
-              <li><a class="nav-link" href="#" data-rose-filter="status:invited"><span class="nav-swatch tone-info"></span><span class="nav-text">Приглашённые</span><span class="nav-meta">3</span></a></li>
+              <li><a class="nav-link" href="#" data-rose-filter="flags:stale"><span class="nav-swatch tone-warning"></span><span class="nav-text">Без входа 30 дней</span><span class="nav-meta" data-rose-table-count="flags:stale">4</span></a></li>
+              <li><a class="nav-link" href="#" data-rose-filter="status:invited"><span class="nav-swatch tone-info"></span><span class="nav-text">Приглашённые</span><span class="nav-meta" data-rose-table-count="status:invited">3</span></a></li>
             </ul>
           </aside>
           <main class="page">
@@ -34,11 +34,11 @@
                 </ol>
               </nav>
               <h1 class="page-title">Пользователи</h1>
-              <p class="page-subtitle">24 участника · 3 приглашения ожидают ответа</p>
+              <p class="page-subtitle"><span data-rose-table-count="all" data-rose-table-count-forms="{n} участник|{n} участника|{n} участников">24 участника</span> · <span data-rose-table-count="status:invited" data-rose-table-count-forms="{n} приглашение ожидает ответа|{n} приглашения ожидают ответа|{n} приглашений ожидают ответа">3 приглашения ожидают ответа</span></p>
             </div>
             <div class="page-actions">
-              <button class="btn btn-outline tone-neutral"><i data-icon="upload"></i>Импорт</button>
-              <button class="btn"><i data-icon="user-plus"></i>Пригласить</button>
+              <button class="btn btn-outline tone-neutral" data-rose-toast='{"title":"Импорт из CSV","text":"Выберите файл со столбцами «имя», «e-mail», «роль» — участники получат приглашения.","tone":"info"}'><i data-icon="upload"></i>Импорт</button>
+              <button class="btn" data-rose-modal-open="user-invite"><i data-icon="user-plus"></i>Пригласить</button>
             </div>
           </div>
 
@@ -46,10 +46,10 @@
             <div class="card-header">
               <div class="tabs" data-rose-tabs>
                 <div class="tab-list tab-list-pills" role="tablist" aria-label="Фильтр по статусу">
-                  <button class="tab" role="tab" aria-selected="true" data-rose-filter="status:all">Все <span class="badge">24</span></button>
-                  <button class="tab" role="tab" data-rose-filter="status:active">Активные <span class="badge">16</span></button>
-                  <button class="tab" role="tab" data-rose-filter="status:invited">Приглашённые <span class="badge">3</span></button>
-                  <button class="tab" role="tab" data-rose-filter="status:disabled">Отключённые <span class="badge">5</span></button>
+                  <button class="tab" role="tab" aria-selected="true" data-rose-filter="status:all">Все <span class="badge" data-rose-table-count="all">24</span></button>
+                  <button class="tab" role="tab" data-rose-filter="status:active">Активные <span class="badge" data-rose-table-count="status:active">16</span></button>
+                  <button class="tab" role="tab" data-rose-filter="status:invited">Приглашённые <span class="badge" data-rose-table-count="status:invited">3</span></button>
+                  <button class="tab" role="tab" data-rose-filter="status:disabled">Отключённые <span class="badge" data-rose-table-count="status:disabled">5</span></button>
                 </div>
               </div>
               <div class="card-actions">
@@ -62,22 +62,22 @@
                   <div class="dropdown-menu filter-panel" role="dialog" aria-label="Фильтры пользователей" data-align="end" data-rose-keep-open>
                     <div class="filter-group" role="group" aria-labelledby="tf-role">
                       <p class="dropdown-label" id="tf-role">Роль</p>
-                      <label class="dropdown-item"><input type="checkbox" class="checkbox" data-rose-filter="role:admin" /><span>Администратор</span><span class="filter-option-count">3</span></label>
-                      <label class="dropdown-item"><input type="checkbox" class="checkbox" data-rose-filter="role:editor" /><span>Редактор</span><span class="filter-option-count">12</span></label>
-                      <label class="dropdown-item"><input type="checkbox" class="checkbox" data-rose-filter="role:viewer" /><span>Наблюдатель</span><span class="filter-option-count">9</span></label>
+                      <label class="dropdown-item"><input type="checkbox" class="checkbox" data-rose-filter="role:admin" /><span>Администратор</span><span class="filter-option-count" data-rose-table-count="role:admin">3</span></label>
+                      <label class="dropdown-item"><input type="checkbox" class="checkbox" data-rose-filter="role:editor" /><span>Редактор</span><span class="filter-option-count" data-rose-table-count="role:editor">12</span></label>
+                      <label class="dropdown-item"><input type="checkbox" class="checkbox" data-rose-filter="role:viewer" /><span>Наблюдатель</span><span class="filter-option-count" data-rose-table-count="role:viewer">9</span></label>
                     </div>
                     <div class="dropdown-divider"></div>
                     <div class="filter-group" role="group" aria-labelledby="tf-group">
                       <p class="dropdown-label" id="tf-group">Группа</p>
-                      <label class="dropdown-item"><input type="checkbox" class="checkbox" data-rose-filter="group:admin" /><span>Администраторы</span><span class="filter-option-count">3</span></label>
-                      <label class="dropdown-item"><input type="checkbox" class="checkbox" data-rose-filter="group:sales" /><span>Продажи</span><span class="filter-option-count">9</span></label>
-                      <label class="dropdown-item"><input type="checkbox" class="checkbox" data-rose-filter="group:warehouse" /><span>Склад</span><span class="filter-option-count">7</span></label>
-                      <label class="dropdown-item"><input type="checkbox" class="checkbox" data-rose-filter="group:support" /><span>Поддержка</span><span class="filter-option-count">5</span></label>
+                      <label class="dropdown-item"><input type="checkbox" class="checkbox" data-rose-filter="group:admin" /><span>Администраторы</span><span class="filter-option-count" data-rose-table-count="group:admin">3</span></label>
+                      <label class="dropdown-item"><input type="checkbox" class="checkbox" data-rose-filter="group:sales" /><span>Продажи</span><span class="filter-option-count" data-rose-table-count="group:sales">9</span></label>
+                      <label class="dropdown-item"><input type="checkbox" class="checkbox" data-rose-filter="group:warehouse" /><span>Склад</span><span class="filter-option-count" data-rose-table-count="group:warehouse">7</span></label>
+                      <label class="dropdown-item"><input type="checkbox" class="checkbox" data-rose-filter="group:support" /><span>Поддержка</span><span class="filter-option-count" data-rose-table-count="group:support">5</span></label>
                     </div>
                     <div class="dropdown-divider"></div>
                     <div class="filter-group" role="group" aria-labelledby="tf-activity">
                       <p class="dropdown-label" id="tf-activity">Активность</p>
-                      <label class="dropdown-item"><input type="checkbox" class="checkbox" data-rose-filter="flags:stale" /><span>Без входа 30 дней</span><span class="filter-option-count">4</span></label>
+                      <label class="dropdown-item"><input type="checkbox" class="checkbox" data-rose-filter="flags:stale" /><span>Без входа 30 дней</span><span class="filter-option-count" data-rose-table-count="flags:stale">4</span></label>
                     </div>
                     <div class="filter-panel-footer">
                       <button type="button" class="btn btn-ghost btn-sm tone-neutral" data-rose-table-filters-clear disabled>Сбросить</button>
@@ -90,8 +90,8 @@
               <p class="table-bulk-count">Выбрано: <b data-rose-table-selected aria-live="polite">0</b></p>
               <div class="table-bulk-actions">
                 <button type="button" class="btn btn-outline btn-sm tone-neutral" data-rose-toast='{"title":"Письмо готово к отправке","text":"Адресаты — выбранные пользователи.","tone":"info"}'><i data-icon="mail"></i>Написать</button>
-                <button type="button" class="btn btn-outline btn-sm tone-neutral" data-rose-toast='{"title":"Выберите новую роль","text":"Она применится ко всем выбранным.","tone":"info"}'><i data-icon="pencil"></i>Изменить роль</button>
-                <button type="button" class="btn btn-outline btn-sm tone-danger" data-rose-toast='{"title":"Подтвердите блокировку","text":"Доступ будет закрыт для выбранных пользователей.","tone":"warning"}'><i data-icon="ban"></i>Заблокировать</button>
+                <button type="button" class="btn btn-outline btn-sm tone-neutral" data-action="change-role"><i data-icon="pencil"></i>Изменить роль</button>
+                <button type="button" class="btn btn-outline btn-sm tone-danger" data-action="block"><i data-icon="ban"></i>Заблокировать</button>
               </div>
               <button type="button" class="btn btn-ghost btn-sm tone-neutral table-bulk-clear" data-rose-table-clear>Снять выделение</button>
             </div>
@@ -126,10 +126,10 @@
                       <div class="dropdown" data-rose-dropdown>
                         <button class="btn btn-ghost btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: Анна Ковалёва"><i data-icon="ellipsis"></i></button>
                         <div class="dropdown-menu" role="menu" data-align="end">
-                          <button class="dropdown-item" role="menuitem"><i data-icon="eye"></i>Открыть</button>
-                          <button class="dropdown-item" role="menuitem"><i data-icon="pencil"></i>Изменить роль</button>
+                          <button class="dropdown-item" role="menuitem" data-action="open"><i data-icon="eye"></i>Открыть</button>
+                          <button class="dropdown-item" role="menuitem" data-action="change-role"><i data-icon="pencil"></i>Изменить роль</button>
                           <div class="dropdown-divider"></div>
-                          <button class="dropdown-item dropdown-item-danger" role="menuitem"><i data-icon="ban"></i>Заблокировать</button>
+                          <button class="dropdown-item dropdown-item-danger" role="menuitem" data-action="block"><i data-icon="ban"></i>Заблокировать</button>
                         </div>
                       </div>
                     </td>
@@ -152,10 +152,10 @@
                       <div class="dropdown" data-rose-dropdown>
                         <button class="btn btn-ghost btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: Дмитрий Орлов"><i data-icon="ellipsis"></i></button>
                         <div class="dropdown-menu" role="menu" data-align="end">
-                          <button class="dropdown-item" role="menuitem"><i data-icon="eye"></i>Открыть</button>
-                          <button class="dropdown-item" role="menuitem"><i data-icon="pencil"></i>Изменить роль</button>
+                          <button class="dropdown-item" role="menuitem" data-action="open"><i data-icon="eye"></i>Открыть</button>
+                          <button class="dropdown-item" role="menuitem" data-action="change-role"><i data-icon="pencil"></i>Изменить роль</button>
                           <div class="dropdown-divider"></div>
-                          <button class="dropdown-item dropdown-item-danger" role="menuitem"><i data-icon="ban"></i>Заблокировать</button>
+                          <button class="dropdown-item dropdown-item-danger" role="menuitem" data-action="block"><i data-icon="ban"></i>Заблокировать</button>
                         </div>
                       </div>
                     </td>
@@ -178,10 +178,10 @@
                       <div class="dropdown" data-rose-dropdown>
                         <button class="btn btn-ghost btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: Елена Белова"><i data-icon="ellipsis"></i></button>
                         <div class="dropdown-menu" role="menu" data-align="end">
-                          <button class="dropdown-item" role="menuitem"><i data-icon="eye"></i>Открыть</button>
-                          <button class="dropdown-item" role="menuitem"><i data-icon="pencil"></i>Изменить роль</button>
+                          <button class="dropdown-item" role="menuitem" data-action="open"><i data-icon="eye"></i>Открыть</button>
+                          <button class="dropdown-item" role="menuitem" data-action="change-role"><i data-icon="pencil"></i>Изменить роль</button>
                           <div class="dropdown-divider"></div>
-                          <button class="dropdown-item dropdown-item-danger" role="menuitem"><i data-icon="ban"></i>Заблокировать</button>
+                          <button class="dropdown-item dropdown-item-danger" role="menuitem" data-action="block"><i data-icon="ban"></i>Заблокировать</button>
                         </div>
                       </div>
                     </td>
@@ -204,10 +204,10 @@
                       <div class="dropdown" data-rose-dropdown>
                         <button class="btn btn-ghost btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: Алексей Смирнов"><i data-icon="ellipsis"></i></button>
                         <div class="dropdown-menu" role="menu" data-align="end">
-                          <button class="dropdown-item" role="menuitem"><i data-icon="eye"></i>Открыть</button>
-                          <button class="dropdown-item" role="menuitem"><i data-icon="pencil"></i>Изменить роль</button>
+                          <button class="dropdown-item" role="menuitem" data-action="open"><i data-icon="eye"></i>Открыть</button>
+                          <button class="dropdown-item" role="menuitem" data-action="change-role"><i data-icon="pencil"></i>Изменить роль</button>
                           <div class="dropdown-divider"></div>
-                          <button class="dropdown-item dropdown-item-danger" role="menuitem"><i data-icon="ban"></i>Заблокировать</button>
+                          <button class="dropdown-item dropdown-item-danger" role="menuitem" data-action="block"><i data-icon="ban"></i>Заблокировать</button>
                         </div>
                       </div>
                     </td>
@@ -230,15 +230,15 @@
                       <div class="dropdown" data-rose-dropdown>
                         <button class="btn btn-ghost btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: Мария Соколова"><i data-icon="ellipsis"></i></button>
                         <div class="dropdown-menu" role="menu" data-align="end">
-                          <button class="dropdown-item" role="menuitem"><i data-icon="eye"></i>Открыть</button>
-                          <button class="dropdown-item" role="menuitem"><i data-icon="pencil"></i>Изменить роль</button>
+                          <button class="dropdown-item" role="menuitem" data-action="open"><i data-icon="eye"></i>Открыть</button>
+                          <button class="dropdown-item" role="menuitem" data-action="change-role"><i data-icon="pencil"></i>Изменить роль</button>
                           <div class="dropdown-divider"></div>
-                          <button class="dropdown-item dropdown-item-danger" role="menuitem"><i data-icon="ban"></i>Заблокировать</button>
+                          <button class="dropdown-item dropdown-item-danger" role="menuitem" data-action="block"><i data-icon="ban"></i>Заблокировать</button>
                         </div>
                       </div>
                     </td>
                   </tr>
-                  <tr data-status="disabled" data-role="viewer" data-group="support" data-flags="stale" data-search="Павел Никитин nikitin@vector.ru">
+                  <tr data-status="disabled" data-role="viewer" data-group="support" data-flags="stale" data-search="Павел Никитин nikitin@vector.ru" data-blocked>
                     <td class="cell-check"><input type="checkbox" class="checkbox" aria-label="Выбрать Павел Никитин" /></td>
                     <td>
                       <div class="cell-user">
@@ -256,10 +256,10 @@
                       <div class="dropdown" data-rose-dropdown>
                         <button class="btn btn-ghost btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: Павел Никитин"><i data-icon="ellipsis"></i></button>
                         <div class="dropdown-menu" role="menu" data-align="end">
-                          <button class="dropdown-item" role="menuitem"><i data-icon="eye"></i>Открыть</button>
-                          <button class="dropdown-item" role="menuitem"><i data-icon="pencil"></i>Изменить роль</button>
+                          <button class="dropdown-item" role="menuitem" data-action="open"><i data-icon="eye"></i>Открыть</button>
+                          <button class="dropdown-item" role="menuitem" data-action="change-role"><i data-icon="pencil"></i>Изменить роль</button>
                           <div class="dropdown-divider"></div>
-                          <button class="dropdown-item dropdown-item-danger" role="menuitem"><i data-icon="ban"></i>Заблокировать</button>
+                          <button class="dropdown-item" role="menuitem" data-action="unblock"><i data-icon="unlock"></i>Разблокировать</button>
                         </div>
                       </div>
                     </td>
@@ -282,10 +282,10 @@
                       <div class="dropdown" data-rose-dropdown>
                         <button class="btn btn-ghost btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: Ольга Фёдорова"><i data-icon="ellipsis"></i></button>
                         <div class="dropdown-menu" role="menu" data-align="end">
-                          <button class="dropdown-item" role="menuitem"><i data-icon="eye"></i>Открыть</button>
-                          <button class="dropdown-item" role="menuitem"><i data-icon="pencil"></i>Изменить роль</button>
+                          <button class="dropdown-item" role="menuitem" data-action="open"><i data-icon="eye"></i>Открыть</button>
+                          <button class="dropdown-item" role="menuitem" data-action="change-role"><i data-icon="pencil"></i>Изменить роль</button>
                           <div class="dropdown-divider"></div>
-                          <button class="dropdown-item dropdown-item-danger" role="menuitem"><i data-icon="ban"></i>Заблокировать</button>
+                          <button class="dropdown-item dropdown-item-danger" role="menuitem" data-action="block"><i data-icon="ban"></i>Заблокировать</button>
                         </div>
                       </div>
                     </td>
@@ -308,10 +308,10 @@
                       <div class="dropdown" data-rose-dropdown>
                         <button class="btn btn-ghost btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: Сергей Кузнецов"><i data-icon="ellipsis"></i></button>
                         <div class="dropdown-menu" role="menu" data-align="end">
-                          <button class="dropdown-item" role="menuitem"><i data-icon="eye"></i>Открыть</button>
-                          <button class="dropdown-item" role="menuitem"><i data-icon="pencil"></i>Изменить роль</button>
+                          <button class="dropdown-item" role="menuitem" data-action="open"><i data-icon="eye"></i>Открыть</button>
+                          <button class="dropdown-item" role="menuitem" data-action="change-role"><i data-icon="pencil"></i>Изменить роль</button>
                           <div class="dropdown-divider"></div>
-                          <button class="dropdown-item dropdown-item-danger" role="menuitem"><i data-icon="ban"></i>Заблокировать</button>
+                          <button class="dropdown-item dropdown-item-danger" role="menuitem" data-action="block"><i data-icon="ban"></i>Заблокировать</button>
                         </div>
                       </div>
                     </td>
@@ -334,10 +334,10 @@
                       <div class="dropdown" data-rose-dropdown>
                         <button class="btn btn-ghost btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: Наталья Морозова"><i data-icon="ellipsis"></i></button>
                         <div class="dropdown-menu" role="menu" data-align="end">
-                          <button class="dropdown-item" role="menuitem"><i data-icon="eye"></i>Открыть</button>
-                          <button class="dropdown-item" role="menuitem"><i data-icon="pencil"></i>Изменить роль</button>
+                          <button class="dropdown-item" role="menuitem" data-action="open"><i data-icon="eye"></i>Открыть</button>
+                          <button class="dropdown-item" role="menuitem" data-action="change-role"><i data-icon="pencil"></i>Изменить роль</button>
                           <div class="dropdown-divider"></div>
-                          <button class="dropdown-item dropdown-item-danger" role="menuitem"><i data-icon="ban"></i>Заблокировать</button>
+                          <button class="dropdown-item dropdown-item-danger" role="menuitem" data-action="block"><i data-icon="ban"></i>Заблокировать</button>
                         </div>
                       </div>
                     </td>
@@ -360,10 +360,10 @@
                       <div class="dropdown" data-rose-dropdown>
                         <button class="btn btn-ghost btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: Игорь Васильев"><i data-icon="ellipsis"></i></button>
                         <div class="dropdown-menu" role="menu" data-align="end">
-                          <button class="dropdown-item" role="menuitem"><i data-icon="eye"></i>Открыть</button>
-                          <button class="dropdown-item" role="menuitem"><i data-icon="pencil"></i>Изменить роль</button>
+                          <button class="dropdown-item" role="menuitem" data-action="open"><i data-icon="eye"></i>Открыть</button>
+                          <button class="dropdown-item" role="menuitem" data-action="change-role"><i data-icon="pencil"></i>Изменить роль</button>
                           <div class="dropdown-divider"></div>
-                          <button class="dropdown-item dropdown-item-danger" role="menuitem"><i data-icon="ban"></i>Заблокировать</button>
+                          <button class="dropdown-item dropdown-item-danger" role="menuitem" data-action="block"><i data-icon="ban"></i>Заблокировать</button>
                         </div>
                       </div>
                     </td>
@@ -386,10 +386,10 @@
                       <div class="dropdown" data-rose-dropdown>
                         <button class="btn btn-ghost btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: Татьяна Лебедева"><i data-icon="ellipsis"></i></button>
                         <div class="dropdown-menu" role="menu" data-align="end">
-                          <button class="dropdown-item" role="menuitem"><i data-icon="eye"></i>Открыть</button>
-                          <button class="dropdown-item" role="menuitem"><i data-icon="pencil"></i>Изменить роль</button>
+                          <button class="dropdown-item" role="menuitem" data-action="open"><i data-icon="eye"></i>Открыть</button>
+                          <button class="dropdown-item" role="menuitem" data-action="change-role"><i data-icon="pencil"></i>Изменить роль</button>
                           <div class="dropdown-divider"></div>
-                          <button class="dropdown-item dropdown-item-danger" role="menuitem"><i data-icon="ban"></i>Заблокировать</button>
+                          <button class="dropdown-item dropdown-item-danger" role="menuitem" data-action="block"><i data-icon="ban"></i>Заблокировать</button>
                         </div>
                       </div>
                     </td>
@@ -412,10 +412,10 @@
                       <div class="dropdown" data-rose-dropdown>
                         <button class="btn btn-ghost btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: Артём Новиков"><i data-icon="ellipsis"></i></button>
                         <div class="dropdown-menu" role="menu" data-align="end">
-                          <button class="dropdown-item" role="menuitem"><i data-icon="eye"></i>Открыть</button>
-                          <button class="dropdown-item" role="menuitem"><i data-icon="pencil"></i>Изменить роль</button>
+                          <button class="dropdown-item" role="menuitem" data-action="open"><i data-icon="eye"></i>Открыть</button>
+                          <button class="dropdown-item" role="menuitem" data-action="change-role"><i data-icon="pencil"></i>Изменить роль</button>
                           <div class="dropdown-divider"></div>
-                          <button class="dropdown-item dropdown-item-danger" role="menuitem"><i data-icon="ban"></i>Заблокировать</button>
+                          <button class="dropdown-item dropdown-item-danger" role="menuitem" data-action="block"><i data-icon="ban"></i>Заблокировать</button>
                         </div>
                       </div>
                     </td>
@@ -438,10 +438,10 @@
                       <div class="dropdown" data-rose-dropdown>
                         <button class="btn btn-ghost btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: Юлия Захарова"><i data-icon="ellipsis"></i></button>
                         <div class="dropdown-menu" role="menu" data-align="end">
-                          <button class="dropdown-item" role="menuitem"><i data-icon="eye"></i>Открыть</button>
-                          <button class="dropdown-item" role="menuitem"><i data-icon="pencil"></i>Изменить роль</button>
+                          <button class="dropdown-item" role="menuitem" data-action="open"><i data-icon="eye"></i>Открыть</button>
+                          <button class="dropdown-item" role="menuitem" data-action="change-role"><i data-icon="pencil"></i>Изменить роль</button>
                           <div class="dropdown-divider"></div>
-                          <button class="dropdown-item dropdown-item-danger" role="menuitem"><i data-icon="ban"></i>Заблокировать</button>
+                          <button class="dropdown-item dropdown-item-danger" role="menuitem" data-action="block"><i data-icon="ban"></i>Заблокировать</button>
                         </div>
                       </div>
                     </td>
@@ -464,10 +464,10 @@
                       <div class="dropdown" data-rose-dropdown>
                         <button class="btn btn-ghost btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: Николай Гусев"><i data-icon="ellipsis"></i></button>
                         <div class="dropdown-menu" role="menu" data-align="end">
-                          <button class="dropdown-item" role="menuitem"><i data-icon="eye"></i>Открыть</button>
-                          <button class="dropdown-item" role="menuitem"><i data-icon="pencil"></i>Изменить роль</button>
+                          <button class="dropdown-item" role="menuitem" data-action="open"><i data-icon="eye"></i>Открыть</button>
+                          <button class="dropdown-item" role="menuitem" data-action="change-role"><i data-icon="pencil"></i>Изменить роль</button>
                           <div class="dropdown-divider"></div>
-                          <button class="dropdown-item dropdown-item-danger" role="menuitem"><i data-icon="ban"></i>Заблокировать</button>
+                          <button class="dropdown-item dropdown-item-danger" role="menuitem" data-action="block"><i data-icon="ban"></i>Заблокировать</button>
                         </div>
                       </div>
                     </td>
@@ -490,10 +490,10 @@
                       <div class="dropdown" data-rose-dropdown>
                         <button class="btn btn-ghost btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: Виктория Попова"><i data-icon="ellipsis"></i></button>
                         <div class="dropdown-menu" role="menu" data-align="end">
-                          <button class="dropdown-item" role="menuitem"><i data-icon="eye"></i>Открыть</button>
-                          <button class="dropdown-item" role="menuitem"><i data-icon="pencil"></i>Изменить роль</button>
+                          <button class="dropdown-item" role="menuitem" data-action="open"><i data-icon="eye"></i>Открыть</button>
+                          <button class="dropdown-item" role="menuitem" data-action="change-role"><i data-icon="pencil"></i>Изменить роль</button>
                           <div class="dropdown-divider"></div>
-                          <button class="dropdown-item dropdown-item-danger" role="menuitem"><i data-icon="ban"></i>Заблокировать</button>
+                          <button class="dropdown-item dropdown-item-danger" role="menuitem" data-action="block"><i data-icon="ban"></i>Заблокировать</button>
                         </div>
                       </div>
                     </td>
@@ -516,10 +516,10 @@
                       <div class="dropdown" data-rose-dropdown>
                         <button class="btn btn-ghost btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: Максим Орехов"><i data-icon="ellipsis"></i></button>
                         <div class="dropdown-menu" role="menu" data-align="end">
-                          <button class="dropdown-item" role="menuitem"><i data-icon="eye"></i>Открыть</button>
-                          <button class="dropdown-item" role="menuitem"><i data-icon="pencil"></i>Изменить роль</button>
+                          <button class="dropdown-item" role="menuitem" data-action="open"><i data-icon="eye"></i>Открыть</button>
+                          <button class="dropdown-item" role="menuitem" data-action="change-role"><i data-icon="pencil"></i>Изменить роль</button>
                           <div class="dropdown-divider"></div>
-                          <button class="dropdown-item dropdown-item-danger" role="menuitem"><i data-icon="ban"></i>Заблокировать</button>
+                          <button class="dropdown-item dropdown-item-danger" role="menuitem" data-action="block"><i data-icon="ban"></i>Заблокировать</button>
                         </div>
                       </div>
                     </td>
@@ -542,10 +542,10 @@
                       <div class="dropdown" data-rose-dropdown>
                         <button class="btn btn-ghost btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: Екатерина Мельник"><i data-icon="ellipsis"></i></button>
                         <div class="dropdown-menu" role="menu" data-align="end">
-                          <button class="dropdown-item" role="menuitem"><i data-icon="eye"></i>Открыть</button>
-                          <button class="dropdown-item" role="menuitem"><i data-icon="pencil"></i>Изменить роль</button>
+                          <button class="dropdown-item" role="menuitem" data-action="open"><i data-icon="eye"></i>Открыть</button>
+                          <button class="dropdown-item" role="menuitem" data-action="change-role"><i data-icon="pencil"></i>Изменить роль</button>
                           <div class="dropdown-divider"></div>
-                          <button class="dropdown-item dropdown-item-danger" role="menuitem"><i data-icon="ban"></i>Заблокировать</button>
+                          <button class="dropdown-item dropdown-item-danger" role="menuitem" data-action="block"><i data-icon="ban"></i>Заблокировать</button>
                         </div>
                       </div>
                     </td>
@@ -568,10 +568,10 @@
                       <div class="dropdown" data-rose-dropdown>
                         <button class="btn btn-ghost btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: Роман Исаев"><i data-icon="ellipsis"></i></button>
                         <div class="dropdown-menu" role="menu" data-align="end">
-                          <button class="dropdown-item" role="menuitem"><i data-icon="eye"></i>Открыть</button>
-                          <button class="dropdown-item" role="menuitem"><i data-icon="pencil"></i>Изменить роль</button>
+                          <button class="dropdown-item" role="menuitem" data-action="open"><i data-icon="eye"></i>Открыть</button>
+                          <button class="dropdown-item" role="menuitem" data-action="change-role"><i data-icon="pencil"></i>Изменить роль</button>
                           <div class="dropdown-divider"></div>
-                          <button class="dropdown-item dropdown-item-danger" role="menuitem"><i data-icon="ban"></i>Заблокировать</button>
+                          <button class="dropdown-item dropdown-item-danger" role="menuitem" data-action="block"><i data-icon="ban"></i>Заблокировать</button>
                         </div>
                       </div>
                     </td>
@@ -594,10 +594,10 @@
                       <div class="dropdown" data-rose-dropdown>
                         <button class="btn btn-ghost btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: Алина Крылова"><i data-icon="ellipsis"></i></button>
                         <div class="dropdown-menu" role="menu" data-align="end">
-                          <button class="dropdown-item" role="menuitem"><i data-icon="eye"></i>Открыть</button>
-                          <button class="dropdown-item" role="menuitem"><i data-icon="pencil"></i>Изменить роль</button>
+                          <button class="dropdown-item" role="menuitem" data-action="open"><i data-icon="eye"></i>Открыть</button>
+                          <button class="dropdown-item" role="menuitem" data-action="change-role"><i data-icon="pencil"></i>Изменить роль</button>
                           <div class="dropdown-divider"></div>
-                          <button class="dropdown-item dropdown-item-danger" role="menuitem"><i data-icon="ban"></i>Заблокировать</button>
+                          <button class="dropdown-item dropdown-item-danger" role="menuitem" data-action="block"><i data-icon="ban"></i>Заблокировать</button>
                         </div>
                       </div>
                     </td>
@@ -620,10 +620,10 @@
                       <div class="dropdown" data-rose-dropdown>
                         <button class="btn btn-ghost btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: Кирилл Громов"><i data-icon="ellipsis"></i></button>
                         <div class="dropdown-menu" role="menu" data-align="end">
-                          <button class="dropdown-item" role="menuitem"><i data-icon="eye"></i>Открыть</button>
-                          <button class="dropdown-item" role="menuitem"><i data-icon="pencil"></i>Изменить роль</button>
+                          <button class="dropdown-item" role="menuitem" data-action="open"><i data-icon="eye"></i>Открыть</button>
+                          <button class="dropdown-item" role="menuitem" data-action="change-role"><i data-icon="pencil"></i>Изменить роль</button>
                           <div class="dropdown-divider"></div>
-                          <button class="dropdown-item dropdown-item-danger" role="menuitem"><i data-icon="ban"></i>Заблокировать</button>
+                          <button class="dropdown-item dropdown-item-danger" role="menuitem" data-action="block"><i data-icon="ban"></i>Заблокировать</button>
                         </div>
                       </div>
                     </td>
@@ -646,10 +646,10 @@
                       <div class="dropdown" data-rose-dropdown>
                         <button class="btn btn-ghost btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: Полина Дьячкова"><i data-icon="ellipsis"></i></button>
                         <div class="dropdown-menu" role="menu" data-align="end">
-                          <button class="dropdown-item" role="menuitem"><i data-icon="eye"></i>Открыть</button>
-                          <button class="dropdown-item" role="menuitem"><i data-icon="pencil"></i>Изменить роль</button>
+                          <button class="dropdown-item" role="menuitem" data-action="open"><i data-icon="eye"></i>Открыть</button>
+                          <button class="dropdown-item" role="menuitem" data-action="change-role"><i data-icon="pencil"></i>Изменить роль</button>
                           <div class="dropdown-divider"></div>
-                          <button class="dropdown-item dropdown-item-danger" role="menuitem"><i data-icon="ban"></i>Заблокировать</button>
+                          <button class="dropdown-item dropdown-item-danger" role="menuitem" data-action="block"><i data-icon="ban"></i>Заблокировать</button>
                         </div>
                       </div>
                     </td>
@@ -672,10 +672,10 @@
                       <div class="dropdown" data-rose-dropdown>
                         <button class="btn btn-ghost btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: Станислав Белов"><i data-icon="ellipsis"></i></button>
                         <div class="dropdown-menu" role="menu" data-align="end">
-                          <button class="dropdown-item" role="menuitem"><i data-icon="eye"></i>Открыть</button>
-                          <button class="dropdown-item" role="menuitem"><i data-icon="pencil"></i>Изменить роль</button>
+                          <button class="dropdown-item" role="menuitem" data-action="open"><i data-icon="eye"></i>Открыть</button>
+                          <button class="dropdown-item" role="menuitem" data-action="change-role"><i data-icon="pencil"></i>Изменить роль</button>
                           <div class="dropdown-divider"></div>
-                          <button class="dropdown-item dropdown-item-danger" role="menuitem"><i data-icon="ban"></i>Заблокировать</button>
+                          <button class="dropdown-item dropdown-item-danger" role="menuitem" data-action="block"><i data-icon="ban"></i>Заблокировать</button>
                         </div>
                       </div>
                     </td>
@@ -698,15 +698,15 @@
                       <div class="dropdown" data-rose-dropdown>
                         <button class="btn btn-ghost btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: Валерия Титова"><i data-icon="ellipsis"></i></button>
                         <div class="dropdown-menu" role="menu" data-align="end">
-                          <button class="dropdown-item" role="menuitem"><i data-icon="eye"></i>Открыть</button>
-                          <button class="dropdown-item" role="menuitem"><i data-icon="pencil"></i>Изменить роль</button>
+                          <button class="dropdown-item" role="menuitem" data-action="open"><i data-icon="eye"></i>Открыть</button>
+                          <button class="dropdown-item" role="menuitem" data-action="change-role"><i data-icon="pencil"></i>Изменить роль</button>
                           <div class="dropdown-divider"></div>
-                          <button class="dropdown-item dropdown-item-danger" role="menuitem"><i data-icon="ban"></i>Заблокировать</button>
+                          <button class="dropdown-item dropdown-item-danger" role="menuitem" data-action="block"><i data-icon="ban"></i>Заблокировать</button>
                         </div>
                       </div>
                     </td>
                   </tr>
-                  <tr data-status="disabled" data-role="viewer" data-group="warehouse" data-flags="stale" data-search="Георгий Лазарев g.lazarev@rose.ru" hidden>
+                  <tr data-status="disabled" data-role="viewer" data-group="warehouse" data-flags="stale" data-search="Георгий Лазарев g.lazarev@rose.ru" hidden data-blocked>
                     <td class="cell-check"><input type="checkbox" class="checkbox" aria-label="Выбрать Георгий Лазарев" /></td>
                     <td>
                       <div class="cell-user">
@@ -724,10 +724,10 @@
                       <div class="dropdown" data-rose-dropdown>
                         <button class="btn btn-ghost btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: Георгий Лазарев"><i data-icon="ellipsis"></i></button>
                         <div class="dropdown-menu" role="menu" data-align="end">
-                          <button class="dropdown-item" role="menuitem"><i data-icon="eye"></i>Открыть</button>
-                          <button class="dropdown-item" role="menuitem"><i data-icon="pencil"></i>Изменить роль</button>
+                          <button class="dropdown-item" role="menuitem" data-action="open"><i data-icon="eye"></i>Открыть</button>
+                          <button class="dropdown-item" role="menuitem" data-action="change-role"><i data-icon="pencil"></i>Изменить роль</button>
                           <div class="dropdown-divider"></div>
-                          <button class="dropdown-item dropdown-item-danger" role="menuitem"><i data-icon="ban"></i>Заблокировать</button>
+                          <button class="dropdown-item" role="menuitem" data-action="unblock"><i data-icon="unlock"></i>Разблокировать</button>
                         </div>
                       </div>
                     </td>
@@ -762,5 +762,110 @@
         <!-- @include footer.html -->
       </div>
     </div>
+
+    <!-- Карточка пользователя: шторка; данные подставляет src/pages/users.ts из строки таблицы -->
+    <dialog id="user-view" class="modal modal-drawer" aria-labelledby="user-view-title">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title" id="user-view-title">Карточка пользователя</h2>
+          <p class="modal-description">Данные из списка и быстрые действия</p>
+        </div>
+        <button type="button" class="modal-close" data-rose-modal-close aria-label="Закрыть"><i data-icon="x"></i></button>
+      </div>
+      <div class="modal-body grid content-start gap-5">
+        <div class="flex items-center gap-3">
+          <span data-uv="avatar"></span>
+          <div class="min-w-0">
+            <p class="detail-title" data-uv="name">Имя</p>
+            <p class="detail-sub" data-uv="email">e-mail</p>
+          </div>
+        </div>
+        <dl class="desc-list">
+          <div><dt>Статус</dt><dd><span class="badge badge-dot tone-success" data-uv="status">Активен</span></dd></div>
+          <div><dt>Роль</dt><dd data-uv="role">Редактор</dd></div>
+          <div><dt>Группа</dt><dd data-uv="group">Продажи</dd></div>
+          <div><dt>Последний вход</dt><dd data-uv="login">—</dd></div>
+        </dl>
+      </div>
+      <div class="modal-footer grid grid-cols-2 [&>.btn]:w-full">
+        <a class="btn btn-outline tone-neutral" href="mailto:" data-uv="mail"><i data-icon="mail"></i>Написать</a>
+        <button type="button" class="btn btn-outline tone-neutral" data-action="change-role"><i data-icon="pencil"></i>Изменить роль</button>
+        <button type="button" class="btn btn-outline tone-danger col-span-2" data-action="block" data-uv="block"><i data-icon="ban"></i>Заблокировать</button>
+      </div>
+    </dialog>
+
+    <!-- Смена роли одному пользователю или выбранным в списке -->
+    <dialog id="user-role" class="modal modal-sm" aria-labelledby="user-role-title">
+      <form method="dialog" class="contents">
+        <div class="modal-header">
+          <div>
+            <h2 class="modal-title" id="user-role-title">Изменить роль</h2>
+            <p class="modal-description" data-ur="who">Анна Ковалёва</p>
+          </div>
+          <button type="button" class="modal-close" data-rose-modal-close aria-label="Закрыть"><i data-icon="x"></i></button>
+        </div>
+        <div class="modal-body grid gap-4" role="radiogroup" aria-labelledby="user-role-title">
+          <label class="choice items-start">
+            <input type="radio" name="user-role" class="radio mt-0.5" value="admin" />
+            <span><span class="block font-medium">Администратор</span><span class="hint">Полный доступ: настройки, участники и оплата.</span></span>
+          </label>
+          <label class="choice items-start">
+            <input type="radio" name="user-role" class="radio mt-0.5" value="editor" />
+            <span><span class="block font-medium">Редактор</span><span class="hint">Правит данные, настройки не меняет.</span></span>
+          </label>
+          <label class="choice items-start">
+            <input type="radio" name="user-role" class="radio mt-0.5" value="viewer" />
+            <span><span class="block font-medium">Наблюдатель</span><span class="hint">Только просмотр, без права что-либо менять.</span></span>
+          </label>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline tone-neutral" data-rose-modal-close>Отмена</button>
+          <button class="btn" value="save" data-ur="save" disabled>Сохранить</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- Приглашение нового участника: строка попадает в начало списка -->
+    <dialog id="user-invite" class="modal" aria-labelledby="user-invite-title">
+      <form method="dialog" class="contents">
+        <div class="modal-header">
+          <div>
+            <h2 class="modal-title" id="user-invite-title">Пригласить участника</h2>
+            <p class="modal-description">Приглашение придёт на почту и будет действовать 7 дней.</p>
+          </div>
+          <button type="button" class="modal-close" data-rose-modal-close aria-label="Закрыть"><i data-icon="x"></i></button>
+        </div>
+        <div class="modal-body grid gap-4">
+          <div class="field">
+            <label class="label label-required" for="invite-email">E-mail</label>
+            <div class="input-group">
+              <i data-icon="mail"></i>
+              <input class="input" id="invite-email" name="email" type="email" placeholder="name@company.ru" autocomplete="off" required autofocus />
+            </div>
+          </div>
+          <div class="field">
+            <label class="label" for="invite-name">Имя</label>
+            <input class="input" id="invite-name" name="name" placeholder="Необязательно" autocomplete="off" />
+          </div>
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div class="field">
+              <label class="label" for="invite-role">Роль</label>
+              <select class="select" id="invite-role" name="role"><option value="viewer">Наблюдатель</option><option value="editor">Редактор</option><option value="admin">Администратор</option></select>
+            </div>
+            <div class="field">
+              <label class="label" for="invite-group">Группа</label>
+              <select class="select" id="invite-group" name="group"><option value="sales">Продажи</option><option value="warehouse">Склад</option><option value="support">Поддержка</option><option value="admin">Администраторы</option></select>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline tone-neutral" data-rose-modal-close>Отмена</button>
+          <button class="btn" value="invite"><i data-icon="send"></i>Отправить приглашение</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- @include row-confirm.html -->
+    <script type="module" src="/src/pages/users.ts"></script>
   </body>
 </html>

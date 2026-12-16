@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <!-- @include head.html title="Шлюз не дождался ответа" -->
+  </head>
+  <body>
+    <!-- @include error.html code="504" label="Ошибка 504" lead="5" tail="4" icon="hourglass" title="Шлюз не дождался ответа" text="Сервер приложения не ответил вовремя. Скорее всего, он перегружен или выполняет тяжёлую операцию — например, большую выгрузку отчёта." trace="GET /reports/export — HTTP 504 Gateway Timeout" foot="Rose UI 0.1 · сервер приложения не ответил за 60 с" -->
+        <!-- @include error-chain.html app-label="Нет ответа за 60 с" -->
+
+        <p class="text-fg-muted">Если вы запускали выгрузку, она могла дойти до конца: загляните в раздел с отчётами, прежде чем запускать её ещё раз.</p>
+
+        <div class="error-actions">
+          <button type="button" class="btn btn-lg" data-error-reload><i data-icon="refresh"></i>Повторить</button>
+          <button type="button" class="btn btn-lg btn-outline tone-neutral" data-rose-modal-open="service-status"><i data-icon="activity"></i>Статус сервиса</button>
+          <button type="button" class="btn btn-lg btn-link tone-neutral" data-error-back><i data-icon="arrow-left"></i>Назад</button>
+        </div>
+    <!-- @include error-end.html -->
+
+    <!-- @include error-status.html web-tone="success" web-label="Работает" api-tone="warning" api-label="Медленно отвечает" -->
+    <script type="module" src="/src/pages/error.ts"></script>
+  </body>
+</html>

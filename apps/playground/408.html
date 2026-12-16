@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <!-- @include head.html title="Время ожидания истекло" -->
+  </head>
+  <body>
+    <!-- @include error.html code="408" label="Ошибка 408" lead="4" tail="8" icon="clock" title="Время ожидания истекло" text="Сервер слишком долго ждал, пока запрос дойдёт до него целиком. Обычно так бывает при медленном или нестабильном соединении." trace="POST /upload — HTTP 408 Request Timeout" foot="Rose UI 0.1 · запрос не успел дойти" -->
+        <div class="error-panel">
+          <p class="error-panel-title">Что поможет</p>
+          <ul class="error-list">
+            <li><i data-icon="globe"></i><span>Проверьте соединение: откройте любой другой сайт. Если он тоже грузится медленно, дело в сети.</span></li>
+            <li><i data-icon="upload"></i><span>Если отправляли большой файл, попробуйте файл поменьше или подключитесь к более быстрой сети.</span></li>
+            <li><i data-icon="refresh"></i><span>Повторите попытку: чаще всего с первого или второго раза всё проходит.</span></li>
+          </ul>
+        </div>
+
+        <div class="error-actions">
+          <button type="button" class="btn btn-lg" data-error-reload><i data-icon="refresh"></i>Повторить</button>
+          <button type="button" class="btn btn-lg btn-outline tone-neutral" data-error-back><i data-icon="arrow-left"></i>Назад</button>
+          <a class="btn btn-lg btn-link tone-neutral" href="/index.html"><i data-icon="home"></i>На главную</a>
+        </div>
+    <!-- @include error-end.html -->
+    <script type="module" src="/src/pages/error.ts"></script>
+  </body>
+</html>

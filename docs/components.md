@@ -1,13 +1,14 @@
 # Компоненты — справочник классов
 
-Живые примеры — в плейграунде (`npm run dev`): `components.html`, `forms.html`, `table.html`,
+Живые примеры — в плейграунде (`npm run dev`): `components.html`, `forms.html`, `table.html`, `tables.html` (варианты таблиц),
 `kanban.html`, `orders.html`, `products.html`, `discounts.html`, `calendar.html`, `chat.html`, `settings.html`, `invoice.html`, `pricing.html`, `404.html`,
-`icons.html`; `preview.html` показывает любую страницу в рамке телефона, планшета или ноутбука. Любой «тонируемый» компонент принимает `tone-brand | neutral | success | warning | danger | info`.
+`errors.html` (каталог страниц ошибок), `icons.html`; `preview.html` показывает любую страницу в рамке телефона, планшета или ноутбука. Любой «тонируемый» компонент принимает `tone-brand | neutral | success | warning | danger | info`.
 
 | Компонент | Классы | Состояния / атрибуты |
 | --- | --- | --- |
 | Каркас | `app`, `sidebar`, `sidebar-header/brand/logo/brand-text/body/footer`, `sidebar-backdrop`, `app-content`, `topbar`, `topbar-search/actions`, `page`, `page-header/title/subtitle/actions`, `app-footer`, `auth`, `auth-card` | `<html data-sidebar="collapsed">`, `<html data-sidebar-open>` |
 | Вход и ошибки | `auth` (страница), `auth-split` (раскладка «панель + форма»), `auth-aside` (боковая панель, только «Рельс»; `auth-aside-brand/logo/foot`, `auth-quote`, `auth-code`), `auth-main`, `auth-card` (+ `auth-card-wide`), `auth-header`, `auth-logo`, `auth-title`, `auth-text`, `auth-form`, `auth-footer`, `auth-link`; страница 404: `error-code`, `auth-links-title`, `auth-links`, `auth-link-row` | «Лепесток»: одна мягкая карточка по центру на тёплом фоне; «Рельс»: от `lg` две колонки — графитовая панель с цитатой слева, строгая карточка справа |
+| Страницы ошибок | внутри карточки: `error-actions` (ряд действий), `error-panel` (+ `error-panel-title`, `error-list`), `error-incident` (+ `error-incident-label`), `error-timer` (+ `error-timer-label/value/note`), `error-chain` > `error-chain-node` (+ `error-chain-name/state`); каталог: `error-card` (+ `error-card-top/code/title/text/link`); строка файла `file-row` (+ `file-row-name/meta/actions`, внутри — `.progress`) | `data-state="done"` на `error-timer` (время вышло), `data-state="failed"` на звене цепочки, `data-state="uploading\|done\|error"` на `file-row`; страницу собирает шаблон `partials/error.html` |
 | Навигация в сайдбаре | `nav-section`, `nav-heading`, `nav`, `nav-link`, `nav-text`, `nav-caret`, `nav-group` (`<details>`), `nav-sub`, `nav-sublink` | `aria-current="page"` |
 | Кнопка | `btn` + `btn-soft/outline/ghost/link`, `btn-xs/sm/lg`, `btn-icon`, `btn-block`, `btn-group` | `disabled`, `aria-busy`, `aria-pressed` (в группе) |
 | Карточка | `card`, `card-header(-plain)`, `card-title`, `card-description`, `card-actions`, `card-body(-flush)`, `card-footer`, `list`, `list-row`, `card-feature` (акцентная, вид задаёт стиль), `agenda` + `agenda-time`, `link-arrow` | |
@@ -17,12 +18,12 @@
 | Бейдж | `badge` + `badge-solid/outline/dot/square` | |
 | Уведомление | `alert(-solid)`, `alert-content/title/text/close` | `data-rose-dismissible` |
 | Аватар | `avatar` + `avatar-xs/sm/lg/xl/square`, `avatar-group` | `data-status="online\|away\|busy"` |
-| Таблица | `table-wrap`, `table` + `table-compact/striped/bordered`, `th-sort`, `cell-num/actions/check/muted/user/title/sub`; панель массовых действий `table-bulk` (`-count/-actions/-clear`) | `aria-sort`, `tr[aria-selected]` (отмечена флажком), `tr[aria-current="true"]` (открыта в панели деталей), `tr[data-rose-table-empty]` (заглушка «Ничего не найдено», внутри `.empty`) |
+| Таблица | `table-wrap`, `table` + `table-compact/spacious/striped/bordered/static`, `table-scroll` + `table-sticky` / `table-sticky-col`, `table-cards`, `th-sort`, `cell-num/actions/check/muted/user/title/sub`, `cell-edit` + `cell-input`, `table-toggle` + `tr.table-detail`, `<tfoot>` + `table-total`; панель массовых действий `table-bulk` (`-count/-actions/-clear`) | `aria-sort`, `tr[aria-selected]` (отмечена флажком), `tr[aria-current="true"]` (открыта в панели деталей), `tr[data-rose-table-empty]` (заглушка «Ничего не найдено», внутри `.empty`) |
 | Выпадающее меню | `dropdown`, `dropdown-menu`, `dropdown-item(-danger)`, `dropdown-label/divider/header` | `data-state="open"`, `data-align="end"`, `data-side="top"`, `data-rose-keep-open`; `role="dialog"` вместо `role="menu"` — панель с полями (Tab ходит по полям); за край окна меню не выходит |
 | Модальное окно | `modal` (`<dialog>`) + `modal-sm/lg/xl/drawer`, `modal-header/title/description/close/body/footer`, `icon-tile` | `data-rose-static` |
 | Вкладки | `tabs`, `tab-list(-pills)`, `tab`, `tab-panel` | `aria-selected`, `hidden` |
 | Навигация | `breadcrumb`, `pagination`, `page-link`, `page-gap` | `aria-current`, `aria-disabled` |
-| Индикаторы | `progress(-sm/-lg)` + `progress-bar` (`--value`), `spinner(-lg)`, `skeleton`, `kbd`, `empty(-title/-text)`, `divider` | `[data-tooltip]`, `data-tooltip-side="bottom"` |
+| Индикаторы | `progress(-sm/-lg)` + `progress-bar` (`--value`), `spinner(-lg)`, `skeleton` (и `[data-skeleton]` внутри `[aria-busy="true"]`: места с цифрами и полосами становятся заглушками тех же размеров), `kbd`, `empty(-title/-text)`, `divider` | `[data-tooltip]`, `data-tooltip-side="bottom"` |
 | KPI | `stat-group` (ряд плиток), `stat`, `stat-icon`, `stat-label`, `stat-value`, `stat-footer`, `stat-delta`, `stat-spark` (`<svg>` с `<polyline>`) | `data-trend="up\|down"` |
 | Аккордеон | `accordion`, `accordion-item` (`<details>`, общий `name` — открыт только один), `accordion-trigger` (`<summary>`), `accordion-caret`, `accordion-content` | `open` |
 | Лента событий | `timeline`, `timeline-item` (тонируется), `timeline-dot`, `timeline-body/title/meta` | |
@@ -34,7 +35,7 @@
 | Список «ключ — значение» | `desc-list` (`<dl>` > `<div>` > `dt` + `dd`) | |
 | Канбан | `board`, `board-column`, `board-column-header`, `board-column-dot`, `board-column-count` (+ `board-column-limit`), `board-cards`, `board-card`, `board-card-title`, `board-card-text`, `board-card-meta`, `board-labels` > `board-label` (тонируется), `board-progress` (+ `board-progress-label`, внутри `.progress`), `board-drop` (место под перетаскиваемую задачу); шапка спринта `sprint-meter`; виды «Список» и «Таймлайн»: `task-dot` (точка статуса), `gantt` > `gantt-grid`, `gantt-columns`, `gantt-corner`, `gantt-day` (+ `gantt-month`), `gantt-group`, `gantt-label` (+ `-title/-meta`), `gantt-track` > `gantt-bar` (тонируется), `gantt-nodue` | `data-overdue` (просрочена), `data-done` (готова; заголовок зачёркнут), `data-over` на `board-column-count` (превышен лимит WIP); перенос — `data-rose-kanban*` (ниже); `--from/--span/--progress` на `gantt-bar`, `--days` на `gantt-grid`, `data-weekend` / `data-today` на днях шкалы |
 | Календарь | `calendar`, `calendar-head`, `calendar-day`, `calendar-date`, `calendar-event` (тонируется), `calendar-more` («+2 ещё»); мини-месяц `calendar-mini(-head/-title/-grid/-dow/-day)`; неделя/день `calendar-week(-head/-allday/-body/-hours/-gutter/-day/-dow/-num/-cell/-col/-event/-event-title/-event-time/-event-meta/-now)`; список событий `event-list(-title)`, `event-row` (тонируется), `event-date(-day/-dow)`, `event-body/title/meta` | `data-outside`, `data-weekend`, `data-events`, `data-short`, `data-selected` (выбранный день), `data-range` (дни открытой недели в мини-месяце), `aria-current="date"`; `--calendar-days/-hour/-hours` на `.calendar-week`, `--from/--span/--lane/--lanes` на событии; сетка месяца при ширине < 42rem сама сворачивается в точки событий (`@container`) |
-| Чат | `chat`, `chat-msg`, `chat-stack`, `chat-bubble`, `chat-meta`, `chat-author` (виден в «Рельсе»), `chat-divider`, `chat-composer`; раскладка `messenger`, `messenger-main`, `chat-head(-info/-name/-status)`, `chat-log`, `chat-foot`, `chat-hint`; вложение `chat-file(-icon/-body/-name/-size)`; список диалогов `chat-list`, `chat-item`, `chat-item-body/row/name/time/text`; карточка собеседника `chat-profile(-pane/-head/-name/-role/-actions/-title/-facts)`; собеседник в шапке `chat-head-who`, кнопка `chat-back`; «печатает…» `chat-typing(-label/-dot)` | `data-from="me"`, `aria-current="true"` и `data-unread` на `.chat-item`; профиль виден от 90rem; < lg список и диалог показываются по очереди (`data-view` на `.app-body`, переключает модуль `chat`) |
+| Чат | `chat`, `chat-msg`, `chat-stack`, `chat-bubble`, `chat-meta`, `chat-author` (виден в «Рельсе»), `chat-divider`, `chat-composer`; раскладка `messenger`, `messenger-main`, `chat-head(-info/-name/-status)`, `chat-log`, `chat-foot`, `chat-hint`; вложение `chat-file(-icon/-body/-name/-size)`; список диалогов `chat-list`, `chat-item`, `chat-item-body/row/name/time/text`; карточка собеседника `chat-profile(-pane/-head/-name/-role/-actions/-title/-facts)`; собеседник в шапке `chat-head-who`, кнопка `chat-back`; «печатает…» `chat-typing(-label/-dot)`; «без звука» `chat-muted`; закрытие шторки профиля `chat-profile-close`; найденная реплика `chat-bubble[data-find]` | `data-from="me"`, `aria-current="true"` и `data-unread` на `.chat-item`; профиль виден от 90rem; < lg список и диалог показываются по очереди (`data-view` на `.app-body`, переключает модуль `chat`) |
 | Палитра команд | `modal command` (`<dialog data-rose-command>`), `command-search/input/list/group/item/hint/empty/footer` | Ctrl/⌘ K, `aria-selected`, `data-keywords` |
 | Панель раздела | `app-body` > `subnav` (+ `main.page`), `subnav-title`, `subnav-header` (заголовок с действием), `subnav-search`, `nav`/`nav-link`, `nav-heading`, `nav-meta`, `nav-swatch` (тонируется) | `aria-current="page"`, `aria-pressed` на `.nav-link` (пункт-переключатель с `data-rose-toggle="multiple"` на `.nav`); < lg — полоса таблеток |
 | Быстрые фильтры | `filter-chips` (ряд, `data-rose-toggle`), `filter-chip` (`<button>`), `filter-chip-count`; панель фильтров (выпадающая) `dropdown-menu filter-panel` > `filter-group` (+ `dropdown-label`, `dropdown-item` с флажком/радио, `filter-option-count`), `filter-panel-footer`, счётчик на кнопке `filter-badge` | `aria-pressed="true"`; `data-rose-toggle="multiple"` — несколько сразу; панель — `role="dialog"` и `data-rose-keep-open`, на кнопке `aria-haspopup="dialog"` |
@@ -87,6 +88,24 @@ Enter открывает первый найденный диалог, Escape о
 (`#chat-new`, открывается `data-rose-modal-open="chat-new"` от «+» и «Новое сообщение»): список людей и поиск по ним
 собирает `src/pages/chat.ts`, готовый диалог открывается через `openChat()`. Первое сообщение в пустом
 диалоге получает разделитель «Сегодня».
+
+Действия с диалогом — кнопки `[data-rose-chat-action]` в меню «…» шапки и в карточке собеседника
+(кнопка относится к диалогу своей части `data-rose-chat-panel`, у общих — к открытому). `profile` показывает и
+прячет карточку собеседника: от 90rem она стоит рядом с лентой и открыта по умолчанию, уже — выезжает шторкой
+поверх ленты (затемнение, кнопка `.chat-profile-close`, Escape и клик за шторкой закрывают, лента позади
+недоступна, фокус возвращается на кнопку меню); выбор пользователя запоминает `data-profile="open|closed"` на
+корне и сбрасывается при смене ширины. `mute` — «без звука»: `data-muted` на пункте списка и частях диалога,
+значок `.chat-muted` в списке и после имени в шапке, счётчик непрочитанных приглушается, но не теряется.
+`archive` убирает пункт из списка (переписка и черновик ждут в памяти), открытый диалог уступает место соседу:
+на широком экране тот открывается, на узком показывается список; `restoreChat(chat, key, { open })` и
+`createChat()` с тем же ключом возвращают диалог на прежнее место. `delete` стирает диалог вместе с лентой и
+карточкой; с `data-rose-chat-confirm="id"` сперва открывается окно подтверждения (имя подставляется в
+`[data-rose-chat-name]`, «Удалить» — кнопка с `data-rose-modal-close="delete"`). Подпись и значок пункта меню
+следуют за состоянием через `[data-rose-chat-if="muted|!muted|profile|!profile"]` (скрытое получает `hidden`),
+а когда диалогов не осталось, корень получает `data-empty`, `.messenger` прячется и показываются
+`[data-rose-chat-none]`. События: `rose:chat:mute { key, muted }`, `rose:chat:archive` / `rose:chat:restore`
+`{ key, item }`, `rose:chat:delete { key, item }`, `rose:chat:profile { open, sheet }`; сообщения пользователю
+(тосты, «Отменить» после архива) показывает страница (`src/pages/chat.ts`).
 
 На узком экране диалог занимает отдельную запись в истории браузера (`history.pushState`, ключ `roseChat`):
 системная кнопка «Назад» и кнопка `[data-rose-chat-back]` возвращают к списку, «Вперёд» — снова в диалог, а лишний
@@ -203,7 +222,36 @@ series, max, label, fields } } }` (`series[i][j]` — значение i-го с
 Первый экран — серверная разметка: строки за пределами первой страницы приходят с `hidden`, пагинация и счётчики —
 готовые (на `nav` стоит `data-rose-table-rendered="1/4"` — модуль не перерисовывает её, пока страница не сменилась),
 поэтому страница не «прыгает» при загрузке; сервер должен отдавать ту же разметку, что рисует модуль.
-Счётчики во вкладках и в меню — обычный текст: в плейграунде они сверены с данными скриптом, а не вычисляются. Полосы `table-striped` считаются по всем строкам, включая скрытые, — вместе с фильтрами их лучше не включать.
+Счётчики во вкладках и в меню — тот же текст, что в готовой разметке; чтобы они не расходились с данными после правок, их можно доверить модулю (`data-rose-table-count`, ниже). Полосы `table-striped` считаются по всем строкам, включая скрытые, — вместе с фильтрами их лучше не включать.
+
+**Счётчики и правки строк.** Элемент с `data-rose-table-count="поле:значение"` (число на вкладке, в пункте меню, у флажка
+в панели фильтров, в подзаголовке страницы) показывает, сколько строк имеют это значение: считаются все строки, фильтры и
+поиск не в счёт; `all` или пустое значение — все строки. Необязательный `data-rose-table-count-forms="{n} позиция|{n} позиции|{n} позиций"`
+ставит слово в нужной форме (1 / 2–4 / 5 и больше; без «{n}» число идёт перед словом). Пересчёт — при каждом обновлении
+таблицы, в том числе после `refreshTable()`, поэтому «Все 24» и «Активные 16» остаются верными, когда строки добавляют,
+удаляют или меняют (меняют `data-<поле>` и зовут `refreshTable`). Строка, вставленная в DOM из кода, встаёт в исходном
+порядке там, где её вставили (первой — значит первой и после сортировки и возврата к исходному порядку), а
+`revealTableRow(строка)` открывает страницу, на которой она оказалась (`false` — строку скрывают фильтры или поиск).
+В плейграунде так работают действия «…» на страницах «Пользователи», «Скидки» и «Товары»: общую часть (меню по
+`data-action`, подтверждение, удаление с «Отменить», копия строки) держит `apps/playground/src/pages/row-actions.ts`,
+остальное — `users.ts`, `discounts.ts`, `products.ts`; в библиотеку это не входит — в настоящем приложении данные меняет сервер.
+
+**Варианты таблиц** (страница `tables.html` — каждый вариант с живым примером). Модификаторы на `.table`: `table-compact`
+и `table-spacious` — плотность (отступы считаются от `--rose-cell-py` стиля, поэтому «Лепесток» и «Рельс» уплотняются в
+одну долю), `table-striped` — зебра (подсветка при наведении её перекрывает), `table-static` — без подсветки при
+наведении (она есть у каждой таблицы), `table-bordered` — рамка вокруг таблицы и линии между столбцами. Прокрутка
+внутри: `table-scroll` на `.table-wrap` задаёт высоту (`style="--table-h: 22rem"`; добавьте `tabindex="0"`,
+`role="region"` и `aria-label`, чтобы её можно было прокручивать с клавиатуры), `table-sticky` на таблице закрепляет
+шапку и `<tfoot>`, `table-sticky-col` — первый столбец при прокрутке вбок. Итоги — `<tfoot>` (метки в
+`<th scope="row">`, суммы с `cell-num`), `table-total` выделяет строку «Итого». Раскрывающаяся строка: в основной —
+кнопка `table-toggle` с `aria-expanded` и `aria-controls`, следом — `<tr class="table-detail" id="…" hidden>`
+(показывает и прячет скрипт страницы, модуля для этого нет). Редактируемая ячейка — кнопка `cell-edit` с иконкой
+`pencil`; поле ввода (`input input-sm cell-input`) и сохранение по Enter / отмену по Esc делает скрипт страницы.
+`table-cards` превращает строки в карточки на экранах уже 640px: у ячеек `data-label` с подписью столбца, первая
+ячейка без подписи становится заголовком карточки; `data-view="cards"` или `"table"` на таблице включает вид
+принудительно. `th[scope="row"]` в `tbody` оформляется как обычная ячейка. Меню действий (`dropdown`) в строке
+таблицы внутри `.table-wrap` обрезается краем обёртки: в `tables.html` скрипт страницы выводит его поверх обёртки
+(`position: fixed` на время, пока оно открыто).
 
 ## Канбан: перенос карточек (`data-rose-kanban`)
 
@@ -240,3 +288,22 @@ column, index?)` и `refreshKanban(root?)` (после того как скри�
 пункт отмечается `aria-current="page"`, адрес обновляется через `replaceState`, а открытие по прямой ссылке (в том числе
 в новой вкладке, Ctrl/Cmd+клик оставлен браузеру) выбирает проект и фильтр сразу. Проекты кроме «Сайт 2.0» — демо-данные
 в `PROJECTS` в `kanban.ts`.
+
+## Страницы ошибок
+
+Каждая страница ошибки — отдельный файл плейграунда (`400`, `401`, `403`, `404`, `405`, `408`, `410`, `419`, `429`, `500`,
+`502`, `503`, `504`, `offline`, `unsupported`) на общем шаблоне: `partials/error.html` открывает страницу (панель «Рельса»,
+цифры кода, заголовок и пояснение — по параметрам `code`, `label`, `lead`, `tail`, `icon`, `title`, `text`, `trace`, `foot`),
+`partials/error-end.html` закрывает её подвалом со ссылкой в поддержку и переключателем темы; то, что уникально для ошибки
+(действия, подсказки, таймер, форма), пишется между ними. Цифры кода — «первая цифра, значок, последняя»: значок стоит на месте
+средней цифры (у 404 это роза вместо нуля), а у страниц без кода (`offline`, `unsupported`) `lead` и `tail` пусты — значок один.
+Готовые вставки: `error-status.html` (окно «Статус сервиса»), `error-access.html` (запрос доступа), `error-chain.html`
+(путь запроса для 502 и 504). Поведение — `apps/playground/src/pages/error.ts`, по атрибутам: `data-error-back` («Назад», а без
+истории — на главную), `data-error-reload`, `data-error-copy` / `data-error-copy-url` (копирование с тостом),
+`data-error-timer="секунды"` (живой обратный отсчёт; `[data-timer-gate]` перестаёт быть `disabled`, когда время вышло),
+`data-error-offline` (слушает `online` / `offline`), `form[data-error-subscribe]`, `form[data-error-search]`.
+
+`errors.html` — каталог: сетка карточек со всеми страницами и живые примеры ошибок внутри интерфейса (сбой загрузки
+данных, пустой поиск, нет прав, потеря сети, ошибки формы со сводкой, ошибка загрузки файла, отклонённый платёж, конфликт
+сохранения, лимит тарифа, тосты ошибок) из `alert`, `empty`, `skeleton`, `toast`, `modal` и `card`; их сценарии — в
+`src/pages/errors.ts`.

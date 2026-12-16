@@ -170,3 +170,29 @@ describe('dropdown', () => {
     });
   });
 });
+
+describe('dropdown внутри обрезающего контейнера', () => {
+  it('всплывает (position: fixed) и возвращается на место при закрытии', async () => {
+    const { mountDropdown, openDropdown, closeDropdown } = await import('../src/modules/dropdown');
+    document.body.innerHTML = `
+      <div style="overflow:auto">
+        <div class="dropdown" data-rose-dropdown id="dd">
+          <button data-rose-dropdown-trigger>…</button>
+          <div class="dropdown-menu" role="menu"><button class="dropdown-item">Пункт</button></div>
+        </div>
+      </div>`;
+    const cleanup = mountDropdown(document);
+    const dd = document.getElementById('dd')!;
+    const menu = dd.querySelector<HTMLElement>('.dropdown-menu')!;
+    openDropdown(dd);
+    expect(menu.style.position).toBe('fixed');
+    expect('floating' in dd.dataset).toBe(true);
+    window.dispatchEvent(new Event('resize'));
+    expect(dd.dataset.state).toBe('closed');
+    expect(menu.style.position).toBe('');
+    openDropdown(dd);
+    closeDropdown(dd);
+    expect('floating' in dd.dataset).toBe(false);
+    cleanup();
+  });
+});

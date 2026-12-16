@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <!-- @include head.html title="Страницы ошибок" -->
+  </head>
+  <body>
+    <div class="app">
+      <!-- @include sidebar.html -->
+      <div class="app-content">
+        <!-- @include topbar.html -->
+        <main class="page grid gap-8">
+          <!-- Настоящая потеря сети (событие offline браузера) — баннер вверху страницы -->
+          <div class="alert alert-solid tone-warning" role="status" data-offline-banner hidden>
+            <i data-icon="alert-triangle"></i>
+            <div class="alert-content">
+              <p class="alert-title">Нет подключения к интернету</p>
+              <p class="alert-text">Изменения сохраняются на устройстве и отправятся, когда связь вернётся.</p>
+            </div>
+          </div>
+
+          <div class="page-header mb-0">
+            <div>
+              <nav aria-label="Хлебные крошки">
+                <ol class="breadcrumb mb-2">
+                  <li><a href="/index.html">Главная</a></li>
+                  <li aria-current="page">Страницы ошибок</li>
+                </ol>
+              </nav>
+              <h1 class="page-title">Страницы ошибок</h1>
+              <p class="page-subtitle">Всё, что пользователь может увидеть при сбое: целые страницы и состояния внутри интерфейса</p>
+            </div>
+            <div class="page-actions">
+              <a class="btn btn-outline tone-neutral" href="#inline"><i data-icon="arrow-down"></i>К ошибкам в интерфейсе</a>
+            </div>
+          </div>
+
+          <!-- ── Каталог страниц ── -->
+          <section id="pages" class="grid gap-4 scroll-mt-24" aria-labelledby="pages-title">
+            <div class="flex flex-wrap items-end justify-between gap-3">
+              <div>
+                <h2 class="section-title" id="pages-title">Страницы ошибок</h2>
+                <p class="mt-1 text-fg-muted">Каждая — отдельный файл на общем шаблоне <code>partials/error.html</code>. Откройте, чтобы посмотреть и проверить кнопки.</p>
+              </div>
+              <div class="filter-chips" role="group" aria-label="Тип ошибки" data-rose-toggle data-errors-filter>
+                <button class="filter-chip" aria-pressed="true" data-value="all">Все <span class="filter-chip-count">15</span></button>
+                <button class="filter-chip" aria-pressed="false" data-value="client">Клиент (4xx) <span class="filter-chip-count">9</span></button>
+                <button class="filter-chip" aria-pressed="false" data-value="server">Сервер (5xx) <span class="filter-chip-count">4</span></button>
+                <button class="filter-chip" aria-pressed="false" data-value="net">Сеть и браузер <span class="filter-chip-count">2</span></button>
+              </div>
+            </div>
+            <p class="sr-only" role="status" data-errors-status></p>
+
+            <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+              <article class="card error-card" data-group="client">
+                <div class="error-card-top"><span class="error-card-code">400</span><span class="icon-tile tone-neutral"><i data-icon="alert-circle"></i></span></div>
+                <h3 class="error-card-title">Неверный запрос</h3>
+                <p class="error-card-text">Сервер не понял запрос: недопустимые символы, слишком большой размер или битый адрес.</p>
+                <a class="link-arrow error-card-link" href="/400.html" aria-label="Открыть страницу 400 «Неверный запрос»">Открыть<i data-icon="arrow-right"></i></a>
+              </article>
+              <article class="card error-card" data-group="client">
+                <div class="error-card-top"><span class="error-card-code">401</span><span class="icon-tile tone-neutral"><i data-icon="key"></i></span></div>
+                <h3 class="error-card-title">Нужен вход</h3>
+                <p class="error-card-text">Раздел открыт только после входа. Предлагаем войти в учётную запись.</p>
+                <a class="link-arrow error-card-link" href="/401.html" aria-label="Открыть страницу 401 «Нужен вход»">Открыть<i data-icon="arrow-right"></i></a>
+              </article>
+              <article class="card error-card" data-group="client">
+                <div class="error-card-top"><span class="error-card-code">403</span><span class="icon-tile tone-neutral"><i data-icon="lock"></i></span></div>
+                <h3 class="error-card-title">Нет доступа</h3>
+                <p class="error-card-text">Не хватает прав. Видно, кто владелец раздела, и можно запросить доступ.</p>
+                <a class="link-arrow error-card-link" href="/403.html" aria-label="Открыть страницу 403 «Нет доступа»">Открыть<i data-icon="arrow-right"></i></a>
+              </article>
+              <article class="card error-card" data-group="client">
+                <div class="error-card-top"><span class="error-card-code">404</span><span class="icon-tile tone-neutral"><i data-icon="search"></i></span></div>
+                <h3 class="error-card-title">Страница не найдена</h3>
+                <p class="error-card-text">Ссылка устарела. Поиск по разделам и подсказки, куда пойти дальше.</p>
+                <a class="link-arrow error-card-link" href="/404.html" aria-label="Открыть страницу 404 «Страница не найдена»">Открыть<i data-icon="arrow-right"></i></a>
+              </article>
+              <article class="card error-card" data-group="client">
+                <div class="error-card-top"><span class="error-card-code">405</span><span class="icon-tile tone-neutral"><i data-icon="ban"></i></span></div>
+                <h3 class="error-card-title">Метод не поддерживается</h3>
+                <p class="error-card-text">Адрес есть, но такой тип запроса он не принимает. Показаны разрешённые методы.</p>
+                <a class="link-arrow error-card-link" href="/405.html" aria-label="Открыть страницу 405 «Метод не поддерживается»">Открыть<i data-icon="arrow-right"></i></a>
+              </article>
+              <article class="card error-card" data-group="client">
+                <div class="error-card-top"><span class="error-card-code">408</span><span class="icon-tile tone-neutral"><i data-icon="clock"></i></span></div>
+                <h3 class="error-card-title">Время ожидания истекло</h3>
+                <p class="error-card-text">Запрос не дошёл до сервера вовремя — медленная сеть. Что проверить и как повторить.</p>
+                <a class="link-arrow error-card-link" href="/408.html" aria-label="Открыть страницу 408 «Время ожидания истекло»">Открыть<i data-icon="arrow-right"></i></a>
+              </article>
+              <article class="card error-card" data-group="client">
+                <div class="error-card-top"><span class="error-card-code">410</span><span class="icon-tile tone-neutral"><i data-icon="trash"></i></span></div>
+                <h3 class="error-card-title">Страница удалена</h3>
+                <p class="error-card-text">Удалена навсегда и без замены. Что здесь было и похожие разделы.</p>
+                <a class="link-arrow error-card-link" href="/410.html" aria-label="Открыть страницу 410 «Страница удалена»">Открыть<i data-icon="arrow-right"></i></a>
+              </article>
+              <article class="card error-card" data-group="client">
+                <div class="error-card-top"><span class="error-card-code">419</span><span class="icon-tile tone-neutral"><i data-icon="history"></i></span></div>
+                <h3 class="error-card-title">Сессия истекла</h3>
+                <p class="error-card-text">Защитный токен устарел, форма не отправлена. Нужно войти заново.</p>
+                <a class="link-arrow error-card-link" href="/419.html" aria-label="Открыть страницу 419 «Сессия истекла»">Открыть<i data-icon="arrow-right"></i></a>
+              </article>
+              <article class="card error-card" data-group="client">
+                <div class="error-card-top"><span class="error-card-code">429</span><span class="icon-tile tone-neutral"><i data-icon="timer"></i></span></div>
+                <h3 class="error-card-title">Слишком много запросов</h3>
+                <p class="error-card-text">Живой обратный отсчёт до сброса лимита; «Повторить» оживает по его окончании.</p>
+                <a class="link-arrow error-card-link" href="/429.html" aria-label="Открыть страницу 429 «Слишком много запросов»">Открыть<i data-icon="arrow-right"></i></a>
+              </article>
+              <article class="card error-card" data-group="server">
+                <div class="error-card-top"><span class="error-card-code">500</span><span class="icon-tile tone-neutral"><i data-icon="alert-triangle"></i></span></div>
+                <h3 class="error-card-title">Внутренняя ошибка</h3>
+                <p class="error-card-text">Сбой на стороне сервера. Код инцидента для поддержки копируется одной кнопкой.</p>
+                <a class="link-arrow error-card-link" href="/500.html" aria-label="Открыть страницу 500 «Внутренняя ошибка»">Открыть<i data-icon="arrow-right"></i></a>
+              </article>
+              <article class="card error-card" data-group="server">
+                <div class="error-card-top"><span class="error-card-code">502</span><span class="icon-tile tone-neutral"><i data-icon="arrow-up-down"></i></span></div>
+                <h3 class="error-card-title">Ошибка шлюза</h3>
+                <p class="error-card-text">Шлюз получил некорректный ответ. Путь запроса показывает, где оборвалось.</p>
+                <a class="link-arrow error-card-link" href="/502.html" aria-label="Открыть страницу 502 «Ошибка шлюза»">Открыть<i data-icon="arrow-right"></i></a>
+              </article>
+              <article class="card error-card" data-group="server">
+                <div class="error-card-top"><span class="error-card-code">503</span><span class="icon-tile tone-neutral"><i data-icon="settings"></i></span></div>
+                <h3 class="error-card-title">Технические работы</h3>
+                <p class="error-card-text">Время окончания, живой отсчёт и подписка на письмо о запуске.</p>
+                <a class="link-arrow error-card-link" href="/503.html" aria-label="Открыть страницу 503 «Технические работы»">Открыть<i data-icon="arrow-right"></i></a>
+              </article>
+              <article class="card error-card" data-group="server">
+                <div class="error-card-top"><span class="error-card-code">504</span><span class="icon-tile tone-neutral"><i data-icon="hourglass"></i></span></div>
+                <h3 class="error-card-title">Шлюз не дождался ответа</h3>
+                <p class="error-card-text">Сервер приложения не ответил вовремя. Что делать с тяжёлой операцией.</p>
+                <a class="link-arrow error-card-link" href="/504.html" aria-label="Открыть страницу 504 «Шлюз не дождался ответа»">Открыть<i data-icon="arrow-right"></i></a>
+              </article>
+              <article class="card error-card" data-group="net">
+                <div class="error-card-top"><span class="error-card-code">Offline</span><span class="icon-tile tone-neutral"><i data-icon="wifi-off"></i></span></div>
+                <h3 class="error-card-title">Нет подключения</h3>
+                <p class="error-card-text">Слушает online/offline и сама предлагает обновить страницу, когда связь вернулась.</p>
+                <a class="link-arrow error-card-link" href="/offline.html" aria-label="Открыть страницу «Нет подключения к интернету»">Открыть<i data-icon="arrow-right"></i></a>
+              </article>
+              <article class="card error-card" data-group="net">
+                <div class="error-card-top"><span class="error-card-code">N/A</span><span class="icon-tile tone-neutral"><i data-icon="monitor"></i></span></div>
+                <h3 class="error-card-title">Браузер не поддерживается</h3>
+                <p class="error-card-text">Определяет браузер и подсказывает, какие версии подойдут.</p>
+                <a class="link-arrow error-card-link" href="/unsupported.html" aria-label="Открыть страницу «Браузер не поддерживается»">Открыть<i data-icon="arrow-right"></i></a>
+              </article>
+            </div>
+          </section>
+
+          <!-- ── Ошибки внутри интерфейса ── -->
+          <section id="inline" class="grid gap-4 scroll-mt-24" aria-labelledby="inline-title">
+            <div>
+              <h2 class="section-title" id="inline-title">Ошибки внутри интерфейса</h2>
+              <p class="mt-1 text-fg-muted">Состояния, которые встречаются в админке, когда страница в целом работает. Примеры живые: нажимайте кнопки.</p>
+            </div>
+
+            <div class="grid items-start gap-6 xl:grid-cols-2">
+              <!-- Не удалось загрузить данные -->
+              <section class="card xl:col-span-2" id="load-error" aria-labelledby="load-error-title" data-demo data-state="error">
+                <div class="card-header">
+                  <div>
+                    <h3 class="card-title" id="load-error-title">Не удалось загрузить данные</h3>
+                    <p class="card-description">Сбой в карточке или таблице: «Повторить» запрашивает данные заново — со скелетоном и результатом</p>
+                  </div>
+                  <div class="card-actions">
+                    <button type="button" class="btn btn-ghost btn-sm tone-neutral" data-demo-action="reset-load"><i data-icon="undo"></i>Показать сбой снова</button>
+                  </div>
+                </div>
+                <div class="card-body grid gap-6" aria-live="polite">
+                  <div class="grid gap-4 sm:grid-cols-2">
+                    <div class="stat rounded-xl border p-5" data-demo-nested data-state="error">
+                      <p class="stat-label">Выручка за сегодня</p>
+                      <div data-when="error" class="grid justify-items-start gap-2">
+                        <p class="flex items-center gap-2 text-sm text-(--rose-danger-soft-fg)"><i data-icon="alert-circle" class="size-4"></i>Не удалось загрузить</p>
+                        <button type="button" class="btn btn-soft btn-sm tone-neutral" data-demo-action="retry-nested"><i data-icon="refresh"></i>Повторить</button>
+                      </div>
+                      <div data-when="loading" hidden class="grid gap-2" aria-busy="true">
+                        <span class="skeleton h-8 w-2/3"></span>
+                        <span class="skeleton h-3 w-1/2"></span>
+                      </div>
+                      <div data-when="ready" hidden class="grid gap-1">
+                        <p class="stat-value">148 300 ₽</p>
+                        <div class="stat-footer"><span class="stat-delta" data-trend="up"><i data-icon="trending-up"></i>6,2%</span>к вчера</div>
+                      </div>
+                    </div>
+                    <div class="stat rounded-xl border p-5">
+                      <p class="stat-label">Заказы за сегодня</p>
+                      <p class="stat-value">23</p>
+                      <div class="stat-footer"><span class="stat-delta" data-trend="up"><i data-icon="trending-up"></i>3,1%</span>к вчера</div>
+                    </div>
+                  </div>
+
+                  <div class="table-wrap">
+                    <table class="table">
+                      <caption class="sr-only">Последние заказы</caption>
+                      <thead>
+                        <tr><th>Заказ</th><th>Клиент</th><th class="cell-num">Сумма</th><th>Статус</th></tr>
+                      </thead>
+                      <tbody data-when="error">
+                        <tr>
+                          <td colspan="4">
+                            <div class="empty">
+                              <i data-icon="cloud"></i>
+                              <p class="empty-title">Не удалось загрузить заказы</p>
+                              <p class="empty-text">Сервер не ответил (ошибка 502). Ваши данные не потеряны — повторите запрос.</p>
+                              <button type="button" class="btn btn-sm mt-2" data-demo-action="retry"><i data-icon="refresh"></i>Повторить</button>
+                            </div>
+                          </td>
+                        </tr>
+                      </tbody>
+                      <tbody data-when="loading" hidden aria-busy="true">
+                        <tr><td><span class="skeleton h-3 w-14"></span></td><td><span class="skeleton h-3 w-32"></span></td><td class="cell-num"><span class="skeleton ml-auto h-3 w-16"></span></td><td><span class="skeleton h-3 w-20"></span></td></tr>
+                        <tr><td><span class="skeleton h-3 w-14"></span></td><td><span class="skeleton h-3 w-28"></span></td><td class="cell-num"><span class="skeleton ml-auto h-3 w-16"></span></td><td><span class="skeleton h-3 w-20"></span></td></tr>
+                        <tr><td><span class="skeleton h-3 w-14"></span></td><td><span class="skeleton h-3 w-36"></span></td><td class="cell-num"><span class="skeleton ml-auto h-3 w-16"></span></td><td><span class="skeleton h-3 w-20"></span></td></tr>
+                      </tbody>
+                      <tbody data-when="ready" hidden>
+                        <tr><td class="numeric">#1049</td><td>Анна Ковалёва</td><td class="cell-num numeric">12&#8239;400&nbsp;₽</td><td><span class="badge badge-dot tone-info">Новый</span></td></tr>
+                        <tr><td class="numeric">#1048</td><td>Дмитрий Орлов</td><td class="cell-num numeric">3&#8239;890&nbsp;₽</td><td><span class="badge badge-dot tone-warning">Оплата</span></td></tr>
+                        <tr><td class="numeric">#1047</td><td>Мария Соколова</td><td class="cell-num numeric">27&#8239;150&nbsp;₽</td><td><span class="badge badge-dot tone-success">Доставлен</span></td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </section>
+
+              <!-- Пустой результат поиска -->
+              <section class="card" id="empty-search" aria-labelledby="empty-search-title">
+                <div class="card-header">
+                  <div>
+                    <h3 class="card-title" id="empty-search-title">Пустой результат поиска</h3>
+                    <p class="card-description">Не ошибка, но тупик: объясняем и даём выход. Сотрите запрос, чтобы увидеть список</p>
+                  </div>
+                </div>
+                <div class="card-body grid gap-4">
+                  <div class="input-group">
+                    <i data-icon="search"></i>
+                    <input class="input" type="search" value="кактус" placeholder="Название растения" aria-label="Поиск по каталогу" aria-controls="search-results" data-demo-search />
+                  </div>
+                  <div id="search-results">
+                    <ul class="list" data-search-list hidden>
+                      <li class="list-row" data-search-item><span class="icon-tile tone-neutral"><i data-icon="rose"></i></span><span class="grow">Роза садовая</span><span class="numeric text-fg-muted">490&nbsp;₽</span></li>
+                      <li class="list-row" data-search-item><span class="icon-tile tone-neutral"><i data-icon="rose"></i></span><span class="grow">Пион травянистый</span><span class="numeric text-fg-muted">650&nbsp;₽</span></li>
+                      <li class="list-row" data-search-item><span class="icon-tile tone-neutral"><i data-icon="rose"></i></span><span class="grow">Орхидея фаленопсис</span><span class="numeric text-fg-muted">1&#8239;290&nbsp;₽</span></li>
+                      <li class="list-row" data-search-item><span class="icon-tile tone-neutral"><i data-icon="rose"></i></span><span class="grow">Лаванда узколистная</span><span class="numeric text-fg-muted">320&nbsp;₽</span></li>
+                    </ul>
+                    <div class="empty rounded-lg border border-dashed" data-search-empty>
+                      <i data-icon="search"></i>
+                      <p class="empty-title">Ничего не нашлось по запросу «<span data-search-query>кактус</span>»</p>
+                      <p class="empty-text">Проверьте написание или попробуйте короче: например, «роза» вместо «роза садовая».</p>
+                      <button type="button" class="btn btn-outline btn-sm tone-neutral mt-2" data-demo-action="reset-search"><i data-icon="x"></i>Сбросить поиск</button>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <!-- Нет прав на раздел -->
+              <section class="card" id="no-access" aria-labelledby="no-access-title">
+                <div class="card-header">
+                  <div>
+                    <h3 class="card-title" id="no-access-title">Нет прав на раздел</h3>
+                    <p class="card-description">Блок-заглушка на месте раздела: что закрыто, почему и как получить доступ</p>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div class="empty rounded-lg border border-dashed">
+                    <i data-icon="lock"></i>
+                    <p class="empty-title">Раздел «Финансы» вам недоступен</p>
+                    <p class="empty-text">Его видят владельцы и бухгалтеры. Ваша роль — «Менеджер». Владелец проекта может выдать доступ.</p>
+                    <div class="mt-2 flex flex-wrap justify-center gap-2">
+                      <button type="button" class="btn btn-sm" data-rose-modal-open="request-access"><i data-icon="key"></i>Запросить доступ</button>
+                      <a class="btn btn-ghost btn-sm tone-neutral" href="/settings.html"><i data-icon="users"></i>О ролях</a>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <!-- Потеря сети -->
+              <section class="card" id="network-lost" aria-labelledby="network-lost-title" data-demo data-state="online">
+                <div class="card-header">
+                  <div>
+                    <h3 class="card-title" id="network-lost-title">Потеря сети</h3>
+                    <p class="card-description">Баннер вверху окна: пока связи нет, работа не прерывается</p>
+                  </div>
+                  <div class="card-actions">
+                    <button type="button" class="btn btn-outline btn-sm tone-neutral" data-demo-action="network-off"><i data-icon="wifi-off"></i>Отключить сеть</button>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div class="overflow-hidden rounded-lg border" aria-hidden="false">
+                    <div aria-live="polite">
+                      <div class="alert alert-solid tone-warning rounded-none border-0" data-when="offline" hidden>
+                        <i data-icon="alert-triangle"></i>
+                        <div class="alert-content">
+                          <p class="alert-title">Нет подключения к интернету</p>
+                          <p class="alert-text">Изменения сохраняются на устройстве и отправятся, когда связь вернётся.</p>
+                        </div>
+                        <button type="button" class="btn btn-sm btn-outline shrink-0 self-center border-current bg-transparent text-current hover:bg-black/10" data-demo-action="network-retry">Повторить</button>
+                      </div>
+                      <div class="alert alert-solid tone-neutral rounded-none border-0" data-when="reconnecting" hidden>
+                        <span class="spinner mt-0.5" role="status" aria-label="Подключение"></span>
+                        <div class="alert-content"><p class="alert-title">Подключаемся…</p></div>
+                      </div>
+                      <div class="alert alert-solid tone-success rounded-none border-0" data-when="restored" hidden>
+                        <i data-icon="circle-check"></i>
+                        <div class="alert-content">
+                          <p class="alert-title">Соединение восстановлено</p>
+                          <p class="alert-text">Все изменения отправлены.</p>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="grid gap-3 p-4" aria-hidden="true">
+                      <div class="flex items-center gap-3">
+                        <span class="skeleton size-8 rounded-full"></span>
+                        <span class="skeleton h-3 w-1/3"></span>
+                        <span class="skeleton ml-auto h-3 w-12"></span>
+                      </div>
+                      <span class="skeleton h-3 w-2/3"></span>
+                      <span class="skeleton h-3 w-1/2"></span>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <!-- Превышен лимит тарифа -->
+              <section class="card" id="plan-limit" aria-labelledby="plan-limit-title">
+                <div class="card-header">
+                  <div>
+                    <h3 class="card-title" id="plan-limit-title">Превышен лимит тарифа</h3>
+                    <p class="card-description">Действие недоступно, пока не освободить место или не сменить тариф</p>
+                  </div>
+                </div>
+                <div class="card-body grid gap-5">
+                  <div class="alert tone-danger" role="alert">
+                    <i data-icon="alert-circle"></i>
+                    <div class="alert-content">
+                      <p class="alert-title">Достигнут лимит участников на тарифе «Старт»</p>
+                      <p class="alert-text">Пригласить ещё одного человека не получится: заняты все 3 места из 3.</p>
+                    </div>
+                  </div>
+                  <ul class="grid gap-4">
+                    <li class="grid gap-1.5">
+                      <div class="flex justify-between gap-3"><span class="font-medium">Участники</span><span class="numeric text-(--rose-danger-soft-fg)">3 из 3</span></div>
+                      <div class="progress tone-danger" role="progressbar" aria-label="Участники" aria-valuemin="0" aria-valuemax="3" aria-valuenow="3" style="--value: 100%"><div class="progress-bar"></div></div>
+                    </li>
+                    <li class="grid gap-1.5">
+                      <div class="flex justify-between gap-3"><span class="font-medium">Хранилище</span><span class="numeric text-(--rose-warning-soft-fg)">4,6 из 5 ГБ</span></div>
+                      <div class="progress tone-warning" role="progressbar" aria-label="Хранилище" aria-valuemin="0" aria-valuemax="5" aria-valuenow="4.6" style="--value: 92%"><div class="progress-bar"></div></div>
+                    </li>
+                    <li class="grid gap-1.5">
+                      <div class="flex justify-between gap-3"><span class="font-medium">Проекты</span><span class="numeric text-fg-muted">2 из 5</span></div>
+                      <div class="progress tone-neutral" role="progressbar" aria-label="Проекты" aria-valuemin="0" aria-valuemax="5" aria-valuenow="2" style="--value: 40%"><div class="progress-bar"></div></div>
+                    </li>
+                  </ul>
+                  <div class="flex flex-wrap gap-2">
+                    <a class="btn" href="/pricing.html"><i data-icon="sparkles"></i>Перейти на «Команду»</a>
+                    <a class="btn btn-outline tone-neutral" href="/table.html"><i data-icon="users"></i>Освободить место</a>
+                  </div>
+                </div>
+              </section>
+
+              <!-- Ошибка загрузки файла -->
+              <section class="card" id="upload-error" aria-labelledby="upload-error-title">
+                <div class="card-header">
+                  <div>
+                    <h3 class="card-title" id="upload-error-title">Ошибка загрузки файла</h3>
+                    <p class="card-description">Для каждого файла своя причина и своё действие: повторить или убрать</p>
+                  </div>
+                </div>
+                <div class="card-body-flush">
+                  <ul class="list" data-upload-list>
+                    <li class="file-row" data-state="done" data-name="price-list.xlsx">
+                      <span class="icon-tile tone-success"><i data-icon="file"></i></span>
+                      <div class="min-w-0">
+                        <p class="file-row-name">price-list.xlsx</p>
+                        <p class="file-row-meta">1,2 МБ · загружен</p>
+                      </div>
+                      <div class="file-row-actions"><span class="badge badge-dot tone-success">Готово</span></div>
+                    </li>
+                    <li class="file-row" data-state="error" data-name="scan-front.tiff">
+                      <span class="icon-tile tone-danger"><i data-icon="file"></i></span>
+                      <div class="min-w-0">
+                        <p class="file-row-name">scan-front.tiff</p>
+                        <p class="file-row-meta">38 МБ · файл больше 10 МБ, сожмите его или выберите другой</p>
+                      </div>
+                      <div class="file-row-actions">
+                        <button type="button" class="btn btn-ghost btn-icon btn-sm tone-neutral" data-demo-action="upload-remove" aria-label="Убрать scan-front.tiff"><i data-icon="trash"></i></button>
+                      </div>
+                    </li>
+                    <li class="file-row" data-state="error" data-name="report.pdf" data-retry>
+                      <span class="icon-tile tone-danger"><i data-icon="file"></i></span>
+                      <div class="min-w-0">
+                        <p class="file-row-name">report.pdf</p>
+                        <p class="file-row-meta" data-upload-meta>4,8 МБ · соединение оборвалось на 62%</p>
+                      </div>
+                      <div class="file-row-actions">
+                        <button type="button" class="btn btn-soft btn-sm tone-neutral" data-demo-action="upload-retry"><i data-icon="refresh"></i>Повторить</button>
+                        <button type="button" class="btn btn-ghost btn-icon btn-sm tone-neutral" data-demo-action="upload-remove" aria-label="Убрать report.pdf"><i data-icon="trash"></i></button>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+                <div class="card-footer justify-between">
+                  <p class="text-sm text-fg-muted" role="status" data-upload-status>Загружен 1 из 3 · не удалось: 2</p>
+                </div>
+              </section>
+
+              <!-- Платёж отклонён -->
+              <section class="card" id="payment-declined" aria-labelledby="payment-declined-title" data-demo data-state="declined" data-attempts="1">
+                <div class="card-header">
+                  <div>
+                    <h3 class="card-title" id="payment-declined-title">Платёж отклонён</h3>
+                    <p class="card-description">Причина от банка, число попыток и два пути: повторить или выбрать другую карту</p>
+                  </div>
+                </div>
+                <div class="card-body grid gap-5" aria-live="polite">
+                  <div class="alert tone-danger" data-when="declined">
+                    <i data-icon="credit-card"></i>
+                    <div class="alert-content">
+                      <p class="alert-title">Банк отклонил платёж</p>
+                      <p class="alert-text" data-payment-text>Недостаточно средств на карте (код 51). Деньги не списаны.</p>
+                    </div>
+                  </div>
+                  <div class="alert tone-success" data-when="paid" hidden>
+                    <i data-icon="circle-check"></i>
+                    <div class="alert-content">
+                      <p class="alert-title">Платёж прошёл</p>
+                      <p class="alert-text">Оплачено картой Mastercard •••• 8812. Чек отправлен на почту.</p>
+                    </div>
+                  </div>
+                  <dl class="desc-list">
+                    <div><dt>Сумма</dt><dd class="numeric">2&#8239;490&nbsp;₽ · тариф «Команда»</dd></div>
+                    <div><dt>Карта</dt><dd data-payment-card>Visa •••• 4242</dd></div>
+                    <div><dt>Попытка</dt><dd class="numeric" data-payment-attempts>1 из 3</dd></div>
+                  </dl>
+                  <div class="flex flex-wrap gap-2" data-when="declined">
+                    <button type="button" class="btn" data-demo-action="payment-retry" data-payment-retry><i data-icon="refresh"></i>Повторить платёж</button>
+                    <button type="button" class="btn btn-outline tone-neutral" data-rose-modal-open="pay-method"><i data-icon="credit-card"></i>Другая карта</button>
+                  </div>
+                  <div class="flex flex-wrap gap-2" data-when="paid" hidden>
+                    <button type="button" class="btn btn-outline tone-neutral" data-demo-action="reset-payment"><i data-icon="undo"></i>Показать отказ снова</button>
+                  </div>
+                </div>
+              </section>
+
+              <!-- Ошибки формы -->
+              <section class="card xl:col-span-2" id="form-errors" aria-labelledby="form-errors-title">
+                <div class="card-header">
+                  <div>
+                    <h3 class="card-title" id="form-errors-title">Ошибки формы</h3>
+                    <p class="card-description">Сводка со ссылками на поля и подсветка самих полей. Исправляйте — сводка обновляется на лету</p>
+                  </div>
+                </div>
+                <form class="card-body grid gap-5" novalidate data-demo-form>
+                  <div class="alert tone-danger" role="alert" tabindex="-1" data-form-summary>
+                    <i data-icon="alert-circle"></i>
+                    <div class="alert-content">
+                      <p class="alert-title" data-summary-title>Исправьте 3 ошибки, чтобы продолжить</p>
+                      <ul class="mt-1 grid gap-0.5" data-summary-list>
+                        <li><a class="font-medium underline underline-offset-2" href="#fe-name">Имя: укажите имя и фамилию</a></li>
+                        <li><a class="font-medium underline underline-offset-2" href="#fe-email">E-mail: введите адрес полностью, например anna@company.ru</a></li>
+                        <li><a class="font-medium underline underline-offset-2" href="#fe-password">Пароль: не короче 8 символов и хотя бы одна цифра</a></li>
+                      </ul>
+                    </div>
+                  </div>
+                  <div class="form-grid sm:grid-cols-2">
+                    <div class="field">
+                      <label class="label label-required" for="fe-name">Имя и фамилия</label>
+                      <input class="input" id="fe-name" name="name" autocomplete="name" required aria-invalid="true" aria-describedby="fe-name-hint" data-label="Имя" data-error="укажите имя и фамилию" />
+                      <p class="hint hint-error" id="fe-name-hint" data-hint-default="Как к вам обращаться">Укажите имя и фамилию</p>
+                    </div>
+                    <div class="field">
+                      <label class="label label-required" for="fe-email">Рабочий e-mail</label>
+                      <input class="input" id="fe-email" name="email" type="email" autocomplete="email" required value="anna@company" aria-invalid="true" aria-describedby="fe-email-hint" data-label="E-mail" data-error="введите адрес полностью, например anna@company.ru" />
+                      <p class="hint hint-error" id="fe-email-hint" data-hint-default="На него придёт подтверждение">Введите адрес полностью, например anna@company.ru</p>
+                    </div>
+                    <div class="field">
+                      <label class="label" for="fe-phone">Телефон</label>
+                      <input class="input" id="fe-phone" name="phone" type="tel" autocomplete="tel" placeholder="+7 900 000-00-00" data-label="Телефон" data-error="номер из 10 цифр, например +7 900 123-45-67" />
+                      <p class="hint" id="fe-phone-hint" data-hint-default="Необязательно: для звонка курьера">Необязательно: для звонка курьера</p>
+                    </div>
+                    <div class="field">
+                      <label class="label label-required" for="fe-password">Пароль</label>
+                      <input class="input" id="fe-password" name="password" type="password" autocomplete="new-password" required value="12345" aria-invalid="true" aria-describedby="fe-password-hint" data-label="Пароль" data-error="не короче 8 символов и хотя бы одна цифра" />
+                      <p class="hint hint-error" id="fe-password-hint" data-hint-default="Не короче 8 символов, хотя бы одна цифра">Не короче 8 символов и хотя бы одна цифра</p>
+                    </div>
+                  </div>
+                  <div class="flex flex-wrap gap-2">
+                    <button class="btn"><i data-icon="send"></i>Отправить</button>
+                    <button type="button" class="btn btn-ghost tone-neutral" data-demo-action="reset-form"><i data-icon="undo"></i>Вернуть ошибки</button>
+                  </div>
+                </form>
+              </section>
+
+              <!-- Конфликт сохранения -->
+              <section class="card xl:col-span-2" id="save-conflict" aria-labelledby="save-conflict-title" data-demo data-state="conflict">
+                <div class="card-header">
+                  <div>
+                    <h3 class="card-title" id="save-conflict-title">Конфликт сохранения</h3>
+                    <p class="card-description">Данные изменил другой пользователь: сравните версии и выберите, что оставить</p>
+                  </div>
+                </div>
+                <div class="card-body grid gap-5" aria-live="polite">
+                  <div class="alert tone-warning" data-when="conflict">
+                    <i data-icon="alert-triangle"></i>
+                    <div class="alert-content">
+                      <p class="alert-title">Заказ #1042 уже изменён</p>
+                      <p class="alert-text">Анна Ковалёва сохранила его в 12:41, пока вы редактировали. Различаются три поля — совпадающие данные (клиент, сумма, адрес) мы оставили как есть.</p>
+                    </div>
+                  </div>
+                  <div class="alert tone-success" data-when="resolved" hidden>
+                    <i data-icon="circle-check"></i>
+                    <div class="alert-content">
+                      <p class="alert-title">Конфликт разрешён</p>
+                      <p class="alert-text" data-conflict-result>Заказ #1042 сохранён.</p>
+                    </div>
+                  </div>
+
+                  <div class="grid gap-4" data-when="conflict" data-conflict-fields>
+                    <fieldset class="grid gap-2">
+                      <legend class="label mb-2">Статус</legend>
+                      <div class="grid gap-2 sm:grid-cols-2">
+                        <label class="choice items-start rounded-lg border p-3 has-checked:border-fg has-checked:bg-surface-2">
+                          <input type="radio" class="radio mt-0.5" name="cf-status" value="mine" checked />
+                          <span><span class="block text-xs text-fg-muted">Ваша версия</span><span data-choice-text>В обработке</span></span>
+                        </label>
+                        <label class="choice items-start rounded-lg border p-3 has-checked:border-fg has-checked:bg-surface-2">
+                          <input type="radio" class="radio mt-0.5" name="cf-status" value="theirs" />
+                          <span><span class="block text-xs text-fg-muted">Версия Анны, 12:41</span><span data-choice-text>Отправлен</span></span>
+                        </label>
+                      </div>
+                    </fieldset>
+                    <fieldset class="grid gap-2">
+                      <legend class="label mb-2">Срок доставки</legend>
+                      <div class="grid gap-2 sm:grid-cols-2">
+                        <label class="choice items-start rounded-lg border p-3 has-checked:border-fg has-checked:bg-surface-2">
+                          <input type="radio" class="radio mt-0.5" name="cf-date" value="mine" checked />
+                          <span><span class="block text-xs text-fg-muted">Ваша версия</span><span data-choice-text>18 декабря</span></span>
+                        </label>
+                        <label class="choice items-start rounded-lg border p-3 has-checked:border-fg has-checked:bg-surface-2">
+                          <input type="radio" class="radio mt-0.5" name="cf-date" value="theirs" />
+                          <span><span class="block text-xs text-fg-muted">Версия Анны, 12:41</span><span data-choice-text>20 декабря</span></span>
+                        </label>
+                      </div>
+                    </fieldset>
+                    <fieldset class="grid gap-2">
+                      <legend class="label mb-2">Комментарий</legend>
+                      <div class="grid gap-2 sm:grid-cols-2">
+                        <label class="choice items-start rounded-lg border p-3 has-checked:border-fg has-checked:bg-surface-2">
+                          <input type="radio" class="radio mt-0.5" name="cf-note" value="mine" checked />
+                          <span><span class="block text-xs text-fg-muted">Ваша версия</span><span data-choice-text>Позвонить за час</span></span>
+                        </label>
+                        <label class="choice items-start rounded-lg border p-3 has-checked:border-fg has-checked:bg-surface-2">
+                          <input type="radio" class="radio mt-0.5" name="cf-note" value="theirs" />
+                          <span><span class="block text-xs text-fg-muted">Версия Анны, 12:41</span><span data-choice-text>Оставить у консьержа</span></span>
+                        </label>
+                      </div>
+                    </fieldset>
+                  </div>
+
+                  <div class="flex flex-wrap gap-2" data-when="conflict">
+                    <button type="button" class="btn" data-demo-action="conflict-apply"><i data-icon="check"></i>Применить выбор</button>
+                    <button type="button" class="btn btn-outline tone-neutral" data-demo-action="conflict-mine">Выбрать всё моё</button>
+                    <button type="button" class="btn btn-outline tone-neutral" data-demo-action="conflict-theirs">Выбрать всё от Анны</button>
+                  </div>
+                  <div class="flex flex-wrap gap-2" data-when="resolved" hidden>
+                    <button type="button" class="btn btn-outline tone-neutral" data-demo-action="reset-conflict"><i data-icon="undo"></i>Показать конфликт снова</button>
+                  </div>
+                </div>
+              </section>
+
+              <!-- Тосты об ошибках -->
+              <section class="card xl:col-span-2" id="error-toasts" aria-labelledby="error-toasts-title">
+                <div class="card-header">
+                  <div>
+                    <h3 class="card-title" id="error-toasts-title">Тосты об ошибках</h3>
+                    <p class="card-description">Короткое сообщение, когда ошибку не нужно разбирать на отдельной странице. Ошибки держатся дольше, у тоста может быть действие</p>
+                  </div>
+                </div>
+                <div class="card-body flex flex-wrap gap-2">
+                  <button type="button" class="btn btn-soft btn-sm tone-danger" data-demo-toast="save"><i data-icon="alert-circle"></i>Не удалось сохранить</button>
+                  <button type="button" class="btn btn-soft btn-sm tone-danger" data-demo-toast="server"><i data-icon="server"></i>Сервер недоступен</button>
+                  <button type="button" class="btn btn-soft btn-sm tone-danger" data-demo-toast="rights"><i data-icon="lock"></i>Нет прав на действие</button>
+                  <button type="button" class="btn btn-soft btn-sm tone-warning" data-demo-toast="session"><i data-icon="history"></i>Сессия скоро истечёт</button>
+                  <button type="button" class="btn btn-soft btn-sm tone-warning" data-demo-toast="limit"><i data-icon="timer"></i>Слишком много запросов</button>
+                </div>
+              </section>
+            </div>
+          </section>
+        </main>
+        <!-- @include footer.html -->
+      </div>
+    </div>
+
+    <!-- Запрос доступа (общее окно со страницы 403) -->
+    <!-- @include error-access.html resource="Раздел «Финансы»" -->
+
+    <!-- Выбор другой карты после отказа -->
+    <dialog id="pay-method" class="modal modal-sm" aria-labelledby="pay-method-title">
+      <form method="dialog" data-demo-pay>
+        <div class="modal-header">
+          <div>
+            <h2 class="modal-title" id="pay-method-title">Другая карта</h2>
+            <p class="modal-description">Платёж на 2&#8239;490&nbsp;₽ будет повторён с выбранной карты.</p>
+          </div>
+          <button type="button" class="modal-close" data-rose-modal-close aria-label="Закрыть"><i data-icon="x"></i></button>
+        </div>
+        <div class="modal-body grid gap-3">
+          <label class="choice"><input type="radio" class="radio" name="pay-card" value="Mastercard •••• 8812" checked autofocus />Mastercard •••• 8812</label>
+          <label class="choice"><input type="radio" class="radio" name="pay-card" value="Мир •••• 1190" />Мир •••• 1190</label>
+          <label class="choice"><input type="radio" class="radio" name="pay-card" value="Visa •••• 4242" disabled />Visa •••• 4242 <span class="text-fg-muted">— отклонена банком</span></label>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline tone-neutral" data-rose-modal-close>Отмена</button>
+          <button class="btn"><i data-icon="credit-card"></i>Оплатить</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script type="module" src="/src/pages/errors.ts"></script>
+  </body>
+</html>

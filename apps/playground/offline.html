@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <!-- @include head.html title="Нет подключения" -->
+  </head>
+  <body>
+    <!-- @include error.html code="OFF" label="Нет подключения к интернету" lead="" tail="" icon="wifi-off" title="Нет подключения к интернету" text="Проверьте кабель или Wi-Fi, режим «в самолёте» и VPN. Как только связь появится, страница сама подскажет, что её можно обновить." trace="navigator.onLine === false" foot="Rose UI 0.1 · соединение потеряно" -->
+        <div data-error-offline data-state="offline" class="grid gap-5">
+          <div aria-live="polite">
+            <div class="alert tone-warning" data-when="offline">
+              <i data-icon="alert-triangle"></i>
+              <div class="alert-content">
+                <p class="alert-title">Связи нет</p>
+                <p class="alert-text">Мы следим за подключением и сообщим, когда оно вернётся.</p>
+              </div>
+            </div>
+            <div class="alert tone-success" data-when="online" hidden>
+              <i data-icon="circle-check"></i>
+              <div class="alert-content">
+                <p class="alert-title">Связь восстановлена</p>
+                <p class="alert-text">Обновите страницу, чтобы продолжить работу.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="error-panel" data-when="offline">
+            <p class="error-panel-title">Что проверить</p>
+            <ul class="error-list">
+              <li><i data-icon="wifi"></i><span>Включён ли Wi-Fi или подключён ли кабель, не включён ли режим «в самолёте».</span></li>
+              <li><i data-icon="shield"></i><span>VPN и прокси: попробуйте отключить их на минуту.</span></li>
+              <li><i data-icon="refresh"></i><span>Перезагрузите роутер, если другие сайты тоже не открываются.</span></li>
+            </ul>
+          </div>
+
+          <div class="error-actions">
+            <button type="button" class="btn btn-lg" data-when="offline" data-offline-check><i data-icon="refresh"></i>Проверить подключение</button>
+            <button type="button" class="btn btn-lg" data-when="online" data-error-reload hidden><i data-icon="refresh"></i>Обновить страницу</button>
+            <button type="button" class="btn btn-lg btn-outline tone-neutral" data-error-back><i data-icon="arrow-left"></i>Назад</button>
+          </div>
+
+          <p class="text-sm text-fg-muted">
+            Чтобы увидеть, как страница реагирует на сеть, отключите её в браузере (DevTools → Network → Offline) или
+            <button type="button" class="btn btn-link btn-sm tone-neutral" data-offline-demo>покажите возврат связи</button>.
+          </p>
+        </div>
+    <!-- @include error-end.html -->
+    <script type="module" src="/src/pages/error.ts"></script>
+  </body>
+</html>

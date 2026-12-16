@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <!-- @include head.html title="Внутренняя ошибка" -->
+  </head>
+  <body>
+    <!-- @include error.html code="500" label="Ошибка 500" lead="5" tail="0" icon="alert-triangle" title="Внутренняя ошибка" text="На нашей стороне что-то сломалось, и запрос не удалось выполнить. Это не ваша вина: разработчики уже получили уведомление об ошибке." trace="GET /reports/sales — HTTP 500 Internal Server Error" foot="Rose UI 0.1 · сбой на стороне сервера" -->
+        <div class="grid gap-2">
+          <div class="error-incident">
+            <div>
+              <p class="error-incident-label" id="incident-label">Код инцидента</p>
+              <code id="incident-code" aria-labelledby="incident-label">INC-20261216-7F3A</code>
+            </div>
+            <button type="button" class="btn btn-soft btn-sm tone-neutral" data-error-copy="#incident-code"><i data-icon="copy"></i><span>Скопировать</span></button>
+          </div>
+          <p class="text-sm text-fg-muted">Назовите этот код в поддержке — так мы быстрее найдём причину.</p>
+        </div>
+
+        <div class="error-actions">
+          <button type="button" class="btn btn-lg" data-error-reload><i data-icon="refresh"></i>Повторить</button>
+          <a class="btn btn-lg btn-outline tone-neutral" href="/chat.html"><i data-icon="life-buoy"></i>Написать в поддержку</a>
+          <button type="button" class="btn btn-lg btn-link tone-neutral" data-rose-modal-open="service-status"><i data-icon="activity"></i>Статус сервиса</button>
+        </div>
+    <!-- @include error-end.html -->
+
+    <!-- @include error-status.html web-tone="success" web-label="Работает" api-tone="warning" api-label="Перебои" -->
+    <script type="module" src="/src/pages/error.ts"></script>
+  </body>
+</html>

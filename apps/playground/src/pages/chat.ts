@@ -5,13 +5,17 @@
  * с заготовленными ответами, справочник людей для окна «Новый диалог» и строка со сводкой
  * в заголовке страницы.
  */
+import { renderIcons } from '@rose-ui/icons';
 import {
+  activeChat,
   appendChatMessage,
   chatUnreadCount,
   closeModal,
   createChat,
   openChat,
+  restoreChat,
   setChatTyping,
+  toast,
   type ChatSendDetail,
   type NewChat,
 } from '@rose-ui/js';
@@ -188,7 +192,13 @@ if (chat) {
     const category = plural.select(n);
     return `${n} ${category === 'one' ? one : category === 'few' ? few : many}`;
   };
+  // Счётчик у пункта «Сообщения» в меню тоже должен совпадать с числом непрочитанных
+  const navBadge = document.querySelector<HTMLElement>('.sidebar a[href="/chat.html"] .badge');
   const refresh = (unread = chatUnreadCount(chat)) => {
+    if (navBadge) {
+      navBadge.textContent = String(unread);
+      navBadge.hidden = unread === 0;
+    }
     if (!summary) return;
     const dialogs = chat.querySelectorAll('[data-rose-chat-open]').length;
     summary.textContent = `${form(dialogs, 'диалог', 'диалога', 'диалогов')} · ${
@@ -205,9 +215,196 @@ if (chat) {
   chat.addEventListener('rose:chat:unread', (event) => {
     refresh((event as CustomEvent<{ count: number }>).detail.count);
   });
-  chat.addEventListener('rose:chat:create', () => refresh());
+  for (const name of ['create', 'archive', 'restore', 'delete']) {
+    chat.addEventListener(`rose:chat:${name}`, () => refresh());
+  }
+
+  // Действия из меню диалога: модуль меняет разметку, а что сказать пользователю — решает страница
+  const nameOf = (item: Element) =>
+    item.querySelector('.chat-item-name')?.textContent?.trim() ?? 'Диалог';
+  chat.addEventListener('rose:chat:mute', (event) => {
+    const { muted, item } = (event as CustomEvent<{ muted: boolean; item: Element | null }>).detail;
+    toast({
+      title: muted ? 'Уведомления отключены' : 'Уведомления включены',
+      text: item ? nameOf(item) : undefined,
+      tone: 'neutral',
+    });
+  });
+  chat.addEventListener('rose:chat:archive', (event) => {
+    const { key, item } = (event as CustomEvent<{ key: string; item: Element }>).detail;
+    toast({
+      title: 'Диалог перенесён в архив',
+      text: nameOf(item),
+      tone: 'success',
+      timeout: 8000,
+      action: { label: 'Отменить', onClick: () => restoreChat(chat, key, { open: true }) },
+    });
+  });
+  chat.addEventListener('rose:chat:delete', (event) => {
+    const { item } = (event as CustomEvent<{ item: Element }>).detail;
+    toast({ title: 'Диалог удалён', text: nameOf(item), tone: 'success' });
+  });
 
   setupPicker(chat);
+  setupActions(chat);
+  setupFind(chat);
+}
+
+/** Кнопки шапки и карточки собеседника: звонок, скачивание вложения, прикрепление файла. */
+function setupActions(chat: HTMLElement) {
+  const visible = (selector: string) =>
+    [...chat.querySelectorAll<HTMLElement>(selector)].find((node) => !node.closest('[hidden]'));
+
+  chat.addEventListener('click', (event) => {
+    const target = event.target as Element;
+
+    if (target.closest('[data-chat-call]')) {
+      const name = text(visible('.chat-head-name'));
+      const status = text(visible('.chat-head-status'));
+      // Телефон — в карточке собеседника: строка «Телефон» её списка фактов
+      const phone = [...(visible('.chat-profile-pane')?.querySelectorAll('dt') ?? [])]
+        .find((dt) => dt.textContent?.trim() === 'Телефон')
+        ?.nextElementSibling?.textContent?.trim();
+      toast({
+        title: phone ? `Звоним: ${name}` : `Групповой звонок: ${name}`,
+        text: phone ?? status,
+        tone: 'info',
+      });
+      return;
+    }
+
+    const download = target.closest<HTMLElement>('[data-chat-download]');
+    if (download) {
+      const name = download.getAttribute('aria-label')?.replace(/^Скачать\s+/, '') ?? 'Файл';
+      toast({ title: 'Скачивание началось', text: name, tone: 'info' });
+      return;
+    }
+
+    if (target.closest('[data-chat-attach]')) {
+      chat.querySelector<HTMLInputElement>('[data-chat-attach-input]')?.click();
+    }
+  });
+
+  // Выбранные файлы уходят в диалог сообщениями-вложениями
+  chat.addEventListener('change', (event) => {
+    const input = event.target as HTMLInputElement;
+    if (!input.matches('[data-chat-attach-input]')) return;
+    const key = activeChat(chat);
+    for (const file of input.files ?? []) {
+      const bubble = key && appendChatMessage(chat, key, { text: `Файл: ${file.name}` });
+      if (!bubble) continue;
+      const attachment = document.createElement('div');
+      attachment.className = 'chat-bubble';
+      attachment.innerHTML = `<div class="chat-file"><span class="chat-file-icon"><i data-icon="${
+        file.type.startsWith('image/') ? 'image' : 'file-text'
+      }"></i></span><span class="chat-file-body"><span class="chat-file-name"></span><span class="chat-file-size">${size(
+        file.size,
+      )}</span></span></div>`;
+      attachment.querySelector('.chat-file-name')!.textContent = file.name;
+      renderIcons(attachment, { selector: 'i[data-icon]' });
+      bubble.replaceWith(attachment);
+    }
+    input.value = ''; // тот же файл можно выбрать снова
+  });
+}
+
+const text = (node: Element | null | undefined) =>
+  node?.textContent?.replace(/\s+/g, ' ').trim() ?? '';
+
+/** 840 КБ, 2,4 МБ — как в подписях вложений. */
+function size(bytes: number): string {
+  if (bytes < 1024) return `${bytes} Б`;
+  if (bytes < 1024 * 1024) return `${Math.round(bytes / 1024)} КБ`;
+  return `${(bytes / 1024 / 1024).toFixed(1).replace('.', ',')} МБ`;
+}
+
+/**
+ * Поиск по открытому диалогу: строка под шапкой, реплики с совпадением получают data-find
+ * (текущая — data-find="current", её рамку рисует messenger.css), число совпадений озвучивается.
+ */
+function setupFind(chat: HTMLElement) {
+  const bar = chat.querySelector<HTMLElement>('[data-chat-find-bar]');
+  const input = bar?.querySelector<HTMLInputElement>('[data-chat-find-input]');
+  const count = bar?.querySelector<HTMLElement>('[data-chat-find-count]');
+  if (!bar || !input || !count) return;
+
+  const norm = (value: string) => value.toLowerCase().replaceAll('ё', 'е');
+  let hits: HTMLElement[] = [];
+  let current = 0;
+
+  const clear = () => {
+    for (const mark of chat.querySelectorAll('[data-find]')) mark.removeAttribute('data-find');
+    hits = [];
+  };
+
+  const show = (index: number, scroll = true) => {
+    hits.forEach((bubble, i) => bubble.setAttribute('data-find', i === index ? 'current' : ''));
+    current = index;
+    count.textContent = hits.length ? `${index + 1} из ${hits.length}` : '';
+    if (scroll) hits[index]?.scrollIntoView({ block: 'nearest', behavior: 'auto' }); // nearest: прокручивается лента, а не страница
+  };
+
+  const run = (scroll = true) => {
+    clear();
+    const query = norm(input.value.trim());
+    if (!query) {
+      count.textContent = '';
+      return;
+    }
+    const key = activeChat(chat);
+    const log = [...chat.querySelectorAll<HTMLElement>('[data-rose-chat-log]')].find(
+      (node) => node.dataset.roseChatPanel === key,
+    );
+    hits = [...(log?.querySelectorAll<HTMLElement>('.chat-bubble:not(.chat-typing)') ?? [])].filter(
+      (bubble) => norm(bubble.textContent ?? '').includes(query),
+    );
+    if (hits.length)
+      show(hits.length - 1, scroll); // сначала самое свежее совпадение
+    else count.textContent = 'Не найдено';
+  };
+
+  const step = (delta: number) => {
+    if (!hits.length) return;
+    show((current + delta + hits.length) % hits.length);
+  };
+
+  const open = () => {
+    bar.hidden = false;
+    input.focus();
+    input.select();
+  };
+  const close = (restore = true) => {
+    clear();
+    bar.hidden = true;
+    input.value = '';
+    count.textContent = '';
+    if (restore) chat.querySelector<HTMLElement>('[data-chat-find]:not([hidden])')?.focus();
+  };
+
+  chat.addEventListener('click', (event) => {
+    const target = event.target as Element;
+    if (target.closest('[data-chat-find]')) {
+      // Пункт меню закрывает меню и возвращает фокус на кнопку: ждём, затем переносим его в поле
+      setTimeout(open);
+    } else if (target.closest('[data-chat-find-close]')) close();
+    else {
+      const button = target.closest<HTMLElement>('[data-chat-find-step]');
+      if (button) step(Number(button.dataset.chatFindStep));
+    }
+  });
+  input.addEventListener('input', () => run());
+  input.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      close();
+    } else if (event.key === 'Enter') {
+      event.preventDefault();
+      step(event.shiftKey ? -1 : 1);
+    }
+  });
+  // Другой диалог или новая реплика — результаты пересчитываем (без прокрутки: читателя не дёргаем)
+  chat.addEventListener('rose:chat:open', () => !bar.hidden && run());
+  chat.addEventListener('rose:chat:message', () => !bar.hidden && input.value && run(false));
 }
 
 /** Окно «Новый диалог»: список людей с поиском; выбор открывает диалог (при необходимости — создаёт). */

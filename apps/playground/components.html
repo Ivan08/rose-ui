@@ -88,7 +88,8 @@
                 <button class="btn btn-icon btn-outline tone-neutral" aria-label="Настройки"><i data-icon="settings"></i></button>
                 <button class="btn"><i data-icon="plus"></i>С иконкой</button>
                 <button class="btn btn-soft">Далее<i data-icon="arrow-right"></i></button>
-                <button class="btn" aria-busy="true"><span class="spinner"></span>Сохранение…</button>
+                <button class="btn" data-demo-save><i data-icon="check"></i>Сохранить</button>
+                <button class="btn" aria-busy="true" disabled><span class="spinner"></span>Загрузка…</button>
                 <button class="btn" disabled>Disabled</button>
                 <button class="btn btn-link">Ссылка</button>
               </div>
@@ -332,20 +333,21 @@
               <div class="divider"></div>
               <nav aria-label="Хлебные крошки">
                 <ol class="breadcrumb">
-                  <li><a href="#">Главная</a></li>
-                  <li><a href="#">Магазин</a></li>
-                  <li><a href="#">Заказы</a></li>
+                  <li><a href="/index.html">Главная</a></li>
+                  <li><a href="/products.html">Магазин</a></li>
+                  <li><a href="/orders.html">Заказы</a></li>
                   <li aria-current="page">#1048</li>
                 </ol>
               </nav>
-              <nav class="pagination" aria-label="Страницы">
-                <a class="page-link" href="#" aria-disabled="true" aria-label="Назад"><i data-icon="chevron-left"></i></a>
-                <a class="page-link" href="#" aria-current="page">1</a>
-                <a class="page-link" href="#">2</a>
-                <a class="page-link" href="#">3</a>
-                <span class="page-gap">…</span>
-                <a class="page-link" href="#">12</a>
-                <a class="page-link" href="#" aria-label="Вперёд"><i data-icon="chevron-right"></i></a>
+              <!-- Номера, «Назад» и «Вперёд» переключает src/pages/components.ts; без скрипта это обычные ссылки -->
+              <nav class="pagination scroll-mt-24" id="pagination" aria-label="Страницы" data-demo-pager data-pages="12">
+                <a class="page-link" href="?page=0#pagination" aria-disabled="true" aria-label="Назад"><i data-icon="chevron-left"></i></a>
+                <a class="page-link" href="?page=1#pagination" aria-current="page" aria-label="Страница 1">1</a>
+                <a class="page-link" href="?page=2#pagination" aria-label="Страница 2">2</a>
+                <a class="page-link" href="?page=3#pagination" aria-label="Страница 3">3</a>
+                <span class="page-gap" aria-hidden="true">…</span>
+                <a class="page-link" href="?page=12#pagination" aria-label="Страница 12">12</a>
+                <a class="page-link" href="?page=2#pagination" aria-label="Вперёд"><i data-icon="chevron-right"></i></a>
               </nav>
             </div>
           </section>
@@ -561,7 +563,7 @@
                   <div class="card-body">Содержимое карточки: <code>card-body</code> с отступами по плотности стиля.</div>
                   <div class="card-footer justify-between">
                     <span class="text-xs text-fg-muted">Обновлено сегодня</span>
-                    <a class="link-arrow" href="#">Подробнее <i data-icon="arrow-right"></i></a>
+                    <a class="link-arrow" href="/index.html">Подробнее <i data-icon="arrow-right"></i></a>
                   </div>
                 </div>
 
@@ -855,10 +857,10 @@
                   <div class="calendar border-t-0 border-l-0 [&>:nth-child(7n)]:border-r-0 [&>:nth-last-child(-n+7)]:border-b-0" role="group" aria-label="Фрагмент календаря">
                     <div class="calendar-head">Пн</div><div class="calendar-head">Вт</div><div class="calendar-head">Ср</div><div class="calendar-head">Чт</div><div class="calendar-head">Пт</div><div class="calendar-head">Сб</div><div class="calendar-head">Вс</div>
                     <div class="calendar-day" data-outside><span class="calendar-date">30</span></div>
-                    <div class="calendar-day"><span class="calendar-date">1</span><a class="calendar-event tone-neutral" href="#">Старт</a></div>
+                    <div class="calendar-day"><span class="calendar-date">1</span><a class="calendar-event tone-neutral" href="/calendar.html">Старт</a></div>
                     <div class="calendar-day"><span class="calendar-date">2</span></div>
-                    <div class="calendar-day"><span class="calendar-date">3</span><a class="calendar-event tone-success" href="#">Релиз</a></div>
-                    <div class="calendar-day" aria-current="date"><span class="calendar-date">4</span><a class="calendar-event tone-info" href="#">Созвон</a></div>
+                    <div class="calendar-day"><span class="calendar-date">3</span><a class="calendar-event tone-success" href="/calendar.html">Релиз</a></div>
+                    <div class="calendar-day" aria-current="date"><span class="calendar-date">4</span><a class="calendar-event tone-info" href="/calendar.html">Созвон</a></div>
                     <div class="calendar-day" data-weekend><span class="calendar-date">5</span></div>
                     <div class="calendar-day" data-weekend><span class="calendar-date">6</span></div>
                   </div>
@@ -959,10 +961,10 @@
                 <div class="overflow-x-auto">
                   <div class="calendar-week" style="--calendar-hours: 7" role="group" aria-label="Неделя 14–20 декабря 2026">
                     <div class="calendar-week-head"><span class="calendar-week-gutter"></span><div class="calendar-week-day"><span class="calendar-week-dow">Пн</span><span class="calendar-week-num">14</span></div><div class="calendar-week-day"><span class="calendar-week-dow">Вт</span><span class="calendar-week-num">15</span></div><div class="calendar-week-day" aria-current="date"><span class="calendar-week-dow">Ср</span><span class="calendar-week-num">16</span></div><div class="calendar-week-day"><span class="calendar-week-dow">Чт</span><span class="calendar-week-num">17</span></div><div class="calendar-week-day"><span class="calendar-week-dow">Пт</span><span class="calendar-week-num">18</span></div><div class="calendar-week-day"><span class="calendar-week-dow">Сб</span><span class="calendar-week-num">19</span></div><div class="calendar-week-day"><span class="calendar-week-dow">Вс</span><span class="calendar-week-num">20</span></div></div>
-                    <div class="calendar-week-allday"><span class="calendar-week-gutter">весь день</span><div class="calendar-week-cell"><a class="calendar-event tone-danger" href="#">Срок: НДС</a></div><div class="calendar-week-cell"></div><div class="calendar-week-cell"></div><div class="calendar-week-cell"></div><div class="calendar-week-cell"><a class="calendar-event tone-success" href="#">Релиз 4.3</a></div><div class="calendar-week-cell"></div><div class="calendar-week-cell"></div></div>
+                    <div class="calendar-week-allday"><span class="calendar-week-gutter">весь день</span><div class="calendar-week-cell"><a class="calendar-event tone-danger" href="/calendar.html">Срок: НДС</a></div><div class="calendar-week-cell"></div><div class="calendar-week-cell"></div><div class="calendar-week-cell"></div><div class="calendar-week-cell"><a class="calendar-event tone-success" href="/calendar.html">Релиз 4.3</a></div><div class="calendar-week-cell"></div><div class="calendar-week-cell"></div></div>
                     <div class="calendar-week-body">
                       <div class="calendar-week-hours" aria-hidden="true"><span>09:00</span><span>10:00</span><span>11:00</span><span>12:00</span><span>13:00</span><span>14:00</span><span>15:00</span></div>
-                      <div class="calendar-week-col"><a class="calendar-week-event tone-info" href="#" style="--from: 4; --span: 1.5" title="13:00–14:30 Бриф по рассылке"><span class="calendar-week-event-title">Бриф по рассылке</span><span class="calendar-week-event-time">13:00–14:30</span></a></div><div class="calendar-week-col"><a class="calendar-week-event tone-neutral" href="#" style="--from: 2.5; --span: 1" title="11:30–12:30 Интервью с кандидатом"><span class="calendar-week-event-title">Интервью с кандидатом</span><span class="calendar-week-event-time">11:30–12:30</span></a></div><div class="calendar-week-col" aria-current="date"><a class="calendar-week-event tone-neutral" data-short href="#" style="--from: 1; --span: 0.5" title="10:00 Стендап"><span class="calendar-week-event-title">Стендап</span><span class="calendar-week-event-time">10:00</span></a><a class="calendar-week-event tone-neutral" href="#" style="--from: 3.5; --span: 1" title="12:30–13:30 Обед с Верой"><span class="calendar-week-event-title">Обед с Верой</span><span class="calendar-week-event-time">12:30–13:30</span></a><a class="calendar-week-event tone-danger" href="#" style="--from: 6; --span: 1" title="15:00–16:00 Синк по НДС"><span class="calendar-week-event-title">Синк по НДС</span><span class="calendar-week-event-time">15:00–16:00</span></a><span class="calendar-week-now" style="--from: 4.67" title="Сейчас 13:40"></span></div><div class="calendar-week-col"><a class="calendar-week-event tone-success" data-lane href="#" style="--from: 2; --span: 1.5" title="11:00–12:30 Демо для клиентов"><span class="calendar-week-event-title">Демо для клиентов</span><span class="calendar-week-event-time">11:00–12:30</span><span class="calendar-week-event-meta">Зал «Роза»</span></a></div><div class="calendar-week-col"><a class="calendar-week-event tone-neutral" href="#" style="--from: 5; --span: 1" title="14:00–15:00 Ревью релиза"><span class="calendar-week-event-title">Ревью релиза</span><span class="calendar-week-event-time">14:00–15:00</span></a></div><div class="calendar-week-col" data-weekend></div><div class="calendar-week-col" data-weekend></div>
+                      <div class="calendar-week-col"><a class="calendar-week-event tone-info" href="/calendar.html" style="--from: 4; --span: 1.5" title="13:00–14:30 Бриф по рассылке"><span class="calendar-week-event-title">Бриф по рассылке</span><span class="calendar-week-event-time">13:00–14:30</span></a></div><div class="calendar-week-col"><a class="calendar-week-event tone-neutral" href="/calendar.html" style="--from: 2.5; --span: 1" title="11:30–12:30 Интервью с кандидатом"><span class="calendar-week-event-title">Интервью с кандидатом</span><span class="calendar-week-event-time">11:30–12:30</span></a></div><div class="calendar-week-col" aria-current="date"><a class="calendar-week-event tone-neutral" data-short href="/calendar.html" style="--from: 1; --span: 0.5" title="10:00 Стендап"><span class="calendar-week-event-title">Стендап</span><span class="calendar-week-event-time">10:00</span></a><a class="calendar-week-event tone-neutral" href="/calendar.html" style="--from: 3.5; --span: 1" title="12:30–13:30 Обед с Верой"><span class="calendar-week-event-title">Обед с Верой</span><span class="calendar-week-event-time">12:30–13:30</span></a><a class="calendar-week-event tone-danger" href="/calendar.html" style="--from: 6; --span: 1" title="15:00–16:00 Синк по НДС"><span class="calendar-week-event-title">Синк по НДС</span><span class="calendar-week-event-time">15:00–16:00</span></a><span class="calendar-week-now" style="--from: 4.67" title="Сейчас 13:40"></span></div><div class="calendar-week-col"><a class="calendar-week-event tone-success" data-lane href="/calendar.html" style="--from: 2; --span: 1.5" title="11:00–12:30 Демо для клиентов"><span class="calendar-week-event-title">Демо для клиентов</span><span class="calendar-week-event-time">11:00–12:30</span><span class="calendar-week-event-meta">Зал «Роза»</span></a></div><div class="calendar-week-col"><a class="calendar-week-event tone-neutral" href="/calendar.html" style="--from: 5; --span: 1" title="14:00–15:00 Ревью релиза"><span class="calendar-week-event-title">Ревью релиза</span><span class="calendar-week-event-time">14:00–15:00</span></a></div><div class="calendar-week-col" data-weekend></div><div class="calendar-week-col" data-weekend></div>
                     </div>
                   </div>
                 </div>
@@ -970,10 +972,10 @@
 
               <div class="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[18rem_minmax(0,1fr)]">
                 <ul class="chat-list scrollbar-none self-start overflow-x-auto rounded-(--rose-radius-card) bg-canvas p-2 lg:overflow-visible" aria-label="Диалоги">
-                    <li><a class="chat-item" href="#" aria-current="true"><span class="avatar" data-status="online">АК</span><span class="chat-item-body"><span class="chat-item-row"><span class="chat-item-name">Анна Ковалёва</span><time class="chat-item-time">10:42</time></span><span class="chat-item-row"><span class="chat-item-text">Договорились, до встречи!</span></span></span></a></li>
-                    <li><a class="chat-item" href="#" data-unread><span class="avatar avatar-square bg-(--rose-info-soft) text-(--rose-info-soft-fg)">ДЗ</span><span class="chat-item-body"><span class="chat-item-row"><span class="chat-item-name">Команда «Дизайн»</span><time class="chat-item-time">10:15</time></span><span class="chat-item-row"><span class="chat-item-text">Дмитрий: релиз перенесли</span><span class="badge badge-solid" aria-label="3 непрочитанных">3</span></span></span></a></li>
-                    <li><a class="chat-item" href="#"><span class="avatar bg-(--rose-success-soft) text-(--rose-success-soft-fg)" data-status="away">ДО</span><span class="chat-item-body"><span class="chat-item-row"><span class="chat-item-name">Дмитрий Орлов</span><time class="chat-item-time">09:30</time></span><span class="chat-item-row"><span class="chat-item-text">Скинул правки по каталогу</span></span></span></a></li>
-                    <li><a class="chat-item" href="#" data-unread><span class="avatar bg-(--rose-info-soft) text-(--rose-info-soft-fg)" data-status="busy">МС</span><span class="chat-item-body"><span class="chat-item-row"><span class="chat-item-name">Мария Соколова</span><time class="chat-item-time">Вчера</time></span><span class="chat-item-row"><span class="chat-item-text">Счёт отправлен, проверьте почту</span><span class="badge badge-solid" aria-label="1 непрочитанных">1</span></span></span></a></li>
+                    <li><a class="chat-item" href="/chat.html" aria-current="true"><span class="avatar" data-status="online">АК</span><span class="chat-item-body"><span class="chat-item-row"><span class="chat-item-name">Анна Ковалёва</span><time class="chat-item-time">10:42</time></span><span class="chat-item-row"><span class="chat-item-text">Договорились, до встречи!</span></span></span></a></li>
+                    <li><a class="chat-item" href="/chat.html" data-unread><span class="avatar avatar-square bg-(--rose-info-soft) text-(--rose-info-soft-fg)">ДЗ</span><span class="chat-item-body"><span class="chat-item-row"><span class="chat-item-name">Команда «Дизайн»</span><time class="chat-item-time">10:15</time></span><span class="chat-item-row"><span class="chat-item-text">Дмитрий: релиз перенесли</span><span class="badge badge-solid" aria-label="3 непрочитанных">3</span></span></span></a></li>
+                    <li><a class="chat-item" href="/chat.html"><span class="avatar bg-(--rose-success-soft) text-(--rose-success-soft-fg)" data-status="away">ДО</span><span class="chat-item-body"><span class="chat-item-row"><span class="chat-item-name">Дмитрий Орлов</span><time class="chat-item-time">09:30</time></span><span class="chat-item-row"><span class="chat-item-text">Скинул правки по каталогу</span></span></span></a></li>
+                    <li><a class="chat-item" href="/chat.html" data-unread><span class="avatar bg-(--rose-info-soft) text-(--rose-info-soft-fg)" data-status="busy">МС</span><span class="chat-item-body"><span class="chat-item-row"><span class="chat-item-name">Мария Соколова</span><time class="chat-item-time">Вчера</time></span><span class="chat-item-row"><span class="chat-item-text">Счёт отправлен, проверьте почту</span><span class="badge badge-solid" aria-label="1 непрочитанных">1</span></span></span></a></li>
                 </ul>
 
                 <div class="rounded-(--rose-radius-card) bg-canvas p-3">
@@ -1070,7 +1072,7 @@
                   <div class="product-body">
                     <div class="product-info">
                       <p class="product-category">Аудио</p>
-                      <h3 class="product-title"><a href="#">Наушники Aura Pro</a></h3>
+                      <h3 class="product-title"><a href="/products.html">Наушники Aura Pro</a></h3>
                       <p class="product-sku">AU-2041</p>
                     </div>
                     <p class="product-price-row"><span class="product-price">12 990&nbsp;₽</span><s class="product-price-old">15 490&nbsp;₽</s></p>
@@ -1091,7 +1093,7 @@
                     <div class="product-info">
                       <div class="product-flags"><span class="badge badge-dot tone-warning">Мало</span></div>
                       <p class="product-category">Электроника</p>
-                      <h3 class="product-title"><a href="#">Ноутбук Vertex 14</a></h3>
+                      <h3 class="product-title"><a href="/products.html">Ноутбук Vertex 14</a></h3>
                       <p class="product-sku">NB-3320</p>
                     </div>
                     <p class="product-price-row"><span class="product-price">74 900&nbsp;₽</span></p>
@@ -1112,7 +1114,7 @@
                     <div class="product-info">
                       <div class="product-flags"><span class="badge badge-dot tone-danger">Нет в наличии</span></div>
                       <p class="product-category">Электроника</p>
-                      <h3 class="product-title"><a href="#">Планшет Slate 10</a></h3>
+                      <h3 class="product-title"><a href="/products.html">Планшет Slate 10</a></h3>
                       <p class="product-sku">TB-2210</p>
                     </div>
                     <p class="product-price-row"><span class="product-price">21 900&nbsp;₽</span></p>
@@ -1167,9 +1169,9 @@
               <div class="detail-layout">
                 <div class="detail-layout-body">
                   <ul class="list rounded-(--rose-radius-card) border">
-                    <li><a class="list-row" href="#"><span class="avatar">ВК</span><span class="min-w-0 flex-1"><span class="block font-medium">ООО «Вектор»</span><span class="block text-xs text-fg-muted">Заказ #1047 · 118 000 ₽</span></span><span class="badge tone-warning">Ожидает</span></a></li>
-                    <li><a class="list-row" href="#"><span class="avatar">МС</span><span class="min-w-0 flex-1"><span class="block font-medium">Мария Соколова</span><span class="block text-xs text-fg-muted">Заказ #1048 · 12 990 ₽</span></span><span class="badge tone-success">Оплачен</span></a></li>
-                    <li><a class="list-row" href="#"><span class="avatar">ДО</span><span class="min-w-0 flex-1"><span class="block font-medium">Дмитрий Орлов</span><span class="block text-xs text-fg-muted">Заказ #1049 · 4 200 ₽</span></span><span class="badge tone-danger">Возврат</span></a></li>
+                    <li><a class="list-row" href="/orders.html"><span class="avatar">ВК</span><span class="min-w-0 flex-1"><span class="block font-medium">ООО «Вектор»</span><span class="block text-xs text-fg-muted">Заказ #1047 · 118 000 ₽</span></span><span class="badge tone-warning">Ожидает</span></a></li>
+                    <li><a class="list-row" href="/orders.html"><span class="avatar">МС</span><span class="min-w-0 flex-1"><span class="block font-medium">Мария Соколова</span><span class="block text-xs text-fg-muted">Заказ #1048 · 12 990 ₽</span></span><span class="badge tone-success">Оплачен</span></a></li>
+                    <li><a class="list-row" href="/orders.html"><span class="avatar">ДО</span><span class="min-w-0 flex-1"><span class="block font-medium">Дмитрий Орлов</span><span class="block text-xs text-fg-muted">Заказ #1049 · 4 200 ₽</span></span><span class="badge tone-danger">Возврат</span></a></li>
                   </ul>
                   <aside class="detail" aria-labelledby="cs-order-title" data-rose-dismissible data-rose-dismiss-mode="hide">
                     <header class="detail-header">
@@ -1656,5 +1658,6 @@
         <button class="btn" data-rose-modal-close>Применить</button>
       </div>
     </dialog>
+    <script type="module" src="/src/pages/components.ts"></script>
   </body>
 </html>

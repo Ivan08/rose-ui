@@ -49,6 +49,55 @@ function keepInView(dropdown: HTMLElement): void {
   if (shift) menu.style.translate = `${Math.round(shift)}px`;
 }
 
+/**
+ * Меню внутри прокручиваемого или обрезающего контейнера (.table-wrap, карточка с overflow)
+ * обрезалось бы его краем или растягивало прокрутку. Такое меню на время открытия «всплывает»:
+ * position: fixed рядом с кнопкой — вниз, а если снизу не хватает места — вверх. Пока оно открыто,
+ * прокрутка страницы или контейнера его закрывает: меню не должно отрываться от кнопки.
+ */
+function isClipped(dropdown: HTMLElement): boolean {
+  for (let el = dropdown.parentElement; el && el !== document.body; el = el.parentElement) {
+    const { overflowX, overflowY } = getComputedStyle(el);
+    if (overflowX !== 'visible' || overflowY !== 'visible') return true;
+  }
+  return false;
+}
+
+function float(dropdown: HTMLElement): void {
+  const menu = menuOf(dropdown);
+  const trigger = triggerOf(dropdown);
+  if (!menu || !trigger) return;
+  dropdown.dataset.floating = '';
+  Object.assign(menu.style, { position: 'fixed', translate: '', right: 'auto', bottom: 'auto' });
+
+  const box = trigger.getBoundingClientRect();
+  const { offsetWidth: width, offsetHeight: height } = menu;
+  const below = innerHeight - box.bottom - EDGE;
+  const above = box.top - EDGE;
+  const up = height > below && above > below;
+  const top = up ? Math.max(EDGE, box.top - 4 - height) : box.bottom + 4;
+  const wanted = menu.getAttribute('data-align') === 'end' ? box.right - width : box.left;
+  const max = document.documentElement.clientWidth - width - EDGE;
+
+  // Начало координат fixed — окно, но внутри предка с transform/contain (например, @container) — он сам;
+  // узнаём его пробным элементом, который лежит там же, где меню
+  const probe = document.createElement('span');
+  probe.style.cssText = 'position:fixed;top:0;left:0;width:0;height:0;visibility:hidden';
+  menu.before(probe);
+  const origin = probe.getBoundingClientRect();
+  probe.remove();
+
+  menu.style.top = `${Math.round(top - origin.top)}px`;
+  menu.style.left = `${Math.round(Math.min(Math.max(EDGE, wanted), Math.max(EDGE, max)) - origin.left)}px`;
+}
+
+function unfloat(dropdown: HTMLElement): void {
+  if (!('floating' in dropdown.dataset)) return;
+  delete dropdown.dataset.floating;
+  const menu = menuOf(dropdown);
+  if (menu) for (const key of ['position', 'top', 'left', 'right', 'bottom', 'translate'] as const) menu.style[key] = '';
+}
+
 export function openDropdown(dropdown: HTMLElement, focus: 'first' | 'last' | false = false): void {
   if (!isOpen(dropdown)) {
     if (!emit(dropdown, 'dropdown:open', undefined, true)) return;
@@ -57,7 +106,8 @@ export function openDropdown(dropdown: HTMLElement, focus: 'first' | 'last' | fa
     }
     dropdown.dataset.state = 'open';
     triggerOf(dropdown)?.setAttribute('aria-expanded', 'true');
-    keepInView(dropdown);
+    if (isClipped(dropdown)) float(dropdown);
+    else keepInView(dropdown);
   }
   if (focus) {
     const items = itemsOf(dropdown);
@@ -68,6 +118,7 @@ export function openDropdown(dropdown: HTMLElement, focus: 'first' | 'last' | fa
 export function closeDropdown(dropdown: HTMLElement, { restoreFocus = false } = {}): void {
   if (!isOpen(dropdown)) return;
   dropdown.dataset.state = 'closed';
+  unfloat(dropdown);
   const trigger = triggerOf(dropdown);
   trigger?.setAttribute('aria-expanded', 'false');
   if (restoreFocus) trigger?.focus();
@@ -180,7 +231,18 @@ export function mountDropdown(root: Root): Cleanup {
     if (isPanel(menuOf(dropdown)) && !dropdown.contains(relatedTarget)) closeDropdown(dropdown);
   };
 
+  // Всплывшее меню (см. float) закрываем при прокрутке снаружи него и при смене размера окна
+  const closeFloating = (event: Event) => {
+    for (const dropdown of openDropdowns(root)) {
+      if (!('floating' in dropdown.dataset)) continue;
+      if (event.target instanceof Node && dropdown.contains(event.target)) continue;
+      closeDropdown(dropdown);
+    }
+  };
+
   return combine([
+    listen(window, 'scroll', closeFloating, { capture: true, passive: true }),
+    listen(window, 'resize', closeFloating, { passive: true }),
     listen(root, 'click', onClick),
     listen(root, 'keydown', onKeydown),
     listen(root, 'focusout', onFocusout),

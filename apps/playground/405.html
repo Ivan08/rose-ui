@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <!-- @include head.html title="Метод не поддерживается" -->
+  </head>
+  <body>
+    <!-- @include error.html code="405" label="Ошибка 405" lead="4" tail="5" icon="ban" title="Метод не поддерживается" text="Страница существует, но не принимает такой тип запроса. Например, адрес, который открывается только по ссылке, получил отправку формы." trace="POST /reports/export — HTTP 405 Method Not Allowed" foot="Rose UI 0.1 · метод запроса не разрешён" -->
+        <dl class="desc-list">
+          <div><dt>Ваш запрос</dt><dd><code class="font-mono text-sm">POST /reports/export</code></dd></div>
+          <div>
+            <dt>Разрешено</dt>
+            <dd class="flex flex-wrap gap-1.5">
+              <span class="badge badge-outline tone-success font-mono">GET</span>
+              <span class="badge badge-outline tone-success font-mono">HEAD</span>
+              <span class="badge badge-outline tone-success font-mono">OPTIONS</span>
+            </dd>
+          </div>
+        </dl>
+
+        <p class="text-fg-muted">Откройте страницу обычным переходом по ссылке, а не отправкой формы или повторной отправкой данных после обновления.</p>
+
+        <div class="error-actions">
+          <button type="button" class="btn btn-lg" data-error-back><i data-icon="arrow-left"></i>Назад</button>
+          <a class="btn btn-lg btn-outline tone-neutral" href="/index.html"><i data-icon="home"></i>На главную</a>
+        </div>
+    <!-- @include error-end.html -->
+    <script type="module" src="/src/pages/error.ts"></script>
+  </body>
+</html>

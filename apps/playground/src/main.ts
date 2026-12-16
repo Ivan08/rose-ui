@@ -13,8 +13,8 @@ function setupDevicePreview() {
   const embedded = window.top !== window.self;
   const page = location.pathname.replace(/^\//, '') || 'index.html';
   for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-device-preview]')) {
-    if (embedded) link.hidden = true;
-    else link.href = `/preview.html?page=${encodeURIComponent(page)}&device=phone`;
+    // Внутри рамки ссылка уже скрыта стилями до отрисовки (data-embedded, см. head.html)
+    if (!embedded) link.href = `/preview.html?page=${encodeURIComponent(page)}&device=phone`;
   }
 }
 

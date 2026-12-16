@@ -1,0 +1,29 @@
+<!-- Каркас страницы ошибки, начало: подключайте перед содержимым карточки, а после него — error-end.html.
+     Параметры: code (в панели «Рельса»), label (подпись цифр для скринридеров), lead и tail (цифры вокруг значка; пустые — значок один),
+     icon, title, text, trace и foot (две строки панели «Рельса»). В значениях нельзя двойные кавычки — вместо них «ёлочки». -->
+<main class="auth auth-split">
+  <!-- Боковая панель: показывает её «Рельс»; в «Лепестке» код ошибки стоит в карточке -->
+  <aside class="auth-aside" aria-hidden="true">
+    <a class="auth-aside-brand" href="/index.html" tabindex="-1">
+      <span class="auth-aside-logo"><i data-icon="rose"></i></span>Rose Admin
+    </a>
+    <div>
+      <p class="auth-code">{{ code }}</p>
+      <p class="mt-4 font-mono text-xs text-(--rose-sidebar-muted)">{{ trace }}</p>
+    </div>
+    <p class="auth-aside-foot">{{ foot }}</p>
+  </aside>
+
+  <div class="auth-main">
+    <div class="auth-card auth-card-wide">
+      <header class="auth-header">
+        <div class="error-code" role="img" aria-label="{{ label }}">
+          <span aria-hidden="true">{{ lead }}</span><i data-icon="{{ icon }}" aria-hidden="true"></i><span aria-hidden="true">{{ tail }}</span>
+        </div>
+        <div>
+          <h1 class="auth-title">{{ title }}</h1>
+          <p class="auth-text mx-auto max-w-md">{{ text }}</p>
+        </div>
+      </header>
+
+      <div class="auth-form">

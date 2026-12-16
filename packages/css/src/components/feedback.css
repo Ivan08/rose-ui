@@ -78,6 +78,34 @@
     }
   }
 
+  /*
+   * Блок обновляется (aria-busy="true" на нём или выше): помеченные data-skeleton места становятся
+   * заглушками тех же размеров — текст прозрачен, вложенное скрыто, раскладка не прыгает.
+   */
+  [aria-busy='true'] [data-skeleton] {
+    background:
+      linear-gradient(
+          90deg,
+          transparent,
+          color-mix(in oklab, var(--color-surface) 60%, transparent),
+          transparent
+        )
+        0 0 / 200% 100% no-repeat,
+      var(--color-surface-3);
+    animation: rose-shimmer 1.4s linear infinite;
+    color: transparent !important; /* утилиты text-* лежат в слое выше, без !important цвет текста перебьют */
+    pointer-events: none;
+    user-select: none;
+
+    &:not(.progress) {
+      border-radius: var(--radius-md);
+    }
+
+    & > * {
+      visibility: hidden;
+    }
+  }
+
   /* CSS-подсказка: <button data-tooltip="Сохранить" data-tooltip-side="bottom"> */
   [data-tooltip] {
     position: relative;

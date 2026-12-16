@@ -50,6 +50,11 @@
  *   </aside>
  * </div>
  *
+ * Действия с диалогом (модуль chat: data-rose-chat-action): карточка собеседника скрывается и показывается
+ * (data-profile="open|closed" на корне; от 90rem стоит рядом с лентой, уже — выезжает шторкой с затемнением
+ * и кнопкой .chat-profile-close), «без звука» отмечается значком .chat-muted у имени (data-muted),
+ * когда диалогов не осталось, корень получает data-empty и карточка диалога прячется.
+ *
  * Узкий экран (< lg): сначала список диалогов, по выбору — диалог с кнопкой «назад» в шапке.
  * Что показано, задаёт data-view на корне ("list" или "dialog"): разметка приходит со значением
  * "list", а модуль переключает его — страница не мигает. На широком экране видны и список, и диалог.
@@ -167,6 +172,33 @@
     flex-shrink: 0;
   }
 
+  /* Диалог без звука: значок и приглушённый счётчик */
+  .chat-muted {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-self: center;
+    color: var(--color-fg-subtle);
+
+    & > svg {
+      width: 0.875rem;
+      height: 0.875rem;
+    }
+  }
+
+  .chat-item-row > .chat-muted {
+    margin-left: auto;
+  }
+
+  .chat-head-name > .chat-muted {
+    margin-left: 0.5rem;
+    vertical-align: -0.1em;
+  }
+
+  .chat-item[data-muted] .badge-solid {
+    background-color: var(--color-surface-3);
+    color: var(--color-fg-muted);
+  }
+
   /* Пункт-кнопка (выбор собеседника в окне «Новый диалог»): та же строка, что и в списке диалогов */
   button.chat-item {
     width: 100%;
@@ -225,6 +257,11 @@
     gap: var(--messenger-gap, 1rem);
     height: calc(100dvh - 15rem);
     min-height: 34rem;
+  }
+
+  /* Диалогов не осталось: вместо ленты — заглушка [data-rose-chat-none] */
+  [data-rose-chat][data-empty] .messenger {
+    display: none;
   }
 
   .messenger-main {
@@ -397,6 +434,60 @@
     }
   }
 
+  /* Скрыта выбором пользователя («Скрыть профиль» в меню диалога) */
+  [data-rose-chat][data-profile='closed'] .chat-profile {
+    display: none;
+  }
+
+  /* Кнопка закрытия есть только у шторки */
+  .chat-profile > .chat-profile-close {
+    display: none;
+  }
+
+  /* Уже 90rem карточка не помещается рядом с лентой и выезжает поверх неё, лента затемняется */
+  @media (width < 90rem) {
+    .messenger {
+      position: relative;
+    }
+
+    [data-rose-chat][data-profile='open'] {
+      & .messenger::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: 10;
+        border-radius: var(--rose-radius-card);
+        background-color: var(--color-overlay);
+        animation: var(--animate-fade-in);
+      }
+
+      & .chat-profile {
+        position: absolute;
+        inset-block: 0;
+        right: 0;
+        z-index: 11;
+        display: flex;
+        width: min(20rem, 100%);
+        box-shadow: var(--shadow-pop);
+        animation: rose-chat-sheet-in 220ms cubic-bezier(0.2, 0.9, 0.3, 1);
+
+        & > .chat-profile-close {
+          position: absolute;
+          top: 0.625rem;
+          right: 0.625rem;
+          display: inline-flex;
+        }
+      }
+    }
+  }
+
+  @keyframes rose-chat-sheet-in {
+    from {
+      opacity: 0;
+      translate: 1.5rem 0;
+    }
+  }
+
   /* Содержимое карточки одного диалога: в разметке их несколько, виден один */
   .chat-profile-pane {
     display: flex;
@@ -433,6 +524,11 @@
     margin-top: 0.875rem;
   }
 
+  /* «Без звука» нажата: фон как у наведённой кнопки */
+  .chat-profile-actions > .btn[aria-pressed='true'] {
+    background-color: var(--tone-soft);
+  }
+
   .chat-profile-title {
     margin-bottom: 0.625rem;
     font-size: var(--text-xs);
@@ -452,6 +548,16 @@
     & dd {
       overflow-wrap: anywhere;
       color: var(--color-fg);
+    }
+  }
+
+  /* Поиск по диалогу (его строку и подсветку делает страница): реплики с совпадением в рамке, текущая — ярче */
+  .chat-bubble[data-find] {
+    outline: 2px solid color-mix(in oklab, var(--rose-warning-solid) 40%, transparent);
+    outline-offset: 2px;
+
+    &[data-find='current'] {
+      outline-color: var(--rose-warning-solid);
     }
   }
 

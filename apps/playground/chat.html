@@ -174,6 +174,12 @@
               <p>Попробуйте другое имя или слово из сообщения.</p>
             </div>
             <p class="sr-only" role="status" data-rose-chat-status></p>
+            <!-- Все диалоги ушли в архив или удалены -->
+            <div class="chat-list-empty" data-rose-chat-none hidden>
+              <i data-icon="message-text"></i>
+              <p class="chat-list-empty-title">Диалогов нет</p>
+              <p>Начните новый — он появится в этом списке.</p>
+            </div>
           </aside>
           <main class="page">
             <div class="page-header">
@@ -198,6 +204,20 @@
                   <i data-icon="check-double"></i>Прочитать все
                 </button>
                 <button class="btn" data-rose-modal-open="chat-new">
+                  <i data-icon="message-text"></i>Новое сообщение
+                </button>
+              </div>
+            </div>
+
+            <div class="card" data-rose-chat-none hidden>
+              <div class="empty">
+                <i data-icon="message-text"></i>
+                <p class="empty-title">Диалогов нет</p>
+                <p class="empty-text">
+                  Все переписки в архиве или удалены. Начните новый диалог — он появится в списке
+                  слева.
+                </p>
+                <button type="button" class="btn btn-sm mt-2" data-rose-modal-open="chat-new">
                   <i data-icon="message-text"></i>Новое сообщение
                 </button>
               </div>
@@ -291,6 +311,7 @@
                       aria-label="Позвонить"
                       data-tooltip="Позвонить"
                       data-tooltip-side="bottom"
+                      data-chat-call
                     >
                       <i data-icon="phone"></i>
                     </button>
@@ -299,6 +320,7 @@
                       aria-label="Поиск по диалогу"
                       data-tooltip="Поиск по диалогу"
                       data-tooltip-side="bottom"
+                      data-chat-find
                     >
                       <i data-icon="search"></i>
                     </button>
@@ -311,29 +333,108 @@
                         <i data-icon="ellipsis"></i>
                       </button>
                       <div class="dropdown-menu" role="menu" data-align="end">
-                        <button class="dropdown-item sm:hidden" role="menuitem">
+                        <button class="dropdown-item sm:hidden" role="menuitem" data-chat-call>
                           <i data-icon="phone"></i>Позвонить
                         </button>
-                        <button class="dropdown-item" role="menuitem">
-                          <i data-icon="user"></i>Открыть профиль
+                        <button
+                          class="dropdown-item"
+                          role="menuitem"
+                          data-rose-chat-action="profile"
+                        >
+                          <i data-icon="user"></i>
+                          <span data-rose-chat-if="!profile">Открыть профиль</span>
+                          <span data-rose-chat-if="profile" hidden>Скрыть профиль</span>
                         </button>
-                        <button class="dropdown-item sm:hidden" role="menuitem">
+                        <button class="dropdown-item sm:hidden" role="menuitem" data-chat-find>
                           <i data-icon="search"></i>Поиск по диалогу
                         </button>
-                        <button class="dropdown-item" role="menuitem">
-                          <i data-icon="bell-off"></i>Отключить уведомления
+                        <!-- Подпись и значок меняются вместе с состоянием диалога (data-rose-chat-if) -->
+                        <button class="dropdown-item" role="menuitem" data-rose-chat-action="mute">
+                          <span
+                            class="contents text-fg-subtle [&>svg]:size-4 [&>svg]:shrink-0"
+                            data-rose-chat-if="!muted"
+                            ><i data-icon="bell-off"></i
+                          ></span>
+                          <span
+                            class="contents text-fg-subtle [&>svg]:size-4 [&>svg]:shrink-0"
+                            data-rose-chat-if="muted"
+                            hidden
+                            ><i data-icon="bell"></i
+                          ></span>
+                          <span data-rose-chat-if="!muted">Отключить уведомления</span>
+                          <span data-rose-chat-if="muted" hidden>Включить уведомления</span>
                         </button>
-                        <button class="dropdown-item" role="menuitem">
+                        <button
+                          class="dropdown-item"
+                          role="menuitem"
+                          data-rose-chat-action="archive"
+                        >
                           <i data-icon="archive"></i>В архив
                         </button>
                         <div class="dropdown-divider"></div>
-                        <button class="dropdown-item dropdown-item-danger" role="menuitem">
+                        <button
+                          class="dropdown-item dropdown-item-danger"
+                          role="menuitem"
+                          data-rose-chat-action="delete"
+                          data-rose-chat-confirm="chat-delete"
+                        >
                           <i data-icon="trash"></i>Удалить диалог
                         </button>
                       </div>
                     </div>
                   </div>
                 </header>
+
+                <!-- Поиск по открытому диалогу: src/pages/chat.ts подсвечивает найденные реплики -->
+                <div
+                  class="flex items-center gap-2 border-b border-(--rose-card-divider) px-4 py-2 sm:px-(--rose-card-pad)"
+                  role="search"
+                  aria-label="Поиск по диалогу"
+                  data-chat-find-bar
+                  hidden
+                >
+                  <div class="input-group min-w-0 flex-1">
+                    <i data-icon="search"></i>
+                    <input
+                      class="input input-sm"
+                      type="search"
+                      placeholder="Найти в переписке"
+                      aria-label="Найти в переписке"
+                      autocomplete="off"
+                      data-chat-find-input
+                    />
+                  </div>
+                  <span
+                    class="shrink-0 text-xs text-fg-muted numeric"
+                    role="status"
+                    aria-live="polite"
+                    data-chat-find-count
+                  ></span>
+                  <button
+                    type="button"
+                    class="btn btn-ghost btn-icon btn-sm tone-neutral"
+                    aria-label="Предыдущее совпадение"
+                    data-chat-find-step="-1"
+                  >
+                    <i data-icon="chevron-up"></i>
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-ghost btn-icon btn-sm tone-neutral"
+                    aria-label="Следующее совпадение"
+                    data-chat-find-step="1"
+                  >
+                    <i data-icon="chevron-down"></i>
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-ghost btn-icon btn-sm tone-neutral"
+                    aria-label="Закрыть поиск"
+                    data-chat-find-close
+                  >
+                    <i data-icon="x"></i>
+                  </button>
+                </div>
 
                 <div
                   class="chat-log"
@@ -390,6 +491,7 @@
                               type="button"
                               class="btn btn-ghost btn-icon btn-sm tone-neutral"
                               aria-label="Скачать order-card-v3.pdf"
+                              data-chat-download
                             >
                               <i data-icon="download"></i>
                             </button>
@@ -561,6 +663,7 @@
                               type="button"
                               class="btn btn-ghost btn-icon btn-sm tone-neutral"
                               aria-label="Скачать katalog-pravki.xlsx"
+                              data-chat-download
                             >
                               <i data-icon="download"></i>
                             </button>
@@ -626,6 +729,7 @@
                               type="button"
                               class="btn btn-ghost btn-icon btn-sm tone-neutral"
                               aria-label="Скачать schet-dekabr.pdf"
+                              data-chat-download
                             >
                               <i data-icon="download"></i>
                             </button>
@@ -785,9 +889,18 @@
                       class="btn btn-ghost btn-icon btn-sm tone-neutral"
                       aria-label="Прикрепить файл"
                       data-tooltip="Прикрепить файл"
+                      data-chat-attach
                     >
                       <i data-icon="paperclip"></i>
                     </button>
+                    <input
+                      type="file"
+                      multiple
+                      hidden
+                      tabindex="-1"
+                      aria-hidden="true"
+                      data-chat-attach-input
+                    />
                     <textarea
                       rows="1"
                       placeholder="Напишите сообщение…"
@@ -812,6 +925,15 @@
 
               <!-- Собеседник: только на широких экранах -->
               <aside class="card chat-profile" aria-label="О собеседнике">
+                <!-- Нужна только когда карточка выезжает шторкой (< 90rem) -->
+                <button
+                  type="button"
+                  class="btn btn-ghost btn-icon btn-sm tone-neutral chat-profile-close"
+                  aria-label="Закрыть профиль"
+                  data-rose-chat-action="profile"
+                >
+                  <i data-icon="x"></i>
+                </button>
                 <div class="chat-profile-pane" data-rose-chat-panel="anna">
                   <div class="chat-profile-head">
                     <span class="avatar avatar-xl" data-status="online">АК</span>
@@ -823,22 +945,25 @@
                         class="btn btn-outline btn-icon btn-sm tone-neutral"
                         aria-label="Позвонить"
                         data-tooltip="Позвонить"
+                        data-chat-call
                       >
                         <i data-icon="phone"></i>
                       </button>
-                      <button
-                        type="button"
+                      <a
                         class="btn btn-outline btn-icon btn-sm tone-neutral"
+                        href="mailto:anna@rose.ru"
                         aria-label="Написать на почту"
                         data-tooltip="Написать на почту"
                       >
                         <i data-icon="mail"></i>
-                      </button>
+                      </a>
                       <button
                         type="button"
                         class="btn btn-outline btn-icon btn-sm tone-neutral"
-                        aria-label="Отключить уведомления"
-                        data-tooltip="Отключить уведомления"
+                        aria-label="Без звука"
+                        aria-pressed="false"
+                        data-tooltip="Без звука"
+                        data-rose-chat-action="mute"
                       >
                         <i data-icon="bell-off"></i>
                       </button>
@@ -903,14 +1028,17 @@
                         class="btn btn-outline btn-icon btn-sm tone-neutral"
                         aria-label="Добавить участника"
                         data-tooltip="Добавить участника"
+                        data-rose-toast='{"title":"Добавление участников","text":"В демо-версии приглашения не отправляются.","tone":"info"}'
                       >
                         <i data-icon="user-plus"></i>
                       </button>
                       <button
                         type="button"
                         class="btn btn-outline btn-icon btn-sm tone-neutral"
-                        aria-label="Отключить уведомления"
-                        data-tooltip="Отключить уведомления"
+                        aria-label="Без звука"
+                        aria-pressed="false"
+                        data-tooltip="Без звука"
+                        data-rose-chat-action="mute"
                       >
                         <i data-icon="bell-off"></i>
                       </button>
@@ -965,22 +1093,25 @@
                         class="btn btn-outline btn-icon btn-sm tone-neutral"
                         aria-label="Позвонить"
                         data-tooltip="Позвонить"
+                        data-chat-call
                       >
                         <i data-icon="phone"></i>
                       </button>
-                      <button
-                        type="button"
+                      <a
                         class="btn btn-outline btn-icon btn-sm tone-neutral"
+                        href="mailto:dmitry@rose.ru"
                         aria-label="Написать на почту"
                         data-tooltip="Написать на почту"
                       >
                         <i data-icon="mail"></i>
-                      </button>
+                      </a>
                       <button
                         type="button"
                         class="btn btn-outline btn-icon btn-sm tone-neutral"
-                        aria-label="Отключить уведомления"
-                        data-tooltip="Отключить уведомления"
+                        aria-label="Без звука"
+                        aria-pressed="false"
+                        data-tooltip="Без звука"
+                        data-rose-chat-action="mute"
                       >
                         <i data-icon="bell-off"></i>
                       </button>
@@ -1032,22 +1163,25 @@
                         class="btn btn-outline btn-icon btn-sm tone-neutral"
                         aria-label="Позвонить"
                         data-tooltip="Позвонить"
+                        data-chat-call
                       >
                         <i data-icon="phone"></i>
                       </button>
-                      <button
-                        type="button"
+                      <a
                         class="btn btn-outline btn-icon btn-sm tone-neutral"
+                        href="mailto:maria@rose.ru"
                         aria-label="Написать на почту"
                         data-tooltip="Написать на почту"
                       >
                         <i data-icon="mail"></i>
-                      </button>
+                      </a>
                       <button
                         type="button"
                         class="btn btn-outline btn-icon btn-sm tone-neutral"
-                        aria-label="Отключить уведомления"
-                        data-tooltip="Отключить уведомления"
+                        aria-label="Без звука"
+                        aria-pressed="false"
+                        data-tooltip="Без звука"
+                        data-rose-chat-action="mute"
                       >
                         <i data-icon="bell-off"></i>
                       </button>
@@ -1095,22 +1229,25 @@
                         class="btn btn-outline btn-icon btn-sm tone-neutral"
                         aria-label="Позвонить"
                         data-tooltip="Позвонить"
+                        data-chat-call
                       >
                         <i data-icon="phone"></i>
                       </button>
-                      <button
-                        type="button"
+                      <a
                         class="btn btn-outline btn-icon btn-sm tone-neutral"
+                        href="mailto:olga@rose.ru"
                         aria-label="Написать на почту"
                         data-tooltip="Написать на почту"
                       >
                         <i data-icon="mail"></i>
-                      </button>
+                      </a>
                       <button
                         type="button"
                         class="btn btn-outline btn-icon btn-sm tone-neutral"
-                        aria-label="Отключить уведомления"
-                        data-tooltip="Отключить уведомления"
+                        aria-label="Без звука"
+                        aria-pressed="false"
+                        data-tooltip="Без звука"
+                        data-rose-chat-action="mute"
                       >
                         <i data-icon="bell-off"></i>
                       </button>
@@ -1146,22 +1283,25 @@
                         class="btn btn-outline btn-icon btn-sm tone-neutral"
                         aria-label="Позвонить"
                         data-tooltip="Позвонить"
+                        data-chat-call
                       >
                         <i data-icon="phone"></i>
                       </button>
-                      <button
-                        type="button"
+                      <a
                         class="btn btn-outline btn-icon btn-sm tone-neutral"
+                        href="mailto:a.smirnov@rose.ru"
                         aria-label="Написать на почту"
                         data-tooltip="Написать на почту"
                       >
                         <i data-icon="mail"></i>
-                      </button>
+                      </a>
                       <button
                         type="button"
                         class="btn btn-outline btn-icon btn-sm tone-neutral"
-                        aria-label="Отключить уведомления"
-                        data-tooltip="Отключить уведомления"
+                        aria-label="Без звука"
+                        aria-pressed="false"
+                        data-tooltip="Без звука"
+                        data-rose-chat-action="mute"
                       >
                         <i data-icon="bell-off"></i>
                       </button>
@@ -1200,22 +1340,25 @@
                         class="btn btn-outline btn-icon btn-sm tone-neutral"
                         aria-label="Позвонить"
                         data-tooltip="Позвонить"
+                        data-chat-call
                       >
                         <i data-icon="phone"></i>
                       </button>
-                      <button
-                        type="button"
+                      <a
                         class="btn btn-outline btn-icon btn-sm tone-neutral"
+                        href="mailto:p.nikitin@sever-trade.ru"
                         aria-label="Написать на почту"
                         data-tooltip="Написать на почту"
                       >
                         <i data-icon="mail"></i>
-                      </button>
+                      </a>
                       <button
                         type="button"
                         class="btn btn-outline btn-icon btn-sm tone-neutral"
-                        aria-label="Отключить уведомления"
-                        data-tooltip="Отключить уведомления"
+                        aria-label="Без звука"
+                        aria-pressed="false"
+                        data-tooltip="Без звука"
+                        data-rose-chat-action="mute"
                       >
                         <i data-icon="bell-off"></i>
                       </button>
@@ -1266,22 +1409,25 @@
                         class="btn btn-outline btn-icon btn-sm tone-neutral"
                         aria-label="Позвонить"
                         data-tooltip="Позвонить"
+                        data-chat-call
                       >
                         <i data-icon="phone"></i>
                       </button>
-                      <button
-                        type="button"
+                      <a
                         class="btn btn-outline btn-icon btn-sm tone-neutral"
+                        href="mailto:e.belova@romashka.ru"
                         aria-label="Написать на почту"
                         data-tooltip="Написать на почту"
                       >
                         <i data-icon="mail"></i>
-                      </button>
+                      </a>
                       <button
                         type="button"
                         class="btn btn-outline btn-icon btn-sm tone-neutral"
-                        aria-label="Отключить уведомления"
-                        data-tooltip="Отключить уведомления"
+                        aria-label="Без звука"
+                        aria-pressed="false"
+                        data-tooltip="Без звука"
+                        data-rose-chat-action="mute"
                       >
                         <i data-icon="bell-off"></i>
                       </button>
@@ -1347,6 +1493,30 @@
       <div class="modal-footer">
         <button type="button" class="btn btn-outline tone-neutral" data-rose-modal-close>
           Отмена
+        </button>
+      </div>
+    </dialog>
+    <!-- Удаление диалога: имя подставляет модуль chat, «Удалить» отдаёт ему returnValue="delete" -->
+    <dialog
+      id="chat-delete"
+      class="modal modal-sm"
+      aria-labelledby="chat-delete-title"
+      data-rose-static
+    >
+      <div class="modal-body grid justify-items-center gap-3 pt-6 text-center">
+        <span class="icon-tile tone-danger"><i data-icon="trash"></i></span>
+        <h2 class="modal-title" id="chat-delete-title">Удалить диалог?</h2>
+        <p class="text-fg-muted">
+          Переписка с <b class="text-fg" data-rose-chat-name></b> будет удалена без возможности
+          восстановления. Если она нужна позже, лучше отправьте диалог в архив.
+        </p>
+      </div>
+      <div class="modal-footer justify-stretch [&>.btn]:flex-1">
+        <button type="button" class="btn btn-outline tone-neutral" data-rose-modal-close autofocus>
+          Отмена
+        </button>
+        <button type="button" class="btn tone-danger" data-rose-modal-close="delete">
+          Удалить
         </button>
       </div>
     </dialog>

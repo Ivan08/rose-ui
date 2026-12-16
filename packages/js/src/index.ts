@@ -14,6 +14,7 @@ import { mountToggle } from './modules/toggle';
 import { mountCalendar } from './modules/calendar';
 import { mountTable } from './modules/table';
 import { mountStyle } from './modules/style';
+import { mountScrollspy } from './modules/scrollspy';
 import { mountChat } from './modules/chat';
 import { mountChart } from './modules/chart';
 import { mountKanban } from './modules/kanban';
@@ -34,6 +35,7 @@ export * from './modules/toggle';
 export * from './modules/calendar';
 export * from './modules/table';
 export * from './modules/style';
+export * from './modules/scrollspy';
 export * from './modules/chat';
 export * from './modules/chart';
 export * from './modules/kanban';
@@ -58,6 +60,7 @@ export const modules = {
   chart: mountChart,
   table: mountTable,
   kanban: mountKanban,
+  scrollspy: mountScrollspy,
 } satisfies Record<string, (root: Root) => Cleanup>;
 
 export type ModuleName = keyof typeof modules;

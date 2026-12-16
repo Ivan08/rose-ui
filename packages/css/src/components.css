@@ -32,6 +32,7 @@
 @import './components/kanban.css';
 @import './components/form-layout.css';
 @import './components/auth.css';
+@import './components/error-page.css';
 @import './components/glyph-grid.css';
 @import './components/product.css';
 @import './components/promo.css';

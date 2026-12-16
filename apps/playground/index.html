@@ -21,7 +21,24 @@
               <p class="page-subtitle">Сводка по продажам и активности за декабрь 2026</p>
             </div>
             <div class="page-actions">
-              <button class="btn btn-outline tone-neutral"><i data-icon="download"></i>Экспорт</button>
+              <div class="dropdown" data-rose-dropdown>
+                <button class="btn btn-outline tone-neutral" data-rose-dropdown-trigger>
+                  <i data-icon="download"></i>Экспорт<i data-icon="chevron-down"></i>
+                </button>
+                <!-- Формат выбирает src/pages/index.ts: собирает файл из цифр на странице -->
+                <div class="dropdown-menu" role="menu" data-align="end" aria-label="Формат файла">
+                  <p class="dropdown-label">Сводка за декабрь</p>
+                  <button class="dropdown-item" role="menuitem" data-export="csv">
+                    <i data-icon="table"></i>Таблица CSV
+                  </button>
+                  <button class="dropdown-item" role="menuitem" data-export="excel">
+                    <i data-icon="file"></i>Для Excel (.csv)
+                  </button>
+                  <button class="dropdown-item" role="menuitem" data-export="pdf">
+                    <i data-icon="printer"></i>PDF (печать)
+                  </button>
+                </div>
+              </div>
               <button class="btn" data-rose-modal-open="new-order"><i data-icon="plus"></i>Новый заказ</button>
             </div>
           </div>
@@ -313,7 +330,7 @@
               </div>
             </div>
 
-            <div class="card">
+            <div class="card" id="goals" data-goals>
               <div class="card-header">
                 <div>
                   <h2 class="card-title">Цели декабря</h2>
@@ -324,27 +341,32 @@
                     <i data-icon="ellipsis"></i>
                   </button>
                   <div class="dropdown-menu" role="menu" data-align="end">
-                    <button class="dropdown-item" role="menuitem"><i data-icon="pencil"></i>Изменить цели</button>
-                    <button class="dropdown-item" role="menuitem"><i data-icon="refresh"></i>Обновить</button>
+                    <button class="dropdown-item" role="menuitem" data-rose-modal-open="goals-edit"><i data-icon="pencil"></i>Изменить цели</button>
+                    <button class="dropdown-item" role="menuitem" data-goals-refresh><i data-icon="refresh"></i>Обновить</button>
                   </div>
                 </div>
               </div>
+              <!-- Проценты и полосы считает src/pages/index.ts по фактам и целям; в aria-busy места с data-skeleton становятся заглушками -->
               <div class="card-body grid content-start gap-5">
-                <div class="grid gap-2">
-                  <div class="flex justify-between"><span>Выручка</span><span class="numeric font-medium">82%</span></div>
-                  <div class="progress" role="progressbar" aria-valuenow="82" aria-valuemin="0" aria-valuemax="100" style="--value: 82%"><div class="progress-bar"></div></div>
+                <div class="grid gap-2" data-goal="revenue">
+                  <div class="flex justify-between"><span data-skeleton>Выручка</span><span class="numeric font-medium" data-skeleton data-goal-percent>82%</span></div>
+                  <div class="progress" role="progressbar" aria-label="Выручка" aria-valuenow="82" aria-valuemin="0" aria-valuemax="100" style="--value: 82%" data-skeleton><div class="progress-bar"></div></div>
+                  <p class="text-xs text-fg-subtle" data-skeleton data-goal-note>2 480 000 из 3 000 000 ₽</p>
                 </div>
-                <div class="grid gap-2">
-                  <div class="flex justify-between"><span>Новые клиенты</span><span class="numeric font-medium">64%</span></div>
-                  <div class="progress tone-info" role="progressbar" aria-valuenow="64" aria-valuemin="0" aria-valuemax="100" style="--value: 64%"><div class="progress-bar"></div></div>
+                <div class="grid gap-2" data-goal="clients">
+                  <div class="flex justify-between"><span data-skeleton>Новые клиенты</span><span class="numeric font-medium" data-skeleton data-goal-percent>64%</span></div>
+                  <div class="progress tone-info" role="progressbar" aria-label="Новые клиенты" aria-valuenow="64" aria-valuemin="0" aria-valuemax="100" style="--value: 64%" data-skeleton><div class="progress-bar"></div></div>
+                  <p class="text-xs text-fg-subtle" data-skeleton data-goal-note>31 из 48</p>
                 </div>
-                <div class="grid gap-2">
-                  <div class="flex justify-between"><span>Удержание</span><span class="numeric font-medium">93%</span></div>
-                  <div class="progress tone-success" role="progressbar" aria-valuenow="93" aria-valuemin="0" aria-valuemax="100" style="--value: 93%"><div class="progress-bar"></div></div>
+                <div class="grid gap-2" data-goal="retention">
+                  <div class="flex justify-between"><span data-skeleton>Удержание</span><span class="numeric font-medium" data-skeleton data-goal-percent>93%</span></div>
+                  <div class="progress tone-success" role="progressbar" aria-label="Удержание" aria-valuenow="93" aria-valuemin="0" aria-valuemax="100" style="--value: 93%" data-skeleton><div class="progress-bar"></div></div>
+                  <p class="text-xs text-fg-subtle" data-skeleton data-goal-note>88,4% при цели 95%</p>
                 </div>
-                <div class="grid gap-2">
-                  <div class="flex justify-between"><span>Возвраты (лимит)</span><span class="numeric font-medium">41%</span></div>
-                  <div class="progress tone-warning" role="progressbar" aria-valuenow="41" aria-valuemin="0" aria-valuemax="100" style="--value: 41%"><div class="progress-bar"></div></div>
+                <div class="grid gap-2" data-goal="refunds">
+                  <div class="flex justify-between"><span data-skeleton>Возвраты (лимит)</span><span class="numeric font-medium" data-skeleton data-goal-percent>41%</span></div>
+                  <div class="progress tone-warning" role="progressbar" aria-label="Возвраты (лимит)" aria-valuenow="41" aria-valuemin="0" aria-valuemax="100" style="--value: 41%" data-skeleton><div class="progress-bar"></div></div>
+                  <p class="text-xs text-fg-subtle" data-skeleton data-goal-note>123 000 из 300 000 ₽ лимита</p>
                 </div>
                 <div class="divider"></div>
                 <div class="flex items-center justify-between">
@@ -357,12 +379,66 @@
                   <span class="text-xs text-fg-muted">Команда продаж</span>
                 </div>
               </div>
+              <div class="card-footer">
+                <p class="text-xs text-fg-muted" aria-live="polite" data-goals-stamp>Обновлено сегодня в 09:00</p>
+              </div>
             </div>
           </div>
         </main>
         <!-- @include footer.html -->
       </div>
     </div>
+
+    <dialog id="goals-edit" class="modal" aria-labelledby="goals-edit-title">
+      <form method="dialog" class="contents" data-goals-form>
+        <div class="modal-header">
+          <div>
+            <h2 class="modal-title" id="goals-edit-title">Цели декабря</h2>
+            <p class="modal-description">Новые значения пересчитают выполнение плана на карточке.</p>
+          </div>
+          <button type="button" class="modal-close" data-rose-modal-close aria-label="Закрыть"><i data-icon="x"></i></button>
+        </div>
+        <div class="modal-body grid gap-4">
+          <div class="field">
+            <label class="label" for="goal-revenue">Выручка за месяц</label>
+            <div class="input-group">
+              <input class="input" id="goal-revenue" name="revenue" type="number" inputmode="numeric" min="1000" step="1000" required autofocus />
+              <span class="input-addon">₽</span>
+            </div>
+            <p class="hint">Сейчас: 2 480 000 ₽</p>
+          </div>
+          <div class="field">
+            <label class="label" for="goal-clients">Новые клиенты</label>
+            <div class="input-group">
+              <input class="input" id="goal-clients" name="clients" type="number" inputmode="numeric" min="1" step="1" required />
+              <span class="input-addon">чел.</span>
+            </div>
+            <p class="hint">Сейчас: 31</p>
+          </div>
+          <div class="field">
+            <label class="label" for="goal-retention">Удержание клиентов</label>
+            <div class="input-group">
+              <input class="input" id="goal-retention" name="retention" type="number" inputmode="decimal" min="1" max="100" step="0.5" required />
+              <span class="input-addon">%</span>
+            </div>
+            <p class="hint">Сейчас: 88,4%</p>
+          </div>
+          <div class="field">
+            <label class="label" for="goal-refunds">Лимит возвратов</label>
+            <div class="input-group">
+              <input class="input" id="goal-refunds" name="refunds" type="number" inputmode="numeric" min="1000" step="1000" required />
+              <span class="input-addon">₽</span>
+            </div>
+            <p class="hint">Уже возвращено: 123 000 ₽</p>
+          </div>
+          <button type="button" class="btn btn-link tone-neutral justify-self-start" data-goals-reset>Вернуть исходные значения</button>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline tone-neutral" data-rose-modal-close>Отмена</button>
+          <button class="btn" type="submit">Сохранить</button>
+        </div>
+      </form>
+    </dialog>
 
     <dialog id="new-order" class="modal" aria-labelledby="new-order-title">
       <form method="dialog" class="contents">
@@ -403,5 +479,6 @@
         </div>
       </form>
     </dialog>
+    <script type="module" src="/src/pages/index.ts"></script>
   </body>
 </html>

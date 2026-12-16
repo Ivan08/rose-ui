@@ -1,0 +1,1279 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <!-- @include head.html title="Таблицы" -->
+  </head>
+  <body>
+    <div class="app">
+      <!-- @include sidebar.html -->
+      <div class="app-content">
+        <!-- @include topbar.html -->
+        <main class="page">
+          <div class="page-header">
+            <div>
+              <nav aria-label="Хлебные крошки">
+                <ol class="breadcrumb mb-2">
+                  <li><a href="/index.html">Главная</a></li>
+                  <li aria-current="page">Таблицы</li>
+                </ol>
+              </nav>
+              <h1 class="page-title">Таблицы</h1>
+              <p class="page-subtitle">Варианты таблиц библиотеки: от базовой до таблицы данных с поиском, сортировкой и пагинацией</p>
+            </div>
+            <div class="page-actions">
+              <a class="btn btn-outline tone-neutral" href="/table.html"><i data-icon="users"></i>Пример: «Пользователи»</a>
+            </div>
+          </div>
+
+          <nav aria-label="Разделы страницы" class="-mx-1 mb-6 overflow-x-auto px-1 py-1 md:overflow-visible">
+            <div class="flex gap-2 md:flex-wrap">
+              <a class="btn btn-outline btn-sm tone-neutral shrink-0" href="#t-basic">Базовая</a>
+              <a class="btn btn-outline btn-sm tone-neutral shrink-0" href="#t-striped">Зебра и наведение</a>
+              <a class="btn btn-outline btn-sm tone-neutral shrink-0" href="#t-compact">Плотность</a>
+              <a class="btn btn-outline btn-sm tone-neutral shrink-0" href="#t-bordered">Рамки и сетка</a>
+              <a class="btn btn-outline btn-sm tone-neutral shrink-0" href="#t-rich">Аватары и действия</a>
+              <a class="btn btn-outline btn-sm tone-neutral shrink-0" href="#t-sticky">Прокрутка и закрепление</a>
+              <a class="btn btn-outline btn-sm tone-neutral shrink-0" href="#t-data">Таблица данных</a>
+              <a class="btn btn-outline btn-sm tone-neutral shrink-0" href="#t-expand">Раскрывающиеся строки</a>
+              <a class="btn btn-outline btn-sm tone-neutral shrink-0" href="#t-edit">Редактирование</a>
+              <a class="btn btn-outline btn-sm tone-neutral shrink-0" href="#t-totals">Итоги</a>
+              <a class="btn btn-outline btn-sm tone-neutral shrink-0" href="#t-states">Состояния</a>
+              <a class="btn btn-outline btn-sm tone-neutral shrink-0" href="#t-cards">Карточки на телефоне</a>
+            </div>
+          </nav>
+
+          <div class="grid gap-6">
+          <section class="card @container scroll-mt-24 " id="t-basic" aria-labelledby="t-basic-title">
+            <div class="card-header">
+              <div class="min-w-0 flex-1 basis-80">
+                <h2 class="card-title" id="t-basic-title">Базовая таблица</h2>
+                <p class="card-description"><code>table</code> внутри <code>table-wrap</code>: шапка, линии между строками, подсветка строки при наведении. Числа выравниваются по правому краю — <code>cell-num</code>, второстепенный текст — <code>cell-muted</code>, жирное имя — <code>cell-title</code>. Широкая таблица прокручивается внутри обёртки, а не растягивает страницу.</p>
+              </div>
+            </div>
+            <div class="card-body card-body-flush">
+              <div class="table-wrap">
+                <table class="table">
+                  <caption class="sr-only">Последние заказы</caption>
+                  <thead>
+                    <tr><th>№</th><th>Клиент</th><th>Позиция</th><th>Дата</th><th class="cell-num">Сумма</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="cell-muted">#1051</td>
+                      <td class="cell-title">Мария Соколова</td>
+                      <td>Подписка «Команда»</td>
+                      <td class="cell-muted">15 дек 2026</td>
+                      <td class="cell-num">30 800 ₽</td>
+                    </tr>
+                    <tr>
+                      <td class="cell-muted">#1050</td>
+                      <td class="cell-title">Дмитрий Орлов</td>
+                      <td>Лицензии рабочих мест ×3</td>
+                      <td class="cell-muted">14 дек 2026</td>
+                      <td class="cell-num">44 400 ₽</td>
+                    </tr>
+                    <tr>
+                      <td class="cell-muted">#1049</td>
+                      <td class="cell-title">ООО «Вектор»</td>
+                      <td>Подписка «Бизнес»</td>
+                      <td class="cell-muted">12 дек 2026</td>
+                      <td class="cell-num">86 900 ₽</td>
+                    </tr>
+                    <tr>
+                      <td class="cell-muted">#1048</td>
+                      <td class="cell-title">Елена Белова</td>
+                      <td>Подписка «Старт»</td>
+                      <td class="cell-muted">10 дек 2026</td>
+                      <td class="cell-num">990 ₽</td>
+                    </tr>
+                    <tr>
+                      <td class="cell-muted">#1047</td>
+                      <td class="cell-title">Ольга Фёдорова</td>
+                      <td>Дополнительные места ×4</td>
+                      <td class="cell-muted">9 дек 2026</td>
+                      <td class="cell-num">4 800 ₽</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <div class="grid items-start gap-6 xl:grid-cols-2">
+          <section class="card @container scroll-mt-24 " id="t-striped" aria-labelledby="t-striped-title">
+            <div class="card-header">
+              <div class="min-w-0 flex-1 basis-80">
+                <h2 class="card-title" id="t-striped-title">Зебра</h2>
+                <p class="card-description"><code>table-striped</code> — чётные строки чуть темнее, длинные списки легче читать. Подсветка при наведении остаётся: она есть у каждой таблицы.</p>
+              </div>
+            </div>
+            <div class="card-body card-body-flush">
+              <div class="table-wrap">
+                <table class="table table-striped">
+                  <caption class="sr-only">Сотрудники — полосатая таблица</caption>
+                  <thead><tr><th>Сотрудник</th><th>Отдел</th><th>Должность</th></tr></thead>
+                  <tbody>
+                    <tr><td class="cell-title">Анна Ковалёва</td><td>Продажи</td><td class="cell-muted">Руководитель отдела</td></tr>
+                    <tr><td class="cell-title">Дмитрий Орлов</td><td>Продажи</td><td class="cell-muted">Менеджер</td></tr>
+                    <tr><td class="cell-title">Елена Белова</td><td>Склад</td><td class="cell-muted">Кладовщик</td></tr>
+                    <tr><td class="cell-title">Мария Соколова</td><td>Поддержка</td><td class="cell-muted">Специалист</td></tr>
+                    <tr><td class="cell-title">Ольга Фёдорова</td><td>Поддержка</td><td class="cell-muted">Старший специалист</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+          <section class="card @container scroll-mt-24 " id="t-static" aria-labelledby="t-static-title">
+            <div class="card-header">
+              <div class="min-w-0 flex-1 basis-80">
+                <h2 class="card-title" id="t-static-title">Без наведения</h2>
+                <p class="card-description"><code>table-static</code> отключает подсветку при наведении — для строк, на которые нельзя нажать. Здесь же зебра: <code>table-striped table-static</code>.</p>
+              </div>
+            </div>
+            <div class="card-body card-body-flush">
+              <div class="table-wrap">
+                <table class="table table-striped table-static">
+                  <caption class="sr-only">Сотрудники — таблица без подсветки при наведении</caption>
+                  <thead><tr><th>Сотрудник</th><th>Отдел</th><th>Должность</th></tr></thead>
+                  <tbody>
+                    <tr><td class="cell-title">Анна Ковалёва</td><td>Продажи</td><td class="cell-muted">Руководитель отдела</td></tr>
+                    <tr><td class="cell-title">Дмитрий Орлов</td><td>Продажи</td><td class="cell-muted">Менеджер</td></tr>
+                    <tr><td class="cell-title">Елена Белова</td><td>Склад</td><td class="cell-muted">Кладовщик</td></tr>
+                    <tr><td class="cell-title">Мария Соколова</td><td>Поддержка</td><td class="cell-muted">Специалист</td></tr>
+                    <tr><td class="cell-title">Ольга Фёдорова</td><td>Поддержка</td><td class="cell-muted">Старший специалист</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+          </div>
+
+          <div class="grid items-start gap-6 xl:grid-cols-2">
+          <section class="card @container scroll-mt-24 " id="t-compact" aria-labelledby="t-compact-title">
+            <div class="card-header">
+              <div class="min-w-0 flex-1 basis-80">
+                <h2 class="card-title" id="t-compact-title">Плотная</h2>
+                <p class="card-description"><code>table-compact</code> — меньше отступы в ячейках: на экран помещается заметно больше строк. Для справочников и отчётов.</p>
+              </div>
+            </div>
+            <div class="card-body card-body-flush">
+              <div class="table-wrap">
+                <table class="table table-compact">
+                  <caption class="sr-only">Остатки — плотная таблица</caption>
+                  <thead><tr><th>Товар</th><th class="cell-num">Остаток, шт.</th><th class="cell-num">Цена</th></tr></thead>
+                  <tbody>
+                    <tr><td>Кофе в зёрнах, 1 кг</td><td class="cell-num">42</td><td class="cell-num">1 890 ₽</td></tr>
+                    <tr><td>Чай «Улун», 200 г</td><td class="cell-num">118</td><td class="cell-num">640 ₽</td></tr>
+                    <tr><td>Фильтры V60, 100 шт.</td><td class="cell-num">17</td><td class="cell-num">420 ₽</td></tr>
+                    <tr><td>Кружка керамическая</td><td class="cell-num">64</td><td class="cell-num">590 ₽</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+          <section class="card @container scroll-mt-24 " id="t-spacious" aria-labelledby="t-spacious-title">
+            <div class="card-header">
+              <div class="min-w-0 flex-1 basis-80">
+                <h2 class="card-title" id="t-spacious-title">Просторная</h2>
+                <p class="card-description"><code>table-spacious</code> — воздух вокруг данных: для коротких списков, где важна читаемость, а не объём.</p>
+              </div>
+            </div>
+            <div class="card-body card-body-flush">
+              <div class="table-wrap">
+                <table class="table table-spacious">
+                  <caption class="sr-only">Остатки — просторная таблица</caption>
+                  <thead><tr><th>Товар</th><th class="cell-num">Остаток, шт.</th><th class="cell-num">Цена</th></tr></thead>
+                  <tbody>
+                    <tr><td>Кофе в зёрнах, 1 кг</td><td class="cell-num">42</td><td class="cell-num">1 890 ₽</td></tr>
+                    <tr><td>Чай «Улун», 200 г</td><td class="cell-num">118</td><td class="cell-num">640 ₽</td></tr>
+                    <tr><td>Фильтры V60, 100 шт.</td><td class="cell-num">17</td><td class="cell-num">420 ₽</td></tr>
+                    <tr><td>Кружка керамическая</td><td class="cell-num">64</td><td class="cell-num">590 ₽</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+          </div>
+
+          <section class="card @container scroll-mt-24 " id="t-bordered" aria-labelledby="t-bordered-title">
+            <div class="card-header">
+              <div class="min-w-0 flex-1 basis-80">
+                <h2 class="card-title" id="t-bordered-title">Рамки и сетка</h2>
+                <p class="card-description"><code>table-bordered</code> — рамка вокруг таблицы и линии между столбцами. Хорош для плотных справочников и выгрузок; внутри карточки с отступами, чтобы рамки не сливались с краями.</p>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="table-wrap">
+                  <table class="table table-bordered">
+                    <caption class="sr-only">Складские остатки с сеткой</caption>
+                    <thead>
+                      <tr><th>Артикул</th><th>Товар</th><th>Склад</th><th class="cell-num">Остаток, шт.</th><th class="cell-num">Цена</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td class="font-mono text-xs text-fg-muted">CF-001</td><td class="cell-title">Кофе в зёрнах, 1 кг</td><td>Москва</td>
+                        <td class="cell-num">42</td><td class="cell-num">1 890 ₽</td>
+                      </tr>
+                      <tr>
+                        <td class="font-mono text-xs text-fg-muted">TE-014</td><td class="cell-title">Чай «Улун», 200 г</td><td>Москва</td>
+                        <td class="cell-num">118</td><td class="cell-num">640 ₽</td>
+                      </tr>
+                      <tr>
+                        <td class="font-mono text-xs text-fg-muted">FL-220</td><td class="cell-title">Фильтры V60, 100 шт.</td><td>Казань</td>
+                        <td class="cell-num">17</td><td class="cell-num">420 ₽</td>
+                      </tr>
+                      <tr>
+                        <td class="font-mono text-xs text-fg-muted">MG-007</td><td class="cell-title">Кружка керамическая</td><td>Санкт-Петербург</td>
+                        <td class="cell-num">64</td><td class="cell-num">590 ₽</td>
+                      </tr>
+                      <tr>
+                        <td class="font-mono text-xs text-fg-muted">GR-031</td><td class="cell-title">Кофемолка ручная</td><td>Казань</td>
+                        <td class="cell-num">9</td><td class="cell-num">3 290 ₽</td>
+                      </tr>
+                    </tbody>
+                  </table>
+              </div>
+            </div>
+          </section>
+
+          <section class="card @container scroll-mt-24 " id="t-rich" aria-labelledby="t-rich-title">
+            <div class="card-header">
+              <div class="min-w-0 flex-1 basis-80">
+                <h2 class="card-title" id="t-rich-title">Аватары, статусы, прогресс и действия</h2>
+                <p class="card-description">Название и подпись — <code>cell-title</code> и <code>cell-sub</code>; команда — стопка <code>avatar-group</code>; <code>badge badge-dot</code> для статуса; <code>progress</code> с <code>role="progressbar"</code>; меню строки — <code>dropdown</code> в ячейке <code>cell-actions</code>.</p>
+              </div>
+            </div>
+            <div class="card-body card-body-flush">
+              <div class="table-wrap">
+                <table class="table [--cell-px:0.875rem] sm:[--cell-px:1.25rem]" data-projects>
+                  <caption class="sr-only">Проекты</caption>
+                  <thead>
+                    <tr><th>Проект</th><th class="hidden @lg:table-cell">Команда</th><th class="hidden @lg:table-cell">Статус</th><th>Прогресс</th><th class="hidden @lg:table-cell">Срок</th><th class="cell-actions"><span class="sr-only">Действия</span></th></tr>
+                  </thead>
+                  <tbody>
+                    <tr data-project data-tone="info">
+                      <td>
+                        <p class="cell-title" data-project-title>Редизайн личного кабинета</p>
+                        <p class="cell-sub">Ответственный: Анна Ковалёва · 18 из 24 задач</p>
+                        <div class="mt-1.5 @lg:hidden"><span class="badge badge-dot tone-info">В работе</span></div>
+                      </td>
+                      <td class="hidden @lg:table-cell">
+                        <div class="avatar-group"><span class="avatar avatar-xs" aria-hidden="true">АК</span><span class="avatar avatar-xs bg-(--rose-success-soft) text-(--rose-success-soft-fg)" aria-hidden="true">ДО</span><span class="avatar avatar-xs" aria-hidden="true">ОФ</span></div>
+                        <span class="sr-only">Команда: Анна Ковалёва, Дмитрий Орлов, Ольга Фёдорова</span>
+                      </td>
+                      <td class="hidden @lg:table-cell"><span class="badge badge-dot tone-info">В работе</span></td>
+                      <td>
+                        <div class="flex items-center gap-2 @lg:gap-3">
+                          <div class="progress progress-sm tone-info w-12 @lg:w-24" role="progressbar" aria-label="Выполнено задач" aria-valuemin="0" aria-valuemax="100" aria-valuenow="75" style="--value: 75%"><div class="progress-bar"></div></div>
+                          <span class="numeric w-9 text-right text-fg-muted @lg:w-10">75%</span>
+                        </div>
+                      </td>
+                      <td class="cell-muted hidden @lg:table-cell">28 дек 2026</td>
+                      <td class="cell-actions">
+                        <div class="dropdown" data-rose-dropdown>
+                          <button type="button" class="btn btn-ghost btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: Редизайн личного кабинета"><i data-icon="ellipsis"></i></button>
+                          <div class="dropdown-menu" role="menu" data-align="end">
+                            <button type="button" class="dropdown-item" role="menuitem" data-row-action="open"><i data-icon="eye"></i>Открыть</button>
+                            <button type="button" class="dropdown-item" role="menuitem" data-row-action="duplicate"><i data-icon="copy"></i>Дублировать</button>
+                            <div class="dropdown-divider"></div>
+                            <button type="button" class="dropdown-item dropdown-item-danger" role="menuitem" data-row-action="delete"><i data-icon="trash"></i>Удалить…</button>
+                          </div>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr data-project data-tone="info">
+                      <td>
+                        <p class="cell-title" data-project-title>Мобильное приложение 2.0</p>
+                        <p class="cell-sub">Ответственный: Дмитрий Орлов · 7 из 20 задач</p>
+                        <div class="mt-1.5 @lg:hidden"><span class="badge badge-dot tone-info">В работе</span></div>
+                      </td>
+                      <td class="hidden @lg:table-cell">
+                        <div class="avatar-group"><span class="avatar avatar-xs bg-(--rose-success-soft) text-(--rose-success-soft-fg)" aria-hidden="true">ДО</span><span class="avatar avatar-xs bg-(--rose-info-soft) text-(--rose-info-soft-fg)" aria-hidden="true">МС</span><span class="avatar avatar-xs bg-(--rose-danger-soft) text-(--rose-danger-soft-fg)" aria-hidden="true">ПН</span><span class="avatar avatar-xs bg-(--rose-warning-soft) text-(--rose-warning-soft-fg)" aria-hidden="true">ЕБ</span></div>
+                        <span class="sr-only">Команда: Дмитрий Орлов, Мария Соколова, Павел Никитин, Елена Белова</span>
+                      </td>
+                      <td class="hidden @lg:table-cell"><span class="badge badge-dot tone-info">В работе</span></td>
+                      <td>
+                        <div class="flex items-center gap-2 @lg:gap-3">
+                          <div class="progress progress-sm tone-info w-12 @lg:w-24" role="progressbar" aria-label="Выполнено задач" aria-valuemin="0" aria-valuemax="100" aria-valuenow="35" style="--value: 35%"><div class="progress-bar"></div></div>
+                          <span class="numeric w-9 text-right text-fg-muted @lg:w-10">35%</span>
+                        </div>
+                      </td>
+                      <td class="cell-muted hidden @lg:table-cell">15 фев 2027</td>
+                      <td class="cell-actions">
+                        <div class="dropdown" data-rose-dropdown>
+                          <button type="button" class="btn btn-ghost btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: Мобильное приложение 2.0"><i data-icon="ellipsis"></i></button>
+                          <div class="dropdown-menu" role="menu" data-align="end">
+                            <button type="button" class="dropdown-item" role="menuitem" data-row-action="open"><i data-icon="eye"></i>Открыть</button>
+                            <button type="button" class="dropdown-item" role="menuitem" data-row-action="duplicate"><i data-icon="copy"></i>Дублировать</button>
+                            <div class="dropdown-divider"></div>
+                            <button type="button" class="dropdown-item dropdown-item-danger" role="menuitem" data-row-action="delete"><i data-icon="trash"></i>Удалить…</button>
+                          </div>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr data-project data-tone="success">
+                      <td>
+                        <p class="cell-title" data-project-title>Интеграция с 1С</p>
+                        <p class="cell-sub">Ответственный: Мария Соколова · 31 из 31 задач</p>
+                        <div class="mt-1.5 @lg:hidden"><span class="badge badge-dot tone-success">Завершён</span></div>
+                      </td>
+                      <td class="hidden @lg:table-cell">
+                        <div class="avatar-group"><span class="avatar avatar-xs bg-(--rose-info-soft) text-(--rose-info-soft-fg)" aria-hidden="true">МС</span><span class="avatar avatar-xs bg-(--rose-danger-soft) text-(--rose-danger-soft-fg)" aria-hidden="true">ПН</span></div>
+                        <span class="sr-only">Команда: Мария Соколова, Павел Никитин</span>
+                      </td>
+                      <td class="hidden @lg:table-cell"><span class="badge badge-dot tone-success">Завершён</span></td>
+                      <td>
+                        <div class="flex items-center gap-2 @lg:gap-3">
+                          <div class="progress progress-sm tone-success w-12 @lg:w-24" role="progressbar" aria-label="Выполнено задач" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" style="--value: 100%"><div class="progress-bar"></div></div>
+                          <span class="numeric w-9 text-right text-fg-muted @lg:w-10">100%</span>
+                        </div>
+                      </td>
+                      <td class="cell-muted hidden @lg:table-cell">5 дек 2026</td>
+                      <td class="cell-actions">
+                        <div class="dropdown" data-rose-dropdown>
+                          <button type="button" class="btn btn-ghost btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: Интеграция с 1С"><i data-icon="ellipsis"></i></button>
+                          <div class="dropdown-menu" role="menu" data-align="end">
+                            <button type="button" class="dropdown-item" role="menuitem" data-row-action="open"><i data-icon="eye"></i>Открыть</button>
+                            <button type="button" class="dropdown-item" role="menuitem" data-row-action="duplicate"><i data-icon="copy"></i>Дублировать</button>
+                            <div class="dropdown-divider"></div>
+                            <button type="button" class="dropdown-item dropdown-item-danger" role="menuitem" data-row-action="delete"><i data-icon="trash"></i>Удалить…</button>
+                          </div>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr data-project data-tone="warning">
+                      <td>
+                        <p class="cell-title" data-project-title>Миграция на новый хостинг</p>
+                        <p class="cell-sub">Ответственный: Павел Никитин · 4 из 16 задач</p>
+                        <div class="mt-1.5 @lg:hidden"><span class="badge badge-dot tone-warning">На паузе</span></div>
+                      </td>
+                      <td class="hidden @lg:table-cell">
+                        <div class="avatar-group"><span class="avatar avatar-xs bg-(--rose-danger-soft) text-(--rose-danger-soft-fg)" aria-hidden="true">ПН</span><span class="avatar avatar-xs bg-(--rose-success-soft) text-(--rose-success-soft-fg)" aria-hidden="true">ДО</span></div>
+                        <span class="sr-only">Команда: Павел Никитин, Дмитрий Орлов</span>
+                      </td>
+                      <td class="hidden @lg:table-cell"><span class="badge badge-dot tone-warning">На паузе</span></td>
+                      <td>
+                        <div class="flex items-center gap-2 @lg:gap-3">
+                          <div class="progress progress-sm tone-warning w-12 @lg:w-24" role="progressbar" aria-label="Выполнено задач" aria-valuemin="0" aria-valuemax="100" aria-valuenow="25" style="--value: 25%"><div class="progress-bar"></div></div>
+                          <span class="numeric w-9 text-right text-fg-muted @lg:w-10">25%</span>
+                        </div>
+                      </td>
+                      <td class="cell-muted hidden @lg:table-cell">20 янв 2027</td>
+                      <td class="cell-actions">
+                        <div class="dropdown" data-rose-dropdown>
+                          <button type="button" class="btn btn-ghost btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: Миграция на новый хостинг"><i data-icon="ellipsis"></i></button>
+                          <div class="dropdown-menu" role="menu" data-align="end">
+                            <button type="button" class="dropdown-item" role="menuitem" data-row-action="open"><i data-icon="eye"></i>Открыть</button>
+                            <button type="button" class="dropdown-item" role="menuitem" data-row-action="duplicate"><i data-icon="copy"></i>Дублировать</button>
+                            <div class="dropdown-divider"></div>
+                            <button type="button" class="dropdown-item dropdown-item-danger" role="menuitem" data-row-action="delete"><i data-icon="trash"></i>Удалить…</button>
+                          </div>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr data-project data-tone="danger">
+                      <td>
+                        <p class="cell-title" data-project-title>Программа лояльности</p>
+                        <p class="cell-sub">Ответственный: Ольга Фёдорова · 12 из 15 задач</p>
+                        <div class="mt-1.5 @lg:hidden"><span class="badge badge-dot tone-danger">Отстаёт</span></div>
+                      </td>
+                      <td class="hidden @lg:table-cell">
+                        <div class="avatar-group"><span class="avatar avatar-xs" aria-hidden="true">ОФ</span><span class="avatar avatar-xs" aria-hidden="true">АК</span><span class="avatar avatar-xs bg-(--rose-warning-soft) text-(--rose-warning-soft-fg)" aria-hidden="true">ЕБ</span></div>
+                        <span class="sr-only">Команда: Ольга Фёдорова, Анна Ковалёва, Елена Белова</span>
+                      </td>
+                      <td class="hidden @lg:table-cell"><span class="badge badge-dot tone-danger">Отстаёт</span></td>
+                      <td>
+                        <div class="flex items-center gap-2 @lg:gap-3">
+                          <div class="progress progress-sm tone-danger w-12 @lg:w-24" role="progressbar" aria-label="Выполнено задач" aria-valuemin="0" aria-valuemax="100" aria-valuenow="80" style="--value: 80%"><div class="progress-bar"></div></div>
+                          <span class="numeric w-9 text-right text-fg-muted @lg:w-10">80%</span>
+                        </div>
+                      </td>
+                      <td class="cell-muted hidden @lg:table-cell">18 дек 2026</td>
+                      <td class="cell-actions">
+                        <div class="dropdown" data-rose-dropdown>
+                          <button type="button" class="btn btn-ghost btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: Программа лояльности"><i data-icon="ellipsis"></i></button>
+                          <div class="dropdown-menu" role="menu" data-align="end">
+                            <button type="button" class="dropdown-item" role="menuitem" data-row-action="open"><i data-icon="eye"></i>Открыть</button>
+                            <button type="button" class="dropdown-item" role="menuitem" data-row-action="duplicate"><i data-icon="copy"></i>Дублировать</button>
+                            <div class="dropdown-divider"></div>
+                            <button type="button" class="dropdown-item dropdown-item-danger" role="menuitem" data-row-action="delete"><i data-icon="trash"></i>Удалить…</button>
+                          </div>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr data-projects-empty hidden>
+                      <td colspan="6">
+                        <div class="empty" role="status">
+                          <i data-icon="folder"></i>
+                          <p class="empty-title">Проектов нет</p>
+                          <p class="empty-text">Вы удалили все проекты из примера.</p>
+                          <button type="button" class="btn btn-outline btn-sm tone-neutral" data-projects-restore><i data-icon="undo"></i>Вернуть примеры</button>
+                        </div>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="card-footer justify-between">
+              <p class="text-fg-muted" role="status" aria-live="polite" data-projects-count>Проектов: 5</p>
+              <p class="text-xs text-fg-subtle">Меню «⋯» работает: «Открыть» — уведомление, «Дублировать» — копия в списке, «Удалить» — подтверждение.</p>
+            </div>
+          </section>
+
+          <section class="card @container scroll-mt-24 " id="t-sticky" aria-labelledby="t-sticky-title">
+            <div class="card-header">
+              <div class="min-w-0 flex-1 basis-80">
+                <h2 class="card-title" id="t-sticky-title">Закреплённые шапка и первый столбец</h2>
+                <p class="card-description"><code>table-scroll</code> на обёртке задаёт высоту (<code>--table-h</code>), <code>table-sticky</code> закрепляет шапку и <code>tfoot</code>, <code>table-sticky-col</code> — первый столбец при прокрутке вбок. Обёртка получает <code>tabindex="0"</code> и <code>role="region"</code>, чтобы её можно было прокручивать с клавиатуры. Выручка по регионам, тыс. ₽.</p>
+              </div>
+            </div>
+            <div class="card-body card-body-flush">
+              <div class="table-wrap table-scroll" style="--table-h: 22rem" tabindex="0" role="region" aria-label="Выручка по регионам, тыс. ₽ — таблица прокручивается">
+                <table class="table table-compact table-sticky table-sticky-col min-w-[90rem]">
+                  <caption class="sr-only">Выручка по регионам за 2026 год, тысяч рублей</caption>
+                  <thead>
+                    <tr><th scope="col" class="w-48">Регион</th><th class="cell-num">Янв</th><th class="cell-num">Фев</th><th class="cell-num">Мар</th><th class="cell-num">Апр</th><th class="cell-num">Май</th><th class="cell-num">Июн</th><th class="cell-num">Июл</th><th class="cell-num">Авг</th><th class="cell-num">Сен</th><th class="cell-num">Окт</th><th class="cell-num">Ноя</th><th class="cell-num">Дек</th><th class="cell-num">За год</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><th scope="row">Москва</th><td class="cell-num">1 310</td><td class="cell-num">2 020</td><td class="cell-num">1 720</td><td class="cell-num">1 410</td><td class="cell-num">2 130</td><td class="cell-num">1 820</td><td class="cell-num">1 510</td><td class="cell-num">2 230</td><td class="cell-num">1 920</td><td class="cell-num">1 620</td><td class="cell-num">1 310</td><td class="cell-num">2 020</td><td class="cell-num font-medium">21 020</td></tr>
+                    <tr><th scope="row">Санкт-Петербург</th><td class="cell-num">1 100</td><td class="cell-num">890</td><td class="cell-num">1 380</td><td class="cell-num">1 170</td><td class="cell-num">960</td><td class="cell-num">1 450</td><td class="cell-num">1 240</td><td class="cell-num">1 030</td><td class="cell-num">1 520</td><td class="cell-num">1 310</td><td class="cell-num">1 100</td><td class="cell-num">890</td><td class="cell-num font-medium">14 040</td></tr>
+                    <tr><th scope="row">Новосибирск</th><td class="cell-num">800</td><td class="cell-num">670</td><td class="cell-num">550</td><td class="cell-num">850</td><td class="cell-num">720</td><td class="cell-num">590</td><td class="cell-num">890</td><td class="cell-num">760</td><td class="cell-num">630</td><td class="cell-num">930</td><td class="cell-num">800</td><td class="cell-num">670</td><td class="cell-num font-medium">8 860</td></tr>
+                    <tr><th scope="row">Екатеринбург</th><td class="cell-num">840</td><td class="cell-num">730</td><td class="cell-num">610</td><td class="cell-num">500</td><td class="cell-num">770</td><td class="cell-num">650</td><td class="cell-num">540</td><td class="cell-num">810</td><td class="cell-num">690</td><td class="cell-num">570</td><td class="cell-num">840</td><td class="cell-num">730</td><td class="cell-num font-medium">8 280</td></tr>
+                    <tr><th scope="row">Казань</th><td class="cell-num">530</td><td class="cell-num">780</td><td class="cell-num">680</td><td class="cell-num">570</td><td class="cell-num">460</td><td class="cell-num">710</td><td class="cell-num">600</td><td class="cell-num">500</td><td class="cell-num">750</td><td class="cell-num">640</td><td class="cell-num">530</td><td class="cell-num">780</td><td class="cell-num font-medium">7 530</td></tr>
+                    <tr><th scope="row">Нижний Новгород</th><td class="cell-num">560</td><td class="cell-num">470</td><td class="cell-num">690</td><td class="cell-num">590</td><td class="cell-num">500</td><td class="cell-num">400</td><td class="cell-num">620</td><td class="cell-num">530</td><td class="cell-num">430</td><td class="cell-num">650</td><td class="cell-num">560</td><td class="cell-num">470</td><td class="cell-num font-medium">6 470</td></tr>
+                    <tr><th scope="row">Краснодар</th><td class="cell-num">610</td><td class="cell-num">520</td><td class="cell-num">430</td><td class="cell-num">640</td><td class="cell-num">550</td><td class="cell-num">460</td><td class="cell-num">370</td><td class="cell-num">580</td><td class="cell-num">490</td><td class="cell-num">400</td><td class="cell-num">610</td><td class="cell-num">520</td><td class="cell-num font-medium">6 180</td></tr>
+                    <tr><th scope="row">Самара</th><td class="cell-num">370</td><td class="cell-num">560</td><td class="cell-num">480</td><td class="cell-num">400</td><td class="cell-num">590</td><td class="cell-num">510</td><td class="cell-num">430</td><td class="cell-num">350</td><td class="cell-num">530</td><td class="cell-num">450</td><td class="cell-num">370</td><td class="cell-num">560</td><td class="cell-num font-medium">5 600</td></tr>
+                    <tr><th scope="row">Ростов-на-Дону</th><td class="cell-num">420</td><td class="cell-num">350</td><td class="cell-num">530</td><td class="cell-num">450</td><td class="cell-num">370</td><td class="cell-num">550</td><td class="cell-num">480</td><td class="cell-num">400</td><td class="cell-num">320</td><td class="cell-num">500</td><td class="cell-num">420</td><td class="cell-num">350</td><td class="cell-num font-medium">5 140</td></tr>
+                    <tr><th scope="row">Уфа</th><td class="cell-num">460</td><td class="cell-num">390</td><td class="cell-num">320</td><td class="cell-num">480</td><td class="cell-num">410</td><td class="cell-num">340</td><td class="cell-num">500</td><td class="cell-num">430</td><td class="cell-num">360</td><td class="cell-num">300</td><td class="cell-num">460</td><td class="cell-num">390</td><td class="cell-num font-medium">4 840</td></tr>
+                    <tr><th scope="row">Красноярск</th><td class="cell-num">270</td><td class="cell-num">420</td><td class="cell-num">360</td><td class="cell-num">290</td><td class="cell-num">440</td><td class="cell-num">380</td><td class="cell-num">320</td><td class="cell-num">470</td><td class="cell-num">400</td><td class="cell-num">340</td><td class="cell-num">270</td><td class="cell-num">420</td><td class="cell-num font-medium">4 380</td></tr>
+                    <tr><th scope="row">Воронеж</th><td class="cell-num">310</td><td class="cell-num">250</td><td class="cell-num">390</td><td class="cell-num">330</td><td class="cell-num">270</td><td class="cell-num">410</td><td class="cell-num">350</td><td class="cell-num">290</td><td class="cell-num">430</td><td class="cell-num">370</td><td class="cell-num">310</td><td class="cell-num">250</td><td class="cell-num font-medium">3 960</td></tr>
+                  </tbody>
+                  <tfoot>
+                    <tr><th scope="row">Итого</th><td class="cell-num">7 580</td><td class="cell-num">8 050</td><td class="cell-num">8 140</td><td class="cell-num">7 680</td><td class="cell-num">8 170</td><td class="cell-num">8 270</td><td class="cell-num">7 850</td><td class="cell-num">8 380</td><td class="cell-num">8 470</td><td class="cell-num">8 080</td><td class="cell-num">7 580</td><td class="cell-num">8 050</td><td class="cell-num">96 300</td></tr>
+                  </tfoot>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <section class="card @container scroll-mt-24" id="t-data" aria-labelledby="t-data-title" data-rose-table data-rose-table-page-size="6">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title" id="t-data-title">Таблица данных</h2>
+                <p class="card-description">Модуль <code>data-rose-table</code>: вкладки-фильтры (<code>data-rose-filter</code>), поиск
+                  (<code>data-rose-table-search</code>), сортировка по столбцам (<code>th-sort</code>), выбор строк с панелью массовых действий
+                  (<code>data-rose-table-bulk</code>), пагинация, пустое состояние.</p>
+              </div>
+            </div>
+            <div class="card-header">
+              <div class="tabs" data-rose-tabs>
+                <div class="tab-list tab-list-pills" role="tablist" aria-label="Фильтр по статусу счёта">
+                  <button type="button" class="tab" role="tab" aria-selected="true" data-rose-filter="status:all">Все <span class="badge">14</span></button>
+                  <button type="button" class="tab" role="tab" aria-selected="false" tabindex="-1" data-rose-filter="status:paid">Оплачены <span class="badge">6</span></button>
+                  <button type="button" class="tab" role="tab" aria-selected="false" tabindex="-1" data-rose-filter="status:pending">Ожидают <span class="badge">4</span></button>
+                  <button type="button" class="tab" role="tab" aria-selected="false" tabindex="-1" data-rose-filter="status:overdue">Просрочены <span class="badge">2</span></button>
+                  <button type="button" class="tab" role="tab" aria-selected="false" tabindex="-1" data-rose-filter="status:draft">Черновики <span class="badge">2</span></button>
+                </div>
+              </div>
+              <div class="card-actions">
+                <div class="input-group w-full sm:w-64">
+                  <i data-icon="search"></i>
+                  <input class="input input-sm" type="search" placeholder="Клиент, позиция или №" aria-label="Поиск счетов" data-rose-table-search />
+                </div>
+              </div>
+            </div>
+            <div class="table-bulk" data-rose-table-bulk hidden>
+              <p class="table-bulk-count">Выбрано: <b data-rose-table-selected aria-live="polite">0</b></p>
+              <div class="table-bulk-actions">
+                <button type="button" class="btn btn-outline btn-sm tone-neutral" data-rose-toast='{"title": "Напоминания отправлены", "text": "Клиенты получат письмо со ссылкой на счёт.", "tone": "success"}'><i data-icon="send"></i>Напомнить</button>
+                <button type="button" class="btn btn-outline btn-sm tone-neutral" data-rose-toast='{"title": "Экспорт готовится", "text": "Файл появится в уведомлениях.", "tone": "info"}'><i data-icon="download"></i>Экспорт</button>
+                <button type="button" class="btn btn-outline btn-sm tone-danger" data-rose-toast='{"title": "Нужно подтверждение", "text": "Выбранные счета будут удалены после подтверждения.", "tone": "warning"}'><i data-icon="trash"></i>Удалить</button>
+              </div>
+              <button type="button" class="btn btn-ghost btn-sm tone-neutral table-bulk-clear" data-rose-table-clear>Снять выделение</button>
+            </div>
+            <div class="table-wrap">
+              <table class="table [--cell-px:0.875rem] sm:[--cell-px:1.25rem]">
+                <caption class="sr-only">Счета</caption>
+                <thead>
+                  <tr>
+                    <th class="cell-check"><input type="checkbox" class="checkbox" aria-label="Выбрать все счета на странице" /></th>
+                    <th class="hidden @lg:table-cell"><button type="button" class="th-sort">№<i data-icon="arrow-up-down"></i></button></th>
+                    <th><button type="button" class="th-sort">Клиент<i data-icon="arrow-up-down"></i></button></th>
+                    <th class="hidden @lg:table-cell">Статус</th>
+                    <th class="hidden @lg:table-cell"><button type="button" class="th-sort">Дата<i data-icon="arrow-up-down"></i></button></th>
+                    <th class="cell-num"><button type="button" class="th-sort">Сумма<i data-icon="arrow-up-down"></i></button></th>
+                    <th class="cell-actions"><span class="sr-only">Действия</span></th>
+                  </tr>
+                </thead>
+                <tbody>
+                    <tr data-status="draft">
+                      <td class="cell-check"><input type="checkbox" class="checkbox" aria-label="Выбрать счёт #2041" /></td>
+                      <td class="cell-muted hidden @lg:table-cell">#2041</td>
+                      <td>
+                        <p class="cell-title">ООО «Вектор»</p>
+                        <p class="cell-sub">Подписка «Бизнес»</p>
+                        <div class="mt-1.5 @lg:hidden"><span class="badge badge-dot tone-neutral">Черновик</span></div>
+                      </td>
+                      <td class="hidden @lg:table-cell"><span class="badge badge-dot tone-neutral">Черновик</span></td>
+                      <td class="cell-muted hidden @lg:table-cell">14 дек 2026</td>
+                      <td class="cell-num font-medium">118 000 ₽</td>
+                      <td class="cell-actions">
+                        <div class="dropdown" data-rose-dropdown>
+                          <button type="button" class="btn btn-ghost btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: счёт #2041"><i data-icon="ellipsis"></i></button>
+                          <div class="dropdown-menu" role="menu" data-align="end">
+                            <button type="button" class="dropdown-item" role="menuitem" data-rose-toast='{"title": "Счёт #2041", "text": "ООО «Вектор»", "tone": "info"}'><i data-icon="eye"></i>Открыть</button>
+                            <button type="button" class="dropdown-item" role="menuitem" data-rose-toast='{"title": "Файл готовится", "text": "Счёт #2041.pdf появится в загрузках.", "tone": "success"}'><i data-icon="download"></i>Скачать PDF</button>
+                            <button type="button" class="dropdown-item" role="menuitem" data-rose-toast='{"title": "Счёт отправлен", "text": "ООО «Вектор» получит письмо со ссылкой.", "tone": "success"}'><i data-icon="send"></i>Отправить клиенту</button>
+                          </div>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr data-status="pending">
+                      <td class="cell-check"><input type="checkbox" class="checkbox" aria-label="Выбрать счёт #2040" /></td>
+                      <td class="cell-muted hidden @lg:table-cell">#2040</td>
+                      <td>
+                        <p class="cell-title">ИП Громов К.</p>
+                        <p class="cell-sub">Лицензии рабочих мест ×2</p>
+                        <div class="mt-1.5 @lg:hidden"><span class="badge badge-dot tone-warning">Ожидает</span></div>
+                      </td>
+                      <td class="hidden @lg:table-cell"><span class="badge badge-dot tone-warning">Ожидает</span></td>
+                      <td class="cell-muted hidden @lg:table-cell">13 дек 2026</td>
+                      <td class="cell-num font-medium">24 900 ₽</td>
+                      <td class="cell-actions">
+                        <div class="dropdown" data-rose-dropdown>
+                          <button type="button" class="btn btn-ghost btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: счёт #2040"><i data-icon="ellipsis"></i></button>
+                          <div class="dropdown-menu" role="menu" data-align="end">
+                            <button type="button" class="dropdown-item" role="menuitem" data-rose-toast='{"title": "Счёт #2040", "text": "ИП Громов К.", "tone": "info"}'><i data-icon="eye"></i>Открыть</button>
+                            <button type="button" class="dropdown-item" role="menuitem" data-rose-toast='{"title": "Файл готовится", "text": "Счёт #2040.pdf появится в загрузках.", "tone": "success"}'><i data-icon="download"></i>Скачать PDF</button>
+                            <button type="button" class="dropdown-item" role="menuitem" data-rose-toast='{"title": "Счёт отправлен", "text": "ИП Громов К. получит письмо со ссылкой.", "tone": "success"}'><i data-icon="send"></i>Отправить клиенту</button>
+                          </div>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr data-status="paid">
+                      <td class="cell-check"><input type="checkbox" class="checkbox" aria-label="Выбрать счёт #2039" /></td>
+                      <td class="cell-muted hidden @lg:table-cell">#2039</td>
+                      <td>
+                        <p class="cell-title">ООО «Северный ветер»</p>
+                        <p class="cell-sub">Подписка «Команда»</p>
+                        <div class="mt-1.5 @lg:hidden"><span class="badge badge-dot tone-success">Оплачен</span></div>
+                      </td>
+                      <td class="hidden @lg:table-cell"><span class="badge badge-dot tone-success">Оплачен</span></td>
+                      <td class="cell-muted hidden @lg:table-cell">12 дек 2026</td>
+                      <td class="cell-num font-medium">64 500 ₽</td>
+                      <td class="cell-actions">
+                        <div class="dropdown" data-rose-dropdown>
+                          <button type="button" class="btn btn-ghost btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: счёт #2039"><i data-icon="ellipsis"></i></button>
+                          <div class="dropdown-menu" role="menu" data-align="end">
+                            <button type="button" class="dropdown-item" role="menuitem" data-rose-toast='{"title": "Счёт #2039", "text": "ООО «Северный ветер»", "tone": "info"}'><i data-icon="eye"></i>Открыть</button>
+                            <button type="button" class="dropdown-item" role="menuitem" data-rose-toast='{"title": "Файл готовится", "text": "Счёт #2039.pdf появится в загрузках.", "tone": "success"}'><i data-icon="download"></i>Скачать PDF</button>
+                            <button type="button" class="dropdown-item" role="menuitem" data-rose-toast='{"title": "Счёт отправлен", "text": "ООО «Северный ветер» получит письмо со ссылкой.", "tone": "success"}'><i data-icon="send"></i>Отправить клиенту</button>
+                          </div>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr data-status="paid">
+                      <td class="cell-check"><input type="checkbox" class="checkbox" aria-label="Выбрать счёт #2038" /></td>
+                      <td class="cell-muted hidden @lg:table-cell">#2038</td>
+                      <td>
+                        <p class="cell-title">Мария Соколова</p>
+                        <p class="cell-sub">Дополнительные места ×8</p>
+                        <div class="mt-1.5 @lg:hidden"><span class="badge badge-dot tone-success">Оплачен</span></div>
+                      </td>
+                      <td class="hidden @lg:table-cell"><span class="badge badge-dot tone-success">Оплачен</span></td>
+                      <td class="cell-muted hidden @lg:table-cell">10 дек 2026</td>
+                      <td class="cell-num font-medium">9 800 ₽</td>
+                      <td class="cell-actions">
+                        <div class="dropdown" data-rose-dropdown>
+                          <button type="button" class="btn btn-ghost btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: счёт #2038"><i data-icon="ellipsis"></i></button>
+                          <div class="dropdown-menu" role="menu" data-align="end">
+                            <button type="button" class="dropdown-item" role="menuitem" data-rose-toast='{"title": "Счёт #2038", "text": "Мария Соколова", "tone": "info"}'><i data-icon="eye"></i>Открыть</button>
+                            <button type="button" class="dropdown-item" role="menuitem" data-rose-toast='{"title": "Файл готовится", "text": "Счёт #2038.pdf появится в загрузках.", "tone": "success"}'><i data-icon="download"></i>Скачать PDF</button>
+                            <button type="button" class="dropdown-item" role="menuitem" data-rose-toast='{"title": "Счёт отправлен", "text": "Мария Соколова получит письмо со ссылкой.", "tone": "success"}'><i data-icon="send"></i>Отправить клиенту</button>
+                          </div>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr data-status="pending">
+                      <td class="cell-check"><input type="checkbox" class="checkbox" aria-label="Выбрать счёт #2037" /></td>
+                      <td class="cell-muted hidden @lg:table-cell">#2037</td>
+                      <td>
+                        <p class="cell-title">АО «Прогресс»</p>
+                        <p class="cell-sub">Интеграция с 1С</p>
+                        <div class="mt-1.5 @lg:hidden"><span class="badge badge-dot tone-warning">Ожидает</span></div>
+                      </td>
+                      <td class="hidden @lg:table-cell"><span class="badge badge-dot tone-warning">Ожидает</span></td>
+                      <td class="cell-muted hidden @lg:table-cell">9 дек 2026</td>
+                      <td class="cell-num font-medium">215 000 ₽</td>
+                      <td class="cell-actions">
+                        <div class="dropdown" data-rose-dropdown>
+                          <button type="button" class="btn btn-ghost btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: счёт #2037"><i data-icon="ellipsis"></i></button>
+                          <div class="dropdown-menu" role="menu" data-align="end">
+                            <button type="button" class="dropdown-item" role="menuitem" data-rose-toast='{"title": "Счёт #2037", "text": "АО «Прогресс»", "tone": "info"}'><i data-icon="eye"></i>Открыть</button>
+                            <button type="button" class="dropdown-item" role="menuitem" data-rose-toast='{"title": "Файл готовится", "text": "Счёт #2037.pdf появится в загрузках.", "tone": "success"}'><i data-icon="download"></i>Скачать PDF</button>
+                            <button type="button" class="dropdown-item" role="menuitem" data-rose-toast='{"title": "Счёт отправлен", "text": "АО «Прогресс» получит письмо со ссылкой.", "tone": "success"}'><i data-icon="send"></i>Отправить клиенту</button>
+                          </div>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr data-status="paid">
+                      <td class="cell-check"><input type="checkbox" class="checkbox" aria-label="Выбрать счёт #2036" /></td>
+                      <td class="cell-muted hidden @lg:table-cell">#2036</td>
+                      <td>
+                        <p class="cell-title">ИП Белов С.</p>
+                        <p class="cell-sub">Хранилище +100 ГБ</p>
+                        <div class="mt-1.5 @lg:hidden"><span class="badge badge-dot tone-success">Оплачен</span></div>
+                      </td>
+                      <td class="hidden @lg:table-cell"><span class="badge badge-dot tone-success">Оплачен</span></td>
+                      <td class="cell-muted hidden @lg:table-cell">8 дек 2026</td>
+                      <td class="cell-num font-medium">12 300 ₽</td>
+                      <td class="cell-actions">
+                        <div class="dropdown" data-rose-dropdown>
+                          <button type="button" class="btn btn-ghost btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: счёт #2036"><i data-icon="ellipsis"></i></button>
+                          <div class="dropdown-menu" role="menu" data-align="end">
+                            <button type="button" class="dropdown-item" role="menuitem" data-rose-toast='{"title": "Счёт #2036", "text": "ИП Белов С.", "tone": "info"}'><i data-icon="eye"></i>Открыть</button>
+                            <button type="button" class="dropdown-item" role="menuitem" data-rose-toast='{"title": "Файл готовится", "text": "Счёт #2036.pdf появится в загрузках.", "tone": "success"}'><i data-icon="download"></i>Скачать PDF</button>
+                            <button type="button" class="dropdown-item" role="menuitem" data-rose-toast='{"title": "Счёт отправлен", "text": "ИП Белов С. получит письмо со ссылкой.", "tone": "success"}'><i data-icon="send"></i>Отправить клиенту</button>
+                          </div>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr data-status="draft" hidden>
+                      <td class="cell-check"><input type="checkbox" class="checkbox" aria-label="Выбрать счёт #2035" /></td>
+                      <td class="cell-muted hidden @lg:table-cell">#2035</td>
+                      <td>
+                        <p class="cell-title">ООО «Лайм»</p>
+                        <p class="cell-sub">Подписка «Команда»</p>
+                        <div class="mt-1.5 @lg:hidden"><span class="badge badge-dot tone-neutral">Черновик</span></div>
+                      </td>
+                      <td class="hidden @lg:table-cell"><span class="badge badge-dot tone-neutral">Черновик</span></td>
+                      <td class="cell-muted hidden @lg:table-cell">7 дек 2026</td>
+                      <td class="cell-num font-medium">41 200 ₽</td>
+                      <td class="cell-actions">
+                        <div class="dropdown" data-rose-dropdown>
+                          <button type="button" class="btn btn-ghost btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: счёт #2035"><i data-icon="ellipsis"></i></button>
+                          <div class="dropdown-menu" role="menu" data-align="end">
+                            <button type="button" class="dropdown-item" role="menuitem" data-rose-toast='{"title": "Счёт #2035", "text": "ООО «Лайм»", "tone": "info"}'><i data-icon="eye"></i>Открыть</button>
+                            <button type="button" class="dropdown-item" role="menuitem" data-rose-toast='{"title": "Файл готовится", "text": "Счёт #2035.pdf появится в загрузках.", "tone": "success"}'><i data-icon="download"></i>Скачать PDF</button>
+                            <button type="button" class="dropdown-item" role="menuitem" data-rose-toast='{"title": "Счёт отправлен", "text": "ООО «Лайм» получит письмо со ссылкой.", "tone": "success"}'><i data-icon="send"></i>Отправить клиенту</button>
+                          </div>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr data-status="paid" hidden>
+                      <td class="cell-check"><input type="checkbox" class="checkbox" aria-label="Выбрать счёт #2034" /></td>
+                      <td class="cell-muted hidden @lg:table-cell">#2034</td>
+                      <td>
+                        <p class="cell-title">Дмитрий Орлов</p>
+                        <p class="cell-sub">Подписка «Старт»</p>
+                        <div class="mt-1.5 @lg:hidden"><span class="badge badge-dot tone-success">Оплачен</span></div>
+                      </td>
+                      <td class="hidden @lg:table-cell"><span class="badge badge-dot tone-success">Оплачен</span></td>
+                      <td class="cell-muted hidden @lg:table-cell">6 дек 2026</td>
+                      <td class="cell-num font-medium">7 400 ₽</td>
+                      <td class="cell-actions">
+                        <div class="dropdown" data-rose-dropdown>
+                          <button type="button" class="btn btn-ghost btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: счёт #2034"><i data-icon="ellipsis"></i></button>
+                          <div class="dropdown-menu" role="menu" data-align="end">
+                            <button type="button" class="dropdown-item" role="menuitem" data-rose-toast='{"title": "Счёт #2034", "text": "Дмитрий Орлов", "tone": "info"}'><i data-icon="eye"></i>Открыть</button>
+                            <button type="button" class="dropdown-item" role="menuitem" data-rose-toast='{"title": "Файл готовится", "text": "Счёт #2034.pdf появится в загрузках.", "tone": "success"}'><i data-icon="download"></i>Скачать PDF</button>
+                            <button type="button" class="dropdown-item" role="menuitem" data-rose-toast='{"title": "Счёт отправлен", "text": "Дмитрий Орлов получит письмо со ссылкой.", "tone": "success"}'><i data-icon="send"></i>Отправить клиенту</button>
+                          </div>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr data-status="pending" hidden>
+                      <td class="cell-check"><input type="checkbox" class="checkbox" aria-label="Выбрать счёт #2033" /></td>
+                      <td class="cell-muted hidden @lg:table-cell">#2033</td>
+                      <td>
+                        <p class="cell-title">ООО «Фабрика идей»</p>
+                        <p class="cell-sub">Внедрение и обучение</p>
+                        <div class="mt-1.5 @lg:hidden"><span class="badge badge-dot tone-warning">Ожидает</span></div>
+                      </td>
+                      <td class="hidden @lg:table-cell"><span class="badge badge-dot tone-warning">Ожидает</span></td>
+                      <td class="cell-muted hidden @lg:table-cell">4 дек 2026</td>
+                      <td class="cell-num font-medium">88 000 ₽</td>
+                      <td class="cell-actions">
+                        <div class="dropdown" data-rose-dropdown>
+                          <button type="button" class="btn btn-ghost btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: счёт #2033"><i data-icon="ellipsis"></i></button>
+                          <div class="dropdown-menu" role="menu" data-align="end">
+                            <button type="button" class="dropdown-item" role="menuitem" data-rose-toast='{"title": "Счёт #2033", "text": "ООО «Фабрика идей»", "tone": "info"}'><i data-icon="eye"></i>Открыть</button>
+                            <button type="button" class="dropdown-item" role="menuitem" data-rose-toast='{"title": "Файл готовится", "text": "Счёт #2033.pdf появится в загрузках.", "tone": "success"}'><i data-icon="download"></i>Скачать PDF</button>
+                            <button type="button" class="dropdown-item" role="menuitem" data-rose-toast='{"title": "Счёт отправлен", "text": "ООО «Фабрика идей» получит письмо со ссылкой.", "tone": "success"}'><i data-icon="send"></i>Отправить клиенту</button>
+                          </div>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr data-status="paid" hidden>
+                      <td class="cell-check"><input type="checkbox" class="checkbox" aria-label="Выбрать счёт #2032" /></td>
+                      <td class="cell-muted hidden @lg:table-cell">#2032</td>
+                      <td>
+                        <p class="cell-title">ИП Крылова А.</p>
+                        <p class="cell-sub">Подписка «Команда»</p>
+                        <div class="mt-1.5 @lg:hidden"><span class="badge badge-dot tone-success">Оплачен</span></div>
+                      </td>
+                      <td class="hidden @lg:table-cell"><span class="badge badge-dot tone-success">Оплачен</span></td>
+                      <td class="cell-muted hidden @lg:table-cell">3 дек 2026</td>
+                      <td class="cell-num font-medium">15 600 ₽</td>
+                      <td class="cell-actions">
+                        <div class="dropdown" data-rose-dropdown>
+                          <button type="button" class="btn btn-ghost btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: счёт #2032"><i data-icon="ellipsis"></i></button>
+                          <div class="dropdown-menu" role="menu" data-align="end">
+                            <button type="button" class="dropdown-item" role="menuitem" data-rose-toast='{"title": "Счёт #2032", "text": "ИП Крылова А.", "tone": "info"}'><i data-icon="eye"></i>Открыть</button>
+                            <button type="button" class="dropdown-item" role="menuitem" data-rose-toast='{"title": "Файл готовится", "text": "Счёт #2032.pdf появится в загрузках.", "tone": "success"}'><i data-icon="download"></i>Скачать PDF</button>
+                            <button type="button" class="dropdown-item" role="menuitem" data-rose-toast='{"title": "Счёт отправлен", "text": "ИП Крылова А. получит письмо со ссылкой.", "tone": "success"}'><i data-icon="send"></i>Отправить клиенту</button>
+                          </div>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr data-status="pending" hidden>
+                      <td class="cell-check"><input type="checkbox" class="checkbox" aria-label="Выбрать счёт #2031" /></td>
+                      <td class="cell-muted hidden @lg:table-cell">#2031</td>
+                      <td>
+                        <p class="cell-title">АО «Меридиан»</p>
+                        <p class="cell-sub">Премиальная поддержка</p>
+                        <div class="mt-1.5 @lg:hidden"><span class="badge badge-dot tone-warning">Ожидает</span></div>
+                      </td>
+                      <td class="hidden @lg:table-cell"><span class="badge badge-dot tone-warning">Ожидает</span></td>
+                      <td class="cell-muted hidden @lg:table-cell">1 дек 2026</td>
+                      <td class="cell-num font-medium">152 300 ₽</td>
+                      <td class="cell-actions">
+                        <div class="dropdown" data-rose-dropdown>
+                          <button type="button" class="btn btn-ghost btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: счёт #2031"><i data-icon="ellipsis"></i></button>
+                          <div class="dropdown-menu" role="menu" data-align="end">
+                            <button type="button" class="dropdown-item" role="menuitem" data-rose-toast='{"title": "Счёт #2031", "text": "АО «Меридиан»", "tone": "info"}'><i data-icon="eye"></i>Открыть</button>
+                            <button type="button" class="dropdown-item" role="menuitem" data-rose-toast='{"title": "Файл готовится", "text": "Счёт #2031.pdf появится в загрузках.", "tone": "success"}'><i data-icon="download"></i>Скачать PDF</button>
+                            <button type="button" class="dropdown-item" role="menuitem" data-rose-toast='{"title": "Счёт отправлен", "text": "АО «Меридиан» получит письмо со ссылкой.", "tone": "success"}'><i data-icon="send"></i>Отправить клиенту</button>
+                          </div>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr data-status="paid" hidden>
+                      <td class="cell-check"><input type="checkbox" class="checkbox" aria-label="Выбрать счёт #2030" /></td>
+                      <td class="cell-muted hidden @lg:table-cell">#2030</td>
+                      <td>
+                        <p class="cell-title">ООО «Старт Плюс»</p>
+                        <p class="cell-sub">Подписка «Бизнес»</p>
+                        <div class="mt-1.5 @lg:hidden"><span class="badge badge-dot tone-success">Оплачен</span></div>
+                      </td>
+                      <td class="hidden @lg:table-cell"><span class="badge badge-dot tone-success">Оплачен</span></td>
+                      <td class="cell-muted hidden @lg:table-cell">30 ноя 2026</td>
+                      <td class="cell-num font-medium">33 900 ₽</td>
+                      <td class="cell-actions">
+                        <div class="dropdown" data-rose-dropdown>
+                          <button type="button" class="btn btn-ghost btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: счёт #2030"><i data-icon="ellipsis"></i></button>
+                          <div class="dropdown-menu" role="menu" data-align="end">
+                            <button type="button" class="dropdown-item" role="menuitem" data-rose-toast='{"title": "Счёт #2030", "text": "ООО «Старт Плюс»", "tone": "info"}'><i data-icon="eye"></i>Открыть</button>
+                            <button type="button" class="dropdown-item" role="menuitem" data-rose-toast='{"title": "Файл готовится", "text": "Счёт #2030.pdf появится в загрузках.", "tone": "success"}'><i data-icon="download"></i>Скачать PDF</button>
+                            <button type="button" class="dropdown-item" role="menuitem" data-rose-toast='{"title": "Счёт отправлен", "text": "ООО «Старт Плюс» получит письмо со ссылкой.", "tone": "success"}'><i data-icon="send"></i>Отправить клиенту</button>
+                          </div>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr data-status="overdue" hidden>
+                      <td class="cell-check"><input type="checkbox" class="checkbox" aria-label="Выбрать счёт #2029" /></td>
+                      <td class="cell-muted hidden @lg:table-cell">#2029</td>
+                      <td>
+                        <p class="cell-title">Ольга Фёдорова</p>
+                        <p class="cell-sub">Дополнительные места ×4</p>
+                        <div class="mt-1.5 @lg:hidden"><span class="badge badge-dot tone-danger">Просрочен</span></div>
+                      </td>
+                      <td class="hidden @lg:table-cell"><span class="badge badge-dot tone-danger">Просрочен</span></td>
+                      <td class="cell-muted hidden @lg:table-cell">28 ноя 2026</td>
+                      <td class="cell-num font-medium">5 900 ₽</td>
+                      <td class="cell-actions">
+                        <div class="dropdown" data-rose-dropdown>
+                          <button type="button" class="btn btn-ghost btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: счёт #2029"><i data-icon="ellipsis"></i></button>
+                          <div class="dropdown-menu" role="menu" data-align="end">
+                            <button type="button" class="dropdown-item" role="menuitem" data-rose-toast='{"title": "Счёт #2029", "text": "Ольга Фёдорова", "tone": "info"}'><i data-icon="eye"></i>Открыть</button>
+                            <button type="button" class="dropdown-item" role="menuitem" data-rose-toast='{"title": "Файл готовится", "text": "Счёт #2029.pdf появится в загрузках.", "tone": "success"}'><i data-icon="download"></i>Скачать PDF</button>
+                            <button type="button" class="dropdown-item" role="menuitem" data-rose-toast='{"title": "Счёт отправлен", "text": "Ольга Фёдорова получит письмо со ссылкой.", "tone": "success"}'><i data-icon="send"></i>Отправить клиенту</button>
+                          </div>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr data-status="overdue" hidden>
+                      <td class="cell-check"><input type="checkbox" class="checkbox" aria-label="Выбрать счёт #2028" /></td>
+                      <td class="cell-muted hidden @lg:table-cell">#2028</td>
+                      <td>
+                        <p class="cell-title">ООО «Орион»</p>
+                        <p class="cell-sub">Подписка «Команда»</p>
+                        <div class="mt-1.5 @lg:hidden"><span class="badge badge-dot tone-danger">Просрочен</span></div>
+                      </td>
+                      <td class="hidden @lg:table-cell"><span class="badge badge-dot tone-danger">Просрочен</span></td>
+                      <td class="cell-muted hidden @lg:table-cell">26 ноя 2026</td>
+                      <td class="cell-num font-medium">27 000 ₽</td>
+                      <td class="cell-actions">
+                        <div class="dropdown" data-rose-dropdown>
+                          <button type="button" class="btn btn-ghost btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: счёт #2028"><i data-icon="ellipsis"></i></button>
+                          <div class="dropdown-menu" role="menu" data-align="end">
+                            <button type="button" class="dropdown-item" role="menuitem" data-rose-toast='{"title": "Счёт #2028", "text": "ООО «Орион»", "tone": "info"}'><i data-icon="eye"></i>Открыть</button>
+                            <button type="button" class="dropdown-item" role="menuitem" data-rose-toast='{"title": "Файл готовится", "text": "Счёт #2028.pdf появится в загрузках.", "tone": "success"}'><i data-icon="download"></i>Скачать PDF</button>
+                            <button type="button" class="dropdown-item" role="menuitem" data-rose-toast='{"title": "Счёт отправлен", "text": "ООО «Орион» получит письмо со ссылкой.", "tone": "success"}'><i data-icon="send"></i>Отправить клиенту</button>
+                          </div>
+                        </div>
+                      </td>
+                    </tr>
+                  <tr data-rose-table-empty hidden>
+                    <td colspan="7">
+                      <div class="empty" role="status">
+                        <i data-icon="search"></i>
+                        <p class="empty-title">Ничего не найдено</p>
+                        <p class="empty-text">Измените запрос или сбросьте фильтры.</p>
+                        <button type="button" class="btn btn-outline btn-sm tone-neutral" data-rose-table-reset>Сбросить фильтры</button>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="card-footer justify-between">
+              <p class="text-fg-muted" data-rose-table-range aria-live="polite">Показано 1–6 из 14</p>
+              <nav class="pagination" aria-label="Страницы" data-rose-table-pagination data-rose-table-rendered="1/3">
+                <button type="button" class="page-link" data-key="prev" data-page="0" aria-label="Назад" aria-disabled="true"><i data-icon="chevron-left"></i></button>
+                <button type="button" class="page-link" data-key="1" data-page="1" aria-label="Страница 1" aria-current="page">1</button>
+                <button type="button" class="page-link" data-key="2" data-page="2" aria-label="Страница 2">2</button>
+                <button type="button" class="page-link" data-key="3" data-page="3" aria-label="Страница 3">3</button>
+                <button type="button" class="page-link" data-key="next" data-page="2" aria-label="Вперёд"><i data-icon="chevron-right"></i></button>
+              </nav>
+            </div>
+          </section>
+
+          <section class="card @container scroll-mt-24 " id="t-expand" aria-labelledby="t-expand-title">
+            <div class="card-header">
+              <div class="min-w-0 flex-1 basis-80">
+                <h2 class="card-title" id="t-expand-title">Раскрывающиеся строки</h2>
+                <p class="card-description">Кнопка-шеврон <code>table-toggle</code> с <code>aria-expanded</code> и <code>aria-controls</code> показывает строку <code>tr.table-detail</code> с деталями. Работает с клавиатуры (Enter и Пробел); состояние читают скринридеры.</p>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm tone-neutral" data-expand-all aria-pressed="false"><i data-icon="chevron-down"></i><span>Развернуть все</span></button>
+            </div>
+            <div class="card-body card-body-flush">
+              <div class="table-wrap">
+                <table class="table [--cell-px:0.875rem] sm:[--cell-px:1.25rem]">
+                  <caption class="sr-only">Заказы с составом</caption>
+                  <thead>
+                    <tr><th class="cell-check"><span class="sr-only">Состав</span></th><th class="hidden @lg:table-cell">Заказ</th><th>Клиент</th><th class="hidden @lg:table-cell">Статус</th><th class="hidden @lg:table-cell">Дата</th><th class="cell-num hidden @lg:table-cell">Позиций</th><th class="cell-num">Сумма</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="cell-check"><button type="button" class="btn btn-ghost btn-icon btn-sm tone-neutral table-toggle" aria-expanded="false" aria-controls="ord-1051" aria-label="Показать состав заказа #1051" data-row-toggle><i data-icon="chevron-right"></i></button></td>
+                      <td class="cell-muted hidden @lg:table-cell">#1051</td>
+                      <td>
+                        <p class="cell-title">Мария Соколова</p>
+                        <p class="cell-sub @lg:hidden">#1051</p>
+                        <div class="mt-1.5 @lg:hidden"><span class="badge badge-dot tone-success">Оплачен</span></div>
+                      </td>
+                      <td class="hidden @lg:table-cell"><span class="badge badge-dot tone-success">Оплачен</span></td>
+                      <td class="cell-muted hidden @lg:table-cell">15 дек 2026</td>
+                      <td class="cell-num hidden @lg:table-cell">3 позиции</td>
+                      <td class="cell-num font-medium">30 800 ₽</td>
+                    </tr>
+                    <tr class="table-detail" id="ord-1051" hidden>
+                      <td colspan="7">
+                        <div class="sm:pl-14">
+                          <p class="mb-2 text-xs font-medium text-fg-muted">Состав заказа #1051</p>
+                          <ul class="grid gap-1.5 text-sm">
+                            <li class="flex flex-wrap items-baseline justify-between gap-x-6">
+                              <span class="min-w-0">Подписка «Команда»</span>
+                              <span class="numeric flex gap-6"><span class="text-fg-muted">1 × 24 900 ₽</span><span class="w-24 text-right font-medium">24 900 ₽</span></span>
+                            </li>
+                            <li class="flex flex-wrap items-baseline justify-between gap-x-6">
+                              <span class="min-w-0">Дополнительные места</span>
+                              <span class="numeric flex gap-6"><span class="text-fg-muted">2 × 1 200 ₽</span><span class="w-24 text-right font-medium">2 400 ₽</span></span>
+                            </li>
+                            <li class="flex flex-wrap items-baseline justify-between gap-x-6">
+                              <span class="min-w-0">Хранилище +100 ГБ</span>
+                              <span class="numeric flex gap-6"><span class="text-fg-muted">1 × 3 500 ₽</span><span class="w-24 text-right font-medium">3 500 ₽</span></span>
+                            </li>
+                            <li class="mt-1 flex flex-wrap items-baseline justify-between gap-x-6 border-t border-line pt-2 font-medium">
+                              <span>Итого по заказу</span><span class="numeric">30 800 ₽</span>
+                            </li>
+                          </ul>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="cell-check"><button type="button" class="btn btn-ghost btn-icon btn-sm tone-neutral table-toggle" aria-expanded="false" aria-controls="ord-1050" aria-label="Показать состав заказа #1050" data-row-toggle><i data-icon="chevron-right"></i></button></td>
+                      <td class="cell-muted hidden @lg:table-cell">#1050</td>
+                      <td>
+                        <p class="cell-title">Дмитрий Орлов</p>
+                        <p class="cell-sub @lg:hidden">#1050</p>
+                        <div class="mt-1.5 @lg:hidden"><span class="badge badge-dot tone-info">В работе</span></div>
+                      </td>
+                      <td class="hidden @lg:table-cell"><span class="badge badge-dot tone-info">В работе</span></td>
+                      <td class="cell-muted hidden @lg:table-cell">14 дек 2026</td>
+                      <td class="cell-num hidden @lg:table-cell">2 позиции</td>
+                      <td class="cell-num font-medium">44 400 ₽</td>
+                    </tr>
+                    <tr class="table-detail" id="ord-1050" hidden>
+                      <td colspan="7">
+                        <div class="sm:pl-14">
+                          <p class="mb-2 text-xs font-medium text-fg-muted">Состав заказа #1050</p>
+                          <ul class="grid gap-1.5 text-sm">
+                            <li class="flex flex-wrap items-baseline justify-between gap-x-6">
+                              <span class="min-w-0">Лицензии рабочих мест</span>
+                              <span class="numeric flex gap-6"><span class="text-fg-muted">3 × 9 800 ₽</span><span class="w-24 text-right font-medium">29 400 ₽</span></span>
+                            </li>
+                            <li class="flex flex-wrap items-baseline justify-between gap-x-6">
+                              <span class="min-w-0">Внедрение и обучение</span>
+                              <span class="numeric flex gap-6"><span class="text-fg-muted">1 × 15 000 ₽</span><span class="w-24 text-right font-medium">15 000 ₽</span></span>
+                            </li>
+                            <li class="mt-1 flex flex-wrap items-baseline justify-between gap-x-6 border-t border-line pt-2 font-medium">
+                              <span>Итого по заказу</span><span class="numeric">44 400 ₽</span>
+                            </li>
+                          </ul>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="cell-check"><button type="button" class="btn btn-ghost btn-icon btn-sm tone-neutral table-toggle" aria-expanded="false" aria-controls="ord-1049" aria-label="Показать состав заказа #1049" data-row-toggle><i data-icon="chevron-right"></i></button></td>
+                      <td class="cell-muted hidden @lg:table-cell">#1049</td>
+                      <td>
+                        <p class="cell-title">ООО «Вектор»</p>
+                        <p class="cell-sub @lg:hidden">#1049</p>
+                        <div class="mt-1.5 @lg:hidden"><span class="badge badge-dot tone-warning">Ожидает</span></div>
+                      </td>
+                      <td class="hidden @lg:table-cell"><span class="badge badge-dot tone-warning">Ожидает</span></td>
+                      <td class="cell-muted hidden @lg:table-cell">12 дек 2026</td>
+                      <td class="cell-num hidden @lg:table-cell">3 позиции</td>
+                      <td class="cell-num font-medium">86 900 ₽</td>
+                    </tr>
+                    <tr class="table-detail" id="ord-1049" hidden>
+                      <td colspan="7">
+                        <div class="sm:pl-14">
+                          <p class="mb-2 text-xs font-medium text-fg-muted">Состав заказа #1049</p>
+                          <ul class="grid gap-1.5 text-sm">
+                            <li class="flex flex-wrap items-baseline justify-between gap-x-6">
+                              <span class="min-w-0">Подписка «Бизнес»</span>
+                              <span class="numeric flex gap-6"><span class="text-fg-muted">1 × 59 900 ₽</span><span class="w-24 text-right font-medium">59 900 ₽</span></span>
+                            </li>
+                            <li class="flex flex-wrap items-baseline justify-between gap-x-6">
+                              <span class="min-w-0">Интеграция с 1С</span>
+                              <span class="numeric flex gap-6"><span class="text-fg-muted">1 × 18 000 ₽</span><span class="w-24 text-right font-medium">18 000 ₽</span></span>
+                            </li>
+                            <li class="flex flex-wrap items-baseline justify-between gap-x-6">
+                              <span class="min-w-0">Премиальная поддержка</span>
+                              <span class="numeric flex gap-6"><span class="text-fg-muted">2 × 4 500 ₽</span><span class="w-24 text-right font-medium">9 000 ₽</span></span>
+                            </li>
+                            <li class="mt-1 flex flex-wrap items-baseline justify-between gap-x-6 border-t border-line pt-2 font-medium">
+                              <span>Итого по заказу</span><span class="numeric">86 900 ₽</span>
+                            </li>
+                          </ul>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="cell-check"><button type="button" class="btn btn-ghost btn-icon btn-sm tone-neutral table-toggle" aria-expanded="false" aria-controls="ord-1048" aria-label="Показать состав заказа #1048" data-row-toggle><i data-icon="chevron-right"></i></button></td>
+                      <td class="cell-muted hidden @lg:table-cell">#1048</td>
+                      <td>
+                        <p class="cell-title">Елена Белова</p>
+                        <p class="cell-sub @lg:hidden">#1048</p>
+                        <div class="mt-1.5 @lg:hidden"><span class="badge badge-dot tone-danger">Возврат</span></div>
+                      </td>
+                      <td class="hidden @lg:table-cell"><span class="badge badge-dot tone-danger">Возврат</span></td>
+                      <td class="cell-muted hidden @lg:table-cell">10 дек 2026</td>
+                      <td class="cell-num hidden @lg:table-cell">1 позиция</td>
+                      <td class="cell-num font-medium">990 ₽</td>
+                    </tr>
+                    <tr class="table-detail" id="ord-1048" hidden>
+                      <td colspan="7">
+                        <div class="sm:pl-14">
+                          <p class="mb-2 text-xs font-medium text-fg-muted">Состав заказа #1048</p>
+                          <ul class="grid gap-1.5 text-sm">
+                            <li class="flex flex-wrap items-baseline justify-between gap-x-6">
+                              <span class="min-w-0">Подписка «Старт»</span>
+                              <span class="numeric flex gap-6"><span class="text-fg-muted">1 × 990 ₽</span><span class="w-24 text-right font-medium">990 ₽</span></span>
+                            </li>
+                            <li class="mt-1 flex flex-wrap items-baseline justify-between gap-x-6 border-t border-line pt-2 font-medium">
+                              <span>Итого по заказу</span><span class="numeric">990 ₽</span>
+                            </li>
+                          </ul>
+                        </div>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="card-footer justify-between">
+              <p class="text-fg-muted">4 заказа · 13 позиций в заказах</p>
+              <p class="numeric font-medium">Всего: 163 090 ₽</p>
+            </div>
+          </section>
+
+          <section class="card @container scroll-mt-24 " id="t-edit" aria-labelledby="t-edit-title">
+            <div class="card-header">
+              <div class="min-w-0 flex-1 basis-80">
+                <h2 class="card-title" id="t-edit-title">Редактируемые ячейки</h2>
+                <p class="card-description">Значение — кнопка <code>cell-edit</code>: клик (или Enter с клавиатуры) превращает её в поле <code>input</code>, Enter сохраняет, Esc отменяет, уход из поля тоже сохраняет. Суммы и итог пересчитываются сразу.</p>
+              </div>
+            </div>
+            <div class="card-body card-body-flush">
+              <div class="table-wrap">
+                <table class="table [--cell-px:0.75rem] sm:[--cell-px:1.25rem]" data-editable>
+                  <caption class="sr-only">Прайс-лист с редактируемыми ячейками</caption>
+                  <thead>
+                    <tr><th>Позиция</th><th class="cell-num">Кол-во</th><th class="cell-num">Цена</th><th class="cell-num">Сумма</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr data-price-row>
+                      <td><button type="button" class="cell-edit" data-field="name" data-kind="text" data-value="Кофе в зёрнах, 1 кг" data-what="название «Кофе в зёрнах, 1 кг»" aria-label="Кофе в зёрнах, 1 кг — изменить: название «Кофе в зёрнах, 1 кг»"><span data-cell-text>Кофе в зёрнах, 1 кг</span><i data-icon="pencil"></i></button></td>
+                      <td class="cell-num"><button type="button" class="cell-edit" data-field="qty" data-kind="int" data-value="12" data-what="количество, Кофе в зёрнах, 1 кг" aria-label="12 — изменить: количество, Кофе в зёрнах, 1 кг"><span data-cell-text>12</span><i data-icon="pencil"></i></button></td>
+                      <td class="cell-num"><button type="button" class="cell-edit" data-field="price" data-kind="int" data-value="1890" data-what="цена, Кофе в зёрнах, 1 кг" aria-label="1 890 ₽ — изменить: цена, Кофе в зёрнах, 1 кг"><span data-cell-text>1 890 ₽</span><i data-icon="pencil"></i></button></td>
+                      <td class="cell-num font-medium" data-row-sum>22 680 ₽</td>
+                    </tr>
+                    <tr data-price-row>
+                      <td><button type="button" class="cell-edit" data-field="name" data-kind="text" data-value="Чай «Улун», 200 г" data-what="название «Чай «Улун», 200 г»" aria-label="Чай «Улун», 200 г — изменить: название «Чай «Улун», 200 г»"><span data-cell-text>Чай «Улун», 200 г</span><i data-icon="pencil"></i></button></td>
+                      <td class="cell-num"><button type="button" class="cell-edit" data-field="qty" data-kind="int" data-value="30" data-what="количество, Чай «Улун», 200 г" aria-label="30 — изменить: количество, Чай «Улун», 200 г"><span data-cell-text>30</span><i data-icon="pencil"></i></button></td>
+                      <td class="cell-num"><button type="button" class="cell-edit" data-field="price" data-kind="int" data-value="640" data-what="цена, Чай «Улун», 200 г" aria-label="640 ₽ — изменить: цена, Чай «Улун», 200 г"><span data-cell-text>640 ₽</span><i data-icon="pencil"></i></button></td>
+                      <td class="cell-num font-medium" data-row-sum>19 200 ₽</td>
+                    </tr>
+                    <tr data-price-row>
+                      <td><button type="button" class="cell-edit" data-field="name" data-kind="text" data-value="Фильтры V60, 100 шт." data-what="название «Фильтры V60, 100 шт.»" aria-label="Фильтры V60, 100 шт. — изменить: название «Фильтры V60, 100 шт.»"><span data-cell-text>Фильтры V60, 100 шт.</span><i data-icon="pencil"></i></button></td>
+                      <td class="cell-num"><button type="button" class="cell-edit" data-field="qty" data-kind="int" data-value="8" data-what="количество, Фильтры V60, 100 шт." aria-label="8 — изменить: количество, Фильтры V60, 100 шт."><span data-cell-text>8</span><i data-icon="pencil"></i></button></td>
+                      <td class="cell-num"><button type="button" class="cell-edit" data-field="price" data-kind="int" data-value="420" data-what="цена, Фильтры V60, 100 шт." aria-label="420 ₽ — изменить: цена, Фильтры V60, 100 шт."><span data-cell-text>420 ₽</span><i data-icon="pencil"></i></button></td>
+                      <td class="cell-num font-medium" data-row-sum>3 360 ₽</td>
+                    </tr>
+                    <tr data-price-row>
+                      <td><button type="button" class="cell-edit" data-field="name" data-kind="text" data-value="Кружка керамическая" data-what="название «Кружка керамическая»" aria-label="Кружка керамическая — изменить: название «Кружка керамическая»"><span data-cell-text>Кружка керамическая</span><i data-icon="pencil"></i></button></td>
+                      <td class="cell-num"><button type="button" class="cell-edit" data-field="qty" data-kind="int" data-value="15" data-what="количество, Кружка керамическая" aria-label="15 — изменить: количество, Кружка керамическая"><span data-cell-text>15</span><i data-icon="pencil"></i></button></td>
+                      <td class="cell-num"><button type="button" class="cell-edit" data-field="price" data-kind="int" data-value="590" data-what="цена, Кружка керамическая" aria-label="590 ₽ — изменить: цена, Кружка керамическая"><span data-cell-text>590 ₽</span><i data-icon="pencil"></i></button></td>
+                      <td class="cell-num font-medium" data-row-sum>8 850 ₽</td>
+                    </tr>
+                  </tbody>
+                  <tfoot>
+                    <tr class="table-total"><th scope="row">Итого</th><td class="cell-num" data-total-qty>65</td><td></td><td class="cell-num" data-total-sum>54 090 ₽</td></tr>
+                  </tfoot>
+                </table>
+              </div>
+            </div>
+            <div class="card-footer justify-between">
+              <p class="text-fg-muted" role="status" aria-live="polite" data-edit-status>Нажмите на значение, чтобы изменить его.</p>
+              <p class="text-xs text-fg-subtle"><kbd class="kbd">Enter</kbd> — сохранить, <kbd class="kbd">Esc</kbd> — отмена</p>
+            </div>
+          </section>
+
+          <section class="card @container scroll-mt-24 " id="t-totals" aria-labelledby="t-totals-title">
+            <div class="card-header">
+              <div class="min-w-0 flex-1 basis-80">
+                <h2 class="card-title" id="t-totals-title">Итоговая строка</h2>
+                <p class="card-description"><code>&lt;tfoot&gt;</code> — подытог, скидка и сумма к оплате; <code>table-total</code> выделяет главную строку. Метки итогов — <code>&lt;th scope="row"&gt;</code>, суммы выровнены по тем же столбцам, что и в строках.</p>
+              </div>
+            </div>
+            <div class="card-body card-body-flush">
+              <div class="table-wrap">
+                <table class="table [--cell-px:0.75rem] sm:[--cell-px:1.25rem]">
+                  <caption class="sr-only">Смета с итогами</caption>
+                  <thead>
+                    <tr><th>Позиция</th><th class="cell-num">Кол-во</th><th class="cell-num">Цена</th><th class="cell-num">Сумма</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>Подписка «Команда»</td><td class="cell-num">1</td><td class="cell-num">24 900 ₽</td><td class="cell-num">24 900 ₽</td></tr>
+                    <tr><td>Доп. места</td><td class="cell-num">5</td><td class="cell-num">1 200 ₽</td><td class="cell-num">6 000 ₽</td></tr>
+                    <tr><td>Хранилище +100 ГБ</td><td class="cell-num">2</td><td class="cell-num">3 500 ₽</td><td class="cell-num">7 000 ₽</td></tr>
+                    <tr><td>Внедрение</td><td class="cell-num">1</td><td class="cell-num">15 000 ₽</td><td class="cell-num">15 000 ₽</td></tr>
+                  </tbody>
+                  <tfoot>
+                    <tr><th scope="row">Подытог</th><td class="cell-num">9</td><td></td><td class="cell-num">52 900 ₽</td></tr>
+                    <tr><th scope="row" colspan="3">Скидка 10% по промокоду ROSE10</th><td class="cell-num">−5 290 ₽</td></tr>
+                    <tr class="table-total"><th scope="row" colspan="3">Итого к оплате</th><td class="cell-num">47 610 ₽</td></tr>
+                    <tr><th scope="row" colspan="3" class="cell-muted">В том числе НДС 20%</th><td class="cell-num cell-muted">7 935 ₽</td></tr>
+                  </tfoot>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <section class="card @container scroll-mt-24 " id="t-states" aria-labelledby="t-states-title">
+            <div class="card-header">
+              <div class="min-w-0 flex-1 basis-80">
+                <h2 class="card-title" id="t-states-title">Состояния: загрузка, ошибка, пусто</h2>
+                <p class="card-description">Загрузка — <code>skeleton</code> в ячейках и <code>aria-busy="true"</code> на таблице; ошибка и «пусто» — блок <code>empty</code> вместо строк, шапка остаётся на месте. «Повторить» запускает загрузку заново.</p>
+              </div>
+              <div class="tabs" data-rose-tabs>
+                <div class="tab-list tab-list-pills" role="tablist" aria-label="Состояние таблицы">
+                  <button type="button" class="tab" role="tab" id="st-tab-loading" aria-controls="st-panel-loading" aria-selected="true">Загрузка</button>
+                  <button type="button" class="tab" role="tab" id="st-tab-error" aria-controls="st-panel-error" aria-selected="false" tabindex="-1">Ошибка</button>
+                  <button type="button" class="tab" role="tab" id="st-tab-empty" aria-controls="st-panel-empty" aria-selected="false" tabindex="-1">Пусто</button>
+                  <button type="button" class="tab" role="tab" id="st-tab-data" aria-controls="st-panel-data" aria-selected="false" tabindex="-1">Данные</button>
+                </div>
+              </div>
+            </div>
+            <div class="card-body card-body-flush">
+              <div role="tabpanel" id="st-panel-loading" aria-labelledby="st-tab-loading">
+                <div class="table-wrap">
+                <p class="sr-only" role="status">Загружаем заказы…</p>
+                <table class="table" aria-busy="true">
+                  <caption class="sr-only">Загрузка заказов</caption>
+                  <thead>
+                    <tr><th>Заказ</th><th>Клиент</th><th>Статус</th><th class="cell-num">Сумма</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><span class="skeleton h-3.5 w-14"></span></td>
+                      <td><span class="skeleton h-3.5 w-36"></span></td>
+                      <td><span class="skeleton h-5 w-20 rounded-full"></span></td>
+                      <td class="cell-num"><span class="skeleton ml-auto h-3.5 w-20"></span></td>
+                    </tr>
+                    <tr>
+                      <td><span class="skeleton h-3.5 w-14"></span></td>
+                      <td><span class="skeleton h-3.5 w-36"></span></td>
+                      <td><span class="skeleton h-5 w-20 rounded-full"></span></td>
+                      <td class="cell-num"><span class="skeleton ml-auto h-3.5 w-20"></span></td>
+                    </tr>
+                    <tr>
+                      <td><span class="skeleton h-3.5 w-14"></span></td>
+                      <td><span class="skeleton h-3.5 w-36"></span></td>
+                      <td><span class="skeleton h-5 w-20 rounded-full"></span></td>
+                      <td class="cell-num"><span class="skeleton ml-auto h-3.5 w-20"></span></td>
+                    </tr>
+                    <tr>
+                      <td><span class="skeleton h-3.5 w-14"></span></td>
+                      <td><span class="skeleton h-3.5 w-36"></span></td>
+                      <td><span class="skeleton h-5 w-20 rounded-full"></span></td>
+                      <td class="cell-num"><span class="skeleton ml-auto h-3.5 w-20"></span></td>
+                    </tr>
+                  </tbody>
+                </table>
+                </div>
+              </div>
+              <div role="tabpanel" id="st-panel-error" aria-labelledby="st-tab-error" hidden>
+                <div class="table-wrap">
+                <table class="table">
+                  <caption class="sr-only">Ошибка загрузки заказов</caption>
+                  <thead>
+                    <tr><th>Заказ</th><th>Клиент</th><th>Статус</th><th class="cell-num">Сумма</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td colspan="4">
+                        <div class="empty" role="alert">
+                          <i data-icon="alert-triangle"></i>
+                          <p class="empty-title">Не удалось загрузить заказы</p>
+                          <p class="empty-text">Сервер не ответил. Проверьте соединение и попробуйте ещё раз.</p>
+                          <button type="button" class="btn btn-outline btn-sm tone-neutral" data-state-retry><i data-icon="refresh"></i>Повторить</button>
+                        </div>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+                </div>
+              </div>
+              <div role="tabpanel" id="st-panel-empty" aria-labelledby="st-tab-empty" hidden>
+                <div class="table-wrap">
+                <table class="table">
+                  <caption class="sr-only">Заказов нет</caption>
+                  <thead>
+                    <tr><th>Заказ</th><th>Клиент</th><th>Статус</th><th class="cell-num">Сумма</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td colspan="4">
+                        <div class="empty">
+                          <i data-icon="inbox"></i>
+                          <p class="empty-title">Заказов пока нет</p>
+                          <p class="empty-text">Когда клиенты оформят первый заказ, он появится здесь.</p>
+                          <button type="button" class="btn btn-sm" data-rose-toast='{"title": "Заказ создан", "text": "Черновик #1052 добавлен в список.", "tone": "success"}'><i data-icon="plus"></i>Создать заказ</button>
+                        </div>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+                </div>
+              </div>
+              <div role="tabpanel" id="st-panel-data" aria-labelledby="st-tab-data" hidden>
+                <div class="table-wrap">
+                <table class="table">
+                  <caption class="sr-only">Заказы</caption>
+                  <thead>
+                    <tr><th>Заказ</th><th>Клиент</th><th>Статус</th><th class="cell-num">Сумма</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td class="cell-muted">#1051</td><td class="cell-title">Мария Соколова</td><td><span class="badge badge-dot tone-success">Оплачен</span></td><td class="cell-num">30 800 ₽</td></tr>
+                    <tr><td class="cell-muted">#1050</td><td class="cell-title">Дмитрий Орлов</td><td><span class="badge badge-dot tone-info">В работе</span></td><td class="cell-num">44 400 ₽</td></tr>
+                    <tr><td class="cell-muted">#1049</td><td class="cell-title">ООО «Вектор»</td><td><span class="badge badge-dot tone-warning">Ожидает</span></td><td class="cell-num">86 900 ₽</td></tr>
+                    <tr><td class="cell-muted">#1048</td><td class="cell-title">Елена Белова</td><td><span class="badge badge-dot tone-danger">Возврат</span></td><td class="cell-num">990 ₽</td></tr>
+                  </tbody>
+                </table>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="card @container scroll-mt-24 " id="t-cards" aria-labelledby="t-cards-title">
+            <div class="card-header">
+              <div class="min-w-0 flex-1 basis-80">
+                <h2 class="card-title" id="t-cards-title">На телефоне — карточки</h2>
+                <p class="card-description"><code>table-cards</code>: на экранах уже 640px (телефон) строка превращается в карточку, подписи столбцов берутся из <code>data-label</code> ячеек; шапка остаётся только для скринридеров. <code>data-view="cards"</code> или <code>"table"</code> включает вид принудительно — переключатель справа показывает оба.</p>
+              </div>
+              <div class="btn-group" role="group" aria-label="Вид таблицы" data-rose-toggle data-cards-view>
+                <button type="button" class="btn btn-outline btn-sm tone-neutral" data-value="auto" aria-pressed="true">Авто</button>
+                <button type="button" class="btn btn-outline btn-sm tone-neutral" data-value="table" aria-pressed="false">Таблица</button>
+                <button type="button" class="btn btn-outline btn-sm tone-neutral" data-value="cards" aria-pressed="false">Карточки</button>
+              </div>
+            </div>
+            <div class="card-body card-body-flush">
+              <div class="table-wrap">
+                <table class="table table-cards" data-cards-table>
+                  <caption class="sr-only">Заказы: на телефоне строки показываются карточками</caption>
+                  <thead>
+                    <tr><th>Клиент</th><th>Статус</th><th>Дата</th><th class="cell-num">Сумма</th><th class="cell-actions"><span class="sr-only">Действия</span></th></tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><div><p class="cell-title">Мария Соколова</p><p class="cell-sub">Заказ #1051</p></div></td>
+                      <td data-label="Статус"><span class="badge badge-dot tone-success">Оплачен</span></td>
+                      <td data-label="Дата" class="cell-muted">15 дек 2026</td>
+                      <td data-label="Сумма" class="cell-num font-medium">30 800 ₽</td>
+                      <td class="cell-actions"><button type="button" class="btn btn-outline btn-sm tone-neutral" data-rose-toast='{"title": "Заказ #1051", "text": "Мария Соколова · 30 800 ₽", "tone": "info"}'>Подробнее</button></td>
+                    </tr>
+                    <tr>
+                      <td><div><p class="cell-title">Дмитрий Орлов</p><p class="cell-sub">Заказ #1050</p></div></td>
+                      <td data-label="Статус"><span class="badge badge-dot tone-info">В работе</span></td>
+                      <td data-label="Дата" class="cell-muted">14 дек 2026</td>
+                      <td data-label="Сумма" class="cell-num font-medium">44 400 ₽</td>
+                      <td class="cell-actions"><button type="button" class="btn btn-outline btn-sm tone-neutral" data-rose-toast='{"title": "Заказ #1050", "text": "Дмитрий Орлов · 44 400 ₽", "tone": "info"}'>Подробнее</button></td>
+                    </tr>
+                    <tr>
+                      <td><div><p class="cell-title">ООО «Вектор»</p><p class="cell-sub">Заказ #1049</p></div></td>
+                      <td data-label="Статус"><span class="badge badge-dot tone-warning">Ожидает</span></td>
+                      <td data-label="Дата" class="cell-muted">12 дек 2026</td>
+                      <td data-label="Сумма" class="cell-num font-medium">86 900 ₽</td>
+                      <td class="cell-actions"><button type="button" class="btn btn-outline btn-sm tone-neutral" data-rose-toast='{"title": "Заказ #1049", "text": "ООО «Вектор» · 86 900 ₽", "tone": "info"}'>Подробнее</button></td>
+                    </tr>
+                    <tr>
+                      <td><div><p class="cell-title">Елена Белова</p><p class="cell-sub">Заказ #1048</p></div></td>
+                      <td data-label="Статус"><span class="badge badge-dot tone-danger">Возврат</span></td>
+                      <td data-label="Дата" class="cell-muted">10 дек 2026</td>
+                      <td data-label="Сумма" class="cell-num font-medium">990 ₽</td>
+                      <td class="cell-actions"><button type="button" class="btn btn-outline btn-sm tone-neutral" data-rose-toast='{"title": "Заказ #1048", "text": "Елена Белова · 990 ₽", "tone": "info"}'>Подробнее</button></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+          </div>
+        </main>
+        <!-- @include footer.html -->
+      </div>
+    </div>
+
+    <dialog id="tbl-delete" class="modal modal-sm" aria-labelledby="tbl-delete-title" data-rose-static>
+      <div class="modal-body grid justify-items-center gap-3 pt-6 text-center">
+        <span class="icon-tile tone-danger"><i data-icon="trash"></i></span>
+        <h2 class="modal-title" id="tbl-delete-title">Удалить проект?</h2>
+        <p class="text-fg-muted">
+          Проект «<span class="font-medium text-fg" data-delete-name></span>» пропадёт из списка. Сразу после удаления его можно вернуть.
+        </p>
+      </div>
+      <div class="modal-footer justify-stretch [&>.btn]:flex-1">
+        <button type="button" class="btn btn-outline tone-neutral" data-rose-modal-close autofocus>Отмена</button>
+        <button type="button" class="btn tone-danger" data-rose-modal-close="delete">Удалить</button>
+      </div>
+    </dialog>
+
+    <script type="module" src="/src/pages/tables.ts"></script>
+  </body>
+</html>

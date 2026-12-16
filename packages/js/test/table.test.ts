@@ -1,5 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { mountTable, refreshTable, type TableChangeDetail } from '../src/modules/table';
+import {
+  mountTable,
+  refreshTable,
+  revealTableRow,
+  type TableChangeDetail,
+} from '../src/modules/table';
 import { mountTabs } from '../src/modules/tabs';
 import { click, key, render } from './setup';
 
@@ -854,6 +859,120 @@ describe('table', () => {
       click($('#t-all'));
       expect($<HTMLInputElement>('#cb').checked).toBe(false);
       expect($<HTMLInputElement>('#cc').checked).toBe(false);
+    });
+  });
+
+  describe('счётчики и добавленные строки', () => {
+    const count = (id: string) => document.getElementById(id)!.textContent;
+
+    it('data-rose-table-count считает строки по значению поля, а не по фильтрам', () => {
+      render(`<div data-rose-table>
+        <span id="all" data-rose-table-count="all">0</span>
+        <span id="empty" data-rose-table-count>0</span>
+        <span id="active" data-rose-table-count="status:active">0</span>
+        <span id="ended" data-rose-table-count="status:ended">0</span>
+        <span id="none" data-rose-table-count="status:nope">9</span>
+        <button role="tab" id="tab" data-rose-filter="status:active">A</button>
+        <table><tbody>
+          <tr data-status="active"><td>a</td></tr>
+          <tr data-status="expired ended"><td>b</td></tr>
+          <tr data-status="exhausted ended"><td>c</td></tr>
+          <tr data-status="active"><td>d</td></tr>
+        </tbody></table></div>`);
+      cleanup = mountTable(document);
+      expect([
+        count('all'),
+        count('empty'),
+        count('active'),
+        count('ended'),
+        count('none'),
+      ]).toEqual(['4', '4', '2', '2', '0']);
+      click($('#tab')); // фильтр счётчики не меняет
+      expect([count('all'), count('active')]).toEqual(['4', '2']);
+    });
+
+    it('счётчики пересчитываются после refreshTable и ставят слово в нужной форме', () => {
+      render(`<div data-rose-table>
+        <b id="n" data-rose-table-count="all" data-rose-table-count-forms="{n} позиция|{n} позиции|{n} позиций">0</b>
+        <i id="m" data-rose-table-count="k:a" data-rose-table-count-forms="товар|товара|товаров">0</i>
+        <table><tbody id="b"><tr data-k="a"><td>1</td></tr></tbody></table></div>`);
+      cleanup = mountTable(document);
+      const forms = () => [count('n'), count('m')];
+      expect(forms()).toEqual(['1 позиция', '1 товар']);
+      const add = (n: number) => {
+        for (let i = 0; i < n; i++) $('#b').append($('#b tr').cloneNode(true));
+        refreshTable($('[data-rose-table]'));
+      };
+      add(1);
+      expect(forms()).toEqual(['2 позиции', '2 товара']);
+      add(3);
+      expect(forms()).toEqual(['5 позиций', '5 товаров']);
+      add(6); // 11 — «позиций», не «позиция»
+      expect(count('n')).toBe('11 позиций');
+      add(10); // 21 — снова «позиция»
+      expect(forms()).toEqual(['21 позиция', '21 товар']);
+      $('#b tr:last-child').remove();
+      refreshTable($('[data-rose-table]'));
+      expect(count('n')).toBe('20 позиций');
+    });
+
+    it('удалённую строку можно вернуть на то же место', () => {
+      mount(3);
+      const second = rows()[1]!;
+      const parent = second.parentElement!;
+      const next = second.nextElementSibling;
+      second.remove();
+      refreshTable($('#t'));
+      expect($('[data-rose-table-range]').textContent).toBe('Показано 1–3 из 6');
+      expect(shown()).toEqual(['Анна Ковалёва', 'Елена Белова', 'Алексей Смирнов']);
+      parent.insertBefore(second, next);
+      refreshTable($('#t'));
+      expect($('[data-rose-table-range]').textContent).toBe('Показано 1–3 из 7');
+      expect(shown()).toEqual(['Анна Ковалёва', 'Дмитрий Орлов', 'Елена Белова']);
+    });
+
+    it('строка, вставленная вверху, остаётся первой и после сортировки с возвратом', () => {
+      render(`<div data-rose-table id="t"><table><thead><tr>
+          <th><button class="th-sort" id="b">Имя</button></th></tr></thead>
+        <tbody id="body"><tr><td>Борис</td></tr><tr><td>Виктор</td></tr><tr><td>Анна</td></tr></tbody></table></div>`);
+      cleanup = mountTable(document);
+      const names = () => rows().map((r) => r.textContent);
+      click($('#b')); // по возрастанию
+      click($('#b')); // по убыванию
+      click($('#b')); // исходный порядок
+      expect(names()).toEqual(['Борис', 'Виктор', 'Анна']);
+
+      const top = document.createElement('tr');
+      top.innerHTML = '<td>Новая</td>';
+      $('#body').prepend(top);
+      const bottom = document.createElement('tr');
+      bottom.innerHTML = '<td>Последняя</td>';
+      $('#body').append(bottom);
+      refreshTable($('#t'));
+      expect(names()).toEqual(['Новая', 'Борис', 'Виктор', 'Анна', 'Последняя']);
+
+      const middle = document.createElement('tr');
+      middle.innerHTML = '<td>Серёдка</td>';
+      $('#body').insertBefore(middle, rows()[2]!);
+      click($('#b')); // по возрастанию
+      click($('#b')); // по убыванию
+      click($('#b')); // назад к исходному — вставленные строки на своих местах
+      expect(names()).toEqual(['Новая', 'Борис', 'Серёдка', 'Виктор', 'Анна', 'Последняя']);
+    });
+
+    it('revealTableRow открывает страницу со строкой и не трогает скрытые фильтром', () => {
+      mount(3);
+      const copy = rows()[0]!.cloneNode(true) as HTMLElement;
+      copy.querySelector('p')!.textContent = 'Яна Новая';
+      $('tbody').append(copy);
+      refreshTable($('#t'));
+      expect(revealTableRow(copy)).toBe(true);
+      expect($('[data-rose-table-range]').textContent).toBe('Показано 7–8 из 8');
+      expect(copy.hidden).toBe(false);
+      expect(events.at(-1)).toMatchObject({ page: 3, pages: 3 });
+
+      click($('#invited')); // у копии статус «active», вкладка «Приглашённые» её скрывает
+      expect(revealTableRow(copy)).toBe(false);
     });
   });
 });

@@ -1,0 +1,327 @@
+/*
+ * Страницы ошибок и ошибки внутри интерфейса. Каркас страницы (карточка, панель «Рельса», цифры
+ * кода) — в auth.css; здесь то, что кладут внутрь карточки, и карточки каталога ошибок.
+ *
+ * Ряд действий и блоки внутри карточки ошибки:
+ *   <div class="error-actions"><a class="btn btn-lg">На главную</a>…</div>
+ *   <div class="error-panel"><p class="error-panel-title">Что можно проверить</p><ul class="error-list"><li><svg/><span>…</span></li></ul></div>
+ *   <div class="error-incident"><div><p class="error-incident-label">Код инцидента</p><code>INC-…</code></div><button class="btn btn-soft btn-sm">Скопировать</button></div>
+ *
+ * Обратный отсчёт (цифры ставит скрипт страницы):
+ *   <div class="error-timer" role="timer"><p class="error-timer-label">Повторить можно через</p>
+ *     <p class="error-timer-value">0:30</p><div class="progress">…</div><p class="error-timer-note">…</p></div>
+ *   data-state="done" на .error-timer — время вышло.
+ *
+ * Путь запроса при 502 и 504:
+ *   <ol class="error-chain"><li class="error-chain-node" [data-state="failed"]>
+ *     <span class="icon-tile">…</span><span class="error-chain-name">Шлюз</span><span class="error-chain-state">…</span></li>…</ol>
+ *
+ * Карточка в каталоге ошибок (ссылка растянута на всю карточку):
+ *   <article class="card error-card"><span class="error-card-code">404</span><h3 class="error-card-title">…</h3>
+ *     <p class="error-card-text">…</p><a class="link-arrow error-card-link" href="/404.html">Открыть</a></article>
+ *
+ * Строка загруженного файла (data-state="uploading | done | error"; под ней — .progress):
+ *   <li class="file-row" data-state="error"><span class="icon-tile">…</span>
+ *     <div class="min-w-0"><p class="file-row-name">scan.tiff</p><p class="file-row-meta">Формат не поддерживается</p></div>
+ *     <div class="file-row-actions">…кнопки…</div></li>
+ *
+ * Форма компонентов в обоих стилях — в этом же файле: «Лепесток» — заливки без рамок, «Рельс» — тонкие рамки.
+ */
+@layer components {
+  /* Нет цифр по краям (страница «Нет подключения») — значок стоит один, без лишних отступов */
+  .error-code > span:empty {
+    display: none;
+  }
+
+  .error-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  /* ── Врезка с пояснением ── */
+  .error-panel {
+    display: grid;
+    gap: 0.75rem;
+    padding: 1rem 1.125rem;
+    border-radius: calc(var(--rose-radius-card) * 0.75);
+    background-color: var(--rose-well);
+    color: var(--color-fg-muted);
+  }
+
+  .error-panel-title {
+    color: var(--color-fg);
+    font-weight: 600;
+  }
+
+  .error-list {
+    display: grid;
+    gap: 0.625rem;
+
+    & > li {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      align-items: start;
+      gap: 0.75rem;
+    }
+
+    & > li > svg {
+      width: 1.125rem;
+      height: 1.125rem;
+      margin-top: 0.1875rem;
+      color: var(--color-fg-subtle);
+    }
+  }
+
+  /* ── Код инцидента ── */
+  .error-incident {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 0.75rem;
+    padding: 0.5rem 0.5rem 0.5rem 1.125rem;
+    border-radius: 1.25rem;
+    background-color: var(--rose-well);
+
+    & > div {
+      min-width: 0;
+    }
+
+    & code {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+  }
+
+  .error-incident-label {
+    color: var(--color-fg-muted);
+    font-size: var(--text-xs);
+  }
+
+  /* ── Обратный отсчёт ── */
+  .error-timer {
+    display: grid;
+    justify-items: center;
+    gap: 0.625rem;
+    padding: 1.25rem 1rem;
+    border-radius: calc(var(--rose-radius-card) * 0.75);
+    background-color: var(--rose-well);
+    text-align: center;
+
+    & > .progress {
+      max-width: 18rem;
+    }
+
+    &[data-state='done'] .error-timer-value {
+      color: var(--rose-success-soft-fg);
+    }
+  }
+
+  .error-timer-label {
+    color: var(--color-fg-muted);
+  }
+
+  .error-timer-value {
+    color: var(--color-fg);
+    font-family: var(--font-mono);
+    font-size: 2.5rem;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .error-timer-note {
+    color: var(--color-fg-muted);
+    font-size: var(--text-sm);
+  }
+
+  /* ── Путь запроса: браузер → шлюз → сервер ── */
+  .error-chain {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  .error-chain-node {
+    position: relative;
+    display: grid;
+    align-content: start;
+    justify-items: center;
+    gap: 0.25rem;
+    padding: 0.25rem 0.25rem 0;
+    text-align: center;
+
+    /* Линия к предыдущему звену: от края значка до края значка соседа */
+    & + &::before {
+      content: '';
+      position: absolute;
+      top: calc(0.25rem + 1.375rem - 1px);
+      right: calc(50% + 1.625rem);
+      width: calc(100% + 0.5rem - 3.25rem);
+      border-top: 2px solid var(--color-line-strong);
+    }
+
+    &[data-state='failed']::before {
+      border-top-style: dashed;
+      border-top-color: var(--rose-danger-solid);
+    }
+
+    &[data-state='failed'] .error-chain-state {
+      color: var(--rose-danger-soft-fg);
+    }
+  }
+
+  .error-chain-name {
+    margin-top: 0.25rem;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+
+  .error-chain-state {
+    color: var(--color-fg-muted);
+    font-size: var(--text-xs);
+    line-height: 1.3;
+  }
+
+  /* ── Карточка в каталоге ошибок ── */
+  .error-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    padding: var(--rose-card-pad);
+    transition: background-color 120ms;
+
+    &:hover,
+    &:has(.error-card-link:focus-visible) {
+      background-color: var(--color-surface-2);
+    }
+
+    &:has(.error-card-link:focus-visible) {
+      outline: 2px solid var(--color-ring);
+      outline-offset: 2px;
+    }
+  }
+
+  .error-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    width: 100%;
+  }
+
+  .error-card-code {
+    color: var(--color-fg);
+    font-family: var(--font-display);
+    font-size: 2.25rem;
+    font-weight: var(--rose-display-weight);
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+
+  .error-card-title {
+    margin-top: 0.5rem;
+    font-size: var(--text-base);
+    font-weight: 600;
+  }
+
+  .error-card-text {
+    color: var(--color-fg-muted);
+    font-size: var(--text-sm);
+  }
+
+  .error-card-link {
+    margin-top: auto;
+    padding-top: 0.5rem;
+
+    /* Вся карточка — одна цель клика */
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+    }
+  }
+
+  /* ── Строка файла со статусом загрузки ── */
+  .file-row {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 0.5rem 0.875rem;
+    padding: 0.875rem calc(var(--rose-card-pad) * 0.85);
+
+    /* На телефоне кнопки уходят под название, чтобы тексту хватало ширины */
+    @variant sm {
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      padding-inline: var(--rose-card-pad);
+    }
+
+    & > .progress {
+      grid-column: 2 / -1;
+    }
+
+    &[data-state='error'] .file-row-meta {
+      color: var(--rose-danger-soft-fg);
+    }
+
+    &[data-state='done'] .file-row-meta {
+      color: var(--rose-success-soft-fg);
+    }
+  }
+
+  .file-row-name {
+    font-weight: 500;
+    overflow-wrap: anywhere;
+  }
+
+  .file-row-meta {
+    color: var(--color-fg-muted);
+    font-size: var(--text-xs);
+  }
+
+  .file-row-actions {
+    display: flex;
+    align-items: center;
+    grid-column: 2;
+    gap: 0.25rem;
+
+    @variant sm {
+      grid-column: auto;
+    }
+  }
+
+  /* ── «Рельс»: тонкие рамки вместо заливок, моноширинные цифры ── */
+  [data-style='rail'] {
+    & .error-panel,
+    & .error-incident,
+    & .error-timer {
+      border: 1px solid var(--color-line);
+      border-radius: 0.5rem;
+      background-color: var(--color-surface-2);
+    }
+
+    & .error-incident {
+      padding: 0.5rem 0.5rem 0.5rem 1rem;
+    }
+
+    & .error-card-code {
+      font-family: var(--font-mono);
+      font-size: 1.875rem;
+      font-weight: 700;
+    }
+
+    & .error-card {
+      padding: calc(var(--rose-card-pad) * 0.85);
+    }
+  }
+}

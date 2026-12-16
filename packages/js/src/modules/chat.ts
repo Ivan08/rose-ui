@@ -1,5 +1,6 @@
 import { combine, delegate, emit, listen, type Cleanup, type Root } from '../core/dom';
-import { DESKTOP_QUERY, matches } from '../core/media';
+import { DESKTOP_QUERY, matches, mediaQuery } from '../core/media';
+import { openModal } from './modal';
 
 const CHAT = '[data-rose-chat]';
 const OPEN = '[data-rose-chat-open]';
@@ -9,7 +10,14 @@ const FORM = 'form[data-rose-chat-form]';
 const SEARCH = '[data-rose-chat-search]';
 const EMPTY = '[data-rose-chat-empty]';
 const STATUS = '[data-rose-chat-status]';
+const ACTION = '[data-rose-chat-action]';
+const NONE = '[data-rose-chat-none]';
 const REDUCED_MOTION = '(prefers-reduced-motion: reduce)';
+/** Ширина, с которой карточка собеседника стоит рядом с лентой (как в messenger.css); уже — выезжает поверх. */
+const PROFILE_QUERY = '(min-width: 90rem)';
+
+const BELL_OFF =
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0v4.5l2 3H4l2-3z"/><path d="M10.25 20a1.75 1.75 0 0 0 3.5 0"/><path d="M3 3l18 18"/></svg>';
 
 const CHECK =
   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4.5 12.5 9.5 17.5 19.5 6.5"/></svg>';
@@ -235,6 +243,7 @@ function insertPart(chat: HTMLElement, selector: string, part: HTMLElement): voi
 export function createChat(chat: HTMLElement, person: NewChat): HTMLElement | null {
   const existing = itemOf(chat, person.key);
   if (existing) return existing;
+  if (restoreChat(chat, person.key)) return itemOf(chat, person.key); // диалог был в архиве
   const list = chat.querySelector<HTMLElement>('.chat-list');
   if (!list) return null;
 
@@ -321,6 +330,7 @@ export function createChat(chat: HTMLElement, person: NewChat): HTMLElement | nu
   insertPart(chat, '.chat-profile-pane[data-rose-chat-panel]', pane);
 
   if (searchOf(chat)?.value) filterChats(chat); // новый диалог тоже проходит через текущий запрос
+  syncEmpty(chat);
   emit(chat, 'chat:create', { key: person.key, item: link });
   return link;
 }
@@ -328,7 +338,7 @@ export function createChat(chat: HTMLElement, person: NewChat): HTMLElement | nu
 // ── Переключение диалогов ──
 
 /** Показывает/прячет части диалога и отмечает пункт списка: aria-current, без счётчика. */
-function sync(chat: HTMLElement, key: string): void {
+function sync(chat: HTMLElement, key: string | null): void {
   for (const item of items(chat)) {
     if (item.dataset.roseChatOpen === key) item.setAttribute('aria-current', 'true');
     else item.removeAttribute('aria-current');
@@ -336,6 +346,7 @@ function sync(chat: HTMLElement, key: string): void {
   for (const part of chat.querySelectorAll<HTMLElement>(PANEL)) {
     part.hidden = part.dataset.roseChatPanel !== key;
   }
+  syncState(chat);
 }
 
 /** Черновик у каждого диалога свой: уходя, запоминаем текст в поле, приходя — возвращаем. */
@@ -393,6 +404,7 @@ export function showChatList(
 ): void {
   if (chatView(chat) === 'list') return;
   chat.dataset.view = 'list';
+  if (profileIsSheet(chat)) setChatProfile(chat, false); // шторка принадлежит диалогу, а не списку
   if (record && atDialogEntry()) history.back();
   if (isSinglePane()) window.scrollTo?.(0, listScroll.get(chat) ?? 0);
   if (focus) {
@@ -407,9 +419,324 @@ export function initChat(container: Root): void {
   for (const chat of container.querySelectorAll<HTMLElement>(CHAT)) {
     const key = activeChat(chat) ?? items(chat)[0]?.dataset.roseChatOpen;
     if (key) sync(chat, key);
+    for (const item of items(chat)) {
+      const itemKey = item.dataset.roseChatOpen ?? '';
+      if (item.hasAttribute('data-muted') && itemKey) markMuted(chat, itemKey, true);
+    }
+    syncEmpty(chat);
+    syncState(chat);
     chat.dataset.view ||= 'list';
     const field = fieldOf(chat);
     if (field) autosize(field);
+  }
+}
+
+// ── Действия с диалогом ──
+// Меню «…» в шапке и кнопки карточки собеседника: профиль, без звука, архив, удаление.
+// Кнопка — [data-rose-chat-action="profile|mute|archive|delete"] где угодно внутри корня; действие
+// относится к диалогу, в чьей части (data-rose-chat-panel) кнопка лежит, а у общих кнопок — к открытому.
+
+const flag = (node: Element | undefined, name: string) => node?.hasAttribute(name) ?? false;
+
+/** Диалог без звука: data-muted на пункте списка и на частях диалога. */
+export function isChatMuted(chat: HTMLElement, key: string): boolean {
+  const item = itemOf(chat, key);
+  return item
+    ? flag(item, 'data-muted')
+    : partsOf(chat, key).some((part) => flag(part, 'data-muted'));
+}
+
+function mutedMark(): HTMLElement {
+  const mark = el('span', 'chat-muted');
+  mark.setAttribute('role', 'img');
+  mark.setAttribute('aria-label', 'Уведомления отключены');
+  mark.innerHTML = BELL_OFF;
+  return mark;
+}
+
+/** Значок «без звука»: в списке — перед временем, в шапке — после имени. Убирается вместе со статусом. */
+function markMuted(chat: HTMLElement, key: string, muted: boolean): void {
+  const item = itemOf(chat, key);
+  const targets: Array<[Element | null | undefined, (host: Element, mark: HTMLElement) => void]> = [
+    [
+      item?.querySelector('.chat-item-row'),
+      (row, mark) => {
+        const time = row.querySelector('.chat-item-time');
+        if (time) time.before(mark);
+        else row.append(mark);
+      },
+    ],
+    ...partsOf(chat, key).map(
+      (part): [Element | null, (host: Element, mark: HTMLElement) => void] => [
+        part.matches('.chat-head-name') ? part : part.querySelector('.chat-head-name'),
+        (name, mark) => name.append(mark),
+      ],
+    ),
+  ];
+  for (const [host, place] of targets) {
+    if (!host) continue;
+    host.querySelector(':scope > .chat-muted')?.remove();
+    if (muted) place(host, mutedMark());
+  }
+}
+
+/**
+ * Включает или выключает уведомления диалога (без аргумента — переключает). В списке и в шапке
+ * появляется значок «без звука»; счётчик непрочитанных остаётся. Возвращает новое состояние
+ * (false и для несуществующего диалога). Событие rose:chat:mute { key, muted }.
+ */
+export function setChatMuted(chat: HTMLElement, key: string, muted?: boolean): boolean {
+  const item = itemOf(chat, key);
+  const parts = partsOf(chat, key);
+  if (!item && !parts.length) return false;
+  const next = muted ?? !isChatMuted(chat, key);
+  for (const node of [item, ...parts]) node?.toggleAttribute('data-muted', next);
+  markMuted(chat, key, next);
+  syncState(chat);
+  emit(chat, 'chat:mute', { key, muted: next, item });
+  return next;
+}
+
+// Профиль: на широком экране (от 90rem) карточка собеседника стоит рядом с лентой и по умолчанию открыта,
+// на узком — выезжает шторкой поверх ленты и по умолчанию закрыта. data-profile="open|closed" на корне
+// запоминает выбор пользователя; при смене ширины возвращается умолчание.
+
+/** Открыта ли карточка собеседника (на узком экране — шторка). */
+export function chatProfileOpen(chat: HTMLElement): boolean {
+  const chosen = chat.dataset.profile;
+  return chosen ? chosen === 'open' : matches(PROFILE_QUERY);
+}
+
+const profileIsSheet = (chat: HTMLElement) => chatProfileOpen(chat) && !matches(PROFILE_QUERY);
+
+/**
+ * Показывает или прячет карточку собеседника (без аргумента — переключает). Событие
+ * rose:chat:profile { open, sheet }. Возвращает новое состояние.
+ */
+export function setChatProfile(chat: HTMLElement, open = !chatProfileOpen(chat)): boolean {
+  const before = chatProfileOpen(chat);
+  chat.dataset.profile = open ? 'open' : 'closed';
+  syncState(chat);
+  if (before !== open) emit(chat, 'chat:profile', { open, sheet: profileIsSheet(chat) });
+  return open;
+}
+
+/**
+ * Приводит в соответствие с состоянием всё, что от него зависит: [data-rose-chat-if="muted|!muted|profile|!profile"]
+ * показывается по условию (так пункт меню меняет подпись и значок), у кнопок «без звука» — aria-pressed,
+ * а пока карточка выезжает шторкой, лента позади неё недоступна (inert).
+ */
+function syncState(chat: HTMLElement): void {
+  const key = activeChat(chat);
+  const state: Record<string, boolean> = {
+    muted: key ? isChatMuted(chat, key) : false,
+    profile: chatProfileOpen(chat),
+  };
+  for (const node of chat.querySelectorAll<HTMLElement>('[data-rose-chat-if]')) {
+    const rule = node.dataset.roseChatIf ?? '';
+    const negate = rule.startsWith('!');
+    const on = state[negate ? rule.slice(1) : rule] ?? false;
+    node.hidden = negate ? on : !on;
+  }
+  for (const button of chat.querySelectorAll<HTMLElement>(ACTION)) {
+    const action = button.dataset.roseChatAction;
+    if (button.getAttribute('role')?.startsWith('menuitem')) continue;
+    if (action === 'mute') button.setAttribute('aria-pressed', String(state.muted));
+  }
+  const main = chat.querySelector<HTMLElement>('.messenger-main');
+  if (main) main.inert = profileIsSheet(chat);
+}
+
+/** Нет ни одного диалога: [data-rose-chat-none] показываются, а карточка диалога прячется (data-empty). */
+function syncEmpty(chat: HTMLElement): void {
+  const none = items(chat).length === 0;
+  chat.toggleAttribute('data-empty', none);
+  for (const node of chat.querySelectorAll<HTMLElement>(NONE)) node.hidden = !none;
+}
+
+// Архив и удаление: пункт уходит из списка. Архивный диалог ждёт в памяти — restoreChat() или createChat()
+// с тем же ключом вернёт его на прежнее место; удалённый стирается вместе с перепиской.
+
+interface Parked {
+  row: HTMLElement;
+  parent: HTMLElement;
+  before: Element | null;
+}
+
+const parked = new WeakMap<HTMLElement, Map<string, Parked>>();
+
+/** Куда перейти, когда открытый диалог уходит: ближайший видимый ниже, иначе выше. */
+function neighbour(chat: HTMLElement, key: string): string | null {
+  const all = items(chat);
+  const at = all.findIndex((item) => item.dataset.roseChatOpen === key);
+  const shown = (item: HTMLElement) => !(item.closest('li') ?? item).hidden;
+  const next =
+    all.slice(at + 1).find(shown) ??
+    all.slice(0, Math.max(at, 0)).reverse().find(shown) ??
+    all.find((item) => item.dataset.roseChatOpen !== key);
+  return next?.dataset.roseChatOpen ?? null;
+}
+
+/**
+ * Убирает диалог из списка. Открытый диалог уступает место соседу: на широком экране тот открывается,
+ * на узком (где диалог — отдельный экран) показывается список с отмеченным соседом.
+ */
+function leaveChat(chat: HTMLElement, key: string, forever: boolean): HTMLElement | null {
+  const item = itemOf(chat, key);
+  if (!item) return null;
+  const wasActive = activeChat(chat) === key;
+  const next = wasActive ? neighbour(chat, key) : null;
+  const row = item.closest<HTMLElement>('li') ?? item;
+  const parent = row.parentElement;
+  if (!parent) return null;
+  const unread = unreadOf(item);
+
+  const field = fieldOf(chat);
+  if (field && wasActive && !forever) {
+    // Черновик архивного диалога дождётся его возвращения
+    let saved = drafts.get(chat);
+    if (!saved) drafts.set(chat, (saved = new Map()));
+    saved.set(key, field.value);
+  }
+  if (forever) {
+    for (const part of partsOf(chat, key)) part.remove();
+    drafts.get(chat)?.delete(key);
+    parked.get(chat)?.delete(key);
+  } else {
+    let own = parked.get(chat);
+    if (!own) parked.set(chat, (own = new Map()));
+    own.set(key, { row, parent, before: row.nextElementSibling });
+  }
+  item.removeAttribute('aria-current'); // пункт вернётся неоткрытым, иначе их станет два
+  row.remove();
+
+  if (wasActive) {
+    if (next && isSinglePane()) {
+      swapDraft(chat, null, next);
+      sync(chat, next);
+      showChatList(chat, { focus: true });
+    } else if (next) {
+      openChat(chat, next, { focus: false });
+    } else {
+      sync(chat, null);
+      if (chatView(chat) === 'dialog') showChatList(chat, { focus: true });
+    }
+  }
+  syncEmpty(chat);
+  if (unread) emit(chat, 'chat:unread', { count: chatUnreadCount(chat) });
+  return item;
+}
+
+/**
+ * Отправляет диалог в архив: пункт пропадает из списка, переписка сохраняется. Открытый диалог
+ * заменяет сосед. Событие rose:chat:archive { key, item }; вернуть диалог — restoreChat().
+ */
+export function archiveChat(chat: HTMLElement, key: string): boolean {
+  const item = leaveChat(chat, key, false);
+  if (item) emit(chat, 'chat:archive', { key, item });
+  return !!item;
+}
+
+/** Возвращает диалог из архива на прежнее место (open — и открывает его, на узком экране остаётся список). Событие rose:chat:restore { key, item }. */
+export function restoreChat(chat: HTMLElement, key: string, { open = false } = {}): boolean {
+  const entry = parked.get(chat)?.get(key);
+  if (!entry) return false;
+  parked.get(chat)?.delete(key);
+  const { row, parent, before } = entry;
+  parent.insertBefore(row, before?.parentElement === parent ? before : null);
+  const item = itemOf(chat, key);
+  if (!item) return false;
+  if (searchOf(chat)?.value) filterChats(chat);
+  syncEmpty(chat);
+  if (open && !isSinglePane())
+    openChat(chat, key, { focus: false }); // на узком экране остаётся список
+  else if (!activeChat(chat)) sync(chat, key);
+  const unread = unreadOf(item);
+  if (unread) emit(chat, 'chat:unread', { count: chatUnreadCount(chat) });
+  emit(chat, 'chat:restore', { key, item });
+  return true;
+}
+
+/**
+ * Удаляет диалог (в том числе архивный) вместе с перепиской и карточкой собеседника.
+ * Событие rose:chat:delete { key, item } (пункт уже вне списка).
+ */
+export function deleteChat(chat: HTMLElement, key: string): boolean {
+  const archived = parked.get(chat)?.get(key);
+  if (archived && !itemOf(chat, key)) {
+    const item = archived.row.matches(OPEN)
+      ? archived.row
+      : archived.row.querySelector<HTMLElement>(OPEN);
+    parked.get(chat)?.delete(key);
+    drafts.get(chat)?.delete(key);
+    for (const part of partsOf(chat, key)) part.remove();
+    if (item) emit(chat, 'chat:delete', { key, item });
+    return !!item;
+  }
+  const item = leaveChat(chat, key, true);
+  if (item) emit(chat, 'chat:delete', { key, item });
+  return !!item;
+}
+
+/** Окно подтверждения удаления: кто ждёт ответа. Подтверждение — кнопка с data-rose-modal-close="delete". */
+const deletions = new WeakMap<HTMLElement, { chat: HTMLElement; key: string }>();
+
+function askDelete(chat: HTMLElement, key: string, dialogId: string): void {
+  const dialog = document.getElementById(dialogId);
+  if (!(dialog instanceof HTMLDialogElement)) {
+    deleteChat(chat, key);
+    return;
+  }
+  deletions.set(dialog, { chat, key });
+  const name = itemOf(chat, key)?.querySelector('.chat-item-name')?.textContent?.trim() ?? '';
+  for (const slot of dialog.querySelectorAll('[data-rose-chat-name]')) slot.textContent = name;
+  openModal(dialog);
+}
+
+/** Диалог, к которому относится кнопка: по её части, иначе открытый. */
+function keyOfAction(chat: HTMLElement, button: HTMLElement): string | null {
+  return button.closest<HTMLElement>(PANEL)?.dataset.roseChatPanel ?? activeChat(chat);
+}
+
+/** Кто открыл шторку профиля: ему вернётся фокус, когда она закроется. */
+const sheetOpener = new WeakMap<HTMLElement, HTMLElement>();
+
+/** Закрывает шторку профиля (на широком экране карточка стоит рядом и остаётся) и возвращает фокус. */
+function closeSheet(chat: HTMLElement): boolean {
+  if (!profileIsSheet(chat)) return false;
+  setChatProfile(chat, false);
+  sheetOpener.get(chat)?.focus({ preventScroll: true });
+  return true;
+}
+
+function runAction(chat: HTMLElement, button: HTMLElement): void {
+  const action = button.dataset.roseChatAction;
+
+  if (action === 'profile') {
+    if (button.closest('.chat-profile') && closeSheet(chat)) return; // кнопка «Закрыть» в самой шторке
+    if (!setChatProfile(chat) || !profileIsSheet(chat)) return;
+    // Шторка открыта из меню: после пункта фокус вернулся бы на кнопку меню, а нужен внутри шторки
+    const menu = button.closest('[data-rose-dropdown]');
+    sheetOpener.set(
+      chat,
+      menu?.querySelector<HTMLElement>('[data-rose-dropdown-trigger]') ?? button,
+    );
+    queueMicrotask(() =>
+      chat
+        .querySelector<HTMLElement>('.chat-profile [data-rose-chat-action="profile"]')
+        ?.focus({ preventScroll: true }),
+    );
+    return;
+  }
+
+  const key = keyOfAction(chat, button);
+  if (!key) return;
+  if (action === 'mute') setChatMuted(chat, key);
+  else if (action === 'archive') archiveChat(chat, key);
+  else if (action === 'delete') {
+    const confirm = button.dataset.roseChatConfirm;
+    if (confirm) askDelete(chat, key, confirm);
+    else deleteChat(chat, key);
   }
 }
 
@@ -686,9 +1013,20 @@ function submit(form: HTMLFormElement): void {
  * открывает первый найденный, Esc очищает запрос. Новый диалог: createChat(chat, { key, name, … }).
  * История: на узком экране открытый диалог — запись истории (адрес не меняется), «Назад» в браузере
  * возвращает к списку, «Вперёд» — к диалогу.
+ * Действия: [data-rose-chat-action="profile|mute|archive|delete"] — кнопка меню диалога или карточки
+ * собеседника. profile — показать/скрыть карточку собеседника (от 90rem она стоит рядом с лентой, уже —
+ * выезжает шторкой с затемнением, Escape и клик за ней закрывают; выбор пользователя — data-profile на корне);
+ * mute — уведомления диалога (data-muted, значок «без звука» в списке и шапке); archive — диалог уходит из
+ * списка, открывается соседний (restoreChat() возвращает); delete — удаляет диалог с перепиской, а при
+ * data-rose-chat-confirm="id окна" сначала спрашивает в <dialog> (подтверждение — кнопка
+ * data-rose-modal-close="delete", имя собеседника подставляется в [data-rose-chat-name]).
+ * [data-rose-chat-if="muted|!muted|profile|!profile"] — элемент виден только в этом состоянии (пункт меню
+ * меняет подпись и значок); [data-rose-chat-none] — виден, когда диалогов не осталось.
  * События: rose:chat:open { key, item, previous }, rose:chat:back, rose:chat:send { text, key }
  * (отменяемое: тогда сообщение в ленту не добавляется), rose:chat:message { key, bubble, from },
- * rose:chat:unread { count }, rose:chat:search { query, found }, rose:chat:create { key, item }.
+ * rose:chat:unread { count }, rose:chat:search { query, found }, rose:chat:create { key, item },
+ * rose:chat:mute { key, muted }, rose:chat:archive / rose:chat:restore { key, item }, rose:chat:delete { key, item },
+ * rose:chat:profile { open, sheet }.
  */
 export function mountChat(root: Root): Cleanup {
   initChat(root);
@@ -711,8 +1049,49 @@ export function mountChat(root: Root): Cleanup {
     }
   };
 
+  /** Ширина сменилась: выбор «открыть/скрыть профиль» относится к прежней раскладке, возвращаем умолчание. */
+  const wide = mediaQuery(PROFILE_QUERY);
+  const onWidth = () => {
+    for (const chat of root.querySelectorAll<HTMLElement>(CHAT)) {
+      delete chat.dataset.profile;
+      syncState(chat);
+    }
+  };
+  wide?.addEventListener('change', onWidth);
+
   return combine([
+    () => wide?.removeEventListener('change', onWidth),
     listen(window, 'popstate', onPopState),
+    delegate(root, 'click', ACTION, (event, button) => {
+      const chat = button.closest<HTMLElement>(CHAT);
+      if (!chat) return;
+      event.preventDefault();
+      runAction(chat, button);
+    }),
+    // Затемнение за шторкой профиля — псевдоэлемент .messenger: клик по нему приходит на сам .messenger
+    listen(root, 'click', (event) => {
+      const target = event.target;
+      if (!(target instanceof HTMLElement) || !target.matches('.messenger')) return;
+      const chat = target.closest<HTMLElement>(CHAT);
+      if (chat) closeSheet(chat);
+    }),
+    listen(root, 'keydown', (event) => {
+      if ((event as KeyboardEvent).key !== 'Escape' || event.defaultPrevented) return;
+      if (document.querySelector('dialog[open]')) return; // Escape принадлежит окну
+      for (const chat of root.querySelectorAll<HTMLElement>(CHAT)) {
+        if (closeSheet(chat)) event.preventDefault();
+      }
+    }),
+    // Окно подтверждения удаления закрыли кнопкой «Удалить» (data-rose-modal-close="delete")
+    listen(root, 'rose:modal:close', (event) => {
+      const dialog = event.target;
+      const pending = dialog instanceof HTMLElement ? deletions.get(dialog) : undefined;
+      if (!dialog || !pending) return;
+      deletions.delete(dialog as HTMLElement);
+      if ((event as CustomEvent<{ returnValue?: string }>).detail?.returnValue === 'delete') {
+        deleteChat(pending.chat, pending.key);
+      }
+    }),
     delegate(root, 'input', SEARCH, (_event, field) => {
       const chat = field.closest<HTMLElement>(CHAT);
       if (chat) filterChats(chat);

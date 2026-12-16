@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <!-- @include head.html title="Технические работы" -->
+  </head>
+  <body>
+    <!-- @include error.html code="503" label="Ошибка 503" lead="5" tail="3" icon="settings" title="Технические работы" text="Мы обновляем сервис, чтобы он работал быстрее и надёжнее. Данные в безопасности: когда работы закончатся, всё снова станет доступно." trace="GET / — HTTP 503 Service Unavailable" foot="Rose UI 0.1 · плановое обслуживание" -->
+        <div class="error-timer" role="timer" aria-label="Время до конца работ" data-error-timer="5040" data-done-text="Работы должны быть завершены — обновите страницу.">
+          <p class="error-timer-label">До конца работ осталось</p>
+          <p class="error-timer-value" data-timer-value>1:24:00</p>
+          <div class="progress progress-sm tone-neutral" aria-hidden="true" style="--value: 0%" data-timer-bar><div class="progress-bar"></div></div>
+          <p class="error-timer-note" aria-live="polite" data-timer-note>Ожидаемое время окончания — <time data-timer-end>15:00</time></p>
+        </div>
+
+        <form class="field" data-error-subscribe>
+          <label class="label" for="notify-email">Сообщить, когда сервис заработает</label>
+          <div class="grid gap-2 sm:grid-cols-[minmax(0,1fr)_auto]">
+            <input class="input" id="notify-email" name="email" type="email" autocomplete="email" placeholder="you@company.ru" required />
+            <button class="btn"><i data-icon="bell"></i>Уведомить</button>
+          </div>
+          <p class="hint">Одно письмо в момент запуска — без рассылок.</p>
+        </form>
+        <div class="alert tone-success" role="status" data-subscribe-done hidden>
+          <i data-icon="circle-check"></i>
+          <div class="alert-content">
+            <p class="alert-title">Мы вам напишем</p>
+            <p class="alert-text">Письмо придёт на <b class="font-medium" data-subscribe-email></b>, как только работы закончатся.</p>
+          </div>
+        </div>
+
+        <div class="error-actions">
+          <button type="button" class="btn btn-lg" data-error-reload><i data-icon="refresh"></i>Обновить страницу</button>
+          <button type="button" class="btn btn-lg btn-outline tone-neutral" data-rose-modal-open="service-status"><i data-icon="activity"></i>Статус сервиса</button>
+        </div>
+    <!-- @include error-end.html -->
+
+    <!-- @include error-status.html web-tone="info" web-label="Обслуживание" api-tone="info" api-label="Обслуживание" -->
+    <script type="module" src="/src/pages/error.ts"></script>
+  </body>
+</html>

@@ -49,6 +49,16 @@ import { selectTab } from './tabs';
  * не трогает, пока страница не поменялась — поэтому её можно отдавать в HTML сразу.
  * Шаблон текста «Показано…» — в самом атрибуте: data-rose-table-range="{from}–{to} из {total}".
  *
+ * Счётчики: элемент с data-rose-table-count="поле:значение" показывает, сколько строк имеют это
+ * значение (по всем строкам — фильтры и поиск не учитываются), «all» или пустое значение — сколько
+ * строк всего. Числа во вкладках, пунктах меню и заголовке так остаются верными, когда строки
+ * добавляют, удаляют или меняют (после refreshTable). Необязательный data-rose-table-count-forms=
+ * "{n} позиция|{n} позиции|{n} позиций" ставит слово в нужной форме (1 / 2–4 / 5+); без «{n}» число
+ * идёт перед словом.
+ *
+ * Строки, добавленные из кода, встают в исходном порядке там, где их вставили в DOM; чтобы показать
+ * страницу, на которой оказалась такая строка, есть revealTableRow().
+ *
  * Событие rose:table:change на корне — после фильтра, поиска, сортировки, смены страницы и выбора.
  */
 
@@ -84,6 +94,7 @@ const EMPTY = '[data-rose-table-empty]';
 const PANEL = '[data-rose-table-filters]';
 const PANEL_COUNT = '[data-rose-table-filter-count]';
 const PANEL_CLEAR = '[data-rose-table-filters-clear]';
+const COUNT = '[data-rose-table-count]';
 const SORT_SELECT = 'select[data-rose-table-sort]';
 const SORT_CONTROL = '.th-sort';
 const CHECK = '.cell-check input[type="checkbox"]';
@@ -346,9 +357,37 @@ function sortValueOf(row: HTMLElement, sort: TableSort): SortValue {
   return parseValue(parts.join(' '));
 }
 
+/**
+ * Строки, которых в `origin` ещё нет (добавлены из кода), получают место в исходном порядке там,
+ * где их вставили в DOM: вставленная вверху остаётся первой, а не уезжает в конец списка.
+ */
+function rememberNewRows(state: State, rows: HTMLElement[]): void {
+  let start = 0;
+  while (start < rows.length) {
+    if (state.origin.has(rows[start]!)) {
+      start++;
+      continue;
+    }
+    let end = start;
+    while (end < rows.length && !state.origin.has(rows[end]!)) end++;
+    const before = start > 0 ? state.origin.get(rows[start - 1]!) : undefined;
+    const after = end < rows.length ? state.origin.get(rows[end]!) : undefined;
+    const count = end - start;
+    for (let i = 0; i < count; i++) {
+      let value: number;
+      if (before !== undefined && after !== undefined)
+        value = before + ((after - before) * (i + 1)) / (count + 1);
+      else if (after !== undefined) value = after - count + i;
+      else value = state.next++;
+      state.origin.set(rows[start + i]!, value);
+    }
+    start = end;
+  }
+}
+
 /** Строки в порядке сортировки (устойчиво: равные остаются в исходном порядке). Пустые — всегда в конце. */
 function sortedRows(state: State, rows: HTMLElement[]): HTMLElement[] {
-  for (const row of rows) if (!state.origin.has(row)) state.origin.set(row, state.next++);
+  rememberNewRows(state, rows);
   const index = (row: HTMLElement) => state.origin.get(row)!;
   const sort = state.sort;
   if (!sort) return [...rows].sort((a, b) => index(a) - index(b));
@@ -582,8 +621,8 @@ function syncPanels(table: HTMLElement, state: State): void {
   }
 }
 
-function update(table: HTMLElement, notify: boolean): void {
-  const state = stateOf(table);
+/** Все строки в порядке показа и те из них, что проходят фильтры и поиск. */
+function arrange(table: HTMLElement, state: State) {
   let rows = rowsOf(table);
   // Порядок в DOM: пока ничего не сортировали, строки трогать нельзя (их могли добавить из кода)
   if (state.sort || state.moved) {
@@ -591,7 +630,45 @@ function update(table: HTMLElement, notify: boolean): void {
     if (placeRows(rows)) state.moved = true;
   }
   const words = state.query ? state.query.split(' ') : [];
-  const matched = rows.filter((row) => matches(row, state, words));
+  return { rows, matched: rows.filter((row) => matches(row, state, words)) };
+}
+
+/** «Слово» в нужной форме: forms — «одна|две-четыре|пять», в «{n}» подставляется число. */
+function plural(n: number, forms: string): string {
+  const list = forms.split('|').map((form) => form.trim());
+  const mod10 = n % 10;
+  const mod100 = n % 100;
+  const index =
+    mod10 === 1 && mod100 !== 11
+      ? 0
+      : mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)
+        ? 1
+        : 2;
+  const form = list[index] ?? list.at(-1) ?? '';
+  return form.includes('{n}') ? form.replace('{n}', format(n)) : `${format(n)} ${form}`.trim();
+}
+
+/** Счётчики [data-rose-table-count]: «поле:значение» считает строки с этим значением, «all» — все. */
+function renderCounts(table: HTMLElement, rows: HTMLElement[]): void {
+  for (const el of table.querySelectorAll<HTMLElement>(COUNT)) {
+    const raw = (el.getAttribute('data-rose-table-count') ?? '').trim();
+    const at = raw.indexOf(':');
+    const key = at > 0 ? raw.slice(0, at).trim() : '';
+    const value = at > 0 ? raw.slice(at + 1).trim() : raw;
+    const count =
+      !key || isReset(value)
+        ? rows.length
+        : rows.filter((row) => row.getAttribute(`data-${key}`)?.split(/\s+/).includes(value))
+            .length;
+    const forms = el.getAttribute('data-rose-table-count-forms');
+    const text = forms ? plural(count, forms) : format(count);
+    if (el.textContent !== text) el.textContent = text;
+  }
+}
+
+function update(table: HTMLElement, notify: boolean): void {
+  const state = stateOf(table);
+  const { rows, matched } = arrange(table, state);
   const matchedSet = new Set(matched);
 
   const size = pageSizeOf(table);
@@ -636,6 +713,7 @@ function update(table: HTMLElement, notify: boolean): void {
 
   syncSort(table, state.sort);
   syncPanels(table, state);
+  renderCounts(table, rows);
   renderRange(table, start + 1, start + onPage.length, matched.length);
   renderPagination(table, state.page, pages);
 
@@ -763,6 +841,21 @@ export function refreshTable(table: HTMLElement): void {
     state.moved = old.moved;
   }
   update(table, false);
+}
+
+/**
+ * Открывает страницу, на которой лежит строка (с учётом фильтров и сортировки) — например, после
+ * того как её добавили или изменили. false — строки нет в списке или фильтры/поиск её скрывают.
+ */
+export function revealTableRow(row: HTMLElement): boolean {
+  const table = row.closest<HTMLElement>(TABLE);
+  if (!table) return false;
+  const state = stateOf(table);
+  const at = arrange(table, state).matched.indexOf(row);
+  if (at < 0) return false;
+  const size = pageSizeOf(table);
+  setPage(table, size ? Math.floor(at / size) + 1 : 1);
+  return true;
 }
 
 export function mountTable(root: Root): Cleanup {

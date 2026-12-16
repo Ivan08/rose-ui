@@ -26,6 +26,7 @@
  *
  * Страница ошибки: вместо .auth-quote — <p class="auth-code">404</p> в панели, а в карточке —
  * <div class="error-code" role="img" aria-label="Ошибка 404">4 <svg/> 4</div> (цифры «Лепестка»).
+ * Содержимое страницы ошибки (действия, подсказки, таймер) — в error-page.css; каркас страниц в плейграунде — partials/error.html.
  *
  * «Лепесток» — мягкая карточка по центру на каменном фоне, заголовок с засечками;
  * «Рельс» — графитовая панель слева и строгая форма справа (styles/*.css).
@@ -95,6 +96,7 @@
   .auth-text {
     margin-top: 0.375rem;
     color: var(--color-fg-muted);
+    text-wrap: pretty;
   }
 
   .auth-form {

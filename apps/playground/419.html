@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <!-- @include head.html title="Сессия истекла" -->
+  </head>
+  <body>
+    <!-- @include error.html code="419" label="Ошибка 419" lead="4" tail="9" icon="history" title="Сессия истекла" text="Страница слишком долго была открыта, и защитный токен устарел, поэтому отправка формы отклонена. Войдите заново и повторите действие." trace="POST /settings — HTTP 419 Page Expired" foot="Rose UI 0.1 · токен защиты от подделки запросов устарел" -->
+        <div class="alert tone-warning" role="note">
+          <i data-icon="alert-triangle"></i>
+          <div class="alert-content">
+            <p class="alert-title">Данные формы не отправлены</p>
+            <p class="alert-text">Из соображений безопасности сеанс завершается после 30 минут бездействия. Введённое в форму сохранить не удалось — заполните её ещё раз.</p>
+          </div>
+        </div>
+
+        <div class="error-actions">
+          <a class="btn btn-lg" href="/signin.html"><i data-icon="log-in"></i>Войти заново</a>
+          <button type="button" class="btn btn-lg btn-outline tone-neutral" data-error-reload><i data-icon="refresh"></i>Обновить страницу</button>
+        </div>
+    <!-- @include error-end.html -->
+    <script type="module" src="/src/pages/error.ts"></script>
+  </body>
+</html>

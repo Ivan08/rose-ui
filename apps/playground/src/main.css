@@ -1,2 +1,7 @@
 @import 'tailwindcss';
 @import '@rose-ui/css';
+
+/* Внутри рамки предпросмотра (data-embedded ставит скрипт в head.html) — без ссылок «На устройствах» */
+[data-embedded] :is(li:has(> [data-device-preview]), [data-device-preview]) {
+  display: none;
+}

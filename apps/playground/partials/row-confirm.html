@@ -1,0 +1,14 @@
+<!-- Общее окно подтверждения для действий над строками (src/pages/row-actions.ts → confirmAction): тексты, значок и тон подставляет скрипт -->
+<dialog id="row-confirm" class="modal modal-sm" aria-labelledby="row-confirm-title" aria-describedby="row-confirm-text" data-rose-static>
+  <form method="dialog" class="contents">
+    <div class="modal-body grid justify-items-center gap-3 pt-6 text-center">
+      <span class="icon-tile tone-danger" data-confirm-icon><i data-icon="trash"></i></span>
+      <h2 class="modal-title" id="row-confirm-title">Удалить?</h2>
+      <p class="text-fg-muted" id="row-confirm-text"></p>
+    </div>
+    <div class="modal-footer justify-stretch [&>.btn]:flex-1">
+      <button type="button" class="btn btn-outline tone-neutral" data-rose-modal-close autofocus>Отмена</button>
+      <button class="btn tone-danger" value="ok" data-confirm-ok>Удалить</button>
+    </div>
+  </form>
+</dialog>

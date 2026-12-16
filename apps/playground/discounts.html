@@ -19,10 +19,10 @@
                 </ol>
               </nav>
               <h1 class="page-title">Скидки</h1>
-              <p class="page-subtitle">3 активные акции · 5 действующих промокодов · 1 запланирован</p>
+              <p class="page-subtitle">3 активные акции · <span data-rose-table-count="status:active" data-rose-table-count-forms="{n} действующий промокод|{n} действующих промокода|{n} действующих промокодов">5 действующих промокодов</span> · <span data-rose-table-count="status:planned" data-rose-table-count-forms="{n} запланирован|{n} запланировано|{n} запланировано">1 запланирован</span></p>
             </div>
             <div class="page-actions">
-              <button class="btn btn-outline tone-neutral"><i data-icon="download"></i>Экспорт</button>
+              <button class="btn btn-outline tone-neutral" data-rose-toast='{"title":"Экспорт готовится","text":"Список промокодов в CSV появится в уведомлениях.","tone":"info"}'><i data-icon="download"></i>Экспорт</button>
               <button class="btn" data-rose-modal-open="new-promo"><i data-icon="plus"></i>Новый промокод</button>
             </div>
           </div>
@@ -84,11 +84,11 @@
             <div class="card-header">
               <div class="tabs" data-rose-tabs>
                 <div class="tab-list tab-list-pills" role="tablist" aria-label="Статус промокодов">
-                  <button class="tab" role="tab" aria-selected="true" data-rose-filter="status:all">Все <span class="badge">12</span></button>
-                  <button class="tab" role="tab" data-rose-filter="status:active">Активные <span class="badge">5</span></button>
-                  <button class="tab" role="tab" data-rose-filter="status:planned">Запланированные <span class="badge">1</span></button>
-                  <button class="tab" role="tab" data-rose-filter="status:paused">Приостановленные <span class="badge">1</span></button>
-                  <button class="tab" role="tab" data-rose-filter="status:ended">Завершённые <span class="badge">5</span></button>
+                  <button class="tab" role="tab" aria-selected="true" data-rose-filter="status:all">Все <span class="badge" data-rose-table-count="all">12</span></button>
+                  <button class="tab" role="tab" data-rose-filter="status:active">Активные <span class="badge" data-rose-table-count="status:active">5</span></button>
+                  <button class="tab" role="tab" data-rose-filter="status:planned">Запланированные <span class="badge" data-rose-table-count="status:planned">1</span></button>
+                  <button class="tab" role="tab" data-rose-filter="status:paused">Приостановленные <span class="badge" data-rose-table-count="status:paused">1</span></button>
+                  <button class="tab" role="tab" data-rose-filter="status:ended">Завершённые <span class="badge" data-rose-table-count="status:ended">5</span></button>
                 </div>
               </div>
               <div class="card-actions">
@@ -112,7 +112,7 @@
                   </tr>
                 </thead>
                 <tbody>
-                      <tr data-status="active">
+                      <tr data-status="active" data-code="WINTER20" data-kind="percent" data-amount="20" data-used="1842" data-limit="3000" data-from="2026-12-01" data-to="2026-12-31">
                         <td><span class="promo-code"><code>WINTER20</code><button type="button" class="promo-code-copy" data-copy="WINTER20" data-rose-toast='{"title":"Код скопирован","text":"WINTER20 — вставьте его в корзине","tone":"success","timeout":3000}' aria-label="Скопировать код WINTER20"><i data-icon="copy"></i></button></span></td>
                         <td>Процент</td>
                         <td class="numeric" data-sort="20">−20%</td>
@@ -128,16 +128,16 @@
                           <div class="dropdown" data-rose-dropdown>
                             <button class="btn btn-ghost btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: WINTER20"><i data-icon="ellipsis"></i></button>
                             <div class="dropdown-menu" role="menu" data-align="end">
-                              <button class="dropdown-item" role="menuitem"><i data-icon="pencil"></i>Изменить</button>
-                              <button class="dropdown-item" role="menuitem"><i data-icon="copy"></i>Дублировать</button>
-                              <button class="dropdown-item" role="menuitem"><i data-icon="clock"></i>Приостановить</button>
+                              <button class="dropdown-item" role="menuitem" data-action="edit"><i data-icon="pencil"></i>Изменить</button>
+                              <button class="dropdown-item" role="menuitem" data-action="duplicate"><i data-icon="copy"></i>Дублировать</button>
+                              <button class="dropdown-item" role="menuitem" data-action="toggle-pause"><i data-icon="clock"></i>Приостановить</button>
                               <div class="dropdown-divider"></div>
-                              <button class="dropdown-item dropdown-item-danger" role="menuitem"><i data-icon="trash"></i>Удалить</button>
+                              <button class="dropdown-item dropdown-item-danger" role="menuitem" data-action="remove"><i data-icon="trash"></i>Удалить</button>
                             </div>
                           </div>
                         </td>
                       </tr>
-                      <tr data-status="active">
+                      <tr data-status="active" data-code="WELCOME500" data-kind="amount" data-amount="500" data-used="412" data-limit="1000" data-from="2026-12-01" data-to="2027-01-31">
                         <td><span class="promo-code"><code>WELCOME500</code><button type="button" class="promo-code-copy" data-copy="WELCOME500" data-rose-toast='{"title":"Код скопирован","text":"WELCOME500 — вставьте его в корзине","tone":"success","timeout":3000}' aria-label="Скопировать код WELCOME500"><i data-icon="copy"></i></button></span></td>
                         <td>Сумма</td>
                         <td class="numeric" data-sort="500">−500 ₽</td>
@@ -153,16 +153,16 @@
                           <div class="dropdown" data-rose-dropdown>
                             <button class="btn btn-ghost btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: WELCOME500"><i data-icon="ellipsis"></i></button>
                             <div class="dropdown-menu" role="menu" data-align="end">
-                              <button class="dropdown-item" role="menuitem"><i data-icon="pencil"></i>Изменить</button>
-                              <button class="dropdown-item" role="menuitem"><i data-icon="copy"></i>Дублировать</button>
-                              <button class="dropdown-item" role="menuitem"><i data-icon="clock"></i>Приостановить</button>
+                              <button class="dropdown-item" role="menuitem" data-action="edit"><i data-icon="pencil"></i>Изменить</button>
+                              <button class="dropdown-item" role="menuitem" data-action="duplicate"><i data-icon="copy"></i>Дублировать</button>
+                              <button class="dropdown-item" role="menuitem" data-action="toggle-pause"><i data-icon="clock"></i>Приостановить</button>
                               <div class="dropdown-divider"></div>
-                              <button class="dropdown-item dropdown-item-danger" role="menuitem"><i data-icon="trash"></i>Удалить</button>
+                              <button class="dropdown-item dropdown-item-danger" role="menuitem" data-action="remove"><i data-icon="trash"></i>Удалить</button>
                             </div>
                           </div>
                         </td>
                       </tr>
-                      <tr data-status="active">
+                      <tr data-status="active" data-code="SET3" data-kind="percent" data-amount="15" data-used="288" data-limit="300" data-from="" data-to="2026-12-20">
                         <td><span class="promo-code"><code>SET3</code><button type="button" class="promo-code-copy" data-copy="SET3" data-rose-toast='{"title":"Код скопирован","text":"SET3 — вставьте его в корзине","tone":"success","timeout":3000}' aria-label="Скопировать код SET3"><i data-icon="copy"></i></button></span></td>
                         <td>Процент</td>
                         <td class="numeric" data-sort="15">−15%</td>
@@ -178,16 +178,16 @@
                           <div class="dropdown" data-rose-dropdown>
                             <button class="btn btn-ghost btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: SET3"><i data-icon="ellipsis"></i></button>
                             <div class="dropdown-menu" role="menu" data-align="end">
-                              <button class="dropdown-item" role="menuitem"><i data-icon="pencil"></i>Изменить</button>
-                              <button class="dropdown-item" role="menuitem"><i data-icon="copy"></i>Дублировать</button>
-                              <button class="dropdown-item" role="menuitem"><i data-icon="clock"></i>Приостановить</button>
+                              <button class="dropdown-item" role="menuitem" data-action="edit"><i data-icon="pencil"></i>Изменить</button>
+                              <button class="dropdown-item" role="menuitem" data-action="duplicate"><i data-icon="copy"></i>Дублировать</button>
+                              <button class="dropdown-item" role="menuitem" data-action="toggle-pause"><i data-icon="clock"></i>Приостановить</button>
                               <div class="dropdown-divider"></div>
-                              <button class="dropdown-item dropdown-item-danger" role="menuitem"><i data-icon="trash"></i>Удалить</button>
+                              <button class="dropdown-item dropdown-item-danger" role="menuitem" data-action="remove"><i data-icon="trash"></i>Удалить</button>
                             </div>
                           </div>
                         </td>
                       </tr>
-                      <tr data-status="active">
+                      <tr data-status="active" data-code="FREESHIP" data-kind="shipping" data-amount="0" data-used="96" data-limit="" data-from="" data-to="">
                         <td><span class="promo-code"><code>FREESHIP</code><button type="button" class="promo-code-copy" data-copy="FREESHIP" data-rose-toast='{"title":"Код скопирован","text":"FREESHIP — вставьте его в корзине","tone":"success","timeout":3000}' aria-label="Скопировать код FREESHIP"><i data-icon="copy"></i></button></span></td>
                         <td>Доставка</td>
                         <td class="numeric" data-sort="0">Бесплатно</td>
@@ -200,16 +200,16 @@
                           <div class="dropdown" data-rose-dropdown>
                             <button class="btn btn-ghost btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: FREESHIP"><i data-icon="ellipsis"></i></button>
                             <div class="dropdown-menu" role="menu" data-align="end">
-                              <button class="dropdown-item" role="menuitem"><i data-icon="pencil"></i>Изменить</button>
-                              <button class="dropdown-item" role="menuitem"><i data-icon="copy"></i>Дублировать</button>
-                              <button class="dropdown-item" role="menuitem"><i data-icon="clock"></i>Приостановить</button>
+                              <button class="dropdown-item" role="menuitem" data-action="edit"><i data-icon="pencil"></i>Изменить</button>
+                              <button class="dropdown-item" role="menuitem" data-action="duplicate"><i data-icon="copy"></i>Дублировать</button>
+                              <button class="dropdown-item" role="menuitem" data-action="toggle-pause"><i data-icon="clock"></i>Приостановить</button>
                               <div class="dropdown-divider"></div>
-                              <button class="dropdown-item dropdown-item-danger" role="menuitem"><i data-icon="trash"></i>Удалить</button>
+                              <button class="dropdown-item dropdown-item-danger" role="menuitem" data-action="remove"><i data-icon="trash"></i>Удалить</button>
                             </div>
                           </div>
                         </td>
                       </tr>
-                      <tr data-status="planned">
+                      <tr data-status="planned" data-code="NY2027" data-kind="percent" data-amount="10" data-used="0" data-limit="5000" data-from="2026-12-25" data-to="2027-01-10">
                         <td><span class="promo-code"><code>NY2027</code><button type="button" class="promo-code-copy" data-copy="NY2027" data-rose-toast='{"title":"Код скопирован","text":"NY2027 — вставьте его в корзине","tone":"success","timeout":3000}' aria-label="Скопировать код NY2027"><i data-icon="copy"></i></button></span></td>
                         <td>Процент</td>
                         <td class="numeric" data-sort="10">−10%</td>
@@ -225,16 +225,16 @@
                           <div class="dropdown" data-rose-dropdown>
                             <button class="btn btn-ghost btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: NY2027"><i data-icon="ellipsis"></i></button>
                             <div class="dropdown-menu" role="menu" data-align="end" data-side="top">
-                              <button class="dropdown-item" role="menuitem"><i data-icon="pencil"></i>Изменить</button>
-                              <button class="dropdown-item" role="menuitem"><i data-icon="copy"></i>Дублировать</button>
-                              <button class="dropdown-item" role="menuitem"><i data-icon="clock"></i>Приостановить</button>
+                              <button class="dropdown-item" role="menuitem" data-action="edit"><i data-icon="pencil"></i>Изменить</button>
+                              <button class="dropdown-item" role="menuitem" data-action="duplicate"><i data-icon="copy"></i>Дублировать</button>
+                              <button class="dropdown-item" role="menuitem" data-action="toggle-pause"><i data-icon="clock"></i>Приостановить</button>
                               <div class="dropdown-divider"></div>
-                              <button class="dropdown-item dropdown-item-danger" role="menuitem"><i data-icon="trash"></i>Удалить</button>
+                              <button class="dropdown-item dropdown-item-danger" role="menuitem" data-action="remove"><i data-icon="trash"></i>Удалить</button>
                             </div>
                           </div>
                         </td>
                       </tr>
-                      <tr data-status="paused">
+                      <tr data-status="paused" data-code="VIP1000" data-kind="amount" data-amount="1000" data-used="37" data-limit="200" data-from="2026-10-01" data-to="2026-12-31" data-paused>
                         <td><span class="promo-code"><code>VIP1000</code><button type="button" class="promo-code-copy" data-copy="VIP1000" data-rose-toast='{"title":"Код скопирован","text":"VIP1000 — вставьте его в корзине","tone":"success","timeout":3000}' aria-label="Скопировать код VIP1000"><i data-icon="copy"></i></button></span></td>
                         <td>Сумма</td>
                         <td class="numeric" data-sort="1000">−1 000 ₽</td>
@@ -250,16 +250,16 @@
                           <div class="dropdown" data-rose-dropdown>
                             <button class="btn btn-ghost btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: VIP1000"><i data-icon="ellipsis"></i></button>
                             <div class="dropdown-menu" role="menu" data-align="end" data-side="top">
-                              <button class="dropdown-item" role="menuitem"><i data-icon="pencil"></i>Изменить</button>
-                              <button class="dropdown-item" role="menuitem"><i data-icon="copy"></i>Дублировать</button>
-                              <button class="dropdown-item" role="menuitem"><i data-icon="refresh"></i>Возобновить</button>
+                              <button class="dropdown-item" role="menuitem" data-action="edit"><i data-icon="pencil"></i>Изменить</button>
+                              <button class="dropdown-item" role="menuitem" data-action="duplicate"><i data-icon="copy"></i>Дублировать</button>
+                              <button class="dropdown-item" role="menuitem" data-action="toggle-pause"><i data-icon="refresh"></i>Возобновить</button>
                               <div class="dropdown-divider"></div>
-                              <button class="dropdown-item dropdown-item-danger" role="menuitem"><i data-icon="trash"></i>Удалить</button>
+                              <button class="dropdown-item dropdown-item-danger" role="menuitem" data-action="remove"><i data-icon="trash"></i>Удалить</button>
                             </div>
                           </div>
                         </td>
                       </tr>
-                      <tr data-status="exhausted ended">
+                      <tr data-status="exhausted ended" data-code="BLACK30" data-kind="percent" data-amount="30" data-used="4000" data-limit="4000" data-from="2026-11-24" data-to="2026-11-27">
                         <td><span class="promo-code"><code>BLACK30</code><button type="button" class="promo-code-copy" data-copy="BLACK30" data-rose-toast='{"title":"Код скопирован","text":"BLACK30 — вставьте его в корзине","tone":"success","timeout":3000}' aria-label="Скопировать код BLACK30"><i data-icon="copy"></i></button></span></td>
                         <td>Процент</td>
                         <td class="numeric" data-sort="30">−30%</td>
@@ -275,16 +275,15 @@
                           <div class="dropdown" data-rose-dropdown>
                             <button class="btn btn-ghost btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: BLACK30"><i data-icon="ellipsis"></i></button>
                             <div class="dropdown-menu" role="menu" data-align="end" data-side="top">
-                              <button class="dropdown-item" role="menuitem"><i data-icon="pencil"></i>Изменить</button>
-                              <button class="dropdown-item" role="menuitem"><i data-icon="copy"></i>Дублировать</button>
-                              <button class="dropdown-item" role="menuitem"><i data-icon="clock"></i>Приостановить</button>
+                              <button class="dropdown-item" role="menuitem" data-action="edit"><i data-icon="pencil"></i>Изменить</button>
+                              <button class="dropdown-item" role="menuitem" data-action="duplicate"><i data-icon="copy"></i>Дублировать</button>
                               <div class="dropdown-divider"></div>
-                              <button class="dropdown-item dropdown-item-danger" role="menuitem"><i data-icon="trash"></i>Удалить</button>
+                              <button class="dropdown-item dropdown-item-danger" role="menuitem" data-action="remove"><i data-icon="trash"></i>Удалить</button>
                             </div>
                           </div>
                         </td>
                       </tr>
-                      <tr data-status="expired ended">
+                      <tr data-status="expired ended" data-code="SUMMER15" data-kind="percent" data-amount="15" data-used="2910" data-limit="5000" data-from="2026-06-01" data-to="2026-08-31">
                         <td><span class="promo-code"><code>SUMMER15</code><button type="button" class="promo-code-copy" data-copy="SUMMER15" data-rose-toast='{"title":"Код скопирован","text":"SUMMER15 — вставьте его в корзине","tone":"success","timeout":3000}' aria-label="Скопировать код SUMMER15"><i data-icon="copy"></i></button></span></td>
                         <td>Процент</td>
                         <td class="numeric" data-sort="15">−15%</td>
@@ -300,16 +299,15 @@
                           <div class="dropdown" data-rose-dropdown>
                             <button class="btn btn-ghost btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: SUMMER15"><i data-icon="ellipsis"></i></button>
                             <div class="dropdown-menu" role="menu" data-align="end" data-side="top">
-                              <button class="dropdown-item" role="menuitem"><i data-icon="pencil"></i>Изменить</button>
-                              <button class="dropdown-item" role="menuitem"><i data-icon="copy"></i>Дублировать</button>
-                              <button class="dropdown-item" role="menuitem"><i data-icon="clock"></i>Приостановить</button>
+                              <button class="dropdown-item" role="menuitem" data-action="edit"><i data-icon="pencil"></i>Изменить</button>
+                              <button class="dropdown-item" role="menuitem" data-action="duplicate"><i data-icon="copy"></i>Дублировать</button>
                               <div class="dropdown-divider"></div>
-                              <button class="dropdown-item dropdown-item-danger" role="menuitem"><i data-icon="trash"></i>Удалить</button>
+                              <button class="dropdown-item dropdown-item-danger" role="menuitem" data-action="remove"><i data-icon="trash"></i>Удалить</button>
                             </div>
                           </div>
                         </td>
                       </tr>
-                      <tr data-status="active" hidden>
+                      <tr data-status="active" data-code="FRIEND10" data-kind="percent" data-amount="10" data-used="233" data-limit="1000" data-from="" data-to="" hidden>
                         <td><span class="promo-code"><code>FRIEND10</code><button type="button" class="promo-code-copy" data-copy="FRIEND10" data-rose-toast='{"title":"Код скопирован","text":"FRIEND10 — вставьте его в корзине","tone":"success","timeout":3000}' aria-label="Скопировать код FRIEND10"><i data-icon="copy"></i></button></span></td>
                         <td>Процент</td>
                         <td class="numeric" data-sort="10">−10%</td>
@@ -325,16 +323,16 @@
                           <div class="dropdown" data-rose-dropdown>
                             <button class="btn btn-ghost btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: FRIEND10"><i data-icon="ellipsis"></i></button>
                             <div class="dropdown-menu" role="menu" data-align="end">
-                              <button class="dropdown-item" role="menuitem"><i data-icon="pencil"></i>Изменить</button>
-                              <button class="dropdown-item" role="menuitem"><i data-icon="copy"></i>Дублировать</button>
-                              <button class="dropdown-item" role="menuitem"><i data-icon="clock"></i>Приостановить</button>
+                              <button class="dropdown-item" role="menuitem" data-action="edit"><i data-icon="pencil"></i>Изменить</button>
+                              <button class="dropdown-item" role="menuitem" data-action="duplicate"><i data-icon="copy"></i>Дублировать</button>
+                              <button class="dropdown-item" role="menuitem" data-action="toggle-pause"><i data-icon="clock"></i>Приостановить</button>
                               <div class="dropdown-divider"></div>
-                              <button class="dropdown-item dropdown-item-danger" role="menuitem"><i data-icon="trash"></i>Удалить</button>
+                              <button class="dropdown-item dropdown-item-danger" role="menuitem" data-action="remove"><i data-icon="trash"></i>Удалить</button>
                             </div>
                           </div>
                         </td>
                       </tr>
-                      <tr data-status="expired ended" hidden>
+                      <tr data-status="expired ended" data-code="AUTUMN25" data-kind="percent" data-amount="25" data-used="1204" data-limit="2000" data-from="2026-09-01" data-to="2026-11-15" hidden>
                         <td><span class="promo-code"><code>AUTUMN25</code><button type="button" class="promo-code-copy" data-copy="AUTUMN25" data-rose-toast='{"title":"Код скопирован","text":"AUTUMN25 — вставьте его в корзине","tone":"success","timeout":3000}' aria-label="Скопировать код AUTUMN25"><i data-icon="copy"></i></button></span></td>
                         <td>Процент</td>
                         <td class="numeric" data-sort="25">−25%</td>
@@ -350,16 +348,15 @@
                           <div class="dropdown" data-rose-dropdown>
                             <button class="btn btn-ghost btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: AUTUMN25"><i data-icon="ellipsis"></i></button>
                             <div class="dropdown-menu" role="menu" data-align="end">
-                              <button class="dropdown-item" role="menuitem"><i data-icon="pencil"></i>Изменить</button>
-                              <button class="dropdown-item" role="menuitem"><i data-icon="copy"></i>Дублировать</button>
-                              <button class="dropdown-item" role="menuitem"><i data-icon="clock"></i>Приостановить</button>
+                              <button class="dropdown-item" role="menuitem" data-action="edit"><i data-icon="pencil"></i>Изменить</button>
+                              <button class="dropdown-item" role="menuitem" data-action="duplicate"><i data-icon="copy"></i>Дублировать</button>
                               <div class="dropdown-divider"></div>
-                              <button class="dropdown-item dropdown-item-danger" role="menuitem"><i data-icon="trash"></i>Удалить</button>
+                              <button class="dropdown-item dropdown-item-danger" role="menuitem" data-action="remove"><i data-icon="trash"></i>Удалить</button>
                             </div>
                           </div>
                         </td>
                       </tr>
-                      <tr data-status="exhausted ended" hidden>
+                      <tr data-status="exhausted ended" data-code="BDAY500" data-kind="amount" data-amount="500" data-used="300" data-limit="300" data-from="2026-11-01" data-to="2026-11-07" hidden>
                         <td><span class="promo-code"><code>BDAY500</code><button type="button" class="promo-code-copy" data-copy="BDAY500" data-rose-toast='{"title":"Код скопирован","text":"BDAY500 — вставьте его в корзине","tone":"success","timeout":3000}' aria-label="Скопировать код BDAY500"><i data-icon="copy"></i></button></span></td>
                         <td>Сумма</td>
                         <td class="numeric" data-sort="500">−500 ₽</td>
@@ -375,16 +372,15 @@
                           <div class="dropdown" data-rose-dropdown>
                             <button class="btn btn-ghost btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: BDAY500"><i data-icon="ellipsis"></i></button>
                             <div class="dropdown-menu" role="menu" data-align="end">
-                              <button class="dropdown-item" role="menuitem"><i data-icon="pencil"></i>Изменить</button>
-                              <button class="dropdown-item" role="menuitem"><i data-icon="copy"></i>Дублировать</button>
-                              <button class="dropdown-item" role="menuitem"><i data-icon="clock"></i>Приостановить</button>
+                              <button class="dropdown-item" role="menuitem" data-action="edit"><i data-icon="pencil"></i>Изменить</button>
+                              <button class="dropdown-item" role="menuitem" data-action="duplicate"><i data-icon="copy"></i>Дублировать</button>
                               <div class="dropdown-divider"></div>
-                              <button class="dropdown-item dropdown-item-danger" role="menuitem"><i data-icon="trash"></i>Удалить</button>
+                              <button class="dropdown-item dropdown-item-danger" role="menuitem" data-action="remove"><i data-icon="trash"></i>Удалить</button>
                             </div>
                           </div>
                         </td>
                       </tr>
-                      <tr data-status="expired ended" hidden>
+                      <tr data-status="expired ended" data-code="SPRING10" data-kind="percent" data-amount="10" data-used="1640" data-limit="3000" data-from="2026-03-01" data-to="2026-05-31" hidden>
                         <td><span class="promo-code"><code>SPRING10</code><button type="button" class="promo-code-copy" data-copy="SPRING10" data-rose-toast='{"title":"Код скопирован","text":"SPRING10 — вставьте его в корзине","tone":"success","timeout":3000}' aria-label="Скопировать код SPRING10"><i data-icon="copy"></i></button></span></td>
                         <td>Процент</td>
                         <td class="numeric" data-sort="10">−10%</td>
@@ -400,11 +396,10 @@
                           <div class="dropdown" data-rose-dropdown>
                             <button class="btn btn-ghost btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: SPRING10"><i data-icon="ellipsis"></i></button>
                             <div class="dropdown-menu" role="menu" data-align="end">
-                              <button class="dropdown-item" role="menuitem"><i data-icon="pencil"></i>Изменить</button>
-                              <button class="dropdown-item" role="menuitem"><i data-icon="copy"></i>Дублировать</button>
-                              <button class="dropdown-item" role="menuitem"><i data-icon="clock"></i>Приостановить</button>
+                              <button class="dropdown-item" role="menuitem" data-action="edit"><i data-icon="pencil"></i>Изменить</button>
+                              <button class="dropdown-item" role="menuitem" data-action="duplicate"><i data-icon="copy"></i>Дублировать</button>
                               <div class="dropdown-divider"></div>
-                              <button class="dropdown-item dropdown-item-danger" role="menuitem"><i data-icon="trash"></i>Удалить</button>
+                              <button class="dropdown-item dropdown-item-danger" role="menuitem" data-action="remove"><i data-icon="trash"></i>Удалить</button>
                             </div>
                           </div>
                         </td>
@@ -437,19 +432,20 @@
       </div>
     </div>
 
+    <!-- Одна форма на создание и правку: заголовок и подписи меняет src/pages/discounts.ts -->
     <dialog id="new-promo" class="modal" aria-labelledby="new-promo-title">
       <form method="dialog" class="contents">
         <div class="modal-header">
           <div>
             <h2 class="modal-title" id="new-promo-title">Новый промокод</h2>
-            <p class="modal-description">Покупатель вводит код в корзине — скидка применится к заказу.</p>
+            <p class="modal-description" id="promo-description">Покупатель вводит код в корзине — скидка применится к заказу.</p>
           </div>
           <button type="button" class="modal-close" data-rose-modal-close aria-label="Закрыть"><i data-icon="x"></i></button>
         </div>
         <div class="modal-body grid gap-5">
           <div class="field">
             <label class="label label-required" for="promo-code">Код</label>
-            <input class="input font-mono uppercase tracking-wider" id="promo-code" placeholder="SPRING15" autocomplete="off" autofocus required />
+            <input class="input font-mono uppercase tracking-wider" id="promo-code" name="code" placeholder="SPRING15" autocomplete="off" pattern="[A-Za-z0-9_\-]+" title="Латиница и цифры, без пробелов" autofocus required />
             <p class="hint">Латиница и цифры, без пробелов.</p>
           </div>
           <div class="field">
@@ -464,23 +460,23 @@
             <div class="field">
               <label class="label" for="promo-value">Значение</label>
               <div class="input-group">
-                <input class="input numeric" id="promo-value" inputmode="decimal" placeholder="15" />
+                <input class="input numeric" id="promo-value" name="amount" inputmode="decimal" placeholder="15" required />
                 <span class="input-addon" id="promo-unit">%</span>
               </div>
             </div>
             <div class="field">
               <label class="label" for="promo-limit">Лимит использований</label>
-              <input class="input numeric" id="promo-limit" inputmode="numeric" placeholder="Без ограничений" />
+              <input class="input numeric" id="promo-limit" name="limit" inputmode="numeric" placeholder="Без ограничений" />
             </div>
           </div>
           <div class="grid gap-4 sm:grid-cols-2">
             <div class="field">
               <label class="label" for="promo-from">Действует с</label>
-              <input class="input" id="promo-from" type="date" value="2026-12-20" />
+              <input class="input" id="promo-from" name="from" type="date" value="2026-12-20" />
             </div>
             <div class="field">
               <label class="label" for="promo-to">Действует по</label>
-              <input class="input" id="promo-to" type="date" />
+              <input class="input" id="promo-to" name="to" type="date" />
             </div>
           </div>
           <label class="choice justify-between">
@@ -488,32 +484,17 @@
               <span class="block font-medium text-fg">Только для новых клиентов</span>
               <span class="hint">Код сработает на первом заказе покупателя.</span>
             </span>
-            <input type="checkbox" role="switch" class="switch" />
+            <input type="checkbox" role="switch" class="switch" id="promo-new-only" name="newOnly" />
           </label>
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-outline tone-neutral" data-rose-modal-close>Отмена</button>
-          <button class="btn" value="create" data-rose-toast='{"title":"Промокод создан","text":"Он появится в списке после обновления.","tone":"success"}'>Создать</button>
+          <button class="btn" value="save" id="promo-submit">Создать</button>
         </div>
       </form>
     </dialog>
 
-    <script>
-      // Копирование промокода: кнопка хранит текст в data-copy, всплывающее уведомление даёт data-rose-toast.
-      document.addEventListener('click', (event) => {
-        const button = event.target.closest('[data-copy]');
-        if (button && navigator.clipboard) navigator.clipboard.writeText(button.dataset.copy).catch(() => {});
-      });
-      // Единица значения в форме зависит от типа скидки.
-      const units = { percent: '%', amount: '₽', shipping: '' };
-      document.addEventListener('change', (event) => {
-        if (event.target.name !== 'promo-type') return;
-        const value = document.getElementById('promo-value');
-        const unit = document.getElementById('promo-unit');
-        unit.textContent = units[event.target.value];
-        unit.hidden = event.target.value === 'shipping';
-        value.disabled = event.target.value === 'shipping';
-      });
-    </script>
+    <!-- @include row-confirm.html -->
+    <script type="module" src="/src/pages/discounts.ts"></script>
   </body>
 </html>

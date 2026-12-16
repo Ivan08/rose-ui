@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <!-- @include head.html title="Неверный запрос" -->
+  </head>
+  <body>
+    <!-- @include error.html code="400" label="Ошибка 400" lead="4" tail="0" icon="alert-circle" title="Неверный запрос" text="Сервер не смог разобрать запрос: в адресе или данных формы есть недопустимые символы, либо запрос получился слишком большим." trace="POST /orders — HTTP 400 Bad Request" foot="Rose UI 0.1 · сервер не понял запрос" -->
+        <div class="error-panel">
+          <p class="error-panel-title">Что можно проверить</p>
+          <ul class="error-list">
+            <li><i data-icon="link"></i><span>Адрес в строке браузера: в нём не должно быть пробелов, обрывков или лишних символов.</span></li>
+            <li><i data-icon="form"></i><span>Поля формы: слишком длинный текст и необычные символы иногда не проходят проверку.</span></li>
+            <li><i data-icon="paperclip"></i><span>Вложения: размер файла не больше 10 МБ, формат PNG, JPG или PDF.</span></li>
+            <li><i data-icon="database"></i><span>Cookie: повреждённые или слишком большие cookie тоже дают эту ошибку — очистите их для этого сайта.</span></li>
+          </ul>
+        </div>
+
+        <div class="error-actions">
+          <button type="button" class="btn btn-lg" data-error-back><i data-icon="arrow-left"></i>Назад к форме</button>
+          <button type="button" class="btn btn-lg btn-outline tone-neutral" data-error-reload><i data-icon="refresh"></i>Повторить</button>
+          <a class="btn btn-lg btn-link tone-neutral" href="/index.html"><i data-icon="home"></i>На главную</a>
+        </div>
+    <!-- @include error-end.html -->
+    <script type="module" src="/src/pages/error.ts"></script>
+  </body>
+</html>

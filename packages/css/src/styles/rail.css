@@ -614,7 +614,7 @@
     }
 
     @media (width >= 90rem) {
-      & .messenger-main {
+      & [data-rose-chat]:not([data-profile='closed']) .messenger-main {
         border-top-right-radius: 0;
         border-bottom-right-radius: 0;
       }

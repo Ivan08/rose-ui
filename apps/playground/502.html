@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <!-- @include head.html title="Ошибка шлюза" -->
+  </head>
+  <body>
+    <!-- @include error.html code="502" label="Ошибка 502" lead="5" tail="2" icon="arrow-up-down" title="Ошибка шлюза" text="Шлюз получил некорректный ответ от сервера приложения. Обычно это кратковременный сбой при обновлении или перезапуске — он проходит сам за пару минут." trace="GET /api/orders — HTTP 502 Bad Gateway" foot="Rose UI 0.1 · сервер приложения ответил некорректно" -->
+        <!-- @include error-chain.html app-label="Некорректный ответ" -->
+
+        <p class="text-fg-muted">Ваши данные не потеряны: запрос не дошёл до базы. Подождите минуту и повторите.</p>
+
+        <div class="error-actions">
+          <button type="button" class="btn btn-lg" data-error-reload><i data-icon="refresh"></i>Повторить</button>
+          <button type="button" class="btn btn-lg btn-outline tone-neutral" data-rose-modal-open="service-status"><i data-icon="activity"></i>Статус сервиса</button>
+          <a class="btn btn-lg btn-link tone-neutral" href="/index.html"><i data-icon="home"></i>На главную</a>
+        </div>
+    <!-- @include error-end.html -->
+
+    <!-- @include error-status.html web-tone="success" web-label="Работает" api-tone="danger" api-label="Сбой" -->
+    <script type="module" src="/src/pages/error.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <!-- @include head.html title="Страница удалена" -->
+  </head>
+  <body>
+    <!-- @include error.html code="410" label="Ошибка 410" lead="4" tail="0" icon="trash" title="Страница удалена" text="Эту страницу удалили намеренно и навсегда, восстановить её нельзя. Ссылку, которая привела сюда, стоит заменить или убрать." trace="GET /promo/archive-2024 — HTTP 410 Gone" foot="Rose UI 0.1 · ресурс удалён без замены" -->
+        <dl class="desc-list">
+          <div><dt>Что здесь было</dt><dd>Архив акций 2024 года</dd></div>
+          <div><dt>Удалено</dt><dd>3 ноября 2026, владельцем проекта</dd></div>
+        </dl>
+
+        <div class="error-actions">
+          <a class="btn btn-lg" href="/index.html"><i data-icon="home"></i>На главную</a>
+          <button type="button" class="btn btn-lg btn-outline tone-neutral" data-error-back><i data-icon="arrow-left"></i>Назад</button>
+        </div>
+
+        <nav aria-label="Похожие разделы">
+          <p class="auth-links-title">Похожие разделы</p>
+          <ul class="auth-links">
+            <li>
+              <a class="auth-link-row" href="/discounts.html">
+                <span class="icon-tile tone-neutral"><i data-icon="percent"></i></span>
+                <span class="min-w-0 flex-1">
+                  <span class="block font-medium">Скидки и промокоды</span>
+                  <span class="block text-xs text-fg-muted">Действующие акции и расход промокодов</span>
+                </span>
+                <i data-icon="chevron-right" class="size-4 shrink-0 text-fg-subtle"></i>
+              </a>
+            </li>
+            <li>
+              <a class="auth-link-row" href="/orders.html">
+                <span class="icon-tile tone-neutral"><i data-icon="shopping-cart"></i></span>
+                <span class="min-w-0 flex-1">
+                  <span class="block font-medium">Заказы</span>
+                  <span class="block text-xs text-fg-muted">Заказы, оформленные по акциям</span>
+                </span>
+                <i data-icon="chevron-right" class="size-4 shrink-0 text-fg-subtle"></i>
+              </a>
+            </li>
+          </ul>
+        </nav>
+    <!-- @include error-end.html -->
+    <script type="module" src="/src/pages/error.ts"></script>
+  </body>
+</html>

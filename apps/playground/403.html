@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <!-- @include head.html title="Нет доступа" -->
+  </head>
+  <body>
+    <!-- @include error.html code="403" label="Ошибка 403" lead="4" tail="3" icon="lock" title="Нет доступа" text="У вашей учётной записи недостаточно прав, чтобы открыть этот раздел. Доступ выдаёт владелец проекта — его можно попросить." trace="GET /projects/spring/finance — HTTP 403 Forbidden" foot="Rose UI 0.1 · доступ запрещён политикой проекта" -->
+        <dl class="desc-list">
+          <div><dt>Раздел</dt><dd>Финансы проекта «Весенняя кампания»</dd></div>
+          <div><dt>Ваша роль</dt><dd><span class="badge tone-neutral">Наблюдатель</span></dd></div>
+          <div><dt>Нужна роль</dt><dd><span class="badge tone-brand">Редактор</span></dd></div>
+        </dl>
+
+        <div class="error-panel">
+          <p class="error-panel-title">Кто может выдать доступ</p>
+          <div class="flex flex-wrap items-center gap-3">
+            <span class="avatar" aria-hidden="true">АК</span>
+            <div class="min-w-40 flex-1">
+              <p class="font-medium text-fg">Анна Ковалёва</p>
+              <p class="text-xs">Владелец проекта · обычно отвечает в течение дня</p>
+            </div>
+            <a class="btn btn-outline btn-sm tone-neutral" href="/chat.html"><i data-icon="message"></i>Написать</a>
+          </div>
+        </div>
+
+        <div class="error-actions">
+          <button type="button" class="btn btn-lg" data-rose-modal-open="request-access"><i data-icon="key"></i>Запросить доступ</button>
+          <button type="button" class="btn btn-lg btn-outline tone-neutral" data-error-back><i data-icon="arrow-left"></i>Назад</button>
+          <a class="btn btn-lg btn-link tone-neutral" href="/signin.html"><i data-icon="log-in"></i>Войти под другим именем</a>
+        </div>
+    <!-- @include error-end.html -->
+
+    <!-- @include error-access.html resource="Финансы проекта «Весенняя кампания»" -->
+    <script type="module" src="/src/pages/error.ts"></script>
+  </body>
+</html>

@@ -1,19 +1,15 @@
 <!-- Страница ошибки, начало: код, заголовок и одна фраза — без технических подробностей.
      Между error.html и error-end.html — только кнопки действий (Повторить / Назад / На главную).
-     Параметры: code (крупно в панели «Рельса» вместе со значком и заголовком; пусто — без кода), label (для скринридеров),
+     Параметры: code (в «Рельсе» — огромный бледный фон за карточкой; пусто — вместо него значок), label (для скринридеров),
      lead и tail (цифры вокруг значка; пустые — значок один), icon, title, text. Без двойных кавычек в значениях. -->
 <main class="auth auth-split">
-  <!-- Боковая панель: показывает её «Рельс»; в «Лепестке» код ошибки стоит в карточке -->
+  <!-- Фон «Рельса»: огромный бледный код (без кода — значок) за карточкой; «Лепесток» его не показывает -->
   <aside class="auth-aside error-aside" aria-hidden="true">
     <a class="auth-aside-brand" href="/index.html" tabindex="-1">
       <span class="auth-aside-logo"><i data-icon="rose"></i></span>Rose Admin
     </a>
-    <div class="error-aside-body">
-      <span class="error-aside-icon"><i data-icon="{{ icon }}"></i></span>
-      <p class="auth-code">{{ code }}</p>
-      <p class="error-aside-title">{{ title }}</p>
-    </div>
-    <p class="auth-aside-foot">Если ошибка повторяется, напишите в поддержку</p>
+    <p class="auth-code">{{ code }}</p>
+    <span class="error-aside-icon"><i data-icon="{{ icon }}"></i></span>
   </aside>
 
   <div class="auth-main">

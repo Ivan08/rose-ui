@@ -589,7 +589,35 @@
     </div>
 
     <!-- Запрос доступа (общее окно со страницы 403) -->
-    <!-- @include error-access.html resource="Раздел «Финансы»" -->
+    <!-- Окно «Запросить доступ» для примера «Нет прав на раздел» -->
+    <dialog id="request-access" class="modal modal-sm" aria-labelledby="request-access-title">
+      <form method="dialog" data-toast='{"title":"Запрос отправлен","text":"Раздел «Финансы» — ответ придёт на почту","tone":"success"}'>
+        <div class="modal-header">
+          <div>
+            <h2 class="modal-title" id="request-access-title">Запросить доступ</h2>
+            <p class="modal-description">Запрос получит владелец. Когда он ответит, вам придёт письмо.</p>
+          </div>
+          <button type="button" class="modal-close" data-rose-modal-close aria-label="Закрыть"><i data-icon="x"></i></button>
+        </div>
+        <div class="modal-body grid gap-4">
+          <div class="field">
+            <label class="label" for="access-role">Какой доступ нужен</label>
+            <select class="select" id="access-role">
+              <option>Редактор — менять данные раздела</option>
+              <option>Наблюдатель — только просмотр</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="label" for="access-reason">Зачем нужен доступ</label>
+            <textarea class="textarea" id="access-reason" rows="3" placeholder="Например: веду отчётность по этому проекту" required autofocus></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline tone-neutral" data-rose-modal-close>Отмена</button>
+          <button class="btn"><i data-icon="send"></i>Отправить запрос</button>
+        </div>
+      </form>
+    </dialog>
 
     <!-- Выбор другой карты после отказа -->
     <dialog id="pay-method" class="modal modal-sm" aria-labelledby="pay-method-title">

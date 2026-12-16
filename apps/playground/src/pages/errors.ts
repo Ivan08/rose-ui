@@ -472,3 +472,11 @@ document.addEventListener('click', (event) => {
       break;
   }
 });
+
+// Формы в окнах (method="dialog") с data-toast: после отправки — тост из JSON и очистка формы
+document.addEventListener('submit', (event) => {
+  const form = event.target;
+  if (!(form instanceof HTMLFormElement) || !form.dataset.toast) return;
+  toast(JSON.parse(form.dataset.toast));
+  form.reset();
+});

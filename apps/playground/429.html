@@ -1,23 +1,12 @@
 <!doctype html>
 <html lang="ru">
   <head>
-    <!-- @include head.html title="Слишком много запросов" -->
+    <!-- @include head.html title="Слишком много попыток" -->
   </head>
   <body>
-    <!-- @include error.html code="429" label="Ошибка 429" lead="4" tail="9" icon="timer" title="Слишком много запросов" text="За короткое время с вашего адреса пришло слишком много запросов. Подождите немного: лимит сбросится сам, и запрос можно будет повторить." trace="GET /api/orders — HTTP 429 Too Many Requests" foot="Rose UI 0.1 · лимит 60 запросов в минуту" -->
-        <div class="error-timer" role="timer" aria-label="Время до сброса лимита" data-error-timer="30" data-done-text="Лимит сброшен — запрос можно повторить.">
-          <p class="error-timer-label">Повторить можно через</p>
-          <p class="error-timer-value" data-timer-value>0:30</p>
-          <div class="progress progress-sm tone-neutral" aria-hidden="true" style="--value: 0%" data-timer-bar><div class="progress-bar"></div></div>
-          <p class="error-timer-note" aria-live="polite" data-timer-note>Лимит — 60 запросов в минуту, он сбросится сам.</p>
-        </div>
-
-        <div class="error-actions">
-          <button type="button" class="btn btn-lg" disabled data-timer-gate data-error-reload><i data-icon="refresh"></i>Повторить</button>
-          <a class="btn btn-lg btn-outline tone-neutral" href="/index.html"><i data-icon="home"></i>На главную</a>
-        </div>
-
-        <p class="text-sm text-fg-muted">Если ошибка появляется часто, значит, автоматическая выгрузка или скрипт шлёт запросы слишком часто — увеличьте интервал между ними.</p>
+    <!-- @include error.html code="429" label="Ошибка 429" lead="4" tail="9" icon="timer" title="Слишком много попыток" text="Подождите минуту и попробуйте снова." -->
+        <button type="button" class="btn btn-lg" data-error-reload><i data-icon="refresh"></i>Повторить</button>
+        <a class="btn btn-lg btn-outline tone-neutral" href="/index.html"><i data-icon="home"></i>На главную</a>
     <!-- @include error-end.html -->
     <script type="module" src="/src/pages/error.ts"></script>
   </body>

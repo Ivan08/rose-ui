@@ -8,7 +8,7 @@
 | --- | --- | --- |
 | Каркас | `app`, `sidebar`, `sidebar-header/brand/logo/brand-text/body/footer`, `sidebar-backdrop`, `app-content`, `topbar`, `topbar-search/actions`, `page`, `page-header/title/subtitle/actions`, `app-footer`, `auth`, `auth-card` | `<html data-sidebar="collapsed">`, `<html data-sidebar-open>` |
 | Вход и ошибки | `auth` (страница), `auth-split` (раскладка «панель + форма»), `auth-aside` (боковая панель, только «Рельс»; `auth-aside-brand/logo/foot`, `auth-quote`, `auth-code`), `auth-main`, `auth-card` (+ `auth-card-wide`), `auth-header`, `auth-logo`, `auth-title`, `auth-text`, `auth-form`, `auth-footer`, `auth-link`; страница 404: `error-code`, `auth-links-title`, `auth-links`, `auth-link-row` | «Лепесток»: одна мягкая карточка по центру на тёплом фоне; «Рельс»: от `lg` две колонки — графитовая панель с цитатой слева, строгая карточка справа |
-| Страницы ошибок | внутри карточки: `error-actions` (ряд действий), `error-panel` (+ `error-panel-title`, `error-list`), `error-incident` (+ `error-incident-label`), `error-timer` (+ `error-timer-label/value/note`), `error-chain` > `error-chain-node` (+ `error-chain-name/state`); каталог: `error-card` (+ `error-card-top/code/title/text/link`); строка файла `file-row` (+ `file-row-name/meta/actions`, внутри — `.progress`) | `data-state="done"` на `error-timer` (время вышло), `data-state="failed"` на звене цепочки, `data-state="uploading\|done\|error"` на `file-row`; страницу собирает шаблон `partials/error.html` |
+| Страницы ошибок | `error-code` (цифры со значком), `error-actions` (ряд из 1–3 кнопок); каталог: `error-card` (+ `error-card-top/code/title/text/link`); строка файла `file-row` (+ `file-row-name/meta/actions`, внутри — `.progress`) | `data-state="uploading\|done\|error"` на `file-row`; страницу собирает шаблон `partials/error.html` |
 | Навигация в сайдбаре | `nav-section`, `nav-heading`, `nav`, `nav-link`, `nav-text`, `nav-caret`, `nav-group` (`<details>`), `nav-sub`, `nav-sublink` | `aria-current="page"` |
 | Кнопка | `btn` + `btn-soft/outline/ghost/link`, `btn-xs/sm/lg`, `btn-icon`, `btn-block`, `btn-group` | `disabled`, `aria-busy`, `aria-pressed` (в группе) |
 | Карточка | `card`, `card-header(-plain)`, `card-title`, `card-description`, `card-actions`, `card-body(-flush)`, `card-footer`, `list`, `list-row`, `card-feature` (акцентная, вид задаёт стиль), `agenda` + `agenda-time`, `link-arrow` | |
@@ -291,17 +291,14 @@ column, index?)` и `refreshKanban(root?)` (после того как скри�
 
 ## Страницы ошибок
 
-Каждая страница ошибки — отдельный файл плейграунда (`400`, `401`, `403`, `404`, `405`, `408`, `410`, `419`, `429`, `500`,
-`502`, `503`, `504`, `offline`, `unsupported`) на общем шаблоне: `partials/error.html` открывает страницу (панель «Рельса»,
-цифры кода, заголовок и пояснение — по параметрам `code`, `label`, `lead`, `tail`, `icon`, `title`, `text`, `trace`, `foot`),
-`partials/error-end.html` закрывает её подвалом со ссылкой в поддержку и переключателем темы; то, что уникально для ошибки
-(действия, подсказки, таймер, форма), пишется между ними. Цифры кода — «первая цифра, значок, последняя»: значок стоит на месте
-средней цифры (у 404 это роза вместо нуля), а у страниц без кода (`offline`, `unsupported`) `lead` и `tail` пусты — значок один.
-Готовые вставки: `error-status.html` (окно «Статус сервиса»), `error-access.html` (запрос доступа), `error-chain.html`
-(путь запроса для 502 и 504). Поведение — `apps/playground/src/pages/error.ts`, по атрибутам: `data-error-back` («Назад», а без
-истории — на главную), `data-error-reload`, `data-error-copy` / `data-error-copy-url` (копирование с тостом),
-`data-error-timer="секунды"` (живой обратный отсчёт; `[data-timer-gate]` перестаёт быть `disabled`, когда время вышло),
-`data-error-offline` (слушает `online` / `offline`), `form[data-error-subscribe]`, `form[data-error-search]`.
+Страница ошибки — это просто страница ошибки: код, короткий понятный заголовок, одна фраза человеческим языком
+и не больше трёх кнопок — «Повторить», «Назад», «На главную» (на 401 и 419 — «Войти»). Без технических подробностей,
+таймеров и форм. Каждая — отдельный файл плейграунда (`400`, `401`, `403`, `404`, `405`, `408`, `410`, `419`, `429`, `500`,
+`502`, `503`, `504`, `offline`, `unsupported`) на общем шаблоне: `partials/error.html` (параметры `code`, `label`, `lead`,
+`tail`, `icon`, `title`, `text`), затем кнопки в `error-actions`, затем `partials/error-end.html`. Цифры кода — «первая цифра,
+значок, последняя»: значок стоит на месте средней цифры (у 404 это роза вместо нуля); у страниц без кода (`offline`,
+`unsupported`) `lead` и `tail` пусты — значок один. Поведение кнопок — `apps/playground/src/pages/error.ts`:
+`data-error-reload` («Повторить» — перезагрузка) и `data-error-back` («Назад», а если пришли не с сайта — на главную).
 
 `errors.html` — каталог: сетка карточек со всеми страницами и живые примеры ошибок внутри интерфейса (сбой загрузки
 данных, пустой поиск, нет прав, потеря сети, ошибки формы со сводкой, ошибка загрузки файла, отклонённый платёж, конфликт

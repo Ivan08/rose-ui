@@ -4,58 +4,10 @@
     <!-- @include head.html title="Страница не найдена" -->
   </head>
   <body>
-    <!-- @include error.html code="404" label="Ошибка 404" lead="4" tail="4" icon="rose" title="Страница не найдена" text="Возможно, ссылка устарела, а страница была перенесена или удалена. Проверьте адрес или воспользуйтесь поиском." trace="GET /страница — ERR_NOT_FOUND" foot="Rose UI 0.1 · запрос не найден на сервере" -->
-            <form role="search" data-error-search>
-              <div class="input-group">
-                <i data-icon="search"></i>
-                <input class="input" type="search" name="q" placeholder="Поиск по разделам" aria-label="Поиск по разделам" />
-              </div>
-            </form>
-
-            <div class="error-actions">
-              <a class="btn btn-lg" href="/index.html"><i data-icon="home"></i>На главную</a>
-              <button type="button" class="btn btn-lg btn-outline tone-neutral" data-error-back><i data-icon="arrow-left"></i>Назад</button>
-            </div>
-
-            <nav aria-label="Полезные ссылки">
-              <p class="auth-links-title">Возможно, вам сюда</p>
-              <ul class="auth-links">
-                <li>
-                  <a class="auth-link-row" href="/index.html">
-                    <span class="icon-tile tone-neutral"><i data-icon="layout-dashboard"></i></span>
-                    <span class="min-w-0 flex-1">
-                      <span class="block font-medium">Дашборд</span>
-                      <span class="block text-xs text-fg-muted">Сводка по продажам и активности</span>
-                    </span>
-                    <i data-icon="chevron-right" class="size-4 shrink-0 text-fg-subtle"></i>
-                  </a>
-                </li>
-                <li>
-                  <a class="auth-link-row" href="/table.html">
-                    <span class="icon-tile tone-neutral"><i data-icon="users"></i></span>
-                    <span class="min-w-0 flex-1">
-                      <span class="block font-medium">Пользователи</span>
-                      <span class="block text-xs text-fg-muted">Участники, роли и приглашения</span>
-                    </span>
-                    <i data-icon="chevron-right" class="size-4 shrink-0 text-fg-subtle"></i>
-                  </a>
-                </li>
-                <li>
-                  <a class="auth-link-row" href="/settings.html">
-                    <span class="icon-tile tone-neutral"><i data-icon="settings"></i></span>
-                    <span class="min-w-0 flex-1">
-                      <span class="block font-medium">Настройки</span>
-                      <span class="block text-xs text-fg-muted">Профиль, уведомления и безопасность</span>
-                    </span>
-                    <i data-icon="chevron-right" class="size-4 shrink-0 text-fg-subtle"></i>
-                  </a>
-                </li>
-              </ul>
-            </nav>
+    <!-- @include error.html code="404" label="Ошибка 404" lead="4" tail="4" icon="rose" title="Страница не найдена" text="Возможно, ссылка устарела или в адресе опечатка." -->
+        <button type="button" class="btn btn-lg" data-error-back><i data-icon="arrow-left"></i>Назад</button>
+        <a class="btn btn-lg btn-outline tone-neutral" href="/index.html"><i data-icon="home"></i>На главную</a>
     <!-- @include error-end.html -->
-
-    <!-- Палитра команд: в неё попадает запрос из строки поиска -->
-    <!-- @include command.html -->
     <script type="module" src="/src/pages/error.ts"></script>
   </body>
 </html>

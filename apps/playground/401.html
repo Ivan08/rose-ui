@@ -1,22 +1,12 @@
 <!doctype html>
 <html lang="ru">
   <head>
-    <!-- @include head.html title="Нужен вход" -->
+    <!-- @include head.html title="Нужно войти" -->
   </head>
   <body>
-    <!-- @include error.html code="401" label="Ошибка 401" lead="4" tail="1" icon="key" title="Нужен вход" text="Эта страница доступна только после входа в учётную запись. Войдите, чтобы продолжить работу — введённые ранее данные не пропадут." trace="GET /settings — HTTP 401 Unauthorized" foot="Rose UI 0.1 · требуется аутентификация" -->
-        <div class="alert tone-info" role="note">
-          <i data-icon="info"></i>
-          <div class="alert-content">
-            <p class="alert-title">Вы уже входили?</p>
-            <p class="alert-text">Сеанс мог завершиться сам, если вы долго не пользовались сервисом, либо в браузере отключены cookie.</p>
-          </div>
-        </div>
-
-        <div class="error-actions">
-          <a class="btn btn-lg" href="/signin.html"><i data-icon="log-in"></i>Войти</a>
-          <a class="btn btn-lg btn-outline tone-neutral" href="/index.html"><i data-icon="home"></i>На главную</a>
-        </div>
+    <!-- @include error.html code="401" label="Ошибка 401" lead="4" tail="1" icon="key" title="Нужно войти" text="Чтобы открыть эту страницу, войдите в аккаунт." -->
+        <a class="btn btn-lg" href="/signin.html"><i data-icon="log-in"></i>Войти</a>
+        <a class="btn btn-lg btn-outline tone-neutral" href="/index.html"><i data-icon="home"></i>На главную</a>
     <!-- @include error-end.html -->
     <script type="module" src="/src/pages/error.ts"></script>
   </body>

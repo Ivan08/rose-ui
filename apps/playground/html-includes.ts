@@ -66,7 +66,9 @@ function renderIcons(html: string): string {
 
 /** Пункт меню текущей страницы: aria-current="page" и open у его группы <details>. */
 function markActiveNav(html: string, page: string): string {
-  const start = html.indexOf('<aside class="sidebar');
+  // Ищем в самом меню, а не с начала <aside>: там логотип тоже ссылается на /index.html
+  const aside = html.indexOf('<aside class="sidebar');
+  const start = aside < 0 ? -1 : html.indexOf('<nav', aside);
   if (start < 0) return html;
   const end = html.indexOf('</aside>', start);
   const hrefs = page === 'index.html' ? ['/index.html', '/'] : [`/${page}`];

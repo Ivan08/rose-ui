@@ -31,6 +31,7 @@
 npm install
 npm run dev        # плейграунд на http://localhost:5173
 npm run build      # сборка всех пакетов и плейграунда
+npm run prod       # сборка + собранный плейграунд на http://localhost:4173 (как в продакшене)
 npm test           # тесты JS + проверка иконок
 ```
 

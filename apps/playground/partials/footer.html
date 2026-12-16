@@ -2,3 +2,9 @@
   <span>© 2026 Rose UI</span>
   <span>Tailwind CSS v4 · без зависимостей в рантайме</span>
 </footer>
+<!-- Прокрутку меню восстанавливаем до первой отрисовки, иначе оно «прыгает» уже на глазах.
+   Скрипт стоит после содержимого: встроенный скрипт ждёт загрузки CSS, и посреди страницы
+   он остановил бы разбор — Firefox тогда рисует страницу по частям. -->
+<script>
+  (function(){try{var b=document.querySelector('#sidebar .sidebar-body');if(!b)return;var y=sessionStorage.getItem('rose:sidebar-scroll');if(y)b.scrollTop=+y;var a=b.querySelector('[aria-current="page"]');if(a){var t=a.offsetTop-b.offsetTop;if(t<b.scrollTop||t+a.offsetHeight>b.scrollTop+b.clientHeight)b.scrollTop=t-b.clientHeight/2}addEventListener('pagehide',function(){sessionStorage.setItem('rose:sidebar-scroll',b.scrollTop)})}catch(e){}})()
+</script>

@@ -1318,6 +1318,21 @@
         z-index: 1;
         background-color: transparent;
       }
+
+      /* Карточка полупрозрачная — цифры фона просвечивают; заголовок и кнопки по центру */
+      & .auth-card {
+        background-color: color-mix(in oklch, var(--color-surface) 55%, transparent);
+        backdrop-filter: blur(1.5px);
+      }
+
+      & .auth-header {
+        justify-items: center;
+        text-align: center;
+      }
+
+      & .error-actions {
+        justify-content: center;
+      }
     }
 
     & .error-aside {

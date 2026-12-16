@@ -31,7 +31,7 @@ import { storage } from '../core/storage';
  * Скрытие — атрибут data-col-off на заголовке и ячейках этого столбца во всех строках (display: none
  * задаёт CSS библиотеки); ячейки с colspan (пустая строка «Ничего не найдено», детали строки) сужаются
  * на число скрытых под ними столбцов. Строки, добавленные позже, получают то же состояние сами
- * (MutationObserver). Текст скрытых ячеек остаётся в поиске и сортировке: скрыт вид, а не данные.
+ * (MutationObserver), как и ячейки, добавленные в готовую строку. Текст скрытых ячеек остаётся в поиске и сортировке: скрыт вид, а не данные.
  * Обязательный столбец (data-col-required) и последний видимый скрыть нельзя — флажок отключён.
  *
  * Запоминание: data-rose-columns-persist="ключ" на таблице или управляющем блоке — выбор лежит в
@@ -308,17 +308,22 @@ export function refreshColumns(root: Root = document): Cleanup {
   for (const table of tables) {
     apply(table);
     if (observers.has(table) || typeof MutationObserver !== 'function') continue;
-    // Строки, добавленные позже (или переставленные сортировкой), получают то же состояние
+    // Строки, добавленные позже (или переставленные сортировкой), получают то же состояние;
+    // так же — готовая строка, в которую добавили ячейки (row.innerHTML = …, append)
     const observer = new MutationObserver((records) => {
       const off = offOf(columnsOf(table), stateOf(table).hidden);
       if (!off.size && !table.querySelector('[data-col-off], [data-col-span]')) return;
+      const rows = new Set<Element>();
       for (const record of records) {
         for (const node of record.addedNodes) {
           if (!(node instanceof Element)) continue;
-          if (node.tagName === 'TR') applyRow(node, off);
-          else for (const row of node.querySelectorAll('tr')) applyRow(row, off);
+          if (node.tagName === 'TD' || node.tagName === 'TH') {
+            if (node.parentElement?.tagName === 'TR') rows.add(node.parentElement);
+          } else if (node.tagName === 'TR') rows.add(node);
+          else for (const row of node.querySelectorAll('tr')) rows.add(row);
         }
       }
+      for (const row of rows) if (row.closest('table') === table) applyRow(row, off);
     });
     observer.observe(table, { childList: true, subtree: true });
     observers.set(table, observer);

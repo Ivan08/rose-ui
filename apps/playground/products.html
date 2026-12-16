@@ -11,7 +11,7 @@
         <div class="app-body" data-rose-table=".product-card" data-rose-table-page-size="12">
           <aside class="subnav" aria-label="Категории">
             <p class="subnav-title">Категории</p>
-            <ul class="nav">
+            <ul class="nav" data-rose-filter-label="Категория">
               <li><a class="nav-link" href="/products.html" aria-current="page" data-rose-filter="category:all"><i data-icon="layout-grid"></i><span class="nav-text">Все товары</span><span class="nav-meta" data-rose-table-count="all">48</span></a></li>
               <li><a class="nav-link" href="#" data-rose-filter="category:electronics"><span class="nav-swatch tone-neutral"></span><span class="nav-text">Электроника</span><span class="nav-meta" data-rose-table-count="category:electronics">14</span></a></li>
               <li><a class="nav-link" href="#" data-rose-filter="category:audio"><span class="nav-swatch tone-info"></span><span class="nav-text">Аудио</span><span class="nav-meta" data-rose-table-count="category:audio">9</span></a></li>
@@ -19,7 +19,7 @@
               <li><a class="nav-link" href="#" data-rose-filter="category:accessories"><span class="nav-swatch tone-warning"></span><span class="nav-text">Аксессуары</span><span class="nav-meta" data-rose-table-count="category:accessories">14</span></a></li>
             </ul>
             <p class="nav-heading">Склад</p>
-            <ul class="nav">
+            <ul class="nav" data-rose-filter-label="Склад">
               <li><a class="nav-link" href="#" data-rose-filter="stock:low"><i data-icon="alert-triangle"></i><span class="nav-text">Мало на складе</span><span class="nav-meta" data-rose-table-count="stock:low">7</span></a></li>
               <li><a class="nav-link" href="#" data-rose-filter="stock:out"><i data-icon="ban"></i><span class="nav-text">Нет в наличии</span><span class="nav-meta" data-rose-table-count="stock:out">4</span></a></li>
             </ul>
@@ -43,7 +43,8 @@
               </div>
             </div>
 
-            <div class="toolbar mb-4 md:mb-6">
+            <div class="@container mb-4 md:mb-6">
+            <div class="toolbar">
               <div class="toolbar-group w-full sm:w-auto">
                 <div class="input-group toolbar-search">
                   <i data-icon="search"></i>
@@ -51,20 +52,56 @@
                 </div>
               </div>
               <div class="toolbar-group w-full flex-nowrap sm:w-auto">
-                <select class="select input-sm min-w-0 flex-1 sm:w-auto sm:flex-initial" aria-label="Сортировка" data-rose-table-sort>
-                  <option value="">Рекомендуемые</option>
-                  <option value="sales:desc">Сначала популярные</option>
-                  <option value="price:asc">Цена: по возрастанию</option>
-                  <option value="price:desc">Цена: по убыванию</option>
-                  <option value="added:desc">Сначала новые</option>
-                  <option value="stock:asc">Остаток: по возрастанию</option>
-                </select>
+                <div class="dropdown" data-rose-dropdown data-rose-table-filters>
+                  <button type="button" class="btn btn-outline btn-sm tone-neutral" data-rose-dropdown-trigger aria-haspopup="dialog"><i data-icon="list-filter"></i>Фильтры<span class="badge badge-solid tone-neutral filter-badge" data-rose-table-filter-count hidden>0</span></button>
+                  <div class="dropdown-menu filter-panel" role="dialog" aria-label="Фильтры товаров" data-align="end" data-rose-keep-open>
+                    <div class="filter-group" role="group" aria-labelledby="pf-price">
+                      <p class="dropdown-label" id="pf-price">Цена, ₽</p>
+                      <div class="filter-range px-2.5 pb-1" data-rose-filter-label="Цена" data-rose-filter-unit="₽">
+                        <input class="input input-sm" type="number" min="0" step="100" inputmode="numeric" placeholder="от" aria-label="Цена от" data-rose-filter-min="price" />
+                        <span class="filter-range-dash" aria-hidden="true">—</span>
+                        <input class="input input-sm" type="number" min="0" step="100" inputmode="numeric" placeholder="до" aria-label="Цена до" data-rose-filter-max="price" />
+                      </div>
+                    </div>
+                    <div class="dropdown-divider"></div>
+                    <div class="filter-group" role="group" aria-labelledby="pf-stock">
+                      <p class="dropdown-label" id="pf-stock">Остаток, шт.</p>
+                      <div class="filter-range px-2.5 pb-1" data-rose-filter-label="Остаток" data-rose-filter-unit="шт.">
+                        <input class="input input-sm" type="number" min="0" inputmode="numeric" placeholder="от" aria-label="Остаток от" data-rose-filter-min="stock" />
+                        <span class="filter-range-dash" aria-hidden="true">—</span>
+                        <input class="input input-sm" type="number" min="0" inputmode="numeric" placeholder="до" aria-label="Остаток до" data-rose-filter-max="stock" />
+                      </div>
+                    </div>
+                    <div class="filter-panel-footer">
+                      <button type="button" class="btn btn-ghost btn-sm tone-neutral" data-rose-table-filters-clear disabled>Сбросить</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="dropdown" data-rose-dropdown data-rose-table-sort-panel>
+                  <button type="button" class="btn btn-outline btn-sm tone-neutral" data-rose-dropdown-trigger aria-haspopup="dialog"><i data-icon="arrow-up-down"></i><span class="sr-only @2xl:not-sr-only">Сортировка</span><span class="badge badge-solid tone-neutral filter-badge" data-rose-table-sort-count hidden>0</span></button>
+                  <div class="dropdown-menu filter-panel sort-panel" role="dialog" aria-label="Сортировка товаров" data-align="end" data-rose-keep-open>
+                    <select hidden data-rose-sort-fields>
+                      <option value="sales">Популярность</option>
+                      <option value="price">Цена</option>
+                      <option value="added">Дата добавления</option>
+                      <option value="stock">Остаток</option>
+                    </select>
+                    <div class="sort-levels" data-rose-sort-levels></div>
+                    <div class="filter-panel-footer">
+                      <button type="button" class="btn btn-ghost btn-sm tone-neutral" data-rose-sort-add disabled><i data-icon="plus"></i>Добавить уровень</button>
+                      <button type="button" class="btn btn-ghost btn-sm tone-neutral" data-rose-sort-reset disabled>Сбросить</button>
+                    </div>
+                  </div>
+                </div>
                 <div class="btn-group" role="group" aria-label="Вид каталога" data-rose-toggle>
-                  <button class="btn btn-outline btn-sm tone-neutral" aria-pressed="true" data-value="grid" aria-label="Плитка"><i data-icon="layout-grid"></i><span class="hidden sm:inline">Плитка</span></button>
-                  <button class="btn btn-outline btn-sm tone-neutral" aria-pressed="false" data-value="list" aria-label="Список"><i data-icon="list"></i><span class="hidden sm:inline">Список</span></button>
+                  <button class="btn btn-outline btn-sm tone-neutral" aria-pressed="true" data-value="grid" aria-label="Плитка"><i data-icon="layout-grid"></i><span class="hidden @3xl:inline">Плитка</span></button>
+                  <button class="btn btn-outline btn-sm tone-neutral" aria-pressed="false" data-value="list" aria-label="Список"><i data-icon="list"></i><span class="hidden @3xl:inline">Список</span></button>
                 </div>
               </div>
             </div>
+            </div>
+
+            <div class="filter-tokens mb-4 !border-0 !p-0 md:mb-6" data-rose-table-active hidden></div>
 
             <h2 class="sr-only">Каталог товаров</h2>
             <div class="product-grid" id="product-grid" data-view="grid">

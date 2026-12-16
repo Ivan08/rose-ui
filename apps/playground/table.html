@@ -11,7 +11,7 @@
         <div class="app-body" data-rose-table data-rose-table-page-size="7">
           <aside class="subnav" aria-label="Группы">
             <p class="subnav-title">Группы</p>
-            <ul class="nav">
+            <ul class="nav" data-rose-filter-label="Группа">
               <li><a class="nav-link" href="/table.html" aria-current="page" data-rose-filter="group:all"><i data-icon="users"></i><span class="nav-text">Все участники</span><span class="nav-meta" data-rose-table-count="all">24</span></a></li>
               <li><a class="nav-link" href="#" data-rose-filter="group:admin"><i data-icon="shield"></i><span class="nav-text">Администраторы</span><span class="nav-meta" data-rose-table-count="group:admin">3</span></a></li>
               <li><a class="nav-link" href="#" data-rose-filter="group:sales"><i data-icon="store"></i><span class="nav-text">Продажи</span><span class="nav-meta" data-rose-table-count="group:sales">9</span></a></li>
@@ -42,24 +42,34 @@
             </div>
           </div>
 
-          <div class="card">
+          <div class="card @container">
             <div class="card-header">
               <div class="tabs" data-rose-tabs>
-                <div class="tab-list tab-list-pills" role="tablist" aria-label="Фильтр по статусу">
+                <div class="tab-list tab-list-pills" role="tablist" aria-label="Фильтр по статусу" data-rose-filter-label="Статус">
                   <button class="tab" role="tab" aria-selected="true" data-rose-filter="status:all">Все <span class="badge" data-rose-table-count="all">24</span></button>
                   <button class="tab" role="tab" data-rose-filter="status:active">Активные <span class="badge" data-rose-table-count="status:active">16</span></button>
                   <button class="tab" role="tab" data-rose-filter="status:invited">Приглашённые <span class="badge" data-rose-table-count="status:invited">3</span></button>
                   <button class="tab" role="tab" data-rose-filter="status:disabled">Отключённые <span class="badge" data-rose-table-count="status:disabled">5</span></button>
                 </div>
               </div>
-              <div class="card-actions">
-                <div class="input-group w-full sm:w-64">
+              <div class="card-actions flex-wrap">
+                <div class="input-group w-full @2xl:w-48 @3xl:w-64">
                   <i data-icon="search"></i>
                   <input class="input input-sm" type="search" placeholder="Имя или e-mail" aria-label="Поиск пользователей" data-rose-table-search />
                 </div>
                 <div class="dropdown" data-rose-dropdown data-rose-table-filters>
                   <button type="button" class="btn btn-outline btn-sm tone-neutral" data-rose-dropdown-trigger aria-haspopup="dialog"><i data-icon="list-filter"></i>Фильтры<span class="badge badge-solid tone-neutral filter-badge" data-rose-table-filter-count hidden>0</span></button>
                   <div class="dropdown-menu filter-panel" role="dialog" aria-label="Фильтры пользователей" data-align="end" data-rose-keep-open>
+                    <div class="filter-group" role="group" aria-labelledby="tf-login">
+                      <p class="dropdown-label" id="tf-login">Последний вход</p>
+                      <div class="filter-range px-2.5 pb-1" data-rose-filter-label="Вход">
+                        <input class="input input-sm" type="date" aria-label="Последний вход с" data-rose-filter-min="login" />
+                        <span class="filter-range-dash" aria-hidden="true">—</span>
+                        <input class="input input-sm" type="date" aria-label="Последний вход по" data-rose-filter-max="login" />
+                      </div>
+                      <label class="dropdown-item" data-rose-filter-label=""><input type="checkbox" class="checkbox" data-rose-filter="flags:stale" /><span>Без входа 30 дней</span><span class="filter-option-count" data-rose-table-count="flags:stale">4</span></label>
+                    </div>
+                    <div class="dropdown-divider"></div>
                     <div class="filter-group" role="group" aria-labelledby="tf-role">
                       <p class="dropdown-label" id="tf-role">Роль</p>
                       <label class="dropdown-item"><input type="checkbox" class="checkbox" data-rose-filter="role:admin" /><span>Администратор</span><span class="filter-option-count" data-rose-table-count="role:admin">3</span></label>
@@ -74,18 +84,40 @@
                       <label class="dropdown-item"><input type="checkbox" class="checkbox" data-rose-filter="group:warehouse" /><span>Склад</span><span class="filter-option-count" data-rose-table-count="group:warehouse">7</span></label>
                       <label class="dropdown-item"><input type="checkbox" class="checkbox" data-rose-filter="group:support" /><span>Поддержка</span><span class="filter-option-count" data-rose-table-count="group:support">5</span></label>
                     </div>
-                    <div class="dropdown-divider"></div>
-                    <div class="filter-group" role="group" aria-labelledby="tf-activity">
-                      <p class="dropdown-label" id="tf-activity">Активность</p>
-                      <label class="dropdown-item"><input type="checkbox" class="checkbox" data-rose-filter="flags:stale" /><span>Без входа 30 дней</span><span class="filter-option-count" data-rose-table-count="flags:stale">4</span></label>
-                    </div>
                     <div class="filter-panel-footer">
                       <button type="button" class="btn btn-ghost btn-sm tone-neutral" data-rose-table-filters-clear disabled>Сбросить</button>
                     </div>
                   </div>
                 </div>
+                <div class="dropdown" data-rose-dropdown data-rose-table-sort-panel>
+                  <button type="button" class="btn btn-outline btn-sm tone-neutral" data-rose-dropdown-trigger aria-haspopup="dialog"><i data-icon="arrow-up-down"></i><span class="sr-only @lg:not-sr-only">Сортировка</span><span class="badge badge-solid tone-neutral filter-badge" data-rose-table-sort-count hidden>0</span></button>
+                  <div class="dropdown-menu filter-panel sort-panel" role="dialog" aria-label="Сортировка пользователей" data-align="end" data-rose-keep-open>
+                    <div class="sort-levels" data-rose-sort-levels></div>
+                    <div class="filter-panel-footer">
+                      <button type="button" class="btn btn-ghost btn-sm tone-neutral" data-rose-sort-add disabled><i data-icon="plus"></i>Добавить уровень</button>
+                      <button type="button" class="btn btn-ghost btn-sm tone-neutral" data-rose-sort-reset disabled>Сбросить</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="dropdown" data-rose-dropdown data-rose-columns="#users-table" data-rose-columns-persist="playground-users">
+                  <button type="button" class="btn btn-outline btn-sm tone-neutral" data-rose-dropdown-trigger aria-haspopup="dialog"><i data-icon="columns"></i><span class="sr-only @lg:not-sr-only">Колонки</span><span class="badge badge-solid tone-neutral filter-badge" data-rose-columns-count>2</span></button>
+                  <div class="dropdown-menu filter-panel" role="dialog" aria-label="Колонки таблицы" data-align="end" data-rose-keep-open>
+                    <p class="dropdown-label">Показывать столбцы</p>
+                    <label class="dropdown-item"><input type="checkbox" class="checkbox" data-rose-column="user" checked disabled /><span>Пользователь</span></label>
+                    <label class="dropdown-item"><input type="checkbox" class="checkbox" data-rose-column="role" checked /><span>Роль</span></label>
+                    <label class="dropdown-item"><input type="checkbox" class="checkbox" data-rose-column="group" /><span>Группа</span></label>
+                    <label class="dropdown-item"><input type="checkbox" class="checkbox" data-rose-column="status" checked /><span>Статус</span></label>
+                    <label class="dropdown-item"><input type="checkbox" class="checkbox" data-rose-column="login" checked /><span>Последний вход</span></label>
+                    <label class="dropdown-item"><input type="checkbox" class="checkbox" data-rose-column="added" /><span>Добавлен</span></label>
+                    <div class="filter-panel-footer">
+                      <button type="button" class="btn btn-ghost btn-sm tone-neutral" data-rose-columns-all>Показать все</button>
+                      <button type="button" class="btn btn-ghost btn-sm tone-neutral" data-rose-columns-reset disabled>По умолчанию</button>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
+            <div class="filter-tokens" data-rose-table-active hidden></div>
             <div class="table-bulk" data-rose-table-bulk hidden>
               <p class="table-bulk-count">Выбрано: <b data-rose-table-selected aria-live="polite">0</b></p>
               <div class="table-bulk-actions">
@@ -96,14 +128,16 @@
               <button type="button" class="btn btn-ghost btn-sm tone-neutral table-bulk-clear" data-rose-table-clear>Снять выделение</button>
             </div>
             <div class="table-wrap">
-              <table class="table">
+              <table class="table" id="users-table">
                 <thead>
                   <tr>
                     <th class="cell-check"><input type="checkbox" class="checkbox" aria-label="Выбрать все" /></th>
-                    <th><button class="th-sort">Пользователь<i data-icon="arrow-up-down"></i></button></th>
-                    <th><button class="th-sort">Роль<i data-icon="arrow-up-down"></i></button></th>
-                    <th>Статус</th>
-                    <th><button class="th-sort">Последний вход<i data-icon="arrow-up-down"></i></button></th>
+                    <th data-col="user" data-col-required><button class="th-sort">Пользователь<i data-icon="arrow-up-down"></i></button></th>
+                    <th data-col="role"><button class="th-sort">Роль<i data-icon="arrow-up-down"></i></button></th>
+                    <th data-col="group" data-col-hidden data-col-off><button class="th-sort">Группа<i data-icon="arrow-up-down"></i></button></th>
+                    <th data-col="status">Статус</th>
+                    <th data-col="login"><button class="th-sort">Последний вход<i data-icon="arrow-up-down"></i></button></th>
+                    <th data-col="added" data-col-hidden data-col-off><button class="th-sort">Добавлен<i data-icon="arrow-up-down"></i></button></th>
                     <th class="cell-actions"><span class="sr-only">Действия</span></th>
                   </tr>
                 </thead>
@@ -120,8 +154,10 @@
                       </div>
                     </td>
                     <td>Администратор</td>
+                    <td data-col-off>Администраторы</td>
                     <td><span class="badge badge-dot tone-success">Активна</span></td>
                     <td class="cell-muted">12 дек 2026</td>
+                    <td class="cell-muted whitespace-nowrap" data-col-off>3 мар 2025</td>
                     <td class="cell-actions">
                       <div class="dropdown" data-rose-dropdown>
                         <button class="btn btn-ghost btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: Анна Ковалёва"><i data-icon="ellipsis"></i></button>
@@ -146,8 +182,10 @@
                       </div>
                     </td>
                     <td>Редактор</td>
+                    <td data-col-off>Продажи</td>
                     <td><span class="badge badge-dot tone-success">Активен</span></td>
                     <td class="cell-muted">10 дек 2026</td>
+                    <td class="cell-muted whitespace-nowrap" data-col-off>21 апр 2025</td>
                     <td class="cell-actions">
                       <div class="dropdown" data-rose-dropdown>
                         <button class="btn btn-ghost btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: Дмитрий Орлов"><i data-icon="ellipsis"></i></button>
@@ -172,8 +210,10 @@
                       </div>
                     </td>
                     <td>Наблюдатель</td>
+                    <td data-col-off>Продажи</td>
                     <td><span class="badge badge-dot tone-warning">Приглашена</span></td>
                     <td class="cell-muted">—</td>
+                    <td class="cell-muted whitespace-nowrap" data-col-off>14 дек 2026</td>
                     <td class="cell-actions">
                       <div class="dropdown" data-rose-dropdown>
                         <button class="btn btn-ghost btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: Елена Белова"><i data-icon="ellipsis"></i></button>
@@ -198,8 +238,10 @@
                       </div>
                     </td>
                     <td>Редактор</td>
+                    <td data-col-off>Склад</td>
                     <td><span class="badge badge-dot tone-neutral">Отключён</span></td>
                     <td class="cell-muted">2 ноя 2026</td>
+                    <td class="cell-muted whitespace-nowrap" data-col-off>12 июн 2025</td>
                     <td class="cell-actions">
                       <div class="dropdown" data-rose-dropdown>
                         <button class="btn btn-ghost btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: Алексей Смирнов"><i data-icon="ellipsis"></i></button>
@@ -224,8 +266,10 @@
                       </div>
                     </td>
                     <td>Администратор</td>
+                    <td data-col-off>Администраторы</td>
                     <td><span class="badge badge-dot tone-success">Активна</span></td>
                     <td class="cell-muted">16 дек 2026</td>
+                    <td class="cell-muted whitespace-nowrap" data-col-off>9 янв 2025</td>
                     <td class="cell-actions">
                       <div class="dropdown" data-rose-dropdown>
                         <button class="btn btn-ghost btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: Мария Соколова"><i data-icon="ellipsis"></i></button>
@@ -250,8 +294,10 @@
                       </div>
                     </td>
                     <td>Наблюдатель</td>
+                    <td data-col-off>Поддержка</td>
                     <td><span class="badge badge-dot tone-danger">Заблокирован</span></td>
                     <td class="cell-muted">28 окт 2026</td>
+                    <td class="cell-muted whitespace-nowrap" data-col-off>17 мар 2025</td>
                     <td class="cell-actions">
                       <div class="dropdown" data-rose-dropdown>
                         <button class="btn btn-ghost btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: Павел Никитин"><i data-icon="ellipsis"></i></button>
@@ -276,8 +322,10 @@
                       </div>
                     </td>
                     <td>Редактор</td>
+                    <td data-col-off>Продажи</td>
                     <td><span class="badge badge-dot tone-success">Активна</span></td>
                     <td class="cell-muted">15 дек 2026</td>
+                    <td class="cell-muted whitespace-nowrap" data-col-off>2 июл 2025</td>
                     <td class="cell-actions">
                       <div class="dropdown" data-rose-dropdown>
                         <button class="btn btn-ghost btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: Ольга Фёдорова"><i data-icon="ellipsis"></i></button>
@@ -302,8 +350,10 @@
                       </div>
                     </td>
                     <td>Администратор</td>
+                    <td data-col-off>Администраторы</td>
                     <td><span class="badge badge-dot tone-success">Активен</span></td>
                     <td class="cell-muted">16 дек 2026</td>
+                    <td class="cell-muted whitespace-nowrap" data-col-off>25 янв 2025</td>
                     <td class="cell-actions">
                       <div class="dropdown" data-rose-dropdown>
                         <button class="btn btn-ghost btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: Сергей Кузнецов"><i data-icon="ellipsis"></i></button>
@@ -328,8 +378,10 @@
                       </div>
                     </td>
                     <td>Редактор</td>
+                    <td data-col-off>Продажи</td>
                     <td><span class="badge badge-dot tone-success">Активна</span></td>
                     <td class="cell-muted">15 дек 2026</td>
+                    <td class="cell-muted whitespace-nowrap" data-col-off>11 сен 2025</td>
                     <td class="cell-actions">
                       <div class="dropdown" data-rose-dropdown>
                         <button class="btn btn-ghost btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: Наталья Морозова"><i data-icon="ellipsis"></i></button>
@@ -354,8 +406,10 @@
                       </div>
                     </td>
                     <td>Редактор</td>
+                    <td data-col-off>Склад</td>
                     <td><span class="badge badge-dot tone-success">Активен</span></td>
                     <td class="cell-muted">14 дек 2026</td>
+                    <td class="cell-muted whitespace-nowrap" data-col-off>30 мая 2025</td>
                     <td class="cell-actions">
                       <div class="dropdown" data-rose-dropdown>
                         <button class="btn btn-ghost btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: Игорь Васильев"><i data-icon="ellipsis"></i></button>
@@ -380,8 +434,10 @@
                       </div>
                     </td>
                     <td>Редактор</td>
+                    <td data-col-off>Поддержка</td>
                     <td><span class="badge badge-dot tone-success">Активна</span></td>
                     <td class="cell-muted">16 дек 2026</td>
+                    <td class="cell-muted whitespace-nowrap" data-col-off>19 авг 2025</td>
                     <td class="cell-actions">
                       <div class="dropdown" data-rose-dropdown>
                         <button class="btn btn-ghost btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: Татьяна Лебедева"><i data-icon="ellipsis"></i></button>
@@ -406,8 +462,10 @@
                       </div>
                     </td>
                     <td>Наблюдатель</td>
+                    <td data-col-off>Продажи</td>
                     <td><span class="badge badge-dot tone-success">Активен</span></td>
                     <td class="cell-muted">13 дек 2026</td>
+                    <td class="cell-muted whitespace-nowrap" data-col-off>6 окт 2025</td>
                     <td class="cell-actions">
                       <div class="dropdown" data-rose-dropdown>
                         <button class="btn btn-ghost btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: Артём Новиков"><i data-icon="ellipsis"></i></button>
@@ -432,8 +490,10 @@
                       </div>
                     </td>
                     <td>Редактор</td>
+                    <td data-col-off>Склад</td>
                     <td><span class="badge badge-dot tone-success">Активна</span></td>
                     <td class="cell-muted">11 дек 2026</td>
+                    <td class="cell-muted whitespace-nowrap" data-col-off>28 фев 2026</td>
                     <td class="cell-actions">
                       <div class="dropdown" data-rose-dropdown>
                         <button class="btn btn-ghost btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: Юлия Захарова"><i data-icon="ellipsis"></i></button>
@@ -458,8 +518,10 @@
                       </div>
                     </td>
                     <td>Наблюдатель</td>
+                    <td data-col-off>Склад</td>
                     <td><span class="badge badge-dot tone-success">Активен</span></td>
                     <td class="cell-muted">9 дек 2026</td>
+                    <td class="cell-muted whitespace-nowrap" data-col-off>1 дек 2025</td>
                     <td class="cell-actions">
                       <div class="dropdown" data-rose-dropdown>
                         <button class="btn btn-ghost btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: Николай Гусев"><i data-icon="ellipsis"></i></button>
@@ -484,8 +546,10 @@
                       </div>
                     </td>
                     <td>Редактор</td>
+                    <td data-col-off>Продажи</td>
                     <td><span class="badge badge-dot tone-success">Активна</span></td>
                     <td class="cell-muted">15 дек 2026</td>
+                    <td class="cell-muted whitespace-nowrap" data-col-off>4 мар 2026</td>
                     <td class="cell-actions">
                       <div class="dropdown" data-rose-dropdown>
                         <button class="btn btn-ghost btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: Виктория Попова"><i data-icon="ellipsis"></i></button>
@@ -510,8 +574,10 @@
                       </div>
                     </td>
                     <td>Редактор</td>
+                    <td data-col-off>Поддержка</td>
                     <td><span class="badge badge-dot tone-success">Активен</span></td>
                     <td class="cell-muted">12 дек 2026</td>
+                    <td class="cell-muted whitespace-nowrap" data-col-off>18 июн 2026</td>
                     <td class="cell-actions">
                       <div class="dropdown" data-rose-dropdown>
                         <button class="btn btn-ghost btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: Максим Орехов"><i data-icon="ellipsis"></i></button>
@@ -536,8 +602,10 @@
                       </div>
                     </td>
                     <td>Наблюдатель</td>
+                    <td data-col-off>Поддержка</td>
                     <td><span class="badge badge-dot tone-success">Активна</span></td>
                     <td class="cell-muted">8 дек 2026</td>
+                    <td class="cell-muted whitespace-nowrap" data-col-off>22 июл 2026</td>
                     <td class="cell-actions">
                       <div class="dropdown" data-rose-dropdown>
                         <button class="btn btn-ghost btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: Екатерина Мельник"><i data-icon="ellipsis"></i></button>
@@ -562,8 +630,10 @@
                       </div>
                     </td>
                     <td>Наблюдатель</td>
+                    <td data-col-off>Продажи</td>
                     <td><span class="badge badge-dot tone-warning">Приглашён</span></td>
                     <td class="cell-muted">—</td>
+                    <td class="cell-muted whitespace-nowrap" data-col-off>13 дек 2026</td>
                     <td class="cell-actions">
                       <div class="dropdown" data-rose-dropdown>
                         <button class="btn btn-ghost btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: Роман Исаев"><i data-icon="ellipsis"></i></button>
@@ -588,8 +658,10 @@
                       </div>
                     </td>
                     <td>Наблюдатель</td>
+                    <td data-col-off>Склад</td>
                     <td><span class="badge badge-dot tone-warning">Приглашена</span></td>
                     <td class="cell-muted">—</td>
+                    <td class="cell-muted whitespace-nowrap" data-col-off>15 дек 2026</td>
                     <td class="cell-actions">
                       <div class="dropdown" data-rose-dropdown>
                         <button class="btn btn-ghost btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: Алина Крылова"><i data-icon="ellipsis"></i></button>
@@ -614,8 +686,10 @@
                       </div>
                     </td>
                     <td>Редактор</td>
+                    <td data-col-off>Продажи</td>
                     <td><span class="badge badge-dot tone-success">Активен</span></td>
                     <td class="cell-muted">14 дек 2026</td>
+                    <td class="cell-muted whitespace-nowrap" data-col-off>8 апр 2026</td>
                     <td class="cell-actions">
                       <div class="dropdown" data-rose-dropdown>
                         <button class="btn btn-ghost btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: Кирилл Громов"><i data-icon="ellipsis"></i></button>
@@ -640,8 +714,10 @@
                       </div>
                     </td>
                     <td>Редактор</td>
+                    <td data-col-off>Склад</td>
                     <td><span class="badge badge-dot tone-success">Активна</span></td>
                     <td class="cell-muted">10 дек 2026</td>
+                    <td class="cell-muted whitespace-nowrap" data-col-off>29 мая 2025</td>
                     <td class="cell-actions">
                       <div class="dropdown" data-rose-dropdown>
                         <button class="btn btn-ghost btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: Полина Дьячкова"><i data-icon="ellipsis"></i></button>
@@ -666,8 +742,10 @@
                       </div>
                     </td>
                     <td>Редактор</td>
+                    <td data-col-off>Продажи</td>
                     <td><span class="badge badge-dot tone-neutral">Отключён</span></td>
                     <td class="cell-muted">21 ноя 2026</td>
+                    <td class="cell-muted whitespace-nowrap" data-col-off>12 сен 2025</td>
                     <td class="cell-actions">
                       <div class="dropdown" data-rose-dropdown>
                         <button class="btn btn-ghost btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: Станислав Белов"><i data-icon="ellipsis"></i></button>
@@ -692,8 +770,10 @@
                       </div>
                     </td>
                     <td>Наблюдатель</td>
+                    <td data-col-off>Поддержка</td>
                     <td><span class="badge badge-dot tone-neutral">Отключена</span></td>
                     <td class="cell-muted">14 окт 2026</td>
+                    <td class="cell-muted whitespace-nowrap" data-col-off>27 янв 2026</td>
                     <td class="cell-actions">
                       <div class="dropdown" data-rose-dropdown>
                         <button class="btn btn-ghost btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: Валерия Титова"><i data-icon="ellipsis"></i></button>
@@ -718,8 +798,10 @@
                       </div>
                     </td>
                     <td>Наблюдатель</td>
+                    <td data-col-off>Склад</td>
                     <td><span class="badge badge-dot tone-danger">Заблокирован</span></td>
                     <td class="cell-muted">9 окт 2026</td>
+                    <td class="cell-muted whitespace-nowrap" data-col-off>15 янв 2026</td>
                     <td class="cell-actions">
                       <div class="dropdown" data-rose-dropdown>
                         <button class="btn btn-ghost btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия: Георгий Лазарев"><i data-icon="ellipsis"></i></button>
@@ -733,7 +815,7 @@
                     </td>
                   </tr>
                   <tr data-rose-table-empty hidden>
-                    <td colspan="6">
+                    <td colspan="8">
                       <div class="empty" role="status">
                       <i data-icon="search"></i>
                       <p class="empty-title">Ничего не найдено</p>

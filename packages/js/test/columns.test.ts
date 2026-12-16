@@ -213,6 +213,20 @@ describe('columns', () => {
       expect(offIn(row)).toEqual([2, 3]);
     });
 
+    it('ячейки, добавленные в готовую строку (row.innerHTML = …, append), тоже получают состояние', async () => {
+      mount();
+      flip('#c-status');
+      const row = $('#body tr');
+      row.innerHTML = '<td>1</td><td>Анна</td><td>сайт</td><td>оплачен</td><td>100</td>';
+      await tick();
+      expect(offIn(row)).toEqual([2, 3]);
+      // и одна ячейка, добавленная в конец другой строки
+      const other = $('#body tr:nth-child(2)');
+      other.append(document.createElement('td'));
+      await tick();
+      expect(offIn(other)).toEqual([2, 3]);
+    });
+
     it('столбцы считаются с учётом colspan ячеек в шапке', () => {
       render(`<table id="t"><thead>
         <tr><th colspan="2">Группа</th><th rowspan="2">Итого</th></tr>

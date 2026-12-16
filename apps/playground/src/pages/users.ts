@@ -10,6 +10,7 @@
  */
 import { openModal, refreshTable, toast } from '@rose-ui/js';
 import {
+  TODAY,
   bindDialog,
   cloneRow,
   confirmAction,
@@ -43,13 +44,24 @@ const STATES: Record<State, { tone: string; male: string; female: string }> = {
   blocked: { tone: 'danger', male: 'Заблокирован', female: 'Заблокирована' },
 };
 
-// Столбцы таблицы: флажок, пользователь, роль, статус, последний вход, действия
+// Столбцы таблицы: флажок, пользователь, роль, группа, статус, последний вход, добавлен, действия
+// (группа и «Добавлен» по умолчанию скрыты кнопкой «Колонки» — ячейки при этом остаются в строке)
 const ROLE_CELL = 2;
-const STATE_CELL = 3;
-const LOGIN_CELL = 4;
+const GROUP_CELL = 3;
+const STATE_CELL = 4;
+const LOGIN_CELL = 5;
+const ADDED_CELL = 6;
+
+const MONTHS = ['янв', 'фев', 'мар', 'апр', 'мая', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
 
 const $ = <T extends HTMLElement>(selector: string, root: ParentNode = document) =>
   root.querySelector<T>(selector)!;
+
+/** «2026-12-16» → «16 дек 2026» — как даты в ячейках таблицы. */
+function dayText(iso: string): string {
+  const [year, month, day] = iso.split('-').map(Number) as [number, number, number];
+  return `${day} ${MONTHS[month - 1]} ${year}`;
+}
 
 // ── Данные строки ────────────────────────────────────────────────────────────
 
@@ -276,7 +288,9 @@ inviteForm.addEventListener('submit', () => {
   avatar.textContent = initials(name, email);
   $('.cell-check input', row).setAttribute('aria-label', `Выбрать ${title}`);
   setRole(row, role);
+  cellOf(row, GROUP_CELL).textContent = GROUPS[group] ?? group;
   cellOf(row, LOGIN_CELL).textContent = '—';
+  cellOf(row, ADDED_CELL).textContent = dayText(TODAY);
   renderState(row);
   renderMenu(row);
   labelMenuTrigger(row, title);

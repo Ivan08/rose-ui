@@ -156,6 +156,11 @@
     max-width: calc(100vw - 2rem);
   }
 
+  /* Два поля «дд.мм.гггг» в ряд не помещаются в узкую панель: с диапазоном дат она шире */
+  .filter-panel:has(input[type='date']) {
+    width: 21.5rem;
+  }
+
   /* Подпись группы — .dropdown-label; строки — .dropdown-item с флажком или радио слева */
   .filter-panel .dropdown-item {
     justify-content: flex-start;

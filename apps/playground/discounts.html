@@ -80,10 +80,10 @@
             </article>            </div>
           </section>
 
-          <div class="card mt-4 md:mt-6">
+          <div class="card @container mt-4 md:mt-6">
             <div class="card-header">
               <div class="tabs" data-rose-tabs>
-                <div class="tab-list tab-list-pills" role="tablist" aria-label="Статус промокодов">
+                <div class="tab-list tab-list-pills" role="tablist" aria-label="Статус промокодов" data-rose-filter-label="Статус">
                   <button class="tab" role="tab" aria-selected="true" data-rose-filter="status:all">Все <span class="badge" data-rose-table-count="all">12</span></button>
                   <button class="tab" role="tab" data-rose-filter="status:active">Активные <span class="badge" data-rose-table-count="status:active">5</span></button>
                   <button class="tab" role="tab" data-rose-filter="status:planned">Запланированные <span class="badge" data-rose-table-count="status:planned">1</span></button>
@@ -91,30 +91,90 @@
                   <button class="tab" role="tab" data-rose-filter="status:ended">Завершённые <span class="badge" data-rose-table-count="status:ended">5</span></button>
                 </div>
               </div>
-              <div class="card-actions">
-                <div class="input-group w-full sm:w-64">
+              <div class="card-actions flex-wrap">
+                <div class="input-group w-full @2xl:w-48 @3xl:w-64">
                   <i data-icon="search"></i>
                   <input class="input input-sm" type="search" placeholder="Код промокода" aria-label="Поиск промокодов" data-rose-table-search />
                 </div>
+                <div class="dropdown" data-rose-dropdown data-rose-table-filters>
+                  <button type="button" class="btn btn-outline btn-sm tone-neutral" data-rose-dropdown-trigger aria-haspopup="dialog"><i data-icon="list-filter"></i>Фильтры<span class="badge badge-solid tone-neutral filter-badge" data-rose-table-filter-count hidden>0</span></button>
+                  <div class="dropdown-menu filter-panel" role="dialog" aria-label="Фильтры промокодов" data-align="end" data-rose-keep-open>
+                    <div class="filter-group" role="group" aria-labelledby="df-kind">
+                      <p class="dropdown-label" id="df-kind">Тип</p>
+                      <label class="dropdown-item"><input type="checkbox" class="checkbox" data-rose-filter="kind:percent" /><span>Процент</span><span class="filter-option-count" data-rose-table-count="kind:percent">8</span></label>
+                      <label class="dropdown-item"><input type="checkbox" class="checkbox" data-rose-filter="kind:amount" /><span>Сумма</span><span class="filter-option-count" data-rose-table-count="kind:amount">3</span></label>
+                      <label class="dropdown-item"><input type="checkbox" class="checkbox" data-rose-filter="kind:shipping" /><span>Доставка</span><span class="filter-option-count" data-rose-table-count="kind:shipping">1</span></label>
+                    </div>
+                    <div class="dropdown-divider"></div>
+                    <div class="filter-group" role="group" aria-labelledby="df-size">
+                      <p class="dropdown-label" id="df-size">Размер скидки</p>
+                      <div class="filter-range px-2.5 pb-1" data-rose-filter-label="Размер">
+                        <input class="input input-sm" type="number" min="0" inputmode="numeric" placeholder="от" aria-label="Размер скидки от" data-rose-filter-min="amount" />
+                        <span class="filter-range-dash" aria-hidden="true">—</span>
+                        <input class="input input-sm" type="number" min="0" inputmode="numeric" placeholder="до" aria-label="Размер скидки до" data-rose-filter-max="amount" />
+                      </div>
+                      <p class="hint px-2.5 pt-1">Проценты или рубли — по типу промокода.</p>
+                    </div>
+                    <div class="dropdown-divider"></div>
+                    <div class="filter-group" role="group" aria-labelledby="df-end">
+                      <p class="dropdown-label" id="df-end">Срок окончания</p>
+                      <div class="filter-range px-2.5 pb-1" data-rose-filter-label="Окончание">
+                        <input class="input input-sm" type="date" aria-label="Срок окончания с" data-rose-filter-min="to" />
+                        <span class="filter-range-dash" aria-hidden="true">—</span>
+                        <input class="input input-sm" type="date" aria-label="Срок окончания по" data-rose-filter-max="to" />
+                      </div>
+                    </div>
+                    <div class="filter-panel-footer">
+                      <button type="button" class="btn btn-ghost btn-sm tone-neutral" data-rose-table-filters-clear disabled>Сбросить</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="dropdown" data-rose-dropdown data-rose-table-sort-panel>
+                  <button type="button" class="btn btn-outline btn-sm tone-neutral" data-rose-dropdown-trigger aria-haspopup="dialog"><i data-icon="arrow-up-down"></i><span class="sr-only @lg:not-sr-only">Сортировка</span><span class="badge badge-solid tone-neutral filter-badge" data-rose-table-sort-count hidden>0</span></button>
+                  <div class="dropdown-menu filter-panel sort-panel" role="dialog" aria-label="Сортировка промокодов" data-align="end" data-rose-keep-open>
+                    <div class="sort-levels" data-rose-sort-levels></div>
+                    <div class="filter-panel-footer">
+                      <button type="button" class="btn btn-ghost btn-sm tone-neutral" data-rose-sort-add disabled><i data-icon="plus"></i>Добавить уровень</button>
+                      <button type="button" class="btn btn-ghost btn-sm tone-neutral" data-rose-sort-reset disabled>Сбросить</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="dropdown" data-rose-dropdown data-rose-columns="#promo-table" data-rose-columns-persist="playground-promos">
+                  <button type="button" class="btn btn-outline btn-sm tone-neutral" data-rose-dropdown-trigger aria-haspopup="dialog"><i data-icon="columns"></i><span class="sr-only @lg:not-sr-only">Колонки</span><span class="badge badge-solid tone-neutral filter-badge" data-rose-columns-count>1</span></button>
+                  <div class="dropdown-menu filter-panel" role="dialog" aria-label="Колонки таблицы" data-align="end" data-rose-keep-open>
+                    <p class="dropdown-label">Показывать столбцы</p>
+                    <label class="dropdown-item"><input type="checkbox" class="checkbox" data-rose-column="code" checked disabled /><span>Код</span></label>
+                    <label class="dropdown-item"><input type="checkbox" class="checkbox" data-rose-column="kind" /><span>Тип</span></label>
+                    <label class="dropdown-item"><input type="checkbox" class="checkbox" data-rose-column="value" checked /><span>Значение</span></label>
+                    <label class="dropdown-item"><input type="checkbox" class="checkbox" data-rose-column="usage" checked /><span>Использований</span></label>
+                    <label class="dropdown-item"><input type="checkbox" class="checkbox" data-rose-column="term" checked /><span>Срок</span></label>
+                    <label class="dropdown-item"><input type="checkbox" class="checkbox" data-rose-column="status" checked /><span>Статус</span></label>
+                    <div class="filter-panel-footer">
+                      <button type="button" class="btn btn-ghost btn-sm tone-neutral" data-rose-columns-all>Показать все</button>
+                      <button type="button" class="btn btn-ghost btn-sm tone-neutral" data-rose-columns-reset disabled>По умолчанию</button>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
+            <div class="filter-tokens" data-rose-table-active hidden></div>
             <div class="table-wrap">
-              <table class="table">
+              <table class="table" id="promo-table">
                 <thead>
                   <tr>
-                    <th><button class="th-sort">Код<i data-icon="arrow-up-down"></i></button></th>
-                    <th>Тип</th>
-                    <th><button class="th-sort">Значение<i data-icon="arrow-up-down"></i></button></th>
-                    <th><button class="th-sort">Использований<i data-icon="arrow-up-down"></i></button></th>
-                    <th><button class="th-sort">Срок<i data-icon="arrow-up-down"></i></button></th>
-                    <th>Статус</th>
+                    <th data-col="code" data-col-required><button class="th-sort">Код<i data-icon="arrow-up-down"></i></button></th>
+                    <th data-col="kind" data-col-hidden data-col-off>Тип</th>
+                    <th data-col="value"><button class="th-sort">Значение<i data-icon="arrow-up-down"></i></button></th>
+                    <th data-col="usage"><button class="th-sort">Использований<i data-icon="arrow-up-down"></i></button></th>
+                    <th data-col="term"><button class="th-sort">Срок<i data-icon="arrow-up-down"></i></button></th>
+                    <th data-col="status">Статус</th>
                     <th class="cell-actions"><span class="sr-only">Действия</span></th>
                   </tr>
                 </thead>
                 <tbody>
                       <tr data-status="active" data-code="WINTER20" data-kind="percent" data-amount="20" data-used="1842" data-limit="3000" data-from="2026-12-01" data-to="2026-12-31">
                         <td><span class="promo-code"><code>WINTER20</code><button type="button" class="promo-code-copy" data-copy="WINTER20" data-rose-toast='{"title":"Код скопирован","text":"WINTER20 — вставьте его в корзине","tone":"success","timeout":3000}' aria-label="Скопировать код WINTER20"><i data-icon="copy"></i></button></span></td>
-                        <td>Процент</td>
+                        <td data-col-off>Процент</td>
                         <td class="numeric" data-sort="20">−20%</td>
                         <td data-sort="1842">
                           <div class="grid min-w-32 gap-1.5">
@@ -139,7 +199,7 @@
                       </tr>
                       <tr data-status="active" data-code="WELCOME500" data-kind="amount" data-amount="500" data-used="412" data-limit="1000" data-from="2026-12-01" data-to="2027-01-31">
                         <td><span class="promo-code"><code>WELCOME500</code><button type="button" class="promo-code-copy" data-copy="WELCOME500" data-rose-toast='{"title":"Код скопирован","text":"WELCOME500 — вставьте его в корзине","tone":"success","timeout":3000}' aria-label="Скопировать код WELCOME500"><i data-icon="copy"></i></button></span></td>
-                        <td>Сумма</td>
+                        <td data-col-off>Сумма</td>
                         <td class="numeric" data-sort="500">−500 ₽</td>
                         <td data-sort="412">
                           <div class="grid min-w-32 gap-1.5">
@@ -164,7 +224,7 @@
                       </tr>
                       <tr data-status="active" data-code="SET3" data-kind="percent" data-amount="15" data-used="288" data-limit="300" data-from="" data-to="2026-12-20">
                         <td><span class="promo-code"><code>SET3</code><button type="button" class="promo-code-copy" data-copy="SET3" data-rose-toast='{"title":"Код скопирован","text":"SET3 — вставьте его в корзине","tone":"success","timeout":3000}' aria-label="Скопировать код SET3"><i data-icon="copy"></i></button></span></td>
-                        <td>Процент</td>
+                        <td data-col-off>Процент</td>
                         <td class="numeric" data-sort="15">−15%</td>
                         <td data-sort="288">
                           <div class="grid min-w-32 gap-1.5">
@@ -189,7 +249,7 @@
                       </tr>
                       <tr data-status="active" data-code="FREESHIP" data-kind="shipping" data-amount="0" data-used="96" data-limit="" data-from="" data-to="">
                         <td><span class="promo-code"><code>FREESHIP</code><button type="button" class="promo-code-copy" data-copy="FREESHIP" data-rose-toast='{"title":"Код скопирован","text":"FREESHIP — вставьте его в корзине","tone":"success","timeout":3000}' aria-label="Скопировать код FREESHIP"><i data-icon="copy"></i></button></span></td>
-                        <td>Доставка</td>
+                        <td data-col-off>Доставка</td>
                         <td class="numeric" data-sort="0">Бесплатно</td>
                         <td data-sort="96">
                           <span class="numeric">96 <span class="text-fg-subtle">/ без лимита</span></span>
@@ -211,7 +271,7 @@
                       </tr>
                       <tr data-status="planned" data-code="NY2027" data-kind="percent" data-amount="10" data-used="0" data-limit="5000" data-from="2026-12-25" data-to="2027-01-10">
                         <td><span class="promo-code"><code>NY2027</code><button type="button" class="promo-code-copy" data-copy="NY2027" data-rose-toast='{"title":"Код скопирован","text":"NY2027 — вставьте его в корзине","tone":"success","timeout":3000}' aria-label="Скопировать код NY2027"><i data-icon="copy"></i></button></span></td>
-                        <td>Процент</td>
+                        <td data-col-off>Процент</td>
                         <td class="numeric" data-sort="10">−10%</td>
                         <td data-sort="0">
                           <div class="grid min-w-32 gap-1.5">
@@ -236,7 +296,7 @@
                       </tr>
                       <tr data-status="paused" data-code="VIP1000" data-kind="amount" data-amount="1000" data-used="37" data-limit="200" data-from="2026-10-01" data-to="2026-12-31" data-paused>
                         <td><span class="promo-code"><code>VIP1000</code><button type="button" class="promo-code-copy" data-copy="VIP1000" data-rose-toast='{"title":"Код скопирован","text":"VIP1000 — вставьте его в корзине","tone":"success","timeout":3000}' aria-label="Скопировать код VIP1000"><i data-icon="copy"></i></button></span></td>
-                        <td>Сумма</td>
+                        <td data-col-off>Сумма</td>
                         <td class="numeric" data-sort="1000">−1 000 ₽</td>
                         <td data-sort="37">
                           <div class="grid min-w-32 gap-1.5">
@@ -261,7 +321,7 @@
                       </tr>
                       <tr data-status="exhausted ended" data-code="BLACK30" data-kind="percent" data-amount="30" data-used="4000" data-limit="4000" data-from="2026-11-24" data-to="2026-11-27">
                         <td><span class="promo-code"><code>BLACK30</code><button type="button" class="promo-code-copy" data-copy="BLACK30" data-rose-toast='{"title":"Код скопирован","text":"BLACK30 — вставьте его в корзине","tone":"success","timeout":3000}' aria-label="Скопировать код BLACK30"><i data-icon="copy"></i></button></span></td>
-                        <td>Процент</td>
+                        <td data-col-off>Процент</td>
                         <td class="numeric" data-sort="30">−30%</td>
                         <td data-sort="4000">
                           <div class="grid min-w-32 gap-1.5">
@@ -285,7 +345,7 @@
                       </tr>
                       <tr data-status="expired ended" data-code="SUMMER15" data-kind="percent" data-amount="15" data-used="2910" data-limit="5000" data-from="2026-06-01" data-to="2026-08-31">
                         <td><span class="promo-code"><code>SUMMER15</code><button type="button" class="promo-code-copy" data-copy="SUMMER15" data-rose-toast='{"title":"Код скопирован","text":"SUMMER15 — вставьте его в корзине","tone":"success","timeout":3000}' aria-label="Скопировать код SUMMER15"><i data-icon="copy"></i></button></span></td>
-                        <td>Процент</td>
+                        <td data-col-off>Процент</td>
                         <td class="numeric" data-sort="15">−15%</td>
                         <td data-sort="2910">
                           <div class="grid min-w-32 gap-1.5">
@@ -309,7 +369,7 @@
                       </tr>
                       <tr data-status="active" data-code="FRIEND10" data-kind="percent" data-amount="10" data-used="233" data-limit="1000" data-from="" data-to="" hidden>
                         <td><span class="promo-code"><code>FRIEND10</code><button type="button" class="promo-code-copy" data-copy="FRIEND10" data-rose-toast='{"title":"Код скопирован","text":"FRIEND10 — вставьте его в корзине","tone":"success","timeout":3000}' aria-label="Скопировать код FRIEND10"><i data-icon="copy"></i></button></span></td>
-                        <td>Процент</td>
+                        <td data-col-off>Процент</td>
                         <td class="numeric" data-sort="10">−10%</td>
                         <td data-sort="233">
                           <div class="grid min-w-32 gap-1.5">
@@ -334,7 +394,7 @@
                       </tr>
                       <tr data-status="expired ended" data-code="AUTUMN25" data-kind="percent" data-amount="25" data-used="1204" data-limit="2000" data-from="2026-09-01" data-to="2026-11-15" hidden>
                         <td><span class="promo-code"><code>AUTUMN25</code><button type="button" class="promo-code-copy" data-copy="AUTUMN25" data-rose-toast='{"title":"Код скопирован","text":"AUTUMN25 — вставьте его в корзине","tone":"success","timeout":3000}' aria-label="Скопировать код AUTUMN25"><i data-icon="copy"></i></button></span></td>
-                        <td>Процент</td>
+                        <td data-col-off>Процент</td>
                         <td class="numeric" data-sort="25">−25%</td>
                         <td data-sort="1204">
                           <div class="grid min-w-32 gap-1.5">
@@ -358,7 +418,7 @@
                       </tr>
                       <tr data-status="exhausted ended" data-code="BDAY500" data-kind="amount" data-amount="500" data-used="300" data-limit="300" data-from="2026-11-01" data-to="2026-11-07" hidden>
                         <td><span class="promo-code"><code>BDAY500</code><button type="button" class="promo-code-copy" data-copy="BDAY500" data-rose-toast='{"title":"Код скопирован","text":"BDAY500 — вставьте его в корзине","tone":"success","timeout":3000}' aria-label="Скопировать код BDAY500"><i data-icon="copy"></i></button></span></td>
-                        <td>Сумма</td>
+                        <td data-col-off>Сумма</td>
                         <td class="numeric" data-sort="500">−500 ₽</td>
                         <td data-sort="300">
                           <div class="grid min-w-32 gap-1.5">
@@ -382,7 +442,7 @@
                       </tr>
                       <tr data-status="expired ended" data-code="SPRING10" data-kind="percent" data-amount="10" data-used="1640" data-limit="3000" data-from="2026-03-01" data-to="2026-05-31" hidden>
                         <td><span class="promo-code"><code>SPRING10</code><button type="button" class="promo-code-copy" data-copy="SPRING10" data-rose-toast='{"title":"Код скопирован","text":"SPRING10 — вставьте его в корзине","tone":"success","timeout":3000}' aria-label="Скопировать код SPRING10"><i data-icon="copy"></i></button></span></td>
-                        <td>Процент</td>
+                        <td data-col-off>Процент</td>
                         <td class="numeric" data-sort="10">−10%</td>
                         <td data-sort="1640">
                           <div class="grid min-w-32 gap-1.5">

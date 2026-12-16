@@ -1,12 +1,8 @@
-import '@fontsource-variable/manrope';
-import '@fontsource-variable/lora';
-import '@fontsource-variable/onest';
-import './main.css';
-
 import { initRose } from '@rose-ui/js';
 import { renderIcons } from '@rose-ui/icons';
 
-renderIcons();
+// Иконки страниц уже вставлены при сборке (html-includes.ts); здесь — только добавленные позже
+renderIcons(document, { selector: 'i[data-icon]' });
 markActiveNav();
 setupDevicePreview();
 initRose();

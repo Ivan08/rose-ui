@@ -2,15 +2,12 @@
  * Предпросмотр демо-страниц в рамках устройств (только для плейграунда).
  * Состояние — в адресе: /preview.html?page=table.html&device=phone&landscape=1
  */
-import '@fontsource-variable/manrope';
-import '@fontsource-variable/lora';
-import '@fontsource-variable/onest';
-import './main.css';
 
 import { initRose, setStyle, setTheme, type RoseStyle, type ThemeMode } from '@rose-ui/js';
 import { renderIcons } from '@rose-ui/icons';
 
-renderIcons();
+// Иконки страниц уже вставлены при сборке (html-includes.ts); здесь — только добавленные позже
+renderIcons(document, { selector: 'i[data-icon]' });
 initRose();
 
 type Device = 'desktop' | 'laptop' | 'tablet' | 'phone';

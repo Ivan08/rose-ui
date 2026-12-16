@@ -17,12 +17,6 @@
                 Нажмите на иконку, чтобы скопировать разметку.
               </p>
             </div>
-            <div class="page-actions">
-              <div class="input-group w-64">
-                <i data-icon="search"></i>
-                <input class="input" id="icon-filter" type="search" placeholder="Найти иконку" aria-label="Найти иконку" />
-              </div>
-            </div>
           </div>
 
           <div class="card">
@@ -34,10 +28,16 @@
                   <button class="tab" role="tab" data-size="size-4">16</button>
                 </div>
               </div>
-              <span class="badge" id="icon-count"></span>
+              <div class="card-actions">
+                <div class="input-group w-full sm:w-64">
+                  <i data-icon="search"></i>
+                  <input class="input input-sm" id="icon-filter" type="search" placeholder="Найти иконку" aria-label="Найти иконку" />
+                </div>
+                <span class="badge" id="icon-count"></span>
+              </div>
             </div>
             <div class="card-body">
-              <div id="icon-grid" class="grid grid-cols-[repeat(auto-fill,minmax(7.5rem,1fr))] gap-2"></div>
+              <div id="icon-grid" class="glyph-grid"></div>
             </div>
           </div>
         </main>
@@ -57,14 +57,16 @@
         const q = filter.value.trim().toLowerCase();
         const names = iconNames.filter((n) => n.includes(q));
         count.textContent = `${names.length} из ${iconNames.length}`;
-        grid.innerHTML = names
-          .map(
-            (n) => `<button class="flex flex-col items-center gap-2.5 rounded-lg border border-transparent px-2 py-4 text-fg transition hover:border-line hover:bg-surface-2" data-name="${n}" data-tooltip="Скопировать">
+        grid.innerHTML = names.length
+          ? names
+              .map(
+                (n) => `<button class="glyph" data-name="${n}" data-tooltip="Скопировать">
               ${icon(n, { class: size })}
-              <span class="text-xs text-fg-muted">${n}</span>
+              <span class="glyph-name">${n}</span>
             </button>`,
-          )
-          .join('');
+              )
+              .join('')
+          : '<p class="glyph-empty">Ничего не найдено — попробуйте другое слово</p>';
       }
 
       filter.addEventListener('input', render);

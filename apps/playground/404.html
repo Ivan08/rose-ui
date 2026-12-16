@@ -4,76 +4,86 @@
     <!-- @include head.html title="Страница не найдена" -->
   </head>
   <body>
-    <main class="auth bg-[radial-gradient(60rem_30rem_at_50%_-10%,var(--rose-brand-soft),transparent)]">
-      <div class="auth-card max-w-xl text-center">
-        <div
-          class="flex select-none items-center justify-center gap-1 text-[6.5rem] font-bold leading-none tracking-tighter sm:gap-3 sm:text-[10rem]"
-          role="img"
-          aria-label="Ошибка 404"
-        >
-          <span class="bg-linear-to-b from-brand-400 to-brand-700 bg-clip-text text-transparent dark:from-brand-300 dark:to-brand-500" aria-hidden="true">4</span>
-          <i data-icon="rose" class="size-[0.72em] text-brand-500 drop-shadow-sm dark:text-brand-400" aria-hidden="true"></i>
-          <span class="bg-linear-to-b from-brand-400 to-brand-700 bg-clip-text text-transparent dark:from-brand-300 dark:to-brand-500" aria-hidden="true">4</span>
+    <main class="auth auth-split">
+      <!-- Боковая панель: показывает её «Рельс»; в «Лепестке» код ошибки стоит в карточке -->
+      <aside class="auth-aside" aria-hidden="true">
+        <a class="auth-aside-brand" href="/index.html" tabindex="-1">
+          <span class="auth-aside-logo"><i data-icon="rose"></i></span>Rose Admin
+        </a>
+        <div>
+          <p class="auth-code">404</p>
+          <p class="mt-4 font-mono text-xs text-(--rose-sidebar-muted)">GET /страница — ERR_NOT_FOUND</p>
         </div>
+        <p class="auth-aside-foot">Rose UI 0.1 · запрос не найден на сервере</p>
+      </aside>
 
-        <h1 class="mt-6 text-2xl font-semibold">Страница не найдена</h1>
-        <p class="mx-auto mt-2 max-w-md text-fg-muted">
-          Возможно, ссылка устарела, а страница была перенесена или удалена. Проверьте адрес или воспользуйтесь поиском.
-        </p>
+      <div class="auth-main">
+        <div class="auth-card auth-card-wide">
+          <header class="auth-header">
+            <div class="error-code" role="img" aria-label="Ошибка 404">
+              <span aria-hidden="true">4</span><i data-icon="rose" aria-hidden="true"></i><span aria-hidden="true">4</span>
+            </div>
+            <div>
+              <h1 class="auth-title">Страница не найдена</h1>
+              <p class="auth-text mx-auto max-w-md">
+                Возможно, ссылка устарела, а страница была перенесена или удалена. Проверьте адрес или воспользуйтесь поиском.
+              </p>
+            </div>
+          </header>
 
-        <form class="mx-auto mt-6 max-w-sm" role="search" action="/index.html">
-          <div class="input-group">
-            <i data-icon="search"></i>
-            <input class="input" type="search" name="q" placeholder="Поиск по разделам" aria-label="Поиск по разделам" />
+          <div class="auth-form">
+            <form role="search" action="/index.html">
+              <div class="input-group">
+                <i data-icon="search"></i>
+                <input class="input" type="search" name="q" placeholder="Поиск по разделам" aria-label="Поиск по разделам" />
+              </div>
+            </form>
+
+            <div class="flex flex-wrap items-center gap-3">
+              <a class="btn btn-lg" href="/index.html"><i data-icon="home"></i>На главную</a>
+              <button type="button" class="btn btn-lg btn-outline tone-neutral" onclick="history.back()"><i data-icon="arrow-left"></i>Назад</button>
+            </div>
+
+            <nav aria-label="Полезные ссылки">
+              <p class="auth-links-title">Возможно, вам сюда</p>
+              <ul class="auth-links">
+                <li>
+                  <a class="auth-link-row" href="/index.html">
+                    <span class="icon-tile tone-neutral"><i data-icon="layout-dashboard"></i></span>
+                    <span class="min-w-0 flex-1">
+                      <span class="block font-medium">Дашборд</span>
+                      <span class="block text-xs text-fg-muted">Сводка по продажам и активности</span>
+                    </span>
+                    <i data-icon="chevron-right" class="size-4 shrink-0 text-fg-subtle"></i>
+                  </a>
+                </li>
+                <li>
+                  <a class="auth-link-row" href="/table.html">
+                    <span class="icon-tile tone-neutral"><i data-icon="users"></i></span>
+                    <span class="min-w-0 flex-1">
+                      <span class="block font-medium">Пользователи</span>
+                      <span class="block text-xs text-fg-muted">Участники, роли и приглашения</span>
+                    </span>
+                    <i data-icon="chevron-right" class="size-4 shrink-0 text-fg-subtle"></i>
+                  </a>
+                </li>
+                <li>
+                  <a class="auth-link-row" href="/settings.html">
+                    <span class="icon-tile tone-neutral"><i data-icon="settings"></i></span>
+                    <span class="min-w-0 flex-1">
+                      <span class="block font-medium">Настройки</span>
+                      <span class="block text-xs text-fg-muted">Профиль, уведомления и безопасность</span>
+                    </span>
+                    <i data-icon="chevron-right" class="size-4 shrink-0 text-fg-subtle"></i>
+                  </a>
+                </li>
+              </ul>
+            </nav>
           </div>
-        </form>
-
-        <div class="mt-4 flex flex-wrap items-center justify-center gap-3">
-          <a class="btn btn-lg" href="/index.html"><i data-icon="home"></i>На главную</a>
-          <button type="button" class="btn btn-lg btn-outline tone-neutral" onclick="history.back()"><i data-icon="arrow-left"></i>Назад</button>
         </div>
 
-        <nav class="card mt-8 overflow-hidden text-left" aria-label="Полезные ссылки">
-          <p class="px-5 pt-4 pb-2 text-xs font-medium uppercase tracking-wide text-fg-subtle sm:px-6">Возможно, вам сюда</p>
-          <ul class="list">
-            <li>
-              <a class="list-row transition-colors hover:bg-surface-2" href="/index.html">
-                <span class="icon-tile tone-brand"><i data-icon="layout-dashboard"></i></span>
-                <span class="min-w-0 flex-1">
-                  <span class="block font-medium">Дашборд</span>
-                  <span class="block text-xs text-fg-muted">Сводка по продажам и активности</span>
-                </span>
-                <i data-icon="chevron-right" class="size-4 shrink-0 text-fg-subtle"></i>
-              </a>
-            </li>
-            <li>
-              <a class="list-row transition-colors hover:bg-surface-2" href="/table.html">
-                <span class="icon-tile tone-info"><i data-icon="users"></i></span>
-                <span class="min-w-0 flex-1">
-                  <span class="block font-medium">Пользователи</span>
-                  <span class="block text-xs text-fg-muted">Участники, роли и приглашения</span>
-                </span>
-                <i data-icon="chevron-right" class="size-4 shrink-0 text-fg-subtle"></i>
-              </a>
-            </li>
-            <li>
-              <a class="list-row transition-colors hover:bg-surface-2" href="/settings.html">
-                <span class="icon-tile tone-neutral"><i data-icon="settings"></i></span>
-                <span class="min-w-0 flex-1">
-                  <span class="block font-medium">Настройки</span>
-                  <span class="block text-xs text-fg-muted">Профиль, уведомления и безопасность</span>
-                </span>
-                <i data-icon="chevron-right" class="size-4 shrink-0 text-fg-subtle"></i>
-              </a>
-            </li>
-          </ul>
-        </nav>
-
-        <p class="mt-6 text-fg-muted">
-          Ошибка повторяется?
-          <a class="font-medium text-(--rose-brand-soft-fg) hover:underline" href="mailto:support@rosevetrov.ru">Напишите в поддержку</a>
-        </p>
-        <div class="mt-4 flex justify-center">
+        <div class="auth-footer">
+          <p>Ошибка повторяется? <a class="auth-link" href="mailto:support@rosevetrov.ru">Напишите в поддержку</a></p>
           <button class="btn btn-ghost btn-sm tone-neutral" data-rose-theme-toggle>
             <i data-icon="moon" class="dark:hidden"></i><i data-icon="sun" class="hidden dark:block"></i>Сменить тему
           </button>

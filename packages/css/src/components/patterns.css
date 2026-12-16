@@ -120,6 +120,7 @@
    * </div>
    */
   .calendar {
+    container: calendar / inline-size;
     display: grid;
     grid-template-columns: repeat(7, minmax(0, 1fr));
     border-top: 1px solid var(--color-line);
@@ -176,6 +177,7 @@
     font-weight: 500;
     color: var(--color-fg-muted);
     font-variant-numeric: tabular-nums;
+    white-space: nowrap;
 
     [aria-current='date'] > & {
       background-color: var(--rose-brand-solid);
@@ -200,6 +202,58 @@
 
     &:hover {
       filter: brightness(0.97);
+    }
+  }
+
+  /*
+   * Узкая сетка (телефон, панель разделов рядом): вместо подписей — точки событий.
+   * Ширину определяет сам календарь (container-type), а не окно, поэтому правило
+   * работает и когда рядом стоят сайдбар и панель раздела. Стили оформления
+   * (petal.css, rail.css) повторяют те свойства, которые сами перекрывают.
+   */
+  @container calendar (width < 42rem) {
+    .calendar-head {
+      padding-inline: 0;
+      text-align: center;
+    }
+
+    .calendar-day {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, 0.4375rem);
+      align-content: start;
+      justify-content: center;
+      gap: 0.1875rem;
+      min-height: 3.5rem;
+      padding: 2.25rem 0.125rem 0.25rem;
+
+      /* «+2 ещё» и прочее, кроме числа и точек, в компактном виде не нужно */
+      & > :not(.calendar-date, .calendar-event) {
+        display: none;
+      }
+    }
+
+    /* Число — над точками, по центру ячейки */
+    .calendar-date {
+      position: absolute;
+      top: 0.375rem;
+      left: 50%;
+      translate: -50% 0;
+      align-self: auto;
+      padding-inline: 0;
+    }
+
+    .calendar-event {
+      width: 0.4375rem;
+      height: 0.4375rem;
+      padding: 0;
+      border: 0;
+      border-radius: 9999px;
+      background-color: var(--tone-solid, var(--rose-neutral-solid));
+      color: transparent;
+      font-size: 0;
+      line-height: 0;
+      text-indent: 1rem; /* текст уезжает за точку: min-font-size браузера его не прячет */
     }
   }
 

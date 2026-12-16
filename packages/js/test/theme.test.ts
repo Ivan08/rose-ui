@@ -34,6 +34,20 @@ describe('theme', () => {
     expect(document.documentElement.dataset.theme).toBe('light');
   });
 
+  it('на время печати включает светлую тему и потом возвращает тёмную', () => {
+    mockMatchMedia();
+    localStorage.setItem(THEME_STORAGE_KEY, 'dark');
+    cleanup = mountTheme(document);
+    expect(document.documentElement.dataset.theme).toBe('dark');
+
+    window.dispatchEvent(new Event('beforeprint'));
+    expect(document.documentElement.dataset.theme).toBe('light');
+    expect(localStorage.getItem(THEME_STORAGE_KEY)).toBe('dark');
+
+    window.dispatchEvent(new Event('afterprint'));
+    expect(document.documentElement.dataset.theme).toBe('dark');
+  });
+
   it('режим system очищает хранилище и шлёт событие', () => {
     mockMatchMedia();
     localStorage.setItem(THEME_STORAGE_KEY, 'dark');

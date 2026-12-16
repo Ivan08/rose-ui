@@ -8,106 +8,90 @@
       <!-- @include sidebar.html -->
       <div class="app-content">
         <!-- @include topbar.html -->
-        <main class="page">
-          <div class="page-header">
-            <div>
-              <nav aria-label="Хлебные крошки">
-                <ol class="breadcrumb mb-2">
-                  <li><a href="/index.html">Главная</a></li>
-                  <li aria-current="page">Настройки</li>
-                </ol>
-              </nav>
-              <h1 class="page-title">Настройки</h1>
-              <p class="page-subtitle">Профиль, уведомления и безопасность вашей учётной записи</p>
+        <!-- Разделы настроек — панель .subnav, как в «Пользователях»; на мобильных — полоса таблеток -->
+        <div class="app-body" data-rose-tabs>
+          <aside class="subnav" aria-label="Разделы настроек">
+            <p class="subnav-title">Настройки</p>
+            <div class="nav" role="tablist" aria-orientation="vertical" aria-label="Разделы настроек">
+              <p class="nav-heading first:mt-0" role="presentation">Личное</p>
+              <button type="button" class="nav-link" role="tab" id="tab-profile" aria-controls="panel-profile" aria-selected="true"><i data-icon="user"></i><span class="nav-text">Профиль</span></button>
+              <button type="button" class="nav-link" role="tab" id="tab-account" aria-controls="panel-account" aria-selected="false"><i data-icon="settings"></i><span class="nav-text">Аккаунт</span></button>
+              <button type="button" class="nav-link" role="tab" id="tab-appearance" aria-controls="panel-appearance" aria-selected="false"><i data-icon="sliders"></i><span class="nav-text">Внешний вид</span></button>
+              <button type="button" class="nav-link" role="tab" id="tab-notifications" aria-controls="panel-notifications" aria-selected="false"><i data-icon="bell"></i><span class="nav-text">Уведомления</span></button>
+              <button type="button" class="nav-link" role="tab" id="tab-security" aria-controls="panel-security" aria-selected="false"><i data-icon="shield-check"></i><span class="nav-text">Безопасность</span></button>
+              <p class="nav-heading" role="presentation">Организация</p>
+              <button type="button" class="nav-link" role="tab" id="tab-team" aria-controls="panel-team" aria-selected="false"><i data-icon="users"></i><span class="nav-text">Команда</span><span class="nav-meta">5</span></button>
+              <button type="button" class="nav-link" role="tab" id="tab-billing" aria-controls="panel-billing" aria-selected="false"><i data-icon="credit-card"></i><span class="nav-text">Оплата</span></button>
+              <button type="button" class="nav-link" role="tab" id="tab-integrations" aria-controls="panel-integrations" aria-selected="false"><i data-icon="link"></i><span class="nav-text">Интеграции</span></button>
+              <p class="nav-heading" role="presentation">Осторожно</p>
+              <button type="button" class="nav-link" role="tab" id="tab-danger" aria-controls="panel-danger" aria-selected="false"><i data-icon="alert-triangle"></i><span class="nav-text">Опасная зона</span></button>
             </div>
-            <div class="page-actions">
-              <button class="btn btn-outline tone-neutral"><i data-icon="life-buoy"></i>Справка</button>
-            </div>
-          </div>
+          </aside>
 
-          <div class="grid gap-6 lg:grid-cols-[13rem_minmax(0,1fr)] lg:items-start xl:grid-cols-[16rem_minmax(0,1fr)]" data-rose-tabs>
-            <!-- Разделы: на мобильных — горизонтальная полоса, на lg — вертикальный список -->
-            <div class="card p-2 lg:sticky lg:top-20">
-              <div class="nav flex overflow-x-auto lg:grid" role="tablist" aria-orientation="vertical" aria-label="Разделы настроек">
-                <button type="button" class="nav-link shrink-0 text-left" role="tab" id="tab-profile" aria-controls="panel-profile" aria-selected="true">
-                  <i data-icon="user"></i><span class="nav-text">Профиль</span>
-                </button>
-                <button type="button" class="nav-link shrink-0 text-left" role="tab" id="tab-account" aria-controls="panel-account" aria-selected="false">
-                  <i data-icon="settings"></i><span class="nav-text">Аккаунт</span>
-                </button>
-                <button type="button" class="nav-link shrink-0 text-left" role="tab" id="tab-notifications" aria-controls="panel-notifications" aria-selected="false">
-                  <i data-icon="bell"></i><span class="nav-text">Уведомления</span>
-                </button>
-                <button type="button" class="nav-link shrink-0 text-left" role="tab" id="tab-appearance" aria-controls="panel-appearance" aria-selected="false">
-                  <i data-icon="sliders"></i><span class="nav-text">Внешний вид</span>
-                </button>
-                <button type="button" class="nav-link shrink-0 text-left" role="tab" id="tab-security" aria-controls="panel-security" aria-selected="false">
-                  <i data-icon="shield-check"></i><span class="nav-text">Безопасность</span>
-                </button>
-                <button type="button" class="nav-link shrink-0 text-left" role="tab" id="tab-integrations" aria-controls="panel-integrations" aria-selected="false">
-                  <i data-icon="link"></i><span class="nav-text">Интеграции</span>
-                </button>
+          <main class="page">
+            <div class="page-header">
+              <div>
+                <nav aria-label="Хлебные крошки">
+                  <ol class="breadcrumb mb-2">
+                    <li><a href="/index.html">Главная</a></li>
+                    <li aria-current="page">Настройки</li>
+                  </ol>
+                </nav>
+                <h1 class="page-title">Настройки</h1>
+                <p class="page-subtitle">Профиль, уведомления, команда и оплата вашей организации</p>
+              </div>
+              <div class="page-actions">
+                <button class="btn btn-outline tone-neutral"><i data-icon="life-buoy"></i>Справка</button>
               </div>
             </div>
 
-            <div class="min-w-0">
-              <!-- ── Профиль ── -->
-              <div role="tabpanel" id="panel-profile" aria-labelledby="tab-profile" class="grid content-start gap-6">
-                <form class="card" onsubmit="return false">
-                  <div class="card-header">
-                    <div>
-                      <h2 class="card-title">Профиль</h2>
-                      <p class="card-description">Эти данные видят другие участники организации</p>
-                    </div>
+            <!-- ── Профиль ── -->
+            <div role="tabpanel" id="panel-profile" aria-labelledby="tab-profile" class="grid content-start gap-6">
+              <form class="card" onsubmit="return false">
+                <div class="card-header">
+                  <div>
+                    <h2 class="card-title">Профиль</h2>
+                    <p class="card-description">Эти данные видят другие участники организации</p>
                   </div>
-                  <div class="card-body form-grid @container">
-                    <div class="flex flex-wrap items-center gap-4">
-                      <span class="avatar avatar-xl">ИП</span>
-                      <div class="grid gap-2">
-                        <div class="flex flex-wrap gap-2">
-                          <button type="button" class="btn btn-outline btn-sm tone-neutral"><i data-icon="upload"></i>Загрузить фото</button>
-                          <button type="button" class="btn btn-ghost btn-sm tone-danger">Удалить</button>
-                        </div>
-                        <p class="hint">JPG или PNG, до 2 МБ</p>
-                      </div>
-                    </div>
-
-                    <label class="dropzone py-6">
-                      <input type="file" class="sr-only" accept="image/png,image/jpeg" />
-                      <i data-icon="image"></i>
-                      <span><strong>Выберите файл</strong> или перетащите фото сюда</span>
-                      <span class="text-xs text-fg-subtle" data-rose-dropzone-files>Не менее 256 × 256 px</span>
-                    </label>
-
-                    <div class="grid gap-5 @sm:grid-cols-2">
-                      <div class="field">
-                        <label class="label" for="pr-first">Имя</label>
-                        <input class="input" id="pr-first" value="Иван" autocomplete="given-name" required />
-                      </div>
-                      <div class="field">
-                        <label class="label" for="pr-last">Фамилия</label>
-                        <input class="input" id="pr-last" value="Петров" autocomplete="family-name" />
-                      </div>
-                    </div>
-
-                    <div class="grid gap-5 @sm:grid-cols-2">
-                      <div class="field">
-                        <label class="label" for="pr-email">E-mail</label>
-                        <div class="input-group">
-                          <i data-icon="mail"></i>
-                          <input class="input" id="pr-email" type="email" value="admin@example.com" autocomplete="email" />
-                        </div>
-                      </div>
-                      <div class="field">
-                        <label class="label" for="pr-phone">Телефон</label>
-                        <div class="input-group">
-                          <i data-icon="phone"></i>
-                          <input class="input" id="pr-phone" type="tel" value="+7 913 555-01-42" autocomplete="tel" />
+                </div>
+                <div class="card-body">
+                  <div class="form-fields">
+                    <div class="field field-wide">
+                      <span class="label" id="pr-photo-label">Фото профиля</span>
+                      <div class="flex flex-wrap items-center gap-4" role="group" aria-labelledby="pr-photo-label">
+                        <span class="avatar avatar-xl">ИП</span>
+                        <div class="grid gap-2">
+                          <div class="flex flex-wrap gap-2">
+                            <button type="button" class="btn btn-outline btn-sm tone-neutral"><i data-icon="upload"></i>Загрузить фото</button>
+                            <button type="button" class="btn btn-ghost btn-sm tone-danger">Удалить</button>
+                          </div>
+                          <p class="hint">JPG или PNG, не менее 256 × 256 px, до 2 МБ</p>
                         </div>
                       </div>
                     </div>
-
                     <div class="field">
+                      <label class="label" for="pr-first">Имя</label>
+                      <input class="input" id="pr-first" value="Иван" autocomplete="given-name" required />
+                    </div>
+                    <div class="field">
+                      <label class="label" for="pr-last">Фамилия</label>
+                      <input class="input" id="pr-last" value="Петров" autocomplete="family-name" />
+                    </div>
+                    <div class="field">
+                      <label class="label" for="pr-email">E-mail</label>
+                      <div class="input-group">
+                        <i data-icon="mail"></i>
+                        <input class="input" id="pr-email" type="email" value="admin@example.com" autocomplete="email" />
+                      </div>
+                    </div>
+                    <div class="field">
+                      <label class="label" for="pr-phone">Телефон</label>
+                      <div class="input-group">
+                        <i data-icon="phone"></i>
+                        <input class="input" id="pr-phone" type="tel" value="+7 913 555-01-42" autocomplete="tel" />
+                      </div>
+                    </div>
+                    <div class="field field-wide">
                       <label class="label" for="pr-tz">Часовой пояс</label>
                       <select class="select" id="pr-tz">
                         <option>Москва (UTC+3)</option>
@@ -116,28 +100,29 @@
                         <option>Владивосток (UTC+10)</option>
                       </select>
                     </div>
-
-                    <div class="field">
+                    <div class="field field-wide">
                       <label class="label" for="pr-bio">О себе</label>
                       <textarea class="textarea" id="pr-bio" maxlength="280">Руковожу направлением электронной коммерции. Люблю аккуратные интерфейсы и понятные отчёты.</textarea>
                       <p class="hint">Не более 280 символов</p>
                     </div>
                   </div>
-                  <div class="card-footer justify-end">
-                    <button type="reset" class="btn btn-ghost tone-neutral">Отмена</button>
-                    <button type="button" class="btn" data-rose-toast='{"title":"Профиль сохранён","text":"Изменения уже видны коллегам","tone":"success"}'>Сохранить</button>
-                  </div>
-                </form>
+                </div>
+                <div class="card-footer justify-end">
+                  <button type="reset" class="btn btn-ghost tone-neutral">Отмена</button>
+                  <button type="button" class="btn" data-rose-toast='{"title":"Профиль сохранён","text":"Изменения уже видны коллегам","tone":"success"}'>Сохранить</button>
+                </div>
+              </form>
 
-                <form class="card" onsubmit="return false">
-                  <div class="card-header">
-                    <div>
-                      <h2 class="card-title">Интересы и теги</h2>
-                      <p class="card-description">Помогают коллегам находить вас и подбирают рекомендации</p>
-                    </div>
+              <form class="card" onsubmit="return false">
+                <div class="card-header">
+                  <div>
+                    <h2 class="card-title">Интересы и теги</h2>
+                    <p class="card-description">Помогают коллегам находить вас и подбирают рекомендации</p>
                   </div>
-                  <div class="card-body grid gap-4">
-                    <div class="field">
+                </div>
+                <div class="card-body">
+                  <div class="form-fields">
+                    <div class="field field-wide">
                       <label class="label" for="pr-tags">Ваши теги</label>
                       <div class="chip-input" data-rose-chips="interests">
                         <span class="chip" data-value="Аналитика">Аналитика<button type="button" class="chip-remove" aria-label="Убрать «Аналитика»"><i data-icon="x"></i></button></span>
@@ -148,76 +133,76 @@
                       </div>
                       <p class="hint">Enter или запятая добавляют тег, Backspace убирает последний</p>
                     </div>
-                    <div class="grid gap-2">
-                      <span class="text-xs text-fg-subtle">Часто выбирают</span>
-                      <div class="flex flex-wrap gap-2">
-                        <button type="button" class="chip tone-brand cursor-pointer"><i data-icon="plus"></i>Продажи</button>
-                        <button type="button" class="chip tone-brand cursor-pointer"><i data-icon="plus"></i>Маркетинг</button>
-                        <button type="button" class="chip tone-brand cursor-pointer"><i data-icon="plus"></i>Склад</button>
-                        <button type="button" class="chip tone-brand cursor-pointer"><i data-icon="plus"></i>Поддержка</button>
+                    <div class="field field-wide">
+                      <span class="label" id="pr-popular-label">Часто выбирают</span>
+                      <div class="flex flex-wrap gap-2" role="group" aria-labelledby="pr-popular-label">
+                        <button type="button" class="chip tone-neutral cursor-pointer"><i data-icon="plus"></i>Продажи</button>
+                        <button type="button" class="chip tone-neutral cursor-pointer"><i data-icon="plus"></i>Маркетинг</button>
+                        <button type="button" class="chip tone-neutral cursor-pointer"><i data-icon="plus"></i>Склад</button>
+                        <button type="button" class="chip tone-neutral cursor-pointer"><i data-icon="plus"></i>Поддержка</button>
                       </div>
                     </div>
                   </div>
-                  <div class="card-footer justify-end">
-                    <button type="reset" class="btn btn-ghost tone-neutral">Отмена</button>
-                    <button type="button" class="btn" data-rose-toast='{"title":"Теги сохранены","tone":"success"}'>Сохранить</button>
-                  </div>
-                </form>
-              </div>
+                </div>
+                <div class="card-footer justify-end">
+                  <button type="reset" class="btn btn-ghost tone-neutral">Отмена</button>
+                  <button type="button" class="btn" data-rose-toast='{"title":"Теги сохранены","tone":"success"}'>Сохранить</button>
+                </div>
+              </form>
+            </div>
 
-              <!-- ── Аккаунт ── -->
-              <div role="tabpanel" id="panel-account" aria-labelledby="tab-account" class="grid content-start gap-6" hidden>
-                <section class="card">
-                  <div class="card-header">
+            <!-- ── Аккаунт ── -->
+            <div role="tabpanel" id="panel-account" aria-labelledby="tab-account" class="grid content-start gap-6" hidden>
+              <section class="card">
+                <div class="card-header">
+                  <div>
+                    <h2 class="card-title">Данные аккаунта</h2>
+                    <p class="card-description">Как вы входите и к какой организации относитесь</p>
+                  </div>
+                  <button type="button" class="btn btn-outline btn-sm tone-neutral"><i data-icon="pencil"></i>Изменить</button>
+                </div>
+                <div class="card-body py-2 sm:py-3">
+                  <dl class="desc-list">
+                    <div><dt>Логин</dt><dd>ivan.petrov</dd></div>
                     <div>
-                      <h2 class="card-title">Данные аккаунта</h2>
-                      <p class="card-description">Как вы входите и к какой организации относитесь</p>
+                      <dt>E-mail</dt>
+                      <dd class="flex flex-wrap items-center gap-2">admin@example.com<span class="badge badge-dot tone-success">Подтверждён</span></dd>
                     </div>
-                    <button type="button" class="btn btn-outline btn-sm tone-neutral"><i data-icon="pencil"></i>Изменить</button>
-                  </div>
-                  <div class="card-body py-2 sm:py-3">
-                    <dl class="desc-list">
-                      <div><dt>Логин</dt><dd>ivan.petrov</dd></div>
-                      <div>
-                        <dt>E-mail</dt>
-                        <dd class="flex flex-wrap items-center gap-2">admin@example.com<span class="badge badge-dot tone-success">Подтверждён</span></dd>
-                      </div>
-                      <div><dt>Организация</dt><dd>ООО «Роза»</dd></div>
-                      <div><dt>Роль</dt><dd>Администратор</dd></div>
-                      <div>
-                        <dt>Тариф</dt>
-                        <dd class="flex flex-wrap items-center gap-2"><span class="badge tone-brand">Корпоративный</span>до 14 марта 2027</dd>
-                      </div>
-                      <div><dt>Дата регистрации</dt><dd>14 марта 2024</dd></div>
-                    </dl>
-                  </div>
-                </section>
+                    <div><dt>Организация</dt><dd>ООО «Роза»</dd></div>
+                    <div><dt>Роль</dt><dd>Администратор</dd></div>
+                    <div>
+                      <dt>Тариф</dt>
+                      <dd class="flex flex-wrap items-center gap-2"><span class="badge">Команда</span>до 12 января 2027</dd>
+                    </div>
+                    <div><dt>Дата регистрации</dt><dd>14 марта 2024</dd></div>
+                  </dl>
+                </div>
+              </section>
 
-                <form class="card" onsubmit="return false">
-                  <div class="card-header">
-                    <div>
-                      <h2 class="card-title">Региональные настройки</h2>
-                      <p class="card-description">Язык, форматы дат и чисел</p>
-                    </div>
+              <form class="card" onsubmit="return false">
+                <div class="card-header">
+                  <div>
+                    <h2 class="card-title">Региональные настройки</h2>
+                    <p class="card-description">Язык, форматы дат и чисел</p>
                   </div>
-                  <div class="card-body form-grid @container">
-                    <div class="grid gap-5 @sm:grid-cols-2">
-                      <div class="field">
-                        <label class="label" for="ac-lang">Язык интерфейса</label>
-                        <select class="select" id="ac-lang">
-                          <option selected>Русский</option>
-                          <option>English</option>
-                          <option>Қазақша</option>
-                        </select>
-                      </div>
-                      <div class="field">
-                        <label class="label" for="ac-date">Формат даты</label>
-                        <select class="select" id="ac-date">
-                          <option selected>16.12.2026</option>
-                          <option>16 дек 2026</option>
-                          <option>2026-12-16</option>
-                        </select>
-                      </div>
+                </div>
+                <div class="card-body">
+                  <div class="form-fields">
+                    <div class="field">
+                      <label class="label" for="ac-lang">Язык интерфейса</label>
+                      <select class="select" id="ac-lang">
+                        <option selected>Русский</option>
+                        <option>English</option>
+                        <option>Қазақша</option>
+                      </select>
+                    </div>
+                    <div class="field">
+                      <label class="label" for="ac-date">Формат даты</label>
+                      <select class="select" id="ac-date">
+                        <option selected>16.12.2026</option>
+                        <option>16 дек 2026</option>
+                        <option>2026-12-16</option>
+                      </select>
                     </div>
                     <div class="field">
                       <label class="label" for="ac-week">Первый день недели</label>
@@ -226,199 +211,81 @@
                         <option>Воскресенье</option>
                       </select>
                     </div>
+                    <div class="field">
+                      <label class="label" for="ac-currency">Валюта отчётов</label>
+                      <select class="select" id="ac-currency">
+                        <option selected>Рубль, ₽</option>
+                        <option>Тенге, ₸</option>
+                        <option>Евро, €</option>
+                      </select>
+                    </div>
                   </div>
-                  <div class="card-footer justify-end">
-                    <button type="reset" class="btn btn-ghost tone-neutral">Отмена</button>
-                    <button type="button" class="btn" data-rose-toast='{"title":"Настройки сохранены","tone":"success"}'>Сохранить</button>
-                  </div>
-                </form>
+                </div>
+                <div class="card-footer justify-end">
+                  <button type="reset" class="btn btn-ghost tone-neutral">Отмена</button>
+                  <button type="button" class="btn" data-rose-toast='{"title":"Настройки сохранены","tone":"success"}'>Сохранить</button>
+                </div>
+              </form>
 
-                <section class="card">
-                  <div class="card-body flex flex-wrap items-center justify-between gap-4">
+              <section class="card">
+                <div class="card-body">
+                  <div class="flex flex-wrap items-center justify-between gap-4">
                     <div>
                       <h2 class="card-title">Экспорт данных</h2>
                       <p class="card-description">Архив с профилем, сообщениями и настройками придёт на e-mail в течение часа</p>
                     </div>
                     <button type="button" class="btn btn-outline tone-neutral" data-rose-toast='{"title":"Архив готовится","text":"Ссылка придёт на admin@example.com","tone":"info"}'><i data-icon="download"></i>Запросить архив</button>
                   </div>
-                </section>
+                </div>
+              </section>
+            </div>
 
-                <section class="card border-(--rose-danger-line)" aria-labelledby="danger-title">
-                  <div class="card-header border-(--rose-danger-line)">
+            <!-- ── Внешний вид ── -->
+            <div role="tabpanel" id="panel-appearance" aria-labelledby="tab-appearance" class="grid content-start gap-6" hidden>
+              <form class="card" onsubmit="return false">
+                <div class="card-header">
+                  <div>
+                    <h2 class="card-title">Внешний вид</h2>
+                    <p class="card-description">Стиль, тема, масштаб и размер шрифта применяются только к вашему аккаунту</p>
+                  </div>
+                </div>
+                <div class="card-body grid gap-7">
+                  <div class="grid gap-3">
                     <div>
-                      <h2 class="card-title text-(--rose-danger-soft-fg)" id="danger-title">Опасная зона</h2>
-                      <p class="card-description">Действия ниже нельзя отменить</p>
+                      <p class="setting-title">Стиль оформления</p>
+                      <p class="setting-hint">По умолчанию задаётся в конфигурации; здесь — ваш личный выбор</p>
                     </div>
-                  </div>
-                  <div class="card-body grid gap-5">
-                    <div class="alert tone-danger" role="note">
-                      <i data-icon="alert-triangle"></i>
-                      <div class="alert-content">
-                        <p class="alert-title">Удаление аккаунта необратимо</p>
-                        <p class="alert-text">Будут удалены профиль, сообщения и личные настройки. Заказы и документы организации сохранятся и перейдут другому администратору.</p>
-                      </div>
-                    </div>
-                    <div class="flex flex-wrap items-center justify-between gap-3">
-                      <div>
-                        <p class="font-medium">Удалить аккаунт</p>
-                        <p class="text-xs text-fg-muted">Доступ закроется сразу, восстановить его не получится</p>
-                      </div>
-                      <button type="button" class="btn tone-danger" data-rose-modal-open="delete-account"><i data-icon="trash"></i>Удалить аккаунт</button>
-                    </div>
-                  </div>
-                </section>
-              </div>
-
-              <!-- ── Уведомления ── -->
-              <div role="tabpanel" id="panel-notifications" aria-labelledby="tab-notifications" class="grid content-start gap-6" hidden>
-                <form class="card" onsubmit="return false">
-                  <div class="card-header">
-                    <div>
-                      <h2 class="card-title">Уведомления</h2>
-                      <p class="card-description">Что и как мы вам отправляем</p>
+                    <div class="choice-cards">
+                      <button type="button" class="choice-card" data-rose-style-set="petal" aria-pressed="true">
+                        <span class="choice-card-preview flex gap-2 bg-gray-100 p-2 dark:bg-gray-950" aria-hidden="true">
+                          <span class="grid w-1/4 content-start gap-1.5 rounded-xl bg-surface p-1.5"><span class="h-2.5 rounded-full bg-fg"></span><span class="h-2.5 rounded-full bg-surface-3"></span><span class="h-2.5 rounded-full bg-surface-3"></span></span>
+                          <span class="grid flex-1 grid-cols-2 gap-1.5"><span class="rounded-xl bg-surface"></span><span class="rounded-xl bg-fg/85"></span><span class="col-span-2 rounded-xl bg-surface"></span></span>
+                        </span>
+                        <span class="choice-card-body">
+                          <span class="choice-card-title">Лепесток <span class="choice-card-state">Выбран</span></span>
+                          <span class="choice-card-text">Парящие панели, засечки, таблетки</span>
+                        </span>
+                        <span class="choice-card-mark" aria-hidden="true"><i data-icon="check"></i></span>
+                      </button>
+                      <button type="button" class="choice-card" data-rose-style-set="rail" aria-pressed="false">
+                        <span class="choice-card-preview border border-line bg-gray-50 dark:bg-gray-950" aria-hidden="true">
+                          <span class="grid w-7 content-start justify-items-center gap-1.5 bg-gray-900 py-2"><span class="size-3 rounded bg-brand-300/70"></span><span class="size-3 rounded bg-white/25"></span><span class="size-3 rounded bg-white/15"></span></span>
+                          <span class="grid flex-1 grid-rows-[auto_1fr] gap-1.5 p-1.5"><span class="mx-auto h-2.5 w-2/3 rounded bg-surface ring-1 ring-line"></span><span class="grid grid-cols-3 gap-1.5"><span class="rounded bg-surface ring-1 ring-line"></span><span class="rounded bg-surface ring-1 ring-line"></span><span class="rounded bg-surface ring-1 ring-line"></span></span></span>
+                        </span>
+                        <span class="choice-card-body">
+                          <span class="choice-card-title">Рельс <span class="choice-card-state">Выбран</span></span>
+                          <span class="choice-card-text">Тёмная панель-рельс, строгие рамки, Ctrl K</span>
+                        </span>
+                        <span class="choice-card-mark" aria-hidden="true"><i data-icon="check"></i></span>
+                      </button>
                     </div>
                   </div>
 
-                  <section aria-labelledby="nt-activity">
-                    <h3 class="px-5 pb-1 pt-4 text-xs font-medium uppercase tracking-wide text-fg-subtle sm:px-6" id="nt-activity">Активность</h3>
-                    <ul class="list">
-                      <li>
-                        <label class="list-row cursor-pointer justify-between">
-                          <span>
-                            <span class="block font-medium">Комментарии и упоминания</span>
-                            <span class="block text-xs text-fg-muted">Когда вас упоминают или отвечают на ваш комментарий</span>
-                          </span>
-                          <input type="checkbox" role="switch" class="switch" checked />
-                        </label>
-                      </li>
-                      <li>
-                        <label class="list-row cursor-pointer justify-between">
-                          <span>
-                            <span class="block font-medium">Новые заказы</span>
-                            <span class="block text-xs text-fg-muted">Каждый новый заказ в вашей зоне ответственности</span>
-                          </span>
-                          <input type="checkbox" role="switch" class="switch" checked />
-                        </label>
-                      </li>
-                      <li>
-                        <label class="list-row cursor-pointer justify-between">
-                          <span>
-                            <span class="block font-medium">Личные сообщения</span>
-                            <span class="block text-xs text-fg-muted">Новые сообщения от коллег и клиентов</span>
-                          </span>
-                          <input type="checkbox" role="switch" class="switch" checked />
-                        </label>
-                      </li>
-                      <li>
-                        <label class="list-row cursor-pointer justify-between">
-                          <span>
-                            <span class="block font-medium">Готовность выгрузок</span>
-                            <span class="block text-xs text-fg-muted">Отчёты и экспорт данных собраны и доступны</span>
-                          </span>
-                          <input type="checkbox" role="switch" class="switch" />
-                        </label>
-                      </li>
-                    </ul>
-                  </section>
-
-                  <section class="border-t border-line" aria-labelledby="nt-system">
-                    <h3 class="px-5 pb-1 pt-4 text-xs font-medium uppercase tracking-wide text-fg-subtle sm:px-6" id="nt-system">Система</h3>
-                    <ul class="list">
-                      <li>
-                        <label class="list-row justify-between opacity-70">
-                          <span>
-                            <span class="block font-medium">Безопасность аккаунта</span>
-                            <span class="block text-xs text-fg-muted">Входы с новых устройств и смена пароля — отключить нельзя</span>
-                          </span>
-                          <input type="checkbox" role="switch" class="switch" checked disabled />
-                        </label>
-                      </li>
-                      <li>
-                        <label class="list-row cursor-pointer justify-between">
-                          <span>
-                            <span class="block font-medium">Еженедельная сводка</span>
-                            <span class="block text-xs text-fg-muted">Итоги недели по продажам и активности — по понедельникам</span>
-                          </span>
-                          <input type="checkbox" role="switch" class="switch tone-success" checked />
-                        </label>
-                      </li>
-                      <li>
-                        <label class="list-row cursor-pointer justify-between">
-                          <span>
-                            <span class="block font-medium">Новости продукта</span>
-                            <span class="block text-xs text-fg-muted">Обновления Rose UI и приглашения на вебинары</span>
-                          </span>
-                          <input type="checkbox" role="switch" class="switch" />
-                        </label>
-                      </li>
-                    </ul>
-                  </section>
-
-                  <div class="card-body form-grid border-t border-line @container">
-                    <fieldset class="field">
-                      <legend class="label mb-2">Каналы доставки</legend>
-                      <div class="flex flex-wrap gap-x-6 gap-y-3">
-                        <label class="choice"><input type="checkbox" class="checkbox" checked /> E-mail</label>
-                        <label class="choice"><input type="checkbox" class="checkbox" checked /> Telegram</label>
-                        <label class="choice"><input type="checkbox" class="checkbox" /> SMS</label>
-                        <label class="choice"><input type="checkbox" class="checkbox" disabled /> Push (скоро)</label>
-                      </div>
-                    </fieldset>
-                    <div class="field @sm:max-w-sm">
-                      <label class="label" for="nt-quiet">Тихие часы</label>
-                      <div class="grid grid-cols-2 gap-2">
-                        <input class="input" id="nt-quiet" type="time" value="22:00" />
-                        <input class="input" type="time" value="08:00" aria-label="До" />
-                      </div>
-                      <p class="hint">В это время уведомления придут одной сводкой утром</p>
-                    </div>
-                  </div>
-                  <div class="card-footer justify-end">
-                    <button type="reset" class="btn btn-ghost tone-neutral">Отмена</button>
-                    <button type="button" class="btn" data-rose-toast='{"title":"Уведомления настроены","text":"Новые правила уже действуют","tone":"success"}'>Сохранить</button>
-                  </div>
-                </form>
-              </div>
-
-              <!-- ── Внешний вид ── -->
-              <div role="tabpanel" id="panel-appearance" aria-labelledby="tab-appearance" class="grid content-start gap-6" hidden>
-                <form class="card" onsubmit="return false">
-                  <div class="card-header">
-                    <div>
-                      <h2 class="card-title">Внешний вид</h2>
-                      <p class="card-description">Тема, масштаб и размер шрифта применяются только к вашему аккаунту</p>
-                    </div>
-                  </div>
-                  <div class="card-body grid gap-6">
-                    <div class="grid gap-3">
-                      <div>
-                        <p class="font-medium">Стиль оформления</p>
-                        <p class="text-xs text-fg-muted">По умолчанию задаётся в конфигурации; здесь — ваш личный выбор</p>
-                      </div>
-                      <div class="grid gap-3 sm:grid-cols-2">
-                        <button type="button" data-rose-style-set="petal" class="grid gap-3 rounded-2xl border border-line p-3 text-left transition hover:border-line-strong aria-pressed:border-fg aria-pressed:ring-1 aria-pressed:ring-fg">
-                          <span class="flex h-24 gap-2 rounded-xl bg-gray-100 p-2 dark:bg-gray-950" aria-hidden="true">
-                            <span class="grid w-1/4 content-start gap-1.5 rounded-lg bg-surface p-1.5"><span class="h-2.5 rounded-full bg-fg"></span><span class="h-2.5 rounded-full bg-surface-3"></span><span class="h-2.5 rounded-full bg-surface-3"></span></span>
-                            <span class="grid flex-1 grid-cols-2 gap-1.5"><span class="rounded-lg bg-surface"></span><span class="rounded-lg bg-fg/85"></span><span class="col-span-2 rounded-lg bg-surface"></span></span>
-                          </span>
-                          <span><span class="block font-semibold">Лепесток</span><span class="text-xs text-fg-muted">Парящие панели, засечки, таблетки</span></span>
-                        </button>
-                        <button type="button" data-rose-style-set="rail" class="grid gap-3 rounded-2xl border border-line p-3 text-left transition hover:border-line-strong aria-pressed:border-fg aria-pressed:ring-1 aria-pressed:ring-fg">
-                          <span class="flex h-24 overflow-hidden rounded-xl border border-line bg-gray-50 dark:bg-gray-950" aria-hidden="true">
-                            <span class="grid w-7 content-start justify-items-center gap-1.5 bg-gray-900 py-2"><span class="size-3 rounded bg-brand-300/70"></span><span class="size-3 rounded bg-white/25"></span><span class="size-3 rounded bg-white/15"></span></span>
-                            <span class="grid flex-1 grid-rows-[auto_1fr] gap-1.5 p-1.5"><span class="mx-auto h-2.5 w-2/3 rounded bg-surface ring-1 ring-line"></span><span class="grid grid-cols-3 gap-1.5"><span class="rounded bg-surface ring-1 ring-line"></span><span class="rounded bg-surface ring-1 ring-line"></span><span class="rounded bg-surface ring-1 ring-line"></span></span></span>
-                          </span>
-                          <span><span class="block font-semibold">Рельс</span><span class="text-xs text-fg-muted">Тёмная панель-рельс, строгие рамки, Ctrl K</span></span>
-                        </button>
-                      </div>
-                    </div>
-
-                    <div class="divider"></div>
-
-                    <div class="flex flex-wrap items-center justify-between gap-3">
-                      <div>
-                        <p class="font-medium">Тема оформления</p>
-                        <p class="text-xs text-fg-muted">«Системная» следует настройкам устройства</p>
+                  <div class="setting-list">
+                    <div class="setting-row">
+                      <div class="setting-text">
+                        <p class="setting-title">Тема оформления</p>
+                        <p class="setting-hint">«Системная» следует настройкам устройства</p>
                       </div>
                       <div class="btn-group" role="group" aria-label="Тема">
                         <button type="button" class="btn btn-outline btn-sm tone-neutral" data-rose-theme-set="light"><i data-icon="sun"></i>Светлая</button>
@@ -426,243 +293,693 @@
                         <button type="button" class="btn btn-outline btn-sm tone-neutral" data-rose-theme-set="system"><i data-icon="monitor"></i>Системная</button>
                       </div>
                     </div>
-
-                    <div class="divider"></div>
-
-                    <div class="field">
-                      <div class="flex items-center justify-between gap-3">
-                        <label class="label" for="ap-scale">Масштаб интерфейса</label>
-                        <span class="numeric font-semibold"><output for="ap-scale">100</output>%</span>
+                    <div class="setting-row">
+                      <div class="setting-text">
+                        <label class="setting-title" for="ap-scale">Масштаб интерфейса</label>
+                        <p class="setting-hint">Увеличивает все элементы сразу</p>
                       </div>
-                      <input class="range" id="ap-scale" type="range" min="80" max="120" step="10" value="100" />
-                      <div class="flex justify-between text-xs text-fg-subtle" aria-hidden="true">
-                        <span>80%</span><span>100%</span><span>120%</span>
+                      <div class="flex w-full items-center gap-3 sm:w-72">
+                        <input class="range" id="ap-scale" type="range" min="80" max="120" step="10" value="100" />
+                        <span class="numeric w-12 shrink-0 text-right font-semibold"><output for="ap-scale">100</output>%</span>
                       </div>
                     </div>
-
-                    <div class="field">
-                      <div class="flex items-center justify-between gap-3">
-                        <label class="label" for="ap-font">Размер шрифта</label>
-                        <span class="numeric font-semibold"><output for="ap-font">14</output> px</span>
+                    <div class="setting-row">
+                      <div class="setting-text">
+                        <label class="setting-title" for="ap-font">Размер шрифта</label>
+                        <p class="setting-hint">От 12 до 18 пикселей</p>
                       </div>
-                      <input class="range" id="ap-font" type="range" min="12" max="18" step="1" value="14" />
-                      <div class="flex justify-between text-xs text-fg-subtle" aria-hidden="true">
-                        <span>Мельче</span><span>Крупнее</span>
+                      <div class="flex w-full items-center gap-3 sm:w-72">
+                        <input class="range" id="ap-font" type="range" min="12" max="18" step="1" value="14" />
+                        <span class="numeric w-12 shrink-0 text-right font-semibold"><output for="ap-font">14</output> px</span>
                       </div>
                     </div>
-
-                    <div class="divider"></div>
-
-                    <label class="flex cursor-pointer items-center justify-between gap-4">
-                      <span>
-                        <span class="block font-medium">Анимации интерфейса</span>
-                        <span class="block text-xs text-fg-muted">Плавные переходы меню, диалогов и уведомлений</span>
+                    <label class="setting-row">
+                      <span class="setting-text">
+                        <span class="setting-title">Анимации интерфейса</span>
+                        <span class="setting-hint">Плавные переходы меню, диалогов и уведомлений</span>
                       </span>
                       <input type="checkbox" role="switch" class="switch" checked />
                     </label>
-                    <label class="flex cursor-pointer items-center justify-between gap-4">
-                      <span>
-                        <span class="block font-medium">Компактные таблицы</span>
-                        <span class="block text-xs text-fg-muted">Меньше отступов в строках — больше данных на экране</span>
+                    <label class="setting-row">
+                      <span class="setting-text">
+                        <span class="setting-title">Компактные таблицы</span>
+                        <span class="setting-hint">Меньше отступов в строках — больше данных на экране</span>
                       </span>
                       <input type="checkbox" role="switch" class="switch" />
                     </label>
-                    <label class="flex cursor-pointer items-center justify-between gap-4">
-                      <span>
-                        <span class="block font-medium">Запоминать состояние меню</span>
-                        <span class="block text-xs text-fg-muted">Свёрнутая боковая панель остаётся свёрнутой после перезагрузки</span>
+                    <label class="setting-row">
+                      <span class="setting-text">
+                        <span class="setting-title">Запоминать состояние меню</span>
+                        <span class="setting-hint">Свёрнутая боковая панель остаётся свёрнутой после перезагрузки</span>
                       </span>
                       <input type="checkbox" role="switch" class="switch" checked />
                     </label>
                   </div>
-                  <div class="card-footer justify-end">
-                    <button type="reset" class="btn btn-ghost tone-neutral">Отмена</button>
-                    <button type="button" class="btn" data-rose-toast='{"title":"Оформление сохранено","tone":"success"}'>Сохранить</button>
-                  </div>
-                </form>
-              </div>
-
-              <!-- ── Безопасность ── -->
-              <div role="tabpanel" id="panel-security" aria-labelledby="tab-security" class="grid content-start gap-6" hidden>
-                <div class="alert tone-warning" role="status" data-rose-dismissible>
-                  <i data-icon="alert-triangle"></i>
-                  <div class="alert-content">
-                    <p class="alert-title">Пароль не менялся 92 дня</p>
-                    <p class="alert-text">Рекомендуем обновлять пароль раз в 90 дней и не использовать его в других сервисах.</p>
-                  </div>
-                  <button type="button" class="alert-close" data-rose-dismiss aria-label="Закрыть"><i data-icon="x"></i></button>
                 </div>
-
-                <section class="card">
-                  <div class="card-header">
-                    <div>
-                      <h2 class="card-title">Вход и защита</h2>
-                      <p class="card-description">Сведения о последнем входе и способах подтверждения</p>
-                    </div>
-                    <button type="button" class="btn btn-outline btn-sm tone-neutral"><i data-icon="key"></i>Сменить пароль</button>
-                  </div>
-                  <div class="card-body py-2 sm:py-3">
-                    <dl class="desc-list">
-                      <div><dt>Последний вход</dt><dd>Сегодня, 08:42 · Новосибирск</dd></div>
-                      <div><dt>IP-адрес</dt><dd class="font-mono">185.12.34.56</dd></div>
-                      <div>
-                        <dt>Двухфакторная аутентификация</dt>
-                        <dd class="flex flex-wrap items-center gap-2"><span class="badge badge-dot tone-success">Включена</span>приложение-аутентификатор</dd>
-                      </div>
-                      <div><dt>Резервные коды</dt><dd>7 из 10 не использованы</dd></div>
-                      <div><dt>Пароль</dt><dd>Изменён 14 сентября 2026</dd></div>
-                    </dl>
-                  </div>
-                </section>
-
-                <section class="card">
-                  <div class="card-header">
-                    <div>
-                      <h2 class="card-title">Активные сеансы</h2>
-                      <p class="card-description">Устройства, на которых выполнен вход в ваш аккаунт</p>
-                    </div>
-                  </div>
-                  <div class="card-body">
-                    <div class="accordion">
-                      <details class="accordion-item" name="sessions" open>
-                        <summary class="accordion-trigger">
-                          <i data-icon="laptop"></i>
-                          <span>Chrome 142 · Linux</span>
-                          <span class="badge badge-dot tone-success">Это устройство</span>
-                          <i data-icon="chevron-down" class="accordion-caret"></i>
-                        </summary>
-                        <div class="accordion-content grid gap-1">
-                          <p>Новосибирск, Россия · 185.12.34.56</p>
-                          <p class="text-xs text-fg-subtle">Вход выполнен сегодня в 08:42</p>
-                        </div>
-                      </details>
-                      <details class="accordion-item" name="sessions">
-                        <summary class="accordion-trigger">
-                          <i data-icon="smartphone"></i>
-                          <span>Rose для Android · Pixel 8</span>
-                          <i data-icon="chevron-down" class="accordion-caret"></i>
-                        </summary>
-                        <div class="accordion-content grid gap-3">
-                          <div class="grid gap-1">
-                            <p>Москва, Россия · 91.204.12.7</p>
-                            <p class="text-xs text-fg-subtle">Последняя активность 2 часа назад</p>
-                          </div>
-                          <div><button type="button" class="btn btn-outline btn-sm tone-danger" data-rose-toast='{"title":"Сеанс завершён","text":"Rose для Android · Pixel 8","tone":"success"}'>Завершить сеанс</button></div>
-                        </div>
-                      </details>
-                      <details class="accordion-item" name="sessions">
-                        <summary class="accordion-trigger">
-                          <i data-icon="tablet"></i>
-                          <span>Safari · iPad</span>
-                          <i data-icon="chevron-down" class="accordion-caret"></i>
-                        </summary>
-                        <div class="accordion-content grid gap-3">
-                          <div class="grid gap-1">
-                            <p>Новосибирск, Россия · 185.12.34.71</p>
-                            <p class="text-xs text-fg-subtle">Последняя активность вчера в 19:15</p>
-                          </div>
-                          <div><button type="button" class="btn btn-outline btn-sm tone-danger" data-rose-toast='{"title":"Сеанс завершён","text":"Safari · iPad","tone":"success"}'>Завершить сеанс</button></div>
-                        </div>
-                      </details>
-                      <details class="accordion-item" name="sessions">
-                        <summary class="accordion-trigger">
-                          <i data-icon="monitor"></i>
-                          <span>Firefox 133 · Windows</span>
-                          <span class="badge badge-dot tone-warning">Давно не использовался</span>
-                          <i data-icon="chevron-down" class="accordion-caret"></i>
-                        </summary>
-                        <div class="accordion-content grid gap-3">
-                          <div class="grid gap-1">
-                            <p>Казань, Россия · 79.139.8.24</p>
-                            <p class="text-xs text-fg-subtle">Последняя активность 28 ноября 2026</p>
-                          </div>
-                          <div><button type="button" class="btn btn-outline btn-sm tone-danger" data-rose-toast='{"title":"Сеанс завершён","text":"Firefox 133 · Windows","tone":"success"}'>Завершить сеанс</button></div>
-                        </div>
-                      </details>
-                    </div>
-                  </div>
-                  <div class="card-footer justify-between">
-                    <p class="text-fg-muted">4 устройства</p>
-                    <button type="button" class="btn btn-soft btn-sm tone-danger" data-rose-toast='{"title":"Остальные сеансы завершены","tone":"success"}'><i data-icon="log-out"></i>Завершить все остальные</button>
-                  </div>
-                </section>
-              </div>
-
-              <!-- ── Интеграции ── -->
-              <div role="tabpanel" id="panel-integrations" aria-labelledby="tab-integrations" class="grid content-start gap-6" hidden>
-                <section class="card">
-                  <div class="card-header">
-                    <div>
-                      <h2 class="card-title">Подключённые сервисы</h2>
-                      <p class="card-description">Данные из внешних систем попадают в Rose без ручного ввода</p>
-                    </div>
-                  </div>
-                  <ul class="list">
-                    <li class="list-row flex-wrap">
-                      <span class="icon-tile tone-info"><i data-icon="send"></i></span>
-                      <div class="min-w-40 flex-1">
-                        <p class="font-medium">Telegram</p>
-                        <p class="text-xs text-fg-muted">Уведомления и быстрые команды в чате</p>
-                      </div>
-                      <span class="badge badge-dot tone-success">Подключено</span>
-                      <button type="button" class="btn btn-outline btn-sm tone-neutral" data-rose-toast='{"title":"Telegram отключён","tone":"neutral"}'>Отключить</button>
-                    </li>
-                    <li class="list-row flex-wrap">
-                      <span class="icon-tile tone-brand"><i data-icon="mail"></i></span>
-                      <div class="min-w-40 flex-1">
-                        <p class="font-medium">Почта</p>
-                        <p class="text-xs text-fg-muted">Отправка счетов и писем клиентам от имени организации</p>
-                      </div>
-                      <span class="badge badge-dot tone-success">Подключено</span>
-                      <button type="button" class="btn btn-outline btn-sm tone-neutral" data-rose-toast='{"title":"Почта отключена","tone":"neutral"}'>Отключить</button>
-                    </li>
-                    <li class="list-row flex-wrap">
-                      <span class="icon-tile tone-success"><i data-icon="calendar"></i></span>
-                      <div class="min-w-40 flex-1">
-                        <p class="font-medium">Календарь</p>
-                        <p class="text-xs text-fg-muted">Встречи и дедлайны отображаются в общем календаре</p>
-                      </div>
-                      <span class="badge badge-dot tone-neutral">Не подключено</span>
-                      <button type="button" class="btn btn-sm" data-rose-toast='{"title":"Календарь подключён","tone":"success"}'>Подключить</button>
-                    </li>
-                    <li class="list-row flex-wrap">
-                      <span class="icon-tile tone-warning"><i data-icon="database"></i></span>
-                      <div class="min-w-40 flex-1">
-                        <p class="font-medium">Учётная система</p>
-                        <p class="text-xs text-fg-muted">Обмен номенклатурой, остатками и заказами</p>
-                      </div>
-                      <span class="badge badge-dot tone-neutral">Не подключено</span>
-                      <button type="button" class="btn btn-sm" data-rose-toast='{"title":"Учётная система подключена","tone":"success"}'>Подключить</button>
-                    </li>
-                  </ul>
-                </section>
-
-                <section class="card">
-                  <div class="card-header">
-                    <div>
-                      <h2 class="card-title">Ключ доступа к API</h2>
-                      <p class="card-description">Нужен для собственных интеграций и вебхуков</p>
-                    </div>
-                  </div>
-                  <div class="card-body grid gap-2">
-                    <label class="label" for="in-key">Ключ</label>
-                    <div class="flex gap-2">
-                      <div class="input-group flex-1">
-                        <i data-icon="key"></i>
-                        <input class="input font-mono" id="in-key" value="rose_live_8f3a••••••••••••c91d" readonly />
-                      </div>
-                      <button type="button" class="btn btn-outline tone-neutral" data-rose-toast='{"title":"Ключ скопирован","tone":"info"}'><i data-icon="copy"></i>Копировать</button>
-                    </div>
-                    <p class="hint">Не передавайте ключ третьим лицам. Создан 2 ноября 2026.</p>
-                  </div>
-                  <div class="card-footer justify-end">
-                    <button type="button" class="btn btn-outline tone-warning" data-rose-toast='{"title":"Ключ перевыпущен","text":"Старый ключ перестанет работать через час","tone":"warning"}'><i data-icon="rotate"></i>Перевыпустить ключ</button>
-                  </div>
-                </section>
-              </div>
+                <div class="card-footer justify-end">
+                  <button type="reset" class="btn btn-ghost tone-neutral">Отмена</button>
+                  <button type="button" class="btn" data-rose-toast='{"title":"Оформление сохранено","tone":"success"}'>Сохранить</button>
+                </div>
+              </form>
             </div>
-          </div>
-        </main>
+
+            <!-- ── Уведомления ── -->
+            <div role="tabpanel" id="panel-notifications" aria-labelledby="tab-notifications" class="grid content-start gap-6" hidden>
+              <form class="card" onsubmit="return false">
+                <div class="card-header">
+                  <div>
+                    <h2 class="card-title">Уведомления</h2>
+                    <p class="card-description">Что и как мы вам отправляем</p>
+                  </div>
+                </div>
+                <div class="card-body grid gap-7">
+                  <section aria-labelledby="nt-activity">
+                    <h3 class="setting-group" id="nt-activity">Активность</h3>
+                    <div class="setting-list">
+                      <label class="setting-row">
+                        <span class="setting-text">
+                          <span class="setting-title">Комментарии и упоминания</span>
+                          <span class="setting-hint">Когда вас упоминают или отвечают на ваш комментарий</span>
+                        </span>
+                        <input type="checkbox" role="switch" class="switch" checked />
+                      </label>
+                      <label class="setting-row">
+                        <span class="setting-text">
+                          <span class="setting-title">Новые заказы</span>
+                          <span class="setting-hint">Каждый новый заказ в вашей зоне ответственности</span>
+                        </span>
+                        <input type="checkbox" role="switch" class="switch" checked />
+                      </label>
+                      <label class="setting-row">
+                        <span class="setting-text">
+                          <span class="setting-title">Личные сообщения</span>
+                          <span class="setting-hint">Новые сообщения от коллег и клиентов</span>
+                        </span>
+                        <input type="checkbox" role="switch" class="switch" checked />
+                      </label>
+                      <label class="setting-row">
+                        <span class="setting-text">
+                          <span class="setting-title">Готовность выгрузок</span>
+                          <span class="setting-hint">Отчёты и экспорт данных собраны и доступны</span>
+                        </span>
+                        <input type="checkbox" role="switch" class="switch" />
+                      </label>
+                    </div>
+                  </section>
+
+                  <section aria-labelledby="nt-system">
+                    <h3 class="setting-group" id="nt-system">Система</h3>
+                    <div class="setting-list">
+                      <label class="setting-row">
+                        <span class="setting-text">
+                          <span class="setting-title">Безопасность аккаунта</span>
+                          <span class="setting-hint">Входы с новых устройств и смена пароля — отключить нельзя</span>
+                        </span>
+                        <input type="checkbox" role="switch" class="switch" checked disabled />
+                      </label>
+                      <label class="setting-row">
+                        <span class="setting-text">
+                          <span class="setting-title">Еженедельная сводка</span>
+                          <span class="setting-hint">Итоги недели по продажам и активности — по понедельникам</span>
+                        </span>
+                        <input type="checkbox" role="switch" class="switch" checked />
+                      </label>
+                      <label class="setting-row">
+                        <span class="setting-text">
+                          <span class="setting-title">Новости продукта</span>
+                          <span class="setting-hint">Обновления Rose UI и приглашения на вебинары</span>
+                        </span>
+                        <input type="checkbox" role="switch" class="switch" />
+                      </label>
+                    </div>
+                  </section>
+
+                  <section aria-labelledby="nt-delivery">
+                    <h3 class="setting-group" id="nt-delivery">Доставка</h3>
+                    <div class="form-fields">
+                      <div class="field field-wide">
+                        <span class="label" id="nt-channels">Каналы доставки</span>
+                        <div class="flex min-h-9 flex-wrap items-center gap-x-6 gap-y-3" role="group" aria-labelledby="nt-channels">
+                          <label class="choice"><input type="checkbox" class="checkbox" checked /> E-mail</label>
+                          <label class="choice"><input type="checkbox" class="checkbox" checked /> Telegram</label>
+                          <label class="choice"><input type="checkbox" class="checkbox" /> SMS</label>
+                          <label class="choice"><input type="checkbox" class="checkbox" disabled /> Push (скоро)</label>
+                        </div>
+                      </div>
+                      <div class="field field-wide">
+                        <label class="label" for="nt-quiet">Тихие часы</label>
+                        <div class="grid max-w-sm grid-cols-2 gap-2">
+                          <input class="input" id="nt-quiet" type="time" value="22:00" />
+                          <input class="input" type="time" value="08:00" aria-label="До" />
+                        </div>
+                        <p class="hint">В это время уведомления придут одной сводкой утром</p>
+                      </div>
+                    </div>
+                  </section>
+                </div>
+                <div class="card-footer justify-end">
+                  <button type="reset" class="btn btn-ghost tone-neutral">Отмена</button>
+                  <button type="button" class="btn" data-rose-toast='{"title":"Уведомления настроены","text":"Новые правила уже действуют","tone":"success"}'>Сохранить</button>
+                </div>
+              </form>
+            </div>
+
+            <!-- ── Безопасность ── -->
+            <div role="tabpanel" id="panel-security" aria-labelledby="tab-security" class="grid content-start gap-6" hidden>
+              <div class="alert tone-warning" role="status" data-rose-dismissible>
+                <i data-icon="alert-triangle"></i>
+                <div class="alert-content">
+                  <p class="alert-title">Пароль не менялся 92 дня</p>
+                  <p class="alert-text">Рекомендуем обновлять пароль раз в 90 дней и не использовать его в других сервисах.</p>
+                </div>
+                <button type="button" class="alert-close" data-rose-dismiss aria-label="Закрыть"><i data-icon="x"></i></button>
+              </div>
+
+              <section class="card">
+                <div class="card-header">
+                  <div>
+                    <h2 class="card-title">Вход и защита</h2>
+                    <p class="card-description">Сведения о последнем входе и способах подтверждения</p>
+                  </div>
+                  <button type="button" class="btn btn-outline btn-sm tone-neutral"><i data-icon="key"></i>Сменить пароль</button>
+                </div>
+                <div class="card-body py-2 sm:py-3">
+                  <dl class="desc-list">
+                    <div><dt>Последний вход</dt><dd>Сегодня, 08:42 · Новосибирск</dd></div>
+                    <div><dt>IP-адрес</dt><dd class="font-mono">185.12.34.56</dd></div>
+                    <div>
+                      <dt>Двухфакторная аутентификация</dt>
+                      <dd class="flex flex-wrap items-center gap-2"><span class="badge badge-dot tone-success">Включена</span>приложение-аутентификатор</dd>
+                    </div>
+                    <div><dt>Резервные коды</dt><dd>7 из 10 не использованы</dd></div>
+                    <div><dt>Пароль</dt><dd>Изменён 14 сентября 2026</dd></div>
+                  </dl>
+                </div>
+              </section>
+
+              <section class="card" aria-labelledby="sessions-title">
+                <div class="card-header">
+                  <div>
+                    <h2 class="card-title" id="sessions-title">Активные сеансы</h2>
+                    <p class="card-description">Устройства, на которых выполнен вход в ваш аккаунт</p>
+                  </div>
+                </div>
+                <ul class="list">
+                  <li class="list-row flex-wrap">
+                    <span class="icon-tile tone-neutral"><i data-icon="laptop"></i></span>
+                    <div class="min-w-40 flex-1">
+                      <p class="font-medium">Chrome 142 · Linux</p>
+                      <p class="text-xs text-fg-muted">Новосибирск, Россия · 185.12.34.56 · вход сегодня в 08:42</p>
+                    </div>
+                    <span class="badge badge-dot tone-success">Это устройство</span>
+                  </li>
+                  <li class="list-row flex-wrap">
+                    <span class="icon-tile tone-neutral"><i data-icon="smartphone"></i></span>
+                    <div class="min-w-40 flex-1">
+                      <p class="font-medium">Rose для Android · Pixel 8</p>
+                      <p class="text-xs text-fg-muted">Москва, Россия · 91.204.12.7 · 2 часа назад</p>
+                    </div>
+                    <button type="button" class="btn btn-outline btn-sm tone-danger" data-rose-toast='{"title":"Сеанс завершён","text":"Rose для Android · Pixel 8","tone":"success"}'>Завершить</button>
+                  </li>
+                  <li class="list-row flex-wrap">
+                    <span class="icon-tile tone-neutral"><i data-icon="tablet"></i></span>
+                    <div class="min-w-40 flex-1">
+                      <p class="font-medium">Safari · iPad</p>
+                      <p class="text-xs text-fg-muted">Новосибирск, Россия · 185.12.34.71 · вчера в 19:15</p>
+                    </div>
+                    <button type="button" class="btn btn-outline btn-sm tone-danger" data-rose-toast='{"title":"Сеанс завершён","text":"Safari · iPad","tone":"success"}'>Завершить</button>
+                  </li>
+                  <li class="list-row flex-wrap">
+                    <span class="icon-tile tone-neutral"><i data-icon="monitor"></i></span>
+                    <div class="min-w-40 flex-1">
+                      <p class="flex flex-wrap items-center gap-2 font-medium">Firefox 133 · Windows<span class="badge badge-dot tone-warning">Давно не использовался</span></p>
+                      <p class="text-xs text-fg-muted">Казань, Россия · 79.139.8.24 · 28 ноября 2026</p>
+                    </div>
+                    <button type="button" class="btn btn-outline btn-sm tone-danger" data-rose-toast='{"title":"Сеанс завершён","text":"Firefox 133 · Windows","tone":"success"}'>Завершить</button>
+                  </li>
+                </ul>
+                <div class="card-footer justify-between">
+                  <p class="text-fg-muted">4 устройства</p>
+                  <button type="button" class="btn btn-soft btn-sm tone-danger" data-rose-toast='{"title":"Остальные сеансы завершены","tone":"success"}'><i data-icon="log-out"></i>Завершить все остальные</button>
+                </div>
+              </section>
+            </div>
+
+            <!-- ── Команда ── -->
+            <div role="tabpanel" id="panel-team" aria-labelledby="tab-team" class="grid content-start gap-6" hidden>
+              <section class="card" aria-labelledby="team-title">
+                <div class="card-header">
+                  <div>
+                    <h2 class="card-title" id="team-title">Участники</h2>
+                    <p class="card-description">5 из 25 мест · тариф «Команда»</p>
+                  </div>
+                  <a class="btn btn-outline btn-sm tone-neutral" href="/pricing.html"><i data-icon="plus"></i>Докупить места</a>
+                </div>
+                <div class="table-wrap">
+                  <table class="table">
+                    <caption class="sr-only">Участники организации</caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">Участник</th>
+                        <th scope="col">Роль</th>
+                        <th scope="col" class="hidden md:table-cell">Статус</th>
+                        <th scope="col" class="hidden lg:table-cell">Последний вход</th>
+                        <th scope="col" class="cell-actions"><span class="sr-only">Действия</span></th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>
+                          <div class="cell-user">
+                            <span class="avatar avatar-sm" data-status="online">ИП</span>
+                            <div class="min-w-0"><p class="cell-title">Иван Петров <span class="badge">Вы</span></p><p class="cell-sub">admin@example.com</p></div>
+                          </div>
+                        </td>
+                        <td>Владелец</td>
+                        <td class="hidden md:table-cell"><span class="badge badge-dot tone-success">Активен</span></td>
+                        <td class="cell-muted hidden lg:table-cell">Сегодня, 08:42</td>
+                        <td class="cell-actions"></td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <div class="cell-user">
+                            <span class="avatar avatar-sm" data-status="online">АК</span>
+                            <div class="min-w-0"><p class="cell-title">Анна Ковалёва</p><p class="cell-sub">anna@rose.ru</p></div>
+                          </div>
+                        </td>
+                        <td><select class="select input-sm w-48" aria-label="Роль: Анна Ковалёва"><option selected>Администратор</option><option>Редактор</option><option>Наблюдатель</option></select></td>
+                        <td class="hidden md:table-cell"><span class="badge badge-dot tone-success">Активна</span></td>
+                        <td class="cell-muted hidden lg:table-cell">12 дек 2026</td>
+                        <td class="cell-actions"><button class="btn btn-ghost btn-icon btn-sm tone-neutral" aria-label="Действия: Анна Ковалёва"><i data-icon="ellipsis"></i></button></td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <div class="cell-user">
+                            <span class="avatar avatar-sm" data-status="away">ДО</span>
+                            <div class="min-w-0"><p class="cell-title">Дмитрий Орлов</p><p class="cell-sub">d.orlov@rose.ru</p></div>
+                          </div>
+                        </td>
+                        <td><select class="select input-sm w-48" aria-label="Роль: Дмитрий Орлов"><option>Администратор</option><option selected>Редактор</option><option>Наблюдатель</option></select></td>
+                        <td class="hidden md:table-cell"><span class="badge badge-dot tone-success">Активен</span></td>
+                        <td class="cell-muted hidden lg:table-cell">10 дек 2026</td>
+                        <td class="cell-actions"><button class="btn btn-ghost btn-icon btn-sm tone-neutral" aria-label="Действия: Дмитрий Орлов"><i data-icon="ellipsis"></i></button></td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <div class="cell-user">
+                            <span class="avatar avatar-sm">МС</span>
+                            <div class="min-w-0"><p class="cell-title">Мария Соколова</p><p class="cell-sub">m.sokolova@rose.ru</p></div>
+                          </div>
+                        </td>
+                        <td><select class="select input-sm w-48" aria-label="Роль: Мария Соколова"><option>Администратор</option><option>Редактор</option><option selected>Наблюдатель</option></select></td>
+                        <td class="hidden md:table-cell"><span class="badge badge-dot tone-success">Активна</span></td>
+                        <td class="cell-muted hidden lg:table-cell">16 дек 2026</td>
+                        <td class="cell-actions"><button class="btn btn-ghost btn-icon btn-sm tone-neutral" aria-label="Действия: Мария Соколова"><i data-icon="ellipsis"></i></button></td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <div class="cell-user">
+                            <span class="avatar avatar-sm">АС</span>
+                            <div class="min-w-0"><p class="cell-title">Алексей Смирнов</p><p class="cell-sub">a.smirnov@rose.ru</p></div>
+                          </div>
+                        </td>
+                        <td><select class="select input-sm w-48" aria-label="Роль: Алексей Смирнов"><option>Администратор</option><option selected>Редактор</option><option>Наблюдатель</option></select></td>
+                        <td class="hidden md:table-cell"><span class="badge badge-dot tone-neutral">Отключён</span></td>
+                        <td class="cell-muted hidden lg:table-cell">2 ноя 2026</td>
+                        <td class="cell-actions"><button class="btn btn-ghost btn-icon btn-sm tone-neutral" aria-label="Действия: Алексей Смирнов"><i data-icon="ellipsis"></i></button></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+
+              <form class="card" onsubmit="return false" aria-labelledby="invite-title">
+                <div class="card-header">
+                  <div>
+                    <h2 class="card-title" id="invite-title">Пригласить коллегу</h2>
+                    <p class="card-description">Приглашение придёт на e-mail и действует 7 дней</p>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div class="flex flex-wrap items-end gap-3">
+                    <div class="field min-w-56 flex-1">
+                      <label class="label" for="tm-email">E-mail</label>
+                      <div class="input-group">
+                        <i data-icon="mail"></i>
+                        <input class="input" id="tm-email" type="email" placeholder="colleague@company.ru" />
+                      </div>
+                    </div>
+                    <div class="field w-full sm:w-48">
+                      <label class="label" for="tm-role">Роль</label>
+                      <select class="select" id="tm-role"><option>Редактор</option><option>Администратор</option><option>Наблюдатель</option></select>
+                    </div>
+                    <button type="button" class="btn" data-rose-toast='{"title":"Приглашение отправлено","text":"Ссылка действует 7 дней","tone":"success"}'><i data-icon="send"></i>Пригласить</button>
+                  </div>
+                </div>
+                <ul class="list border-t border-line">
+                  <li class="list-row flex-wrap">
+                    <span class="icon-tile tone-neutral"><i data-icon="mail"></i></span>
+                    <div class="min-w-40 flex-1">
+                      <p class="font-medium">belova@partner.ru</p>
+                      <p class="text-xs text-fg-muted">Наблюдатель · отправлено 3 дня назад</p>
+                    </div>
+                    <span class="badge badge-dot tone-warning">Ожидает ответа</span>
+                    <button type="button" class="btn btn-ghost btn-sm tone-neutral" data-rose-toast='{"title":"Приглашение отправлено повторно","tone":"info"}'>Повторить</button>
+                  </li>
+                  <li class="list-row flex-wrap">
+                    <span class="icon-tile tone-neutral"><i data-icon="mail"></i></span>
+                    <div class="min-w-40 flex-1">
+                      <p class="font-medium">nikitin@vector.ru</p>
+                      <p class="text-xs text-fg-muted">Редактор · отправлено вчера</p>
+                    </div>
+                    <span class="badge badge-dot tone-warning">Ожидает ответа</span>
+                    <button type="button" class="btn btn-ghost btn-sm tone-danger" data-rose-toast='{"title":"Приглашение отозвано","tone":"neutral"}'>Отозвать</button>
+                  </li>
+                </ul>
+              </form>
+
+              <form class="card" onsubmit="return false" aria-labelledby="team-rules-title">
+                <div class="card-header">
+                  <div>
+                    <h2 class="card-title" id="team-rules-title">Правила команды</h2>
+                    <p class="card-description">Действуют для всех участников организации</p>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div class="setting-list">
+                    <label class="setting-row">
+                      <span class="setting-text">
+                        <span class="setting-title">Участники могут приглашать коллег</span>
+                        <span class="setting-hint">Иначе приглашать смогут только администраторы</span>
+                      </span>
+                      <input type="checkbox" role="switch" class="switch" />
+                    </label>
+                    <label class="setting-row">
+                      <span class="setting-text">
+                        <span class="setting-title">Обязательная двухфакторная аутентификация</span>
+                        <span class="setting-hint">Без неё войти в организацию не получится</span>
+                      </span>
+                      <input type="checkbox" role="switch" class="switch" checked />
+                    </label>
+                    <label class="setting-row">
+                      <span class="setting-text">
+                        <span class="setting-title">Автоматически принимать с корпоративной почтой</span>
+                        <span class="setting-hint">Сотрудники с адресом @rose.ru попадают в команду сразу</span>
+                      </span>
+                      <input type="checkbox" role="switch" class="switch" checked />
+                    </label>
+                  </div>
+                </div>
+                <div class="card-footer justify-end">
+                  <button type="reset" class="btn btn-ghost tone-neutral">Отмена</button>
+                  <button type="button" class="btn" data-rose-toast='{"title":"Правила сохранены","tone":"success"}'>Сохранить</button>
+                </div>
+              </form>
+            </div>
+
+            <!-- ── Оплата ── -->
+            <div role="tabpanel" id="panel-billing" aria-labelledby="tab-billing" class="grid content-start gap-6" hidden>
+              <section class="card card-feature" aria-labelledby="billing-plan">
+                <div class="card-body grid gap-7">
+                  <div class="flex flex-wrap items-start justify-between gap-4">
+                    <div>
+                      <p class="text-fg-muted">Текущий тариф</p>
+                      <h2 class="section-title mt-1 text-3xl" id="billing-plan">Команда</h2>
+                      <p class="numeric mt-1 text-fg-muted">2&#8239;490&nbsp;₽ в месяц · продлевается 12 января 2027</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                      <a class="btn btn-outline tone-neutral" href="/pricing.html">Сменить тариф</a>
+                      <button type="button" class="btn btn-ghost tone-neutral" data-rose-toast='{"title":"Подписка будет отменена 12 января","text":"До этого срока все возможности сохраняются","tone":"warning"}'>Отменить подписку</button>
+                    </div>
+                  </div>
+                  <div class="grid gap-5 sm:grid-cols-3">
+                    <div class="grid gap-2">
+                      <p class="flex items-baseline justify-between gap-2"><span class="text-fg-muted">Участники</span><span class="numeric font-medium">5 из 25</span></p>
+                      <div class="progress progress-sm" role="progressbar" aria-label="Занято мест" aria-valuemin="0" aria-valuemax="100" aria-valuenow="20" style="--value: 20%"><div class="progress-bar"></div></div>
+                    </div>
+                    <div class="grid gap-2">
+                      <p class="flex items-baseline justify-between gap-2"><span class="text-fg-muted">Хранилище</span><span class="numeric font-medium">62 из 100 ГБ</span></p>
+                      <div class="progress progress-sm" role="progressbar" aria-label="Занято хранилища" aria-valuemin="0" aria-valuemax="100" aria-valuenow="62" style="--value: 62%"><div class="progress-bar"></div></div>
+                    </div>
+                    <div class="grid gap-2">
+                      <p class="flex items-baseline justify-between gap-2"><span class="text-fg-muted">Запросы к API</span><span class="numeric font-medium">6&#8239;400 из 10&#8239;000</span></p>
+                      <div class="progress progress-sm" role="progressbar" aria-label="Запросов к API за сутки" aria-valuemin="0" aria-valuemax="100" aria-valuenow="64" style="--value: 64%"><div class="progress-bar"></div></div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <section class="card" aria-labelledby="billing-method">
+                <div class="card-header">
+                  <div>
+                    <h2 class="card-title" id="billing-method">Способ оплаты</h2>
+                    <p class="card-description">Списание происходит автоматически в день продления</p>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div class="setting-list">
+                    <div class="setting-row">
+                      <div class="flex min-w-0 items-center gap-3">
+                        <span class="icon-tile tone-neutral"><i data-icon="credit-card"></i></span>
+                        <div class="min-w-0">
+                          <p class="setting-title">Visa •••• 4242 <span class="badge ml-1">Основная</span></p>
+                          <p class="setting-hint">Действует до 08/28 · Иван Петров</p>
+                        </div>
+                      </div>
+                      <button type="button" class="btn btn-outline btn-sm tone-neutral"><i data-icon="pencil"></i>Изменить</button>
+                    </div>
+                    <div class="setting-row">
+                      <div class="flex min-w-0 items-center gap-3">
+                        <span class="icon-tile tone-neutral"><i data-icon="building"></i></span>
+                        <div class="min-w-0">
+                          <p class="setting-title">Безналичный расчёт по счёту</p>
+                          <p class="setting-hint">Для годовых тарифов — со всеми закрывающими документами</p>
+                        </div>
+                      </div>
+                      <button type="button" class="btn btn-outline btn-sm tone-neutral"><i data-icon="plus"></i>Добавить</button>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <form class="card" onsubmit="return false" aria-labelledby="billing-payer">
+                <div class="card-header">
+                  <div>
+                    <h2 class="card-title" id="billing-payer">Плательщик</h2>
+                    <p class="card-description">Попадает в счета и закрывающие документы</p>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div class="form-fields">
+                    <div class="field field-wide">
+                      <label class="label" for="bl-name">Организация</label>
+                      <input class="input" id="bl-name" value="ООО «Роза»" autocomplete="organization" />
+                    </div>
+                    <div class="field">
+                      <label class="label" for="bl-inn">ИНН</label>
+                      <input class="input numeric" id="bl-inn" value="7701234567" inputmode="numeric" />
+                    </div>
+                    <div class="field">
+                      <label class="label" for="bl-kpp">КПП</label>
+                      <input class="input numeric" id="bl-kpp" value="770101001" inputmode="numeric" />
+                    </div>
+                    <div class="field field-wide">
+                      <label class="label" for="bl-address">Юридический адрес</label>
+                      <input class="input" id="bl-address" value="101000, г. Москва, ул. Мясницкая, д. 24/7, стр. 3, офис 12" autocomplete="street-address" />
+                    </div>
+                    <div class="field field-wide">
+                      <label class="label" for="bl-mail">E-mail для счетов</label>
+                      <div class="input-group">
+                        <i data-icon="mail"></i>
+                        <input class="input" id="bl-mail" type="email" value="billing@rose.ru" />
+                      </div>
+                      <p class="hint">Сюда приходят счета, акты и напоминания о продлении</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="card-footer justify-end">
+                  <button type="reset" class="btn btn-ghost tone-neutral">Отмена</button>
+                  <button type="button" class="btn" data-rose-toast='{"title":"Реквизиты сохранены","tone":"success"}'>Сохранить</button>
+                </div>
+              </form>
+
+              <section class="card" aria-labelledby="billing-history">
+                <div class="card-header">
+                  <div>
+                    <h2 class="card-title" id="billing-history">История платежей</h2>
+                    <p class="card-description">Последние пять списаний</p>
+                  </div>
+                  <a class="btn btn-link btn-sm" href="/invoice.html">Открыть счёт</a>
+                </div>
+                <div class="table-wrap">
+                  <table class="table">
+                    <caption class="sr-only">История платежей</caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">Счёт</th>
+                        <th scope="col" class="hidden sm:table-cell">Дата</th>
+                        <th scope="col" class="text-right">Сумма</th>
+                        <th scope="col">Статус</th>
+                        <th scope="col" class="cell-actions"><span class="sr-only">Скачать</span></th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><a class="cell-title hover:underline" href="/invoice.html">INV-2026-0142</a></td>
+                        <td class="cell-muted hidden sm:table-cell">10 дек 2026</td>
+                        <td class="cell-num whitespace-nowrap">2&#8239;490,00&nbsp;₽</td>
+                        <td><span class="badge badge-dot tone-warning">Ожидает</span></td>
+                        <td class="cell-actions"><button class="btn btn-ghost btn-icon btn-sm tone-neutral" aria-label="Скачать INV-2026-0142"><i data-icon="download"></i></button></td>
+                      </tr>
+                      <tr>
+                        <td><span class="cell-title">INV-2026-0121</span></td>
+                        <td class="cell-muted hidden sm:table-cell">12 ноя 2026</td>
+                        <td class="cell-num whitespace-nowrap">2&#8239;490,00&nbsp;₽</td>
+                        <td><span class="badge badge-dot tone-success">Оплачен</span></td>
+                        <td class="cell-actions"><button class="btn btn-ghost btn-icon btn-sm tone-neutral" aria-label="Скачать INV-2026-0121"><i data-icon="download"></i></button></td>
+                      </tr>
+                      <tr>
+                        <td><span class="cell-title">INV-2026-0098</span></td>
+                        <td class="cell-muted hidden sm:table-cell">12 окт 2026</td>
+                        <td class="cell-num whitespace-nowrap">2&#8239;490,00&nbsp;₽</td>
+                        <td><span class="badge badge-dot tone-success">Оплачен</span></td>
+                        <td class="cell-actions"><button class="btn btn-ghost btn-icon btn-sm tone-neutral" aria-label="Скачать INV-2026-0098"><i data-icon="download"></i></button></td>
+                      </tr>
+                      <tr>
+                        <td><span class="cell-title">INV-2026-0077</span></td>
+                        <td class="cell-muted hidden sm:table-cell">12 сен 2026</td>
+                        <td class="cell-num whitespace-nowrap">2&#8239;490,00&nbsp;₽</td>
+                        <td><span class="badge badge-dot tone-success">Оплачен</span></td>
+                        <td class="cell-actions"><button class="btn btn-ghost btn-icon btn-sm tone-neutral" aria-label="Скачать INV-2026-0077"><i data-icon="download"></i></button></td>
+                      </tr>
+                      <tr>
+                        <td><span class="cell-title">INV-2026-0054</span></td>
+                        <td class="cell-muted hidden sm:table-cell">12 авг 2026</td>
+                        <td class="cell-num whitespace-nowrap">990,00&nbsp;₽</td>
+                        <td><span class="badge badge-dot tone-neutral">Возврат</span></td>
+                        <td class="cell-actions"><button class="btn btn-ghost btn-icon btn-sm tone-neutral" aria-label="Скачать INV-2026-0054"><i data-icon="download"></i></button></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+            </div>
+
+            <!-- ── Интеграции ── -->
+            <div role="tabpanel" id="panel-integrations" aria-labelledby="tab-integrations" class="grid content-start gap-6" hidden>
+              <section class="card">
+                <div class="card-header">
+                  <div>
+                    <h2 class="card-title">Подключённые сервисы</h2>
+                    <p class="card-description">Данные из внешних систем попадают в Rose без ручного ввода</p>
+                  </div>
+                </div>
+                <ul class="list">
+                  <li class="list-row flex-wrap">
+                    <span class="icon-tile tone-neutral"><i data-icon="send"></i></span>
+                    <div class="min-w-40 flex-1">
+                      <p class="font-medium">Telegram</p>
+                      <p class="text-xs text-fg-muted">Уведомления и быстрые команды в чате</p>
+                    </div>
+                    <span class="badge badge-dot tone-success">Подключено</span>
+                    <button type="button" class="btn btn-outline btn-sm tone-neutral" data-rose-toast='{"title":"Telegram отключён","tone":"neutral"}'>Отключить</button>
+                  </li>
+                  <li class="list-row flex-wrap">
+                    <span class="icon-tile tone-neutral"><i data-icon="mail"></i></span>
+                    <div class="min-w-40 flex-1">
+                      <p class="font-medium">Почта</p>
+                      <p class="text-xs text-fg-muted">Отправка счетов и писем клиентам от имени организации</p>
+                    </div>
+                    <span class="badge badge-dot tone-success">Подключено</span>
+                    <button type="button" class="btn btn-outline btn-sm tone-neutral" data-rose-toast='{"title":"Почта отключена","tone":"neutral"}'>Отключить</button>
+                  </li>
+                  <li class="list-row flex-wrap">
+                    <span class="icon-tile tone-neutral"><i data-icon="calendar"></i></span>
+                    <div class="min-w-40 flex-1">
+                      <p class="font-medium">Календарь</p>
+                      <p class="text-xs text-fg-muted">Встречи и дедлайны отображаются в общем календаре</p>
+                    </div>
+                    <span class="badge badge-dot tone-neutral">Не подключено</span>
+                    <button type="button" class="btn btn-sm" data-rose-toast='{"title":"Календарь подключён","tone":"success"}'>Подключить</button>
+                  </li>
+                  <li class="list-row flex-wrap">
+                    <span class="icon-tile tone-neutral"><i data-icon="database"></i></span>
+                    <div class="min-w-40 flex-1">
+                      <p class="font-medium">Учётная система</p>
+                      <p class="text-xs text-fg-muted">Обмен номенклатурой, остатками и заказами</p>
+                    </div>
+                    <span class="badge badge-dot tone-neutral">Не подключено</span>
+                    <button type="button" class="btn btn-sm" data-rose-toast='{"title":"Учётная система подключена","tone":"success"}'>Подключить</button>
+                  </li>
+                </ul>
+              </section>
+
+              <section class="card">
+                <div class="card-header">
+                  <div>
+                    <h2 class="card-title">Ключ доступа к API</h2>
+                    <p class="card-description">Нужен для собственных интеграций и вебхуков</p>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div class="form-fields">
+                    <div class="field field-wide">
+                      <label class="label" for="in-key">Ключ</label>
+                      <div class="flex gap-2">
+                        <div class="input-group flex-1">
+                          <i data-icon="key"></i>
+                          <input class="input font-mono" id="in-key" value="rose_live_8f3a••••••••••••c91d" readonly />
+                        </div>
+                        <button type="button" class="btn btn-outline tone-neutral" data-rose-toast='{"title":"Ключ скопирован","tone":"info"}'><i data-icon="copy"></i>Копировать</button>
+                      </div>
+                      <p class="hint">Не передавайте ключ третьим лицам. Создан 2 ноября 2026.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="card-footer justify-end">
+                  <button type="button" class="btn btn-outline tone-warning" data-rose-toast='{"title":"Ключ перевыпущен","text":"Старый ключ перестанет работать через час","tone":"warning"}'><i data-icon="rotate"></i>Перевыпустить ключ</button>
+                </div>
+              </section>
+            </div>
+
+            <!-- ── Опасная зона ── -->
+            <div role="tabpanel" id="panel-danger" aria-labelledby="tab-danger" class="grid content-start gap-6" hidden>
+              <section class="card card-danger" aria-labelledby="danger-title">
+                <div class="card-header">
+                  <div>
+                    <h2 class="card-title" id="danger-title">Опасная зона</h2>
+                    <p class="card-description">Эти действия нельзя отменить — проверьте дважды</p>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div class="setting-list">
+                    <div class="setting-row">
+                      <div class="setting-text">
+                        <p class="setting-title">Передать права владельца</p>
+                        <p class="setting-hint">Новый владелец получит доступ к оплате и сможет удалить организацию</p>
+                      </div>
+                      <button type="button" class="btn btn-outline tone-danger">Передать</button>
+                    </div>
+                    <div class="setting-row">
+                      <div class="setting-text">
+                        <p class="setting-title">Сбросить данные демо-организации</p>
+                        <p class="setting-hint">Заказы, клиенты и документы будут удалены, участники и настройки сохранятся</p>
+                      </div>
+                      <button type="button" class="btn btn-outline tone-danger">Сбросить данные</button>
+                    </div>
+                    <div class="setting-row">
+                      <div class="setting-text">
+                        <p class="setting-title">Удалить аккаунт</p>
+                        <p class="setting-hint">Будут удалены профиль, сообщения и личные настройки. Доступ закроется сразу, восстановить его не получится</p>
+                      </div>
+                      <button type="button" class="btn tone-danger" data-rose-modal-open="delete-account"><i data-icon="trash"></i>Удалить аккаунт</button>
+                    </div>
+                  </div>
+                </div>
+              </section>
+            </div>
+          </main>
+        </div>
         <!-- @include footer.html -->
       </div>
     </div>

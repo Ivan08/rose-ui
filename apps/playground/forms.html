@@ -12,159 +12,296 @@
           <div class="page-header">
             <div>
               <h1 class="page-title">Формы</h1>
-              <p class="page-subtitle">Поля, выбор, переключатели и состояния ошибок</p>
+              <p class="page-subtitle">Разделы формы, префиксы и суффиксы, поиск, даты, чипы, файлы, состояния полей и липкая панель действий</p>
             </div>
           </div>
 
-          <div class="grid gap-6 xl:grid-cols-2">
-            <form class="card" onsubmit="return false">
-              <div class="card-header">
-                <div>
-                  <h2 class="card-title">Профиль компании</h2>
-                  <p class="card-description">Подписи над полями — компактная форма</p>
+          <form class="grid gap-6" onsubmit="return false">
+            <div class="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_23rem]">
+              <div class="grid gap-6">
+                <div class="card">
+                  <div class="card-header">
+                    <div>
+                      <h2 class="card-title">Профиль компании</h2>
+                      <p class="card-description">Форма из разделов: заголовок слева, поля справа</p>
+                    </div>
+                  </div>
+                  <div class="card-body">
+                    <section class="form-section">
+                      <header>
+                        <h3 class="form-section-title">Основное</h3>
+                        <p class="form-section-text">Название и описание видны в счетах и в карточке клиента.</p>
+                      </header>
+                      <div class="form-grid">
+                        <div class="grid gap-5 sm:grid-cols-2">
+                          <div class="field">
+                            <label class="label" for="f-name">Название</label>
+                            <input class="input" id="f-name" value="ООО «Роза»" required />
+                          </div>
+                          <div class="field">
+                            <label class="label" for="f-inn">ИНН</label>
+                            <input class="input" id="f-inn" inputmode="numeric" placeholder="10 или 12 цифр" />
+                          </div>
+                        </div>
+                        <div class="field">
+                          <label class="label" for="f-about">О компании</label>
+                          <textarea class="textarea" id="f-about" maxlength="200" placeholder="Пара предложений для карточки клиента"></textarea>
+                          <div class="hint-row"><span class="hint">Не больше 200 знаков</span><span class="hint numeric" id="f-about-count">0/200</span></div>
+                        </div>
+                      </div>
+                    </section>
+
+                    <section class="form-section">
+                      <header>
+                        <h3 class="form-section-title">Контакты и реквизиты</h3>
+                        <p class="form-section-text">Префикс, суффикс, дата и выпадающий список.</p>
+                      </header>
+                      <div class="form-grid">
+                        <div class="field">
+                          <label class="label" for="f-email">E-mail для счетов</label>
+                          <div class="input-group">
+                            <i data-icon="mail"></i>
+                            <input class="input" id="f-email" type="email" value="billing@rose" aria-invalid="true" aria-describedby="f-email-err" />
+                          </div>
+                          <p class="hint hint-error" id="f-email-err">Укажите адрес полностью, например billing@rose.ru</p>
+                        </div>
+                        <div class="field">
+                          <label class="label" for="f-site">Сайт</label>
+                          <div class="input-group">
+                            <span class="input-addon">https://</span>
+                            <input class="input" id="f-site" placeholder="example.ru" />
+                          </div>
+                        </div>
+                        <div class="grid gap-5 sm:grid-cols-2">
+                          <div class="field">
+                            <label class="label" for="f-phone">Телефон</label>
+                            <div class="input-group">
+                              <span class="input-addon">+7</span>
+                              <input class="input" id="f-phone" type="tel" inputmode="tel" placeholder="999 123-45" />
+                            </div>
+                          </div>
+                          <div class="field">
+                            <label class="label" for="f-limit">Лимит по счёту</label>
+                            <div class="input-group">
+                              <input class="input numeric" id="f-limit" inputmode="numeric" value="250 000" />
+                              <span class="input-addon">₽</span>
+                            </div>
+                          </div>
+                          <div class="field">
+                            <label class="label" for="f-date">Дата регистрации</label>
+                            <input class="input" id="f-date" type="date" value="2024-03-14" />
+                          </div>
+                          <div class="field">
+                            <label class="label" for="f-tz">Часовой пояс</label>
+                            <select class="select" id="f-tz">
+                              <option>Москва</option>
+                              <option>Екатеринбург</option>
+                              <option selected>Новосибирск</option>
+                              <option>Владивосток</option>
+                            </select>
+                          </div>
+                        </div>
+                      </div>
+                    </section>
+
+                    <section class="form-section">
+                      <header>
+                        <h3 class="form-section-title">Теги, файлы и скидка</h3>
+                        <p class="form-section-text">Enter добавляет чип, файлы можно перетащить в область загрузки.</p>
+                      </header>
+                      <div class="form-grid">
+                        <div class="field">
+                          <label class="label" for="f-tags">Города доставки</label>
+                          <div class="chip-input" data-rose-chips="cities">
+                            <span class="chip" data-value="Москва">Москва<button type="button" class="chip-remove" aria-label="Убрать «Москва»"><i data-icon="x"></i></button></span>
+                            <span class="chip" data-value="Казань">Казань<button type="button" class="chip-remove" aria-label="Убрать «Казань»"><i data-icon="x"></i></button></span>
+                            <input id="f-tags" placeholder="Добавить город…" />
+                          </div>
+                        </div>
+                        <div class="field">
+                          <span class="label">Логотип</span>
+                          <label class="dropzone">
+                            <input type="file" class="sr-only" accept="image/*" />
+                            <i data-icon="upload"></i>
+                            <span><strong>Выберите файл</strong> или перетащите сюда</span>
+                            <span class="text-xs text-fg-subtle" data-rose-dropzone-files>PNG или SVG до 2 МБ</span>
+                          </label>
+                        </div>
+                        <div class="field">
+                          <div class="flex items-center justify-between">
+                            <label class="label" for="f-discount">Скидка постоянным клиентам</label>
+                            <span class="numeric font-semibold"><output for="f-discount">15</output>%</span>
+                          </div>
+                          <input class="range" id="f-discount" type="range" min="0" max="50" value="15" />
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </div>
+
+                <div class="card">
+                  <div class="card-header">
+                    <div>
+                      <h2 class="card-title">Уведомления</h2>
+                      <p class="card-description">Подписи слева — раскладка <code>.form-row</code></p>
+                    </div>
+                  </div>
+                  <div class="card-body form-grid">
+                    <div class="form-row">
+                      <span class="label">Каналы</span>
+                      <div class="grid gap-3">
+                        <label class="choice"><input type="checkbox" class="checkbox" checked /> E-mail</label>
+                        <label class="choice"><input type="checkbox" class="checkbox" checked /> Telegram</label>
+                        <label class="choice"><input type="checkbox" class="checkbox" /> SMS</label>
+                        <label class="choice"><input type="checkbox" class="checkbox" disabled /> Push (скоро)</label>
+                      </div>
+                    </div>
+                    <div class="divider"></div>
+                    <div class="form-row">
+                      <span class="label">Частота</span>
+                      <div class="grid gap-3" role="radiogroup">
+                        <label class="choice"><input type="radio" name="freq" class="radio" checked /> Сразу</label>
+                        <label class="choice"><input type="radio" name="freq" class="radio" /> Раз в день, сводкой</label>
+                        <label class="choice"><input type="radio" name="freq" class="radio" /> Раз в неделю</label>
+                      </div>
+                    </div>
+                    <div class="divider"></div>
+                    <div class="form-row">
+                      <label class="label" for="f-quiet">Тихие часы</label>
+                      <div class="grid grid-cols-2 gap-2">
+                        <input class="input" id="f-quiet" type="time" value="22:00" />
+                        <input class="input" type="time" value="08:00" aria-label="До" />
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
-              <div class="card-body form-grid">
-                <div class="grid gap-5 sm:grid-cols-2">
-                  <div class="field">
-                    <label class="label" for="f-name">Название</label>
-                    <input class="input" id="f-name" value="ООО «Роза»" required />
+
+              <div class="grid content-start gap-6">
+                <div class="card">
+                  <div class="card-header">
+                    <h2 class="card-title">Состояния полей</h2>
                   </div>
-                  <div class="field">
-                    <label class="label" for="f-inn">ИНН</label>
-                    <input class="input" id="f-inn" inputmode="numeric" placeholder="10 или 12 цифр" />
+                  <div class="card-body form-grid">
+                    <div class="field">
+                      <label class="label" for="st-base">Обычное</label>
+                      <input class="input" id="st-base" placeholder="Введите значение" />
+                      <p class="hint">Подсказка под полем</p>
+                    </div>
+                    <div class="field">
+                      <label class="label" for="st-ok">Успех</label>
+                      <input class="input" id="st-ok" value="rose-team" data-valid />
+                      <p class="hint hint-success">Адрес свободен</p>
+                    </div>
+                    <div class="field">
+                      <label class="label" for="st-err">Ошибка</label>
+                      <input class="input" id="st-err" value="ro" aria-invalid="true" aria-describedby="st-err-hint" />
+                      <p class="hint hint-error" id="st-err-hint">Не короче четырёх символов</p>
+                    </div>
+                    <div class="field">
+                      <label class="label" for="st-ro">Только чтение</label>
+                      <input class="input" id="st-ro" value="INV-2026-1048" readonly />
+                    </div>
+                    <div class="field">
+                      <label class="label" for="st-dis">Отключено</label>
+                      <input class="input" id="st-dis" value="Корпоративный" disabled />
+                      <p class="hint">Меняется в разделе «Оплата»</p>
+                    </div>
                   </div>
                 </div>
 
-                <div class="field">
-                  <label class="label" for="f-email">E-mail для счетов</label>
-                  <div class="input-group">
-                    <i data-icon="mail"></i>
-                    <input class="input" id="f-email" type="email" value="billing@rose" aria-invalid="true" aria-describedby="f-email-err" />
+                <div class="card">
+                  <div class="card-header">
+                    <h2 class="card-title">Поиск и фильтры</h2>
                   </div>
-                  <p class="hint hint-error" id="f-email-err">Укажите адрес полностью, например billing@rose.ru</p>
-                </div>
-
-                <div class="field">
-                  <label class="label" for="f-site">Сайт</label>
-                  <div class="input-group">
-                    <span class="input-addon">https://</span>
-                    <input class="input" id="f-site" placeholder="example.ru" />
-                  </div>
-                </div>
-
-                <div class="grid gap-5 sm:grid-cols-2">
-                  <div class="field">
-                    <label class="label" for="f-tz">Часовой пояс</label>
-                    <select class="select" id="f-tz">
-                      <option>Москва (UTC+3)</option>
-                      <option>Екатеринбург (UTC+5)</option>
-                      <option selected>Новосибирск (UTC+7)</option>
-                      <option>Владивосток (UTC+10)</option>
-                    </select>
-                  </div>
-                  <div class="field">
-                    <label class="label" for="f-plan">Тариф</label>
-                    <input class="input" id="f-plan" value="Корпоративный" disabled />
-                    <p class="hint">Меняется в разделе «Оплата»</p>
-                  </div>
-                </div>
-
-                <div class="field">
-                  <label class="label" for="f-about">О компании</label>
-                  <textarea class="textarea" id="f-about" placeholder="Пара предложений для карточки клиента"></textarea>
-                </div>
-              </div>
-              <div class="card-footer justify-end">
-                <button type="reset" class="btn btn-ghost tone-neutral">Сбросить</button>
-                <button class="btn">Сохранить</button>
-              </div>
-            </form>
-
-            <div class="grid content-start gap-6">
-              <form class="card" onsubmit="return false">
-                <div class="card-header">
-                  <div>
-                    <h2 class="card-title">Уведомления</h2>
-                    <p class="card-description">Подписи слева — раскладка <code>.form-row</code></p>
-                  </div>
-                </div>
-                <div class="card-body form-grid">
-                  <div class="form-row">
-                    <span class="label">Каналы</span>
+                  <div class="card-body form-grid">
+                    <div class="field">
+                      <label class="label" for="q-search">Поиск</label>
+                      <div class="input-group">
+                        <i data-icon="search"></i>
+                        <input class="input" id="q-search" type="search" placeholder="Клиент, заказ или e-mail" />
+                        <kbd class="kbd">/</kbd>
+                      </div>
+                    </div>
+                    <div class="field">
+                      <span class="label">Период</span>
+                      <div class="grid grid-cols-2 gap-2">
+                        <input class="input" type="date" value="2026-12-01" aria-label="С" />
+                        <input class="input" type="date" value="2026-12-16" aria-label="По" />
+                      </div>
+                    </div>
+                    <div class="field">
+                      <span class="label">Группировка</span>
+                      <div class="btn-group" role="group" aria-label="Группировка" data-rose-toggle>
+                        <button type="button" class="btn btn-outline btn-sm tone-neutral" aria-pressed="false">День</button>
+                        <button type="button" class="btn btn-outline btn-sm tone-neutral" aria-pressed="true">Неделя</button>
+                        <button type="button" class="btn btn-outline btn-sm tone-neutral" aria-pressed="false">Месяц</button>
+                      </div>
+                    </div>
                     <div class="grid gap-3">
-                      <label class="choice"><input type="checkbox" class="checkbox" checked /> E-mail</label>
-                      <label class="choice"><input type="checkbox" class="checkbox" checked /> Telegram</label>
-                      <label class="choice"><input type="checkbox" class="checkbox" /> SMS</label>
-                      <label class="choice"><input type="checkbox" class="checkbox" disabled /> Push (скоро)</label>
-                    </div>
-                  </div>
-                  <div class="divider"></div>
-                  <div class="form-row">
-                    <span class="label">Частота</span>
-                    <div class="grid gap-3" role="radiogroup">
-                      <label class="choice"><input type="radio" name="freq" class="radio" checked /> Сразу</label>
-                      <label class="choice"><input type="radio" name="freq" class="radio" /> Раз в день, сводкой</label>
-                      <label class="choice"><input type="radio" name="freq" class="radio" /> Раз в неделю</label>
-                    </div>
-                  </div>
-                  <div class="divider"></div>
-                  <div class="form-row">
-                    <label class="label" for="f-quiet">Тихие часы</label>
-                    <div class="grid grid-cols-2 gap-2">
-                      <input class="input" id="f-quiet" type="time" value="22:00" />
-                      <input class="input" type="time" value="08:00" aria-label="До" />
+                      <input class="input input-sm" placeholder="input-sm" aria-label="Маленькое поле" />
+                      <input class="input" placeholder="input" aria-label="Обычное поле" />
+                      <input class="input input-lg" placeholder="input-lg" aria-label="Большое поле" />
                     </div>
                   </div>
                 </div>
-              </form>
 
-              <div class="card">
-                <div class="card-header">
-                  <h2 class="card-title">Переключатели</h2>
+                <div class="card">
+                  <div class="card-header">
+                    <h2 class="card-title">Переключатели</h2>
+                  </div>
+                  <ul class="list">
+                    <li class="list-row justify-between">
+                      <div>
+                        <p class="font-medium">Двухфакторная аутентификация</p>
+                        <p class="text-xs text-fg-muted">Код из приложения при каждом входе</p>
+                      </div>
+                      <input type="checkbox" role="switch" class="switch" checked aria-label="Двухфакторная аутентификация" />
+                    </li>
+                    <li class="list-row justify-between">
+                      <div>
+                        <p class="font-medium">Публичный профиль</p>
+                        <p class="text-xs text-fg-muted">Виден всем участникам организации</p>
+                      </div>
+                      <input type="checkbox" role="switch" class="switch tone-success" aria-label="Публичный профиль" />
+                    </li>
+                    <li class="list-row justify-between">
+                      <div>
+                        <p class="font-medium">Режим обслуживания</p>
+                        <p class="text-xs text-fg-muted">Закрывает доступ для клиентов</p>
+                      </div>
+                      <input type="checkbox" role="switch" class="switch tone-danger" checked aria-label="Режим обслуживания" />
+                    </li>
+                    <li class="list-row justify-between opacity-60">
+                      <div>
+                        <p class="font-medium">Бета-функции</p>
+                        <p class="text-xs text-fg-muted">Недоступно на вашем тарифе</p>
+                      </div>
+                      <input type="checkbox" role="switch" class="switch" disabled aria-label="Бета-функции" />
+                    </li>
+                  </ul>
                 </div>
-                <ul class="list">
-                  <li class="list-row justify-between">
-                    <div>
-                      <p class="font-medium">Двухфакторная аутентификация</p>
-                      <p class="text-xs text-fg-muted">Код из приложения при каждом входе</p>
-                    </div>
-                    <input type="checkbox" role="switch" class="switch" checked aria-label="Двухфакторная аутентификация" />
-                  </li>
-                  <li class="list-row justify-between">
-                    <div>
-                      <p class="font-medium">Публичный профиль</p>
-                      <p class="text-xs text-fg-muted">Виден всем участникам организации</p>
-                    </div>
-                    <input type="checkbox" role="switch" class="switch tone-success" aria-label="Публичный профиль" />
-                  </li>
-                  <li class="list-row justify-between">
-                    <div>
-                      <p class="font-medium">Режим обслуживания</p>
-                      <p class="text-xs text-fg-muted">Закрывает доступ для клиентов</p>
-                    </div>
-                    <input type="checkbox" role="switch" class="switch tone-danger" checked aria-label="Режим обслуживания" />
-                  </li>
-                  <li class="list-row justify-between opacity-60">
-                    <div>
-                      <p class="font-medium">Бета-функции</p>
-                      <p class="text-xs text-fg-muted">Недоступно на вашем тарифе</p>
-                    </div>
-                    <input type="checkbox" role="switch" class="switch" disabled aria-label="Бета-функции" />
-                  </li>
-                </ul>
-              </div>
-
-              <div class="card card-body grid gap-3 sm:grid-cols-3">
-                <input class="input input-sm" placeholder="input-sm" aria-label="Маленькое поле" />
-                <input class="input" placeholder="input" aria-label="Обычное поле" />
-                <input class="input input-lg" placeholder="input-lg" aria-label="Большое поле" />
               </div>
             </div>
-          </div>
+
+            <!-- Липкая панель действий: остаётся у нижнего края окна, пока форма не закончилась -->
+            <div class="form-actions">
+              <p class="form-actions-note"><i data-icon="alert-circle"></i>Есть несохранённые изменения</p>
+              <button type="reset" class="btn btn-ghost tone-neutral">Сбросить</button>
+              <button type="button" class="btn btn-outline tone-neutral">Сохранить черновик</button>
+              <button class="btn"><i data-icon="check"></i>Сохранить</button>
+            </div>
+          </form>
         </main>
         <!-- @include footer.html -->
       </div>
     </div>
+
+    <script type="module">
+      // Счётчик знаков в «О компании»
+      const about = document.getElementById('f-about');
+      const count = document.getElementById('f-about-count');
+      about.addEventListener('input', () => (count.textContent = `${about.value.length}/${about.maxLength}`));
+    </script>
   </body>
 </html>

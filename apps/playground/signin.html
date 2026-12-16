@@ -4,40 +4,52 @@
     <!-- @include head.html title="Вход" -->
   </head>
   <body>
-    <main class="auth bg-[radial-gradient(60rem_30rem_at_50%_-10%,var(--rose-brand-soft),transparent)]">
-      <div class="auth-card">
-        <div class="mb-8 flex flex-col items-center gap-4 text-center">
-          <span class="sidebar-logo size-12 rounded-xl"><i data-icon="rose" class="size-6"></i></span>
-          <div>
-            <h1 class="text-2xl font-semibold">Вход в Rose Admin</h1>
-            <p class="mt-1 text-fg-muted">С возвращением! Введите данные учётной записи.</p>
-          </div>
+    <main class="auth auth-split">
+      <!-- Боковая панель: показывает её «Рельс»; в «Лепестке» вход — одна мягкая карточка по центру -->
+      <aside class="auth-aside" aria-hidden="true">
+        <a class="auth-aside-brand" href="/index.html" tabindex="-1">
+          <span class="auth-aside-logo"><i data-icon="rose"></i></span>Rose Admin
+        </a>
+        <figure class="auth-quote">
+          <blockquote>«Кабинет собрали за две недели: всё на своих местах, а плотные таблицы читаются без усилий».</blockquote>
+          <figcaption>Анна Ковалёва · руководитель продукта, ООО «Роза»</figcaption>
+        </figure>
+        <p class="auth-aside-foot">Rose UI 0.1 · защищённое соединение · вход по SSO</p>
+      </aside>
+
+      <div class="auth-main">
+        <div class="auth-card">
+          <header class="auth-header">
+            <span class="auth-logo"><i data-icon="rose"></i></span>
+            <div>
+              <h1 class="auth-title">Вход в Rose Admin</h1>
+              <p class="auth-text">С возвращением! Введите данные учётной записи.</p>
+            </div>
+          </header>
+
+          <form class="auth-form" action="/index.html">
+            <div class="field">
+              <label class="label" for="s-email">E-mail</label>
+              <input class="input" id="s-email" type="email" autocomplete="email" placeholder="you@company.ru" required />
+            </div>
+            <div class="field">
+              <div class="label-row">
+                <label class="label" for="s-pass">Пароль</label>
+                <a class="auth-link text-xs" href="#">Забыли пароль?</a>
+              </div>
+              <input class="input" id="s-pass" type="password" autocomplete="current-password" placeholder="••••••••" required />
+            </div>
+            <label class="choice"><input type="checkbox" class="checkbox" /> Запомнить меня</label>
+            <button class="btn btn-lg btn-block">Войти</button>
+            <div class="flex items-center gap-3 text-xs text-fg-subtle">
+              <span class="divider flex-1"></span>или<span class="divider flex-1"></span>
+            </div>
+            <button type="button" class="btn btn-outline btn-block tone-neutral"><i data-icon="key"></i>Войти через SSO</button>
+          </form>
         </div>
 
-        <form class="card card-body grid gap-5" action="/index.html">
-          <div class="field">
-            <label class="label" for="s-email">E-mail</label>
-            <input class="input" id="s-email" type="email" autocomplete="email" placeholder="you@company.ru" required />
-          </div>
-          <div class="field">
-            <div class="flex items-center justify-between">
-              <label class="label" for="s-pass">Пароль</label>
-              <a class="text-xs font-medium text-(--rose-brand-soft-fg) hover:underline" href="#">Забыли пароль?</a>
-            </div>
-            <input class="input" id="s-pass" type="password" autocomplete="current-password" placeholder="••••••••" required />
-          </div>
-          <label class="choice"><input type="checkbox" class="checkbox" /> Запомнить меня</label>
-          <button class="btn btn-lg btn-block">Войти</button>
-          <div class="flex items-center gap-3 text-xs text-fg-subtle">
-            <span class="divider flex-1"></span>или<span class="divider flex-1"></span>
-          </div>
-          <button type="button" class="btn btn-outline btn-block tone-neutral"><i data-icon="key"></i>Войти через SSO</button>
-        </form>
-
-        <p class="mt-6 text-center text-fg-muted">
-          Нет аккаунта? <a class="font-medium text-(--rose-brand-soft-fg) hover:underline" href="#">Запросить доступ</a>
-        </p>
-        <div class="mt-6 flex justify-center">
+        <div class="auth-footer">
+          <p>Нет аккаунта? <a class="auth-link" href="#">Запросить доступ</a></p>
           <button class="btn btn-ghost btn-sm tone-neutral" data-rose-theme-toggle>
             <i data-icon="moon" class="dark:hidden"></i><i data-icon="sun" class="hidden dark:block"></i>Сменить тему
           </button>

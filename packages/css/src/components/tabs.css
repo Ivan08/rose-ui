@@ -13,6 +13,12 @@
  * .tab-list-pills — сегментированный переключатель.
  */
 @layer components {
+  /* Без min-width:0 вкладки в сетке растягивают страницу; длинный ряд вкладок прокручивается внутри */
+  .tabs {
+    min-width: 0;
+    max-width: 100%;
+  }
+
   .tab-list {
     display: flex;
     gap: 0.25rem;
@@ -68,6 +74,7 @@
 
   .tab-list-pills {
     display: inline-flex;
+    max-width: 100%;
     gap: 0.125rem;
     padding: 0.25rem;
     border: 0;

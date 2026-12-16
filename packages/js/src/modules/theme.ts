@@ -51,10 +51,32 @@ export function toggleTheme(): ResolvedTheme {
   return setTheme(getTheme() === 'dark' ? 'light' : 'dark');
 }
 
+/**
+ * Печать всегда на светлой теме: на время печати подменяем атрибут, после — возвращаем.
+ * Выбор пользователя при этом не меняется (ни хранилище, ни события).
+ */
+function mountPrintTheme(): Cleanup {
+  let previous: string | undefined;
+  const html = document.documentElement;
+  return combine([
+    listen(window, 'beforeprint', () => {
+      if (html.dataset.theme !== 'dark') return;
+      previous = 'dark';
+      html.dataset.theme = 'light';
+    }),
+    listen(window, 'afterprint', () => {
+      if (previous === undefined) return;
+      html.dataset.theme = previous;
+      previous = undefined;
+    }),
+  ]);
+}
+
 export function mountTheme(root: Root): Cleanup {
   setTheme(getThemeMode(), { persist: false });
 
   const cleanups = [
+    mountPrintTheme(),
     delegate(root, 'click', '[data-rose-theme-toggle]', () => toggleTheme()),
     delegate(root, 'click', '[data-rose-theme-set]', (_event, el) => {
       const mode = el.dataset.roseThemeSet;

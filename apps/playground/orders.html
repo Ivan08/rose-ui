@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <!-- @include head.html title="Заказы" -->
+  </head>
+  <body>
+    <div class="app">
+      <!-- @include sidebar.html -->
+      <div class="app-content">
+        <!-- @include topbar.html -->
+        <div class="app-body">
+          <aside class="subnav" aria-label="Статусы заказов">
+            <p class="subnav-title">Заказы</p>
+            <ul class="nav">
+              <li><a class="nav-link" href="/orders.html" aria-current="page"><span class="nav-text">Все заказы</span><span class="nav-meta">1&nbsp;284</span></a></li>
+              <li><a class="nav-link" href="#"><span class="nav-text">Новые</span><span class="nav-meta">18</span></a></li>
+              <li><a class="nav-link" href="#"><span class="nav-text">В работе</span><span class="nav-meta">42</span></a></li>
+              <li><a class="nav-link" href="#"><span class="nav-text">Ожидают оплаты</span><span class="nav-meta">9</span></a></li>
+              <li><a class="nav-link" href="#"><span class="nav-text">Возвраты</span><span class="nav-meta">3</span></a></li>
+              <li><a class="nav-link" href="#"><span class="nav-text">Архив</span><span class="nav-meta">1&nbsp;212</span></a></li>
+            </ul>
+            <p class="nav-heading">Сохранённые фильтры</p>
+            <ul class="nav">
+              <li><a class="nav-link" href="#"><span class="nav-swatch tone-warning"></span><span class="nav-text">Крупные &gt; 100 тыс.</span></a></li>
+              <li><a class="nav-link" href="#"><span class="nav-swatch tone-info"></span><span class="nav-text">Юрлица</span></a></li>
+              <li><a class="nav-link" href="#"><span class="nav-swatch tone-neutral"></span><span class="nav-text">Подписки</span></a></li>
+            </ul>
+          </aside>
+
+          <main class="page">
+            <div class="page-header">
+              <div>
+                <h1 class="page-title">Заказы</h1>
+                <p class="page-subtitle">18 новых ждут подтверждения · 9 ожидают оплаты</p>
+              </div>
+              <div class="page-actions">
+                <button class="btn btn-outline tone-neutral"><i data-icon="list-filter"></i>Фильтры</button>
+                <button class="btn"><i data-icon="plus"></i>Новый заказ</button>
+              </div>
+            </div>
+
+            <div class="filter-chips mb-4" role="group" aria-label="Быстрые фильтры" data-rose-toggle>
+              <button class="filter-chip" aria-pressed="true" data-value="all">Все <span class="filter-chip-count">1&nbsp;284</span></button>
+              <button class="filter-chip" aria-pressed="false" data-value="mine">Мои <span class="filter-chip-count">64</span></button>
+              <button class="filter-chip" aria-pressed="false" data-value="today">Сегодня <span class="filter-chip-count">11</span></button>
+              <button class="filter-chip" aria-pressed="false" data-value="overdue">Просроченные <span class="filter-chip-count">7</span></button>
+              <button class="filter-chip" aria-pressed="false" data-value="unassigned">Без менеджера <span class="filter-chip-count">5</span></button>
+            </div>
+
+            <div class="detail-layout">
+              <div class="detail-layout-body">
+                <div class="card @container">
+                  <div class="table-wrap">
+                    <table class="table [--cell-px:0.875rem]">
+                      <caption class="sr-only">Список заказов</caption>
+                      <thead>
+                        <tr>
+                          <th class="cell-check"><input type="checkbox" class="checkbox" aria-label="Выбрать все заказы" /></th>
+                          <th class="hidden @lg:table-cell">№</th>
+                          <th>Клиент</th>
+                          <th class="hidden @min-[50rem]:table-cell">Позиция</th>
+                          <th class="cell-num"><button class="th-sort">Сумма<i data-icon="arrow-up-down"></i></button></th>
+                          <th class="hidden @md:table-cell">Статус</th>
+                          <th class="hidden @xl:table-cell" aria-sort="descending"><button class="th-sort">Дата<i data-icon="arrow-up"></i></button></th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td class="cell-check"><input type="checkbox" class="checkbox" aria-label="Выбрать заказ №1048" /></td>
+                          <td class="cell-muted numeric hidden @lg:table-cell">#1048</td>
+                          <td class="w-full max-w-0 @min-[50rem]:w-auto @min-[50rem]:max-w-none">
+                            <div class="cell-user">
+                              <span class="avatar avatar-sm">МС</span>
+                              <div class="min-w-0">
+                                <p class="cell-title truncate">Мария Соколова</p>
+                                <p class="cell-sub truncate @min-[50rem]:hidden"><span class="@lg:hidden">#1048 · </span>Подписка «Команда»</p>
+                              </div>
+                            </div>
+                          </td>
+                          <td class="cell-muted hidden @min-[50rem]:table-cell w-full max-w-0 truncate">Подписка «Команда»</td>
+                          <td class="cell-num">
+                            <p class="font-semibold">24&nbsp;900&nbsp;₽</p>
+                            <span class="badge badge-dot mt-1 @md:hidden tone-success">Оплачен</span>
+                          </td>
+                          <td class="hidden @md:table-cell"><span class="badge badge-dot tone-success">Оплачен</span></td>
+                          <td class="cell-muted hidden whitespace-nowrap @xl:table-cell">16 дек</td>
+                        </tr>
+                        <tr aria-selected="true">
+                          <td class="cell-check"><input type="checkbox" class="checkbox" aria-label="Выбрать заказ №1047" /></td>
+                          <td class="cell-muted numeric hidden @lg:table-cell">#1047</td>
+                          <td class="w-full max-w-0 @min-[50rem]:w-auto @min-[50rem]:max-w-none">
+                            <div class="cell-user">
+                              <span class="avatar avatar-sm bg-(--rose-neutral-solid) text-(--rose-neutral-on)">ВК</span>
+                              <div class="min-w-0">
+                                <p class="cell-title truncate">ООО «Вектор»</p>
+                                <p class="cell-sub truncate @min-[50rem]:hidden"><span class="@lg:hidden">#1047 · </span>Лицензии ×12</p>
+                              </div>
+                            </div>
+                          </td>
+                          <td class="cell-muted hidden @min-[50rem]:table-cell w-full max-w-0 truncate">Лицензии ×12</td>
+                          <td class="cell-num">
+                            <p class="font-semibold">118&nbsp;000&nbsp;₽</p>
+                            <span class="badge badge-dot mt-1 @md:hidden tone-warning">Ожидает</span>
+                          </td>
+                          <td class="hidden @md:table-cell"><span class="badge badge-dot tone-warning">Ожидает</span></td>
+                          <td class="cell-muted hidden whitespace-nowrap @xl:table-cell">14 дек</td>
+                        </tr>
+                        <tr>
+                          <td class="cell-check"><input type="checkbox" class="checkbox" aria-label="Выбрать заказ №1046" /></td>
+                          <td class="cell-muted numeric hidden @lg:table-cell">#1046</td>
+                          <td class="w-full max-w-0 @min-[50rem]:w-auto @min-[50rem]:max-w-none">
+                            <div class="cell-user">
+                              <span class="avatar avatar-sm">ДО</span>
+                              <div class="min-w-0">
+                                <p class="cell-title truncate">Дмитрий Орлов</p>
+                                <p class="cell-sub truncate @min-[50rem]:hidden"><span class="@lg:hidden">#1046 · </span>Подписка «Старт»</p>
+                              </div>
+                            </div>
+                          </td>
+                          <td class="cell-muted hidden @min-[50rem]:table-cell w-full max-w-0 truncate">Подписка «Старт»</td>
+                          <td class="cell-num">
+                            <p class="font-semibold">4&nbsp;900&nbsp;₽</p>
+                            <span class="badge badge-dot mt-1 @md:hidden tone-success">Оплачен</span>
+                          </td>
+                          <td class="hidden @md:table-cell"><span class="badge badge-dot tone-success">Оплачен</span></td>
+                          <td class="cell-muted hidden whitespace-nowrap @xl:table-cell">14 дек</td>
+                        </tr>
+                        <tr>
+                          <td class="cell-check"><input type="checkbox" class="checkbox" aria-label="Выбрать заказ №1045" /></td>
+                          <td class="cell-muted numeric hidden @lg:table-cell">#1045</td>
+                          <td class="w-full max-w-0 @min-[50rem]:w-auto @min-[50rem]:max-w-none">
+                            <div class="cell-user">
+                              <span class="avatar avatar-sm">ЕБ</span>
+                              <div class="min-w-0">
+                                <p class="cell-title truncate">Елена Белова</p>
+                                <p class="cell-sub truncate @min-[50rem]:hidden"><span class="@lg:hidden">#1045 · </span>Внедрение</p>
+                              </div>
+                            </div>
+                          </td>
+                          <td class="cell-muted hidden @min-[50rem]:table-cell w-full max-w-0 truncate">Внедрение</td>
+                          <td class="cell-num">
+                            <p class="font-semibold">65&nbsp;000&nbsp;₽</p>
+                            <span class="badge badge-dot mt-1 @md:hidden tone-info">В работе</span>
+                          </td>
+                          <td class="hidden @md:table-cell"><span class="badge badge-dot tone-info">В работе</span></td>
+                          <td class="cell-muted hidden whitespace-nowrap @xl:table-cell">13 дек</td>
+                        </tr>
+                        <tr>
+                          <td class="cell-check"><input type="checkbox" class="checkbox" aria-label="Выбрать заказ №1044" /></td>
+                          <td class="cell-muted numeric hidden @lg:table-cell">#1044</td>
+                          <td class="w-full max-w-0 @min-[50rem]:w-auto @min-[50rem]:max-w-none">
+                            <div class="cell-user">
+                              <span class="avatar avatar-sm">АС</span>
+                              <div class="min-w-0">
+                                <p class="cell-title truncate">Алексей Смирнов</p>
+                                <p class="cell-sub truncate @min-[50rem]:hidden"><span class="@lg:hidden">#1044 · </span>Подписка «Старт»</p>
+                              </div>
+                            </div>
+                          </td>
+                          <td class="cell-muted hidden @min-[50rem]:table-cell w-full max-w-0 truncate">Подписка «Старт»</td>
+                          <td class="cell-num">
+                            <p class="font-semibold">4&nbsp;900&nbsp;₽</p>
+                            <span class="badge badge-dot mt-1 @md:hidden tone-danger">Возврат</span>
+                          </td>
+                          <td class="hidden @md:table-cell"><span class="badge badge-dot tone-danger">Возврат</span></td>
+                          <td class="cell-muted hidden whitespace-nowrap @xl:table-cell">12 дек</td>
+                        </tr>
+                        <tr>
+                          <td class="cell-check"><input type="checkbox" class="checkbox" aria-label="Выбрать заказ №1043" /></td>
+                          <td class="cell-muted numeric hidden @lg:table-cell">#1043</td>
+                          <td class="w-full max-w-0 @min-[50rem]:w-auto @min-[50rem]:max-w-none">
+                            <div class="cell-user">
+                              <span class="avatar avatar-sm">ИК</span>
+                              <div class="min-w-0">
+                                <p class="cell-title truncate">ИП Кузнецова</p>
+                                <p class="cell-sub truncate @min-[50rem]:hidden"><span class="@lg:hidden">#1043 · </span>Подписка «Команда»</p>
+                              </div>
+                            </div>
+                          </td>
+                          <td class="cell-muted hidden @min-[50rem]:table-cell w-full max-w-0 truncate">Подписка «Команда»</td>
+                          <td class="cell-num">
+                            <p class="font-semibold">24&nbsp;900&nbsp;₽</p>
+                            <span class="badge badge-dot mt-1 @md:hidden tone-success">Оплачен</span>
+                          </td>
+                          <td class="hidden @md:table-cell"><span class="badge badge-dot tone-success">Оплачен</span></td>
+                          <td class="cell-muted hidden whitespace-nowrap @xl:table-cell">12 дек</td>
+                        </tr>
+                        <tr>
+                          <td class="cell-check"><input type="checkbox" class="checkbox" aria-label="Выбрать заказ №1042" /></td>
+                          <td class="cell-muted numeric hidden @lg:table-cell">#1042</td>
+                          <td class="w-full max-w-0 @min-[50rem]:w-auto @min-[50rem]:max-w-none">
+                            <div class="cell-user">
+                              <span class="avatar avatar-sm">СВ</span>
+                              <div class="min-w-0">
+                                <p class="cell-title truncate">ООО «Северный ветер»</p>
+                                <p class="cell-sub truncate @min-[50rem]:hidden"><span class="@lg:hidden">#1042 · </span>Внедрение</p>
+                              </div>
+                            </div>
+                          </td>
+                          <td class="cell-muted hidden @min-[50rem]:table-cell w-full max-w-0 truncate">Внедрение</td>
+                          <td class="cell-num">
+                            <p class="font-semibold">49&nbsp;500&nbsp;₽</p>
+                            <span class="badge badge-dot mt-1 @md:hidden tone-info">В работе</span>
+                          </td>
+                          <td class="hidden @md:table-cell"><span class="badge badge-dot tone-info">В работе</span></td>
+                          <td class="cell-muted hidden whitespace-nowrap @xl:table-cell">11 дек</td>
+                        </tr>
+                        <tr>
+                          <td class="cell-check"><input type="checkbox" class="checkbox" aria-label="Выбрать заказ №1041" /></td>
+                          <td class="cell-muted numeric hidden @lg:table-cell">#1041</td>
+                          <td class="w-full max-w-0 @min-[50rem]:w-auto @min-[50rem]:max-w-none">
+                            <div class="cell-user">
+                              <span class="avatar avatar-sm">ПН</span>
+                              <div class="min-w-0">
+                                <p class="cell-title truncate">Павел Никитин</p>
+                                <p class="cell-sub truncate @min-[50rem]:hidden"><span class="@lg:hidden">#1041 · </span>Подписка «Старт»</p>
+                              </div>
+                            </div>
+                          </td>
+                          <td class="cell-muted hidden @min-[50rem]:table-cell w-full max-w-0 truncate">Подписка «Старт»</td>
+                          <td class="cell-num">
+                            <p class="font-semibold">4&nbsp;900&nbsp;₽</p>
+                            <span class="badge badge-dot mt-1 @md:hidden tone-success">Оплачен</span>
+                          </td>
+                          <td class="hidden @md:table-cell"><span class="badge badge-dot tone-success">Оплачен</span></td>
+                          <td class="cell-muted hidden whitespace-nowrap @xl:table-cell">10 дек</td>
+                        </tr>
+                        <tr>
+                          <td class="cell-check"><input type="checkbox" class="checkbox" aria-label="Выбрать заказ №1040" /></td>
+                          <td class="cell-muted numeric hidden @lg:table-cell">#1040</td>
+                          <td class="w-full max-w-0 @min-[50rem]:w-auto @min-[50rem]:max-w-none">
+                            <div class="cell-user">
+                              <span class="avatar avatar-sm">ОФ</span>
+                              <div class="min-w-0">
+                                <p class="cell-title truncate">Ольга Фёдорова</p>
+                                <p class="cell-sub truncate @min-[50rem]:hidden"><span class="@lg:hidden">#1040 · </span>Обучение команды</p>
+                              </div>
+                            </div>
+                          </td>
+                          <td class="cell-muted hidden @min-[50rem]:table-cell w-full max-w-0 truncate">Обучение команды</td>
+                          <td class="cell-num">
+                            <p class="font-semibold">18&nbsp;000&nbsp;₽</p>
+                            <span class="badge badge-dot mt-1 @md:hidden tone-neutral">Новый</span>
+                          </td>
+                          <td class="hidden @md:table-cell"><span class="badge badge-dot tone-neutral">Новый</span></td>
+                          <td class="cell-muted hidden whitespace-nowrap @xl:table-cell">9 дек</td>
+                        </tr>
+                        <tr>
+                          <td class="cell-check"><input type="checkbox" class="checkbox" aria-label="Выбрать заказ №1039" /></td>
+                          <td class="cell-muted numeric hidden @lg:table-cell">#1039</td>
+                          <td class="w-full max-w-0 @min-[50rem]:w-auto @min-[50rem]:max-w-none">
+                            <div class="cell-user">
+                              <span class="avatar avatar-sm">АТ</span>
+                              <div class="min-w-0">
+                                <p class="cell-title truncate">ООО «Альфа Трейд»</p>
+                                <p class="cell-sub truncate @min-[50rem]:hidden"><span class="@lg:hidden">#1039 · </span>Лицензии ×5</p>
+                              </div>
+                            </div>
+                          </td>
+                          <td class="cell-muted hidden @min-[50rem]:table-cell w-full max-w-0 truncate">Лицензии ×5</td>
+                          <td class="cell-num">
+                            <p class="font-semibold">74&nbsp;500&nbsp;₽</p>
+                            <span class="badge badge-dot mt-1 @md:hidden tone-warning">Ожидает</span>
+                          </td>
+                          <td class="hidden @md:table-cell"><span class="badge badge-dot tone-warning">Ожидает</span></td>
+                          <td class="cell-muted hidden whitespace-nowrap @xl:table-cell">9 дек</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <div class="card-footer justify-between">
+                    <p class="text-fg-muted">1–10 из 1&nbsp;284</p>
+                    <nav class="pagination" aria-label="Страницы">
+                      <a class="page-link" href="#" aria-disabled="true" aria-label="Назад"><i data-icon="chevron-left"></i></a>
+                      <a class="page-link" href="#" aria-current="page">1</a>
+                      <a class="page-link" href="#">2</a>
+                      <a class="page-link" href="#">3</a>
+                      <span class="page-gap">…</span>
+                      <a class="page-link" href="#">129</a>
+                      <a class="page-link" href="#" aria-label="Вперёд"><i data-icon="chevron-right"></i></a>
+                    </nav>
+                  </div>
+                </div>
+
+                <aside class="detail" aria-labelledby="order-title" data-rose-dismissible data-rose-dismiss-mode="hide">
+                  <header class="detail-header">
+                    <h2 class="detail-eyebrow" id="order-title">Заказ #1047</h2>
+                    <button class="btn btn-ghost btn-icon btn-sm tone-neutral detail-close" data-rose-dismiss aria-label="Закрыть панель"><i data-icon="x"></i></button>
+                  </header>
+
+                  <div class="detail-summary">
+                    <div class="detail-client">
+                      <span class="avatar">ВК</span>
+                      <div>
+                        <p class="detail-title">ООО «Вектор»</p>
+                        <p class="detail-sub">billing@vector.ru · ИНН 7701234567</p>
+                      </div>
+                    </div>
+                    <p class="detail-value">118&nbsp;000&nbsp;₽</p>
+                    <span class="badge detail-status tone-warning"><i data-icon="clock"></i>Ожидает оплаты · 5 дней</span>
+                  </div>
+
+                  <section class="detail-section" aria-label="Характеристики">
+                    <dl class="desc-list">
+                      <div><dt>Менеджер</dt><dd>Иван Петров</dd></div>
+                      <div><dt>Создан</dt><dd>14 декабря, 10:24</dd></div>
+                      <div><dt>Оплатить до</dt><dd>21 декабря</dd></div>
+                      <div><dt>Способ оплаты</dt><dd>Счёт для юрлица</dd></div>
+                    </dl>
+                  </section>
+
+                  <section class="detail-section">
+                    <h3 class="detail-section-title">Позиции</h3>
+                    <ul class="detail-lines">
+                      <li>Лицензии «Команда» ×&nbsp;12 <span class="detail-line-sum">106&nbsp;800&nbsp;₽</span></li>
+                      <li>Внедрение и настройка <span class="detail-line-sum">11&nbsp;200&nbsp;₽</span></li>
+                    </ul>
+                  </section>
+
+                  <section class="detail-section">
+                    <h3 class="detail-section-title">История</h3>
+                    <ol class="timeline">
+                      <li class="timeline-item">
+                        <span class="timeline-dot"></span>
+                        <div class="timeline-body">
+                          <p class="timeline-title">Заказ создан</p>
+                          <p class="timeline-meta">14 дек, 10:24 · Иван Петров</p>
+                        </div>
+                      </li>
+                      <li class="timeline-item">
+                        <span class="timeline-dot"></span>
+                        <div class="timeline-body">
+                          <p class="timeline-title">Счёт № 1047 отправлен</p>
+                          <p class="timeline-meta">14 дек, 10:31 · billing@vector.ru</p>
+                        </div>
+                      </li>
+                      <li class="timeline-item">
+                        <span class="timeline-dot"></span>
+                        <div class="timeline-body">
+                          <p class="timeline-title">Счёт просмотрен</p>
+                          <p class="timeline-meta">15 дек, 09:12</p>
+                        </div>
+                      </li>
+                      <li class="timeline-item" data-state="pending">
+                        <span class="timeline-dot"></span>
+                        <div class="timeline-body">
+                          <p class="timeline-title">Напоминание об оплате</p>
+                          <p class="timeline-meta">запланировано на 18 дек</p>
+                        </div>
+                      </li>
+                    </ol>
+                  </section>
+
+                  <footer class="detail-actions">
+                    <button class="btn"><i data-icon="send"></i>Напомнить об оплате</button>
+                    <a class="btn btn-outline tone-neutral" href="/invoice.html"><i data-icon="file-text"></i>Открыть счёт</a>
+                  </footer>
+                </aside>
+              </div>
+            </div>
+          </main>
+        </div>
+        <!-- @include footer.html -->
+      </div>
+    </div>
+  </body>
+</html>

@@ -6,6 +6,8 @@
  */
 @layer components {
   .table-wrap {
+    /* relative — чтобы абсолютно позиционированные потомки (.sr-only) не растягивали страницу */
+    position: relative;
     width: 100%;
     overflow-x: auto;
   }

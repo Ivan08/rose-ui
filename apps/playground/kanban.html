@@ -30,41 +30,56 @@
               <nav aria-label="Хлебные крошки">
                 <ol class="breadcrumb mb-2">
                   <li><a href="/index.html">Главная</a></li>
-                  <li aria-current="page">Задачи</li>
+                  <li><a href="/kanban.html">Задачи</a></li>
+                  <li aria-current="page">Сайт 2.0</li>
                 </ol>
               </nav>
-              <h1 class="page-title">Задачи</h1>
-              <p class="page-subtitle">Спринт 24 · 1–18 декабря 2026 · 13 задач, одна просрочена</p>
+              <h1 class="page-title">Спринт 24</h1>
+              <div class="sprint-meter">
+                <span>1–18 декабря · 13 задач</span>
+                <div class="progress progress-sm" role="progressbar" aria-label="Выполнено в спринте" aria-valuenow="62" aria-valuemin="0" aria-valuemax="100" style="--value: 62%"><div class="progress-bar"></div></div>
+                <span class="numeric">62%</span>
+                <div class="avatar-group" role="group" aria-label="Участники спринта">
+                  <span class="avatar avatar-sm" data-status="online" title="Анна Ковалёва">АК</span>
+                  <span class="avatar avatar-sm bg-(--rose-success-soft) text-(--rose-success-soft-fg)" data-status="away" title="Дмитрий Орлов">ДО</span>
+                  <span class="avatar avatar-sm bg-(--rose-info-soft) text-(--rose-info-soft-fg)" title="Елена Белова">ЕБ</span>
+                  <span class="avatar avatar-sm bg-(--rose-warning-soft) text-(--rose-warning-soft-fg)" title="Михаил Смирнов">МС</span>
+                  <span class="avatar avatar-sm bg-surface-3 text-fg-muted" title="Ещё двое">+2</span>
+                </div>
+              </div>
             </div>
             <div class="page-actions">
-              <div class="avatar-group mr-2" role="group" aria-label="Команда спринта">
-                <span class="avatar avatar-sm" data-status="online" title="Анна Ковалёва">АК</span>
-                <span class="avatar avatar-sm bg-(--rose-success-soft) text-(--rose-success-soft-fg)" data-status="away" title="Дмитрий Орлов">ДО</span>
-                <span class="avatar avatar-sm bg-(--rose-info-soft) text-(--rose-info-soft-fg)" title="Елена Белова">ЕБ</span>
-                <span class="avatar avatar-sm bg-(--rose-warning-soft) text-(--rose-warning-soft-fg)" title="Михаил Смирнов">МС</span>
-                <span class="avatar avatar-sm bg-surface-3 text-fg-muted" title="Ещё двое">+2</span>
+              <div class="btn-group" role="group" aria-label="Вид отображения" data-rose-toggle>
+                <button class="btn btn-outline btn-sm tone-neutral" aria-pressed="true"><i data-icon="kanban"></i>Доска</button>
+                <button class="btn btn-outline btn-sm tone-neutral" aria-pressed="false"><i data-icon="list"></i>Список</button>
+                <button class="btn btn-outline btn-sm tone-neutral" aria-pressed="false"><i data-icon="chart-bar"></i>Таймлайн</button>
               </div>
               <button
-                class="btn btn-outline tone-neutral"
+                class="btn btn-outline btn-icon tone-neutral"
+                aria-label="Поделиться доской"
+                data-tooltip="Поделиться"
+                data-tooltip-side="bottom"
                 data-rose-toast='{"title":"Ссылка скопирована","text":"Доска «Спринт 24» доступна всем участникам команды.","tone":"success"}'
               >
-                <i data-icon="share"></i>Поделиться
+                <i data-icon="share"></i>
               </button>
-              <button class="btn" data-rose-modal-open="new-task"><i data-icon="plus"></i>Новая задача</button>
+              <button class="btn" data-rose-modal-open="new-task"><i data-icon="plus"></i>Задача</button>
             </div>
           </div>
 
-          <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
-            <div class="tabs min-w-0 max-w-full" data-rose-tabs>
-              <div class="tab-list tab-list-pills" role="tablist" aria-label="Фильтр задач">
-                <button class="tab" role="tab" aria-selected="true">Все <span class="badge">13</span></button>
-                <button class="tab" role="tab">Мои</button>
-                <button class="tab" role="tab">Просроченные <span class="badge tone-danger">1</span></button>
-                <button class="tab" role="tab">Без исполнителя</button>
+          <div class="toolbar mb-4">
+            <div class="toolbar-group min-w-0">
+              <div class="tabs min-w-0 max-w-full" data-rose-tabs>
+                <div class="tab-list tab-list-pills" role="tablist" aria-label="Фильтр задач">
+                  <button class="tab" role="tab" aria-selected="true">Все <span class="badge">13</span></button>
+                  <button class="tab" role="tab">Мои</button>
+                  <button class="tab" role="tab">Просроченные <span class="badge tone-danger">1</span></button>
+                  <button class="tab" role="tab">Без исполнителя</button>
+                </div>
               </div>
             </div>
-            <div class="flex flex-wrap items-center gap-2">
-              <div class="input-group w-full sm:w-56">
+            <div class="toolbar-group">
+              <div class="input-group toolbar-search">
                 <i data-icon="search"></i>
                 <input class="input input-sm" type="search" placeholder="Поиск по задачам" aria-label="Поиск по задачам" />
               </div>
@@ -78,29 +93,24 @@
                   <button class="dropdown-item" role="menuitem"><i data-icon="user"></i>По исполнителю</button>
                 </div>
               </div>
-              <div class="btn-group" role="group" aria-label="Вид отображения" data-rose-toggle>
-                <button class="btn btn-outline btn-sm btn-icon tone-neutral" aria-pressed="true" aria-label="Доска"><i data-icon="kanban"></i></button>
-                <button class="btn btn-outline btn-sm btn-icon tone-neutral" aria-pressed="false" aria-label="Список"><i data-icon="list"></i></button>
-              </div>
             </div>
           </div>
 
           <div class="board" aria-label="Доска задач">
-            <!-- Бэклог -->
             <section class="board-column" aria-labelledby="col-backlog">
               <header class="board-column-header">
                 <span class="board-column-dot tone-neutral"></span>
                 <h3 id="col-backlog">Бэклог</h3>
-                <span class="badge">3</span>
+                <span class="board-column-count">3</span>
                 <button class="btn btn-ghost btn-icon btn-sm tone-neutral" aria-label="Добавить задачу в колонку «Бэклог»" data-rose-modal-open="new-task"><i data-icon="plus"></i></button>
               </header>
               <div class="board-cards">
                 <article class="board-card">
-                  <div class="flex flex-wrap gap-1.5">
-                    <span class="badge tone-info">Аналитика</span>
+                  <div class="board-labels">
+                    <span class="board-label tone-warning">Аналитика</span>
                   </div>
                   <h4 class="board-card-title">Выгрузка отчёта по возвратам в CSV</h4>
-                  <p class="text-xs text-fg-muted">Добавить фильтр по периоду и статусу, ограничить выгрузку 50 000 строк.</p>
+                  <p class="board-card-text">Добавить фильтр по периоду и статусу, ограничить выгрузку 50 000 строк.</p>
                   <div class="board-card-meta">
                     <span><i data-icon="calendar"></i>24 дек</span>
                     <span><i data-icon="message"></i>2</span>
@@ -111,15 +121,12 @@
                 </article>
 
                 <article class="board-card">
-                  <div class="flex flex-wrap gap-1.5">
-                    <span class="badge tone-brand">Дизайн</span>
+                  <div class="board-labels">
+                    <span class="board-label tone-success">Дизайн</span>
                   </div>
                   <h4 class="board-card-title">Обновить иконки статусов в таблице заказов</h4>
-                  <div class="grid gap-1.5">
-                    <div class="flex items-center justify-between text-xs text-fg-subtle">
-                      <span class="inline-flex items-center gap-1"><i data-icon="circle-check" class="size-3.5"></i>Чек-лист</span>
-                      <span class="numeric">0/4</span>
-                    </div>
+                  <div class="board-progress">
+                    <span class="board-progress-label"><i data-icon="circle-check"></i>Чек-лист</span><span class="numeric">0/4</span>
                     <div class="progress progress-sm" role="progressbar" aria-label="Выполнено 0 из 4 пунктов" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" style="--value: 0%"><div class="progress-bar"></div></div>
                   </div>
                   <div class="board-card-meta">
@@ -132,11 +139,11 @@
                 </article>
 
                 <article class="board-card">
-                  <div class="flex flex-wrap gap-1.5">
-                    <span class="badge tone-warning">Интеграции</span>
+                  <div class="board-labels">
+                    <span class="board-label tone-warning">Интеграции</span>
                   </div>
                   <h4 class="board-card-title">Подключить СБП для оплаты в мобильной версии</h4>
-                  <p class="text-xs text-fg-muted">Ждём тестовые доступы от банка-эквайера.</p>
+                  <p class="board-card-text">Ждём тестовые доступы от банка-эквайера.</p>
                   <div class="board-card-meta">
                     <span><i data-icon="hourglass"></i>Без срока</span>
                     <span><i data-icon="message"></i>5</span>
@@ -148,27 +155,23 @@
               </div>
             </section>
 
-            <!-- В работе -->
             <section class="board-column" aria-labelledby="col-progress">
               <header class="board-column-header">
                 <span class="board-column-dot tone-info"></span>
                 <h3 id="col-progress">В работе</h3>
-                <span class="badge tone-info">4</span>
+                <span class="board-column-count" data-over>4<span class="board-column-limit"> / 3</span></span>
                 <button class="btn btn-ghost btn-icon btn-sm tone-neutral" aria-label="Добавить задачу в колонку «В работе»" data-rose-modal-open="new-task"><i data-icon="plus"></i></button>
               </header>
               <div class="board-cards">
                 <article class="board-card">
-                  <div class="flex flex-wrap gap-1.5">
-                    <span class="badge tone-brand">Фронтенд</span>
-                    <span class="badge tone-warning"><i data-icon="flag"></i>Высокий</span>
+                  <div class="board-labels">
+                    <span class="board-label tone-info">Фронтенд</span>
+                    <span class="board-label tone-warning"><i data-icon="flag"></i>Высокий</span>
                   </div>
                   <h4 class="board-card-title">Редизайн страницы оформления заказа</h4>
-                  <p class="text-xs text-fg-muted">Единая форма адреса и оплаты, сохранение черновика корзины.</p>
-                  <div class="grid gap-1.5">
-                    <div class="flex items-center justify-between text-xs text-fg-subtle">
-                      <span class="inline-flex items-center gap-1"><i data-icon="circle-check" class="size-3.5"></i>Чек-лист</span>
-                      <span class="numeric">3/5</span>
-                    </div>
+                  <p class="board-card-text">Единая форма адреса и оплаты, сохранение черновика корзины.</p>
+                  <div class="board-progress">
+                    <span class="board-progress-label"><i data-icon="circle-check"></i>Чек-лист</span><span class="numeric">3/5</span>
                     <div class="progress progress-sm" role="progressbar" aria-label="Выполнено 3 из 5 пунктов" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" style="--value: 60%"><div class="progress-bar"></div></div>
                   </div>
                   <div class="board-card-meta">
@@ -183,15 +186,12 @@
                 </article>
 
                 <article class="board-card">
-                  <div class="flex flex-wrap gap-1.5">
-                    <span class="badge tone-warning">Бэкенд</span>
+                  <div class="board-labels">
+                    <span class="board-label tone-neutral">Бэкенд</span>
                   </div>
                   <h4 class="board-card-title">Перенос уведомлений на очередь сообщений</h4>
-                  <div class="grid gap-1.5">
-                    <div class="flex items-center justify-between text-xs text-fg-subtle">
-                      <span class="inline-flex items-center gap-1"><i data-icon="circle-check" class="size-3.5"></i>Чек-лист</span>
-                      <span class="numeric">2/5</span>
-                    </div>
+                  <div class="board-progress">
+                    <span class="board-progress-label"><i data-icon="circle-check"></i>Чек-лист</span><span class="numeric">2/5</span>
                     <div class="progress progress-sm tone-info" role="progressbar" aria-label="Выполнено 2 из 5 пунктов" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100" style="--value: 40%"><div class="progress-bar"></div></div>
                   </div>
                   <div class="board-card-meta">
@@ -203,22 +203,18 @@
                   </div>
                 </article>
 
-                <article class="board-card border-(--rose-danger-line)">
-                  <div class="flex flex-wrap gap-1.5">
-                    <span class="badge tone-success">Финансы</span>
-                    <span class="badge badge-dot tone-danger">Просрочено на 2 дня</span>
+                <article class="board-card" data-overdue>
+                  <div class="board-labels">
+                    <span class="board-label tone-neutral">Финансы</span>
                   </div>
                   <h4 class="board-card-title">Исправить расчёт НДС в счетах для юрлиц</h4>
-                  <p class="text-xs text-fg-muted">Сумма с НДС расходится с учётной системой на копейки при скидке по промокоду.</p>
-                  <div class="grid gap-1.5">
-                    <div class="flex items-center justify-between text-xs text-fg-subtle">
-                      <span class="inline-flex items-center gap-1"><i data-icon="circle-check" class="size-3.5"></i>Чек-лист</span>
-                      <span class="numeric">4/5</span>
-                    </div>
+                  <p class="board-card-text">Сумма с НДС расходится с учётной системой на копейки при скидке по промокоду.</p>
+                  <div class="board-progress">
+                    <span class="board-progress-label"><i data-icon="circle-check"></i>Чек-лист</span><span class="numeric">4/5</span>
                     <div class="progress progress-sm tone-danger" role="progressbar" aria-label="Выполнено 4 из 5 пунктов" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100" style="--value: 80%"><div class="progress-bar"></div></div>
                   </div>
                   <div class="board-card-meta">
-                    <span class="font-medium text-(--rose-danger-soft-fg)"><i data-icon="clock"></i>14 дек</span>
+                    <span class="font-medium text-(--rose-danger-soft-fg)"><i data-icon="clock"></i>Просрочено на 2 дня</span>
                     <span><i data-icon="message"></i>11</span>
                     <span><i data-icon="paperclip"></i>2</span>
                     <div class="avatar-group">
@@ -228,16 +224,13 @@
                 </article>
 
                 <article class="board-card">
-                  <div class="flex flex-wrap gap-1.5">
-                    <span class="badge tone-brand">Дизайн</span>
+                  <div class="board-labels">
+                    <span class="board-label tone-success">Дизайн</span>
                   </div>
                   <h4 class="board-card-title">Иллюстрации для пустых состояний</h4>
-                  <p class="text-xs text-fg-muted">Корзина, избранное, поиск без результатов.</p>
-                  <div class="grid gap-1.5">
-                    <div class="flex items-center justify-between text-xs text-fg-subtle">
-                      <span class="inline-flex items-center gap-1"><i data-icon="circle-check" class="size-3.5"></i>Чек-лист</span>
-                      <span class="numeric">1/3</span>
-                    </div>
+                  <p class="board-card-text">Корзина, избранное, поиск без результатов.</p>
+                  <div class="board-progress">
+                    <span class="board-progress-label"><i data-icon="circle-check"></i>Чек-лист</span><span class="numeric">1/3</span>
                     <div class="progress progress-sm tone-info" role="progressbar" aria-label="Выполнено 1 из 3 пунктов" aria-valuenow="33" aria-valuemin="0" aria-valuemax="100" style="--value: 33%"><div class="progress-bar"></div></div>
                   </div>
                   <div class="board-card-meta">
@@ -251,26 +244,22 @@
               </div>
             </section>
 
-            <!-- На проверке -->
             <section class="board-column" aria-labelledby="col-review">
               <header class="board-column-header">
                 <span class="board-column-dot tone-warning"></span>
                 <h3 id="col-review">На проверке</h3>
-                <span class="badge tone-warning">3</span>
+                <span class="board-column-count">3</span>
                 <button class="btn btn-ghost btn-icon btn-sm tone-neutral" aria-label="Добавить задачу в колонку «На проверке»" data-rose-modal-open="new-task"><i data-icon="plus"></i></button>
               </header>
               <div class="board-cards">
                 <article class="board-card">
-                  <div class="flex flex-wrap gap-1.5">
-                    <span class="badge tone-brand">Фронтенд</span>
+                  <div class="board-labels">
+                    <span class="board-label tone-info">Фронтенд</span>
                   </div>
                   <h4 class="board-card-title">Сохранение фильтров в списке заказов</h4>
-                  <p class="text-xs text-fg-muted">Выбранные фильтры запоминаются между сессиями и сбрасываются одной кнопкой.</p>
-                  <div class="grid gap-1.5">
-                    <div class="flex items-center justify-between text-xs text-fg-subtle">
-                      <span class="inline-flex items-center gap-1"><i data-icon="circle-check" class="size-3.5"></i>Чек-лист</span>
-                      <span class="numeric">5/5</span>
-                    </div>
+                  <p class="board-card-text">Выбранные фильтры запоминаются между сессиями и сбрасываются одной кнопкой.</p>
+                  <div class="board-progress">
+                    <span class="board-progress-label"><i data-icon="circle-check"></i>Чек-лист</span><span class="numeric">5/5</span>
                     <div class="progress progress-sm tone-success" role="progressbar" aria-label="Выполнено 5 из 5 пунктов" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" style="--value: 100%"><div class="progress-bar"></div></div>
                   </div>
                   <div class="board-card-meta">
@@ -285,16 +274,13 @@
                 </article>
 
                 <article class="board-card">
-                  <div class="flex flex-wrap gap-1.5">
-                    <span class="badge tone-neutral">Безопасность</span>
-                    <span class="badge tone-warning"><i data-icon="flag"></i>Высокий</span>
+                  <div class="board-labels">
+                    <span class="board-label tone-danger">Безопасность</span>
+                    <span class="board-label tone-warning"><i data-icon="flag"></i>Высокий</span>
                   </div>
                   <h4 class="board-card-title">Двухфакторная аутентификация для администраторов</h4>
-                  <div class="grid gap-1.5">
-                    <div class="flex items-center justify-between text-xs text-fg-subtle">
-                      <span class="inline-flex items-center gap-1"><i data-icon="circle-check" class="size-3.5"></i>Чек-лист</span>
-                      <span class="numeric">4/5</span>
-                    </div>
+                  <div class="board-progress">
+                    <span class="board-progress-label"><i data-icon="circle-check"></i>Чек-лист</span><span class="numeric">4/5</span>
                     <div class="progress progress-sm tone-warning" role="progressbar" aria-label="Выполнено 4 из 5 пунктов" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100" style="--value: 80%"><div class="progress-bar"></div></div>
                   </div>
                   <div class="board-card-meta">
@@ -307,11 +293,11 @@
                 </article>
 
                 <article class="board-card">
-                  <div class="flex flex-wrap gap-1.5">
-                    <span class="badge tone-success">Контент</span>
+                  <div class="board-labels">
+                    <span class="board-label tone-success">Контент</span>
                   </div>
                   <h4 class="board-card-title">Тексты писем о смене тарифа</h4>
-                  <p class="text-xs text-fg-muted">Три варианта: повышение, понижение и автопродление.</p>
+                  <p class="board-card-text">Три варианта: повышение, понижение и автопродление.</p>
                   <div class="board-card-meta">
                     <span><i data-icon="calendar"></i>20 дек</span>
                     <span><i data-icon="message"></i>2</span>
@@ -324,26 +310,22 @@
               </div>
             </section>
 
-            <!-- Готово -->
             <section class="board-column" aria-labelledby="col-done">
               <header class="board-column-header">
                 <span class="board-column-dot tone-success"></span>
                 <h3 id="col-done">Готово</h3>
-                <span class="badge tone-success">3</span>
+                <span class="board-column-count">3</span>
                 <button class="btn btn-ghost btn-icon btn-sm tone-neutral" aria-label="Добавить задачу в колонку «Готово»" data-rose-modal-open="new-task"><i data-icon="plus"></i></button>
               </header>
               <div class="board-cards">
-                <article class="board-card">
-                  <div class="flex flex-wrap gap-1.5">
-                    <span class="badge tone-warning">Бэкенд</span>
+                <article class="board-card" data-done>
+                  <div class="board-labels">
+                    <span class="board-label tone-neutral">Бэкенд</span>
                   </div>
                   <h4 class="board-card-title">Миграция базы клиентов на новую схему</h4>
-                  <p class="text-xs text-fg-muted">Миграция прошла без простоя, откат не потребовался.</p>
-                  <div class="grid gap-1.5">
-                    <div class="flex items-center justify-between text-xs text-fg-subtle">
-                      <span class="inline-flex items-center gap-1"><i data-icon="check-double" class="size-3.5"></i>Чек-лист</span>
-                      <span class="numeric">6/6</span>
-                    </div>
+                  <p class="board-card-text">Миграция прошла без простоя, откат не потребовался.</p>
+                  <div class="board-progress">
+                    <span class="board-progress-label"><i data-icon="check-double"></i>Чек-лист</span><span class="numeric">6/6</span>
                     <div class="progress progress-sm tone-success" role="progressbar" aria-label="Выполнено 6 из 6 пунктов" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" style="--value: 100%"><div class="progress-bar"></div></div>
                   </div>
                   <div class="board-card-meta">
@@ -355,9 +337,9 @@
                   </div>
                 </article>
 
-                <article class="board-card">
-                  <div class="flex flex-wrap gap-1.5">
-                    <span class="badge tone-brand">Фронтенд</span>
+                <article class="board-card" data-done>
+                  <div class="board-labels">
+                    <span class="board-label tone-info">Фронтенд</span>
                   </div>
                   <h4 class="board-card-title">Адаптивная вёрстка боковой панели</h4>
                   <div class="board-card-meta">
@@ -370,12 +352,12 @@
                   </div>
                 </article>
 
-                <article class="board-card">
-                  <div class="flex flex-wrap gap-1.5">
-                    <span class="badge tone-success">Контент</span>
+                <article class="board-card" data-done>
+                  <div class="board-labels">
+                    <span class="board-label tone-success">Контент</span>
                   </div>
                   <h4 class="board-card-title">Руководство по импорту товаров</h4>
-                  <p class="text-xs text-fg-muted">Пошаговая инструкция с шаблоном файла для загрузки.</p>
+                  <p class="board-card-text">Пошаговая инструкция с шаблоном файла для загрузки.</p>
                   <div class="board-card-meta">
                     <span class="text-(--rose-success-soft-fg)"><i data-icon="circle-check"></i>9 дек</span>
                     <span><i data-icon="paperclip"></i>1</span>
@@ -384,6 +366,8 @@
                     </div>
                   </div>
                 </article>
+
+                <div class="board-drop">Перетащите задачу сюда, чтобы закрыть</div>
               </div>
             </section>
           </div>

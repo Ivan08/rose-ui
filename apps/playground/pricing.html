@@ -18,7 +18,7 @@
                 </ol>
               </nav>
               <h1 class="page-title">Тарифы</h1>
-              <p class="page-subtitle">Текущий план — «Команда», продлевается 12 января 2027</p>
+              <p class="page-subtitle">Сейчас у вас «Старт» — до 3 участников, продлевается 12 января 2027</p>
             </div>
             <div class="page-actions">
               <button class="btn btn-outline tone-neutral" data-rose-toast='{"title":"Запрос отправлен","text":"Менеджер свяжется с вами в течение рабочего дня","tone":"success"}'><i data-icon="headphones"></i>Связаться с отделом продаж</button>
@@ -27,120 +27,100 @@
 
           <div data-pricing>
             <!-- Вступление и переключатель периода -->
-            <section class="mx-auto max-w-2xl text-center" aria-labelledby="pricing-intro">
-              <span class="badge badge-dot tone-brand"><span class="numeric">14 дней</span> бесплатно на любом тарифе</span>
-              <h2 class="mt-4 text-balance text-3xl font-semibold tracking-tight sm:text-4xl" id="pricing-intro">Простые тарифы без скрытых платежей</h2>
-              <p class="mt-3 text-base text-fg-muted">
-                Начните с малого и переходите на следующий план, когда команда вырастет. Менять тариф и отменять
-                подписку можно в любой момент.
-              </p>
-              <div class="mt-6 flex justify-center">
-                <div class="btn-group" role="group" aria-label="Период оплаты" data-rose-toggle data-pricing-period>
-                  <button type="button" class="btn btn-outline tone-neutral aria-pressed:tone-brand" data-value="month" aria-pressed="true">Ежемесячно</button>
-                  <button type="button" class="btn btn-outline tone-neutral aria-pressed:tone-brand" data-value="year" aria-pressed="false">
-                    Ежегодно<span class="badge badge-solid tone-success">−20%</span>
-                  </button>
-                </div>
+            <header class="plans-intro" aria-labelledby="pricing-intro">
+              <div class="plans-intro-text">
+                <span class="badge badge-dot tone-neutral"><span class="numeric">14 дней</span> бесплатно на любом тарифе</span>
+                <h2 class="plans-title" id="pricing-intro">Простые тарифы без скрытых платежей</h2>
+                <p class="plans-lead">
+                  Начните с малого и переходите на следующий план, когда команда вырастет. Менять тариф и отменять
+                  подписку можно в любой момент.
+                </p>
               </div>
-            </section>
+              <div class="btn-group" role="group" aria-label="Период оплаты" data-rose-toggle data-pricing-period>
+                <button type="button" class="btn btn-outline tone-neutral" data-value="month" aria-pressed="true">Ежемесячно</button>
+                <button type="button" class="btn btn-outline tone-neutral" data-value="year" aria-pressed="false">
+                  Ежегодно<span class="badge badge-solid tone-success">−20%</span>
+                </button>
+              </div>
+            </header>
 
             <!-- Тарифные планы -->
-            <div class="mx-auto mt-10 grid max-w-md gap-6 lg:mt-12 lg:max-w-6xl lg:grid-cols-3">
-              <!-- Старт -->
-              <article class="card" aria-labelledby="plan-start">
-                <div class="card-body flex flex-col gap-6">
-                  <div>
-                    <div class="flex items-center gap-3">
-                      <span class="icon-tile tone-neutral"><i data-icon="flag"></i></span>
-                      <h3 class="text-lg font-semibold" id="plan-start">Старт</h3>
-                    </div>
-                    <p class="mt-3 text-fg-muted lg:min-h-10">Для небольших команд и первых проектов.</p>
-                  </div>
-                  <div>
-                    <p class="flex items-baseline gap-1.5">
-                      <span class="numeric text-4xl font-semibold tracking-tight" data-month="990" data-year="792">990</span>
-                      <span class="text-xl font-medium">₽</span>
-                      <span class="text-fg-muted">/мес</span>
-                    </p>
-                    <p class="numeric mt-1 min-h-4 text-xs text-fg-subtle" data-month="Оплата ежемесячно" data-year="9&#8239;504&nbsp;₽ за год · экономия 2&#8239;376&nbsp;₽">Оплата ежемесячно</p>
-                  </div>
-                  <button class="btn btn-outline btn-lg btn-block tone-neutral" data-rose-toast='{"title":"Выбран тариф «Старт»","text":"Переход к оформлению подписки","tone":"success"}'>Выбрать «Старт»</button>
-                  <hr class="divider" />
-                  <ul class="grid gap-3" aria-label="Возможности тарифа «Старт»">
-                    <li class="flex items-start gap-2.5"><i data-icon="check" class="mt-0.5 size-[1.125rem] shrink-0 text-(--rose-brand-soft-fg)"></i><span>До <span class="numeric font-medium">3</span> участников</span></li>
-                    <li class="flex items-start gap-2.5"><i data-icon="check" class="mt-0.5 size-[1.125rem] shrink-0 text-(--rose-brand-soft-fg)"></i><span><span class="numeric font-medium">5</span> проектов</span></li>
-                    <li class="flex items-start gap-2.5"><i data-icon="check" class="mt-0.5 size-[1.125rem] shrink-0 text-(--rose-brand-soft-fg)"></i><span><span class="numeric font-medium">5 ГБ</span> хранилища</span></li>
-                    <li class="flex items-start gap-2.5"><i data-icon="check" class="mt-0.5 size-[1.125rem] shrink-0 text-(--rose-brand-soft-fg)"></i><span>Базовая аналитика</span></li>
-                    <li class="flex items-start gap-2.5"><i data-icon="check" class="mt-0.5 size-[1.125rem] shrink-0 text-(--rose-brand-soft-fg)"></i><span>Поддержка по e-mail</span></li>
-                    <li class="flex items-start gap-2.5 text-fg-subtle"><i data-icon="x" class="mt-0.5 size-[1.125rem] shrink-0"></i><span>Экспорт отчётов</span></li>
-                    <li class="flex items-start gap-2.5 text-fg-subtle"><i data-icon="x" class="mt-0.5 size-[1.125rem] shrink-0"></i><span>Интеграции и API</span></li>
-                  </ul>
+            <div class="plans mt-10 lg:mt-12">
+              <!-- Старт (текущий) -->
+              <article class="card plan" aria-labelledby="plan-start">
+                <div class="plan-head">
+                  <span class="icon-tile tone-neutral"><i data-icon="flag"></i></span>
+                  <h3 class="plan-name" id="plan-start">Старт</h3>
+                  <span class="plan-flag">Ваш тариф</span>
                 </div>
+                <p class="plan-desc">Для небольших команд и первых проектов.</p>
+                <p class="plan-price">
+                  <span class="plan-amount" data-month="990" data-year="792">990</span>
+                  <span class="plan-currency">₽</span>
+                  <span class="plan-period">/мес</span>
+                </p>
+                <p class="plan-note" data-month="Оплата ежемесячно" data-year="9&#8239;504&nbsp;₽ за год · экономия 2&#8239;376&nbsp;₽">Оплата ежемесячно</p>
+                <button class="btn btn-outline btn-lg btn-block tone-neutral" disabled>Текущий тариф</button>
+                <ul class="plan-features" aria-label="Возможности тарифа «Старт»">
+                  <li><i data-icon="check"></i><span>До <span class="numeric font-medium">3</span> участников</span></li>
+                  <li><i data-icon="check"></i><span><span class="numeric font-medium">5</span> проектов</span></li>
+                  <li><i data-icon="check"></i><span><span class="numeric font-medium">5 ГБ</span> хранилища</span></li>
+                  <li><i data-icon="check"></i><span>Базовая аналитика</span></li>
+                  <li><i data-icon="check"></i><span>Поддержка по e-mail</span></li>
+                  <li data-off><i data-icon="x"></i><span>Экспорт отчётов</span></li>
+                  <li data-off><i data-icon="x"></i><span>Интеграции и API</span></li>
+                </ul>
               </article>
 
               <!-- Команда (рекомендуемый) -->
-              <article class="card border-(--rose-brand-solid) shadow-(--shadow-pop) ring-1 ring-(--rose-brand-solid)" aria-labelledby="plan-team">
-                <span class="badge badge-solid tone-brand absolute -top-3 left-1/2 -translate-x-1/2"><i data-icon="sparkles"></i>Популярный</span>
-                <div class="card-body flex flex-col gap-6">
-                  <div>
-                    <div class="flex items-center gap-3">
-                      <span class="icon-tile"><i data-icon="users"></i></span>
-                      <h3 class="text-lg font-semibold" id="plan-team">Команда</h3>
-                    </div>
-                    <p class="mt-3 text-fg-muted lg:min-h-10">Для растущих отделов: больше мест, отчёты и интеграции.</p>
-                  </div>
-                  <div>
-                    <p class="flex items-baseline gap-1.5">
-                      <span class="numeric text-4xl font-semibold tracking-tight" data-month="2&#8239;490" data-year="1&#8239;992">2&#8239;490</span>
-                      <span class="text-xl font-medium">₽</span>
-                      <span class="text-fg-muted">/мес</span>
-                    </p>
-                    <p class="numeric mt-1 min-h-4 text-xs text-fg-subtle" data-month="Оплата ежемесячно" data-year="23&#8239;904&nbsp;₽ за год · экономия 5&#8239;976&nbsp;₽">Оплата ежемесячно</p>
-                  </div>
-                  <button class="btn btn-lg btn-block" data-rose-toast='{"title":"Выбран тариф «Команда»","text":"Переход к оформлению подписки","tone":"success"}'>Выбрать «Команда»</button>
-                  <hr class="divider" />
-                  <ul class="grid gap-3" aria-label="Возможности тарифа «Команда»">
-                    <li class="flex items-start gap-2.5"><i data-icon="check" class="mt-0.5 size-[1.125rem] shrink-0 text-(--rose-brand-soft-fg)"></i><span>До <span class="numeric font-medium">25</span> участников</span></li>
-                    <li class="flex items-start gap-2.5"><i data-icon="check" class="mt-0.5 size-[1.125rem] shrink-0 text-(--rose-brand-soft-fg)"></i><span>Безлимитные проекты</span></li>
-                    <li class="flex items-start gap-2.5"><i data-icon="check" class="mt-0.5 size-[1.125rem] shrink-0 text-(--rose-brand-soft-fg)"></i><span><span class="numeric font-medium">100 ГБ</span> хранилища</span></li>
-                    <li class="flex items-start gap-2.5"><i data-icon="check" class="mt-0.5 size-[1.125rem] shrink-0 text-(--rose-brand-soft-fg)"></i><span>Расширенная аналитика</span></li>
-                    <li class="flex items-start gap-2.5"><i data-icon="check" class="mt-0.5 size-[1.125rem] shrink-0 text-(--rose-brand-soft-fg)"></i><span>Экспорт отчётов в PDF и XLSX</span></li>
-                    <li class="flex items-start gap-2.5"><i data-icon="check" class="mt-0.5 size-[1.125rem] shrink-0 text-(--rose-brand-soft-fg)"></i><span>Интеграции и API</span></li>
-                    <li class="flex items-start gap-2.5 text-fg-subtle"><i data-icon="x" class="mt-0.5 size-[1.125rem] shrink-0"></i><span>SSO и журнал аудита</span></li>
-                  </ul>
+              <article class="card plan plan-featured card-feature" aria-labelledby="plan-team">
+                <div class="plan-head">
+                  <span class="icon-tile tone-neutral"><i data-icon="users"></i></span>
+                  <h3 class="plan-name" id="plan-team">Команда</h3>
+                  <span class="plan-flag"><i data-icon="sparkles"></i>Популярный</span>
                 </div>
+                <p class="plan-desc">Для растущих отделов: больше мест, отчёты и интеграции.</p>
+                <p class="plan-price">
+                  <span class="plan-amount" data-month="2&#8239;490" data-year="1&#8239;992">2&#8239;490</span>
+                  <span class="plan-currency">₽</span>
+                  <span class="plan-period">/мес</span>
+                </p>
+                <p class="plan-note" data-month="Оплата ежемесячно" data-year="23&#8239;904&nbsp;₽ за год · экономия 5&#8239;976&nbsp;₽">Оплата ежемесячно</p>
+                <button class="btn btn-lg btn-block" data-rose-toast='{"title":"Выбран тариф «Команда»","text":"Переход к оформлению подписки","tone":"success"}'>Перейти на «Команда»</button>
+                <ul class="plan-features" aria-label="Возможности тарифа «Команда»">
+                  <li><i data-icon="check"></i><span>До <span class="numeric font-medium">25</span> участников</span></li>
+                  <li><i data-icon="check"></i><span>Безлимитные проекты</span></li>
+                  <li><i data-icon="check"></i><span><span class="numeric font-medium">100 ГБ</span> хранилища</span></li>
+                  <li><i data-icon="check"></i><span>Расширенная аналитика</span></li>
+                  <li><i data-icon="check"></i><span>Экспорт отчётов в PDF и XLSX</span></li>
+                  <li><i data-icon="check"></i><span>Интеграции и API</span></li>
+                  <li data-off><i data-icon="x"></i><span>SSO и журнал аудита</span></li>
+                </ul>
               </article>
 
               <!-- Бизнес -->
-              <article class="card" aria-labelledby="plan-business">
-                <div class="card-body flex flex-col gap-6">
-                  <div>
-                    <div class="flex items-center gap-3">
-                      <span class="icon-tile tone-neutral"><i data-icon="building"></i></span>
-                      <h3 class="text-lg font-semibold" id="plan-business">Бизнес</h3>
-                    </div>
-                    <p class="mt-3 text-fg-muted lg:min-h-10">Для компаний с требованиями к безопасности и SLA.</p>
-                  </div>
-                  <div>
-                    <p class="flex items-baseline gap-1.5">
-                      <span class="numeric text-4xl font-semibold tracking-tight" data-month="5&#8239;990" data-year="4&#8239;792">5&#8239;990</span>
-                      <span class="text-xl font-medium">₽</span>
-                      <span class="text-fg-muted">/мес</span>
-                    </p>
-                    <p class="numeric mt-1 min-h-4 text-xs text-fg-subtle" data-month="Оплата ежемесячно" data-year="57&#8239;504&nbsp;₽ за год · экономия 14&#8239;376&nbsp;₽">Оплата ежемесячно</p>
-                  </div>
-                  <button class="btn btn-outline btn-lg btn-block tone-neutral" data-rose-toast='{"title":"Выбран тариф «Бизнес»","text":"Переход к оформлению подписки","tone":"success"}'>Выбрать «Бизнес»</button>
-                  <hr class="divider" />
-                  <ul class="grid gap-3" aria-label="Возможности тарифа «Бизнес»">
-                    <li class="flex items-start gap-2.5"><i data-icon="check" class="mt-0.5 size-[1.125rem] shrink-0 text-(--rose-brand-soft-fg)"></i><span>Безлимит участников</span></li>
-                    <li class="flex items-start gap-2.5"><i data-icon="check" class="mt-0.5 size-[1.125rem] shrink-0 text-(--rose-brand-soft-fg)"></i><span>Безлимитные проекты</span></li>
-                    <li class="flex items-start gap-2.5"><i data-icon="check" class="mt-0.5 size-[1.125rem] shrink-0 text-(--rose-brand-soft-fg)"></i><span><span class="numeric font-medium">1 ТБ</span> хранилища</span></li>
-                    <li class="flex items-start gap-2.5"><i data-icon="check" class="mt-0.5 size-[1.125rem] shrink-0 text-(--rose-brand-soft-fg)"></i><span>Расширенная аналитика</span></li>
-                    <li class="flex items-start gap-2.5"><i data-icon="check" class="mt-0.5 size-[1.125rem] shrink-0 text-(--rose-brand-soft-fg)"></i><span>Экспорт и API без лимитов</span></li>
-                    <li class="flex items-start gap-2.5"><i data-icon="check" class="mt-0.5 size-[1.125rem] shrink-0 text-(--rose-brand-soft-fg)"></i><span>SSO (SAML) и журнал аудита</span></li>
-                    <li class="flex items-start gap-2.5"><i data-icon="check" class="mt-0.5 size-[1.125rem] shrink-0 text-(--rose-brand-soft-fg)"></i><span>Личный менеджер и SLA <span class="numeric">99,9%</span></span></li>
-                  </ul>
+              <article class="card plan" aria-labelledby="plan-business">
+                <div class="plan-head">
+                  <span class="icon-tile tone-neutral"><i data-icon="building"></i></span>
+                  <h3 class="plan-name" id="plan-business">Бизнес</h3>
                 </div>
+                <p class="plan-desc">Для компаний с требованиями к безопасности и SLA.</p>
+                <p class="plan-price">
+                  <span class="plan-amount" data-month="5&#8239;990" data-year="4&#8239;792">5&#8239;990</span>
+                  <span class="plan-currency">₽</span>
+                  <span class="plan-period">/мес</span>
+                </p>
+                <p class="plan-note" data-month="Оплата ежемесячно" data-year="57&#8239;504&nbsp;₽ за год · экономия 14&#8239;376&nbsp;₽">Оплата ежемесячно</p>
+                <button class="btn btn-outline btn-lg btn-block tone-neutral" data-rose-toast='{"title":"Выбран тариф «Бизнес»","text":"Переход к оформлению подписки","tone":"success"}'>Выбрать «Бизнес»</button>
+                <ul class="plan-features" aria-label="Возможности тарифа «Бизнес»">
+                  <li><i data-icon="check"></i><span>Безлимит участников</span></li>
+                  <li><i data-icon="check"></i><span>Безлимитные проекты</span></li>
+                  <li><i data-icon="check"></i><span><span class="numeric font-medium">1 ТБ</span> хранилища</span></li>
+                  <li><i data-icon="check"></i><span>Расширенная аналитика</span></li>
+                  <li><i data-icon="check"></i><span>Экспорт и API без лимитов</span></li>
+                  <li><i data-icon="check"></i><span>SSO (SAML) и журнал аудита</span></li>
+                  <li><i data-icon="check"></i><span>Личный менеджер и SLA <span class="numeric">99,9%</span></span></li>
+                </ul>
               </article>
             </div>
 
@@ -152,107 +132,113 @@
           </div>
 
           <!-- Сравнение тарифов -->
-          <section class="mx-auto mt-12 max-w-6xl lg:mt-16" aria-labelledby="compare-title">
-            <div class="mb-4 text-center">
-              <h2 class="text-2xl font-semibold tracking-tight" id="compare-title">Сравнение тарифов</h2>
+          <section class="mt-12 lg:mt-16" aria-labelledby="compare-title">
+            <div class="mb-5">
+              <h2 class="section-title text-2xl" id="compare-title">Сравнение тарифов</h2>
               <p class="mt-1 text-fg-muted">Все возможности по планам в одной таблице</p>
             </div>
             <div class="card">
               <div class="table-wrap">
-                <table class="table min-w-[40rem]">
+                <table class="table compare min-w-[40rem]">
                   <caption class="sr-only">Сравнение возможностей тарифов «Старт», «Команда» и «Бизнес»</caption>
+                  <colgroup>
+                    <col class="w-2/5" />
+                    <col />
+                    <col data-featured />
+                    <col />
+                  </colgroup>
                   <thead>
                     <tr>
-                      <th scope="col" class="w-2/5">Возможности</th>
-                      <th scope="col" class="text-center">Старт</th>
-                      <th scope="col" class="text-center text-(--rose-brand-soft-fg)">Команда</th>
-                      <th scope="col" class="text-center">Бизнес</th>
+                      <th scope="col">Возможности</th>
+                      <th scope="col">Старт</th>
+                      <th scope="col" data-featured>Команда</th>
+                      <th scope="col">Бизнес</th>
                     </tr>
                   </thead>
                   <tbody>
                     <tr>
-                      <th scope="colgroup" colspan="4" class="text-fg">Участники и проекты</th>
+                      <th scope="colgroup" colspan="4" class="compare-group">Участники и проекты</th>
                     </tr>
                     <tr>
                       <td>Участников</td>
-                      <td class="numeric text-center">до 3</td>
-                      <td class="numeric text-center">до 25</td>
-                      <td class="text-center">Без лимита</td>
+                      <td class="numeric">до 3</td>
+                      <td class="numeric">до 25</td>
+                      <td>Без лимита</td>
                     </tr>
                     <tr>
                       <td>Проектов</td>
-                      <td class="numeric text-center">5</td>
-                      <td class="text-center">Без лимита</td>
-                      <td class="text-center">Без лимита</td>
+                      <td class="numeric">5</td>
+                      <td>Без лимита</td>
+                      <td>Без лимита</td>
                     </tr>
                     <tr>
                       <td>Хранилище</td>
-                      <td class="numeric text-center">5 ГБ</td>
-                      <td class="numeric text-center">100 ГБ</td>
-                      <td class="numeric text-center">1 ТБ</td>
+                      <td class="numeric">5 ГБ</td>
+                      <td class="numeric">100 ГБ</td>
+                      <td class="numeric">1 ТБ</td>
                     </tr>
                     <tr>
-                      <th scope="colgroup" colspan="4" class="text-fg">Аналитика и данные</th>
+                      <th scope="colgroup" colspan="4" class="compare-group">Аналитика и данные</th>
                     </tr>
                     <tr>
                       <td>Базовые отчёты</td>
-                      <td><i data-icon="check" class="mx-auto size-5 text-(--rose-brand-soft-fg)" aria-label="Включено"></i></td>
-                      <td><i data-icon="check" class="mx-auto size-5 text-(--rose-brand-soft-fg)" aria-label="Включено"></i></td>
-                      <td><i data-icon="check" class="mx-auto size-5 text-(--rose-brand-soft-fg)" aria-label="Включено"></i></td>
+                      <td><i data-icon="check" aria-label="Включено"></i></td>
+                      <td><i data-icon="check" aria-label="Включено"></i></td>
+                      <td><i data-icon="check" aria-label="Включено"></i></td>
                     </tr>
                     <tr>
                       <td>Расширенная аналитика и дашборды</td>
-                      <td><i data-icon="minus" class="mx-auto size-5 text-fg-subtle" aria-label="Недоступно"></i></td>
-                      <td><i data-icon="check" class="mx-auto size-5 text-(--rose-brand-soft-fg)" aria-label="Включено"></i></td>
-                      <td><i data-icon="check" class="mx-auto size-5 text-(--rose-brand-soft-fg)" aria-label="Включено"></i></td>
+                      <td><i data-icon="minus" aria-label="Недоступно"></i></td>
+                      <td><i data-icon="check" aria-label="Включено"></i></td>
+                      <td><i data-icon="check" aria-label="Включено"></i></td>
                     </tr>
                     <tr>
                       <td>Экспорт в PDF и XLSX</td>
-                      <td><i data-icon="minus" class="mx-auto size-5 text-fg-subtle" aria-label="Недоступно"></i></td>
-                      <td><i data-icon="check" class="mx-auto size-5 text-(--rose-brand-soft-fg)" aria-label="Включено"></i></td>
-                      <td><i data-icon="check" class="mx-auto size-5 text-(--rose-brand-soft-fg)" aria-label="Включено"></i></td>
+                      <td><i data-icon="minus" aria-label="Недоступно"></i></td>
+                      <td><i data-icon="check" aria-label="Включено"></i></td>
+                      <td><i data-icon="check" aria-label="Включено"></i></td>
                     </tr>
                     <tr>
                       <td>Интеграции и API</td>
-                      <td><i data-icon="minus" class="mx-auto size-5 text-fg-subtle" aria-label="Недоступно"></i></td>
-                      <td class="numeric text-center">10 000 запросов в день</td>
-                      <td class="text-center">Без лимита</td>
+                      <td><i data-icon="minus" aria-label="Недоступно"></i></td>
+                      <td class="numeric">10 000 запросов в день</td>
+                      <td>Без лимита</td>
                     </tr>
                     <tr>
-                      <th scope="colgroup" colspan="4" class="text-fg">Безопасность</th>
+                      <th scope="colgroup" colspan="4" class="compare-group">Безопасность</th>
                     </tr>
                     <tr>
                       <td>Двухфакторная аутентификация</td>
-                      <td><i data-icon="check" class="mx-auto size-5 text-(--rose-brand-soft-fg)" aria-label="Включено"></i></td>
-                      <td><i data-icon="check" class="mx-auto size-5 text-(--rose-brand-soft-fg)" aria-label="Включено"></i></td>
-                      <td><i data-icon="check" class="mx-auto size-5 text-(--rose-brand-soft-fg)" aria-label="Включено"></i></td>
+                      <td><i data-icon="check" aria-label="Включено"></i></td>
+                      <td><i data-icon="check" aria-label="Включено"></i></td>
+                      <td><i data-icon="check" aria-label="Включено"></i></td>
                     </tr>
                     <tr>
                       <td>SSO (SAML)</td>
-                      <td><i data-icon="minus" class="mx-auto size-5 text-fg-subtle" aria-label="Недоступно"></i></td>
-                      <td><i data-icon="minus" class="mx-auto size-5 text-fg-subtle" aria-label="Недоступно"></i></td>
-                      <td><i data-icon="check" class="mx-auto size-5 text-(--rose-brand-soft-fg)" aria-label="Включено"></i></td>
+                      <td><i data-icon="minus" aria-label="Недоступно"></i></td>
+                      <td><i data-icon="minus" aria-label="Недоступно"></i></td>
+                      <td><i data-icon="check" aria-label="Включено"></i></td>
                     </tr>
                     <tr>
                       <td>Журнал аудита</td>
-                      <td><i data-icon="minus" class="mx-auto size-5 text-fg-subtle" aria-label="Недоступно"></i></td>
-                      <td><i data-icon="minus" class="mx-auto size-5 text-fg-subtle" aria-label="Недоступно"></i></td>
-                      <td class="numeric text-center">хранение 12 мес.</td>
+                      <td><i data-icon="minus" aria-label="Недоступно"></i></td>
+                      <td><i data-icon="minus" aria-label="Недоступно"></i></td>
+                      <td class="numeric">хранение 12 мес.</td>
                     </tr>
                     <tr>
-                      <th scope="colgroup" colspan="4" class="text-fg">Поддержка</th>
+                      <th scope="colgroup" colspan="4" class="compare-group">Поддержка</th>
                     </tr>
                     <tr>
                       <td>Поддержка</td>
-                      <td class="text-center">E-mail</td>
-                      <td class="text-center">E-mail и чат</td>
-                      <td class="text-center">24/7 и личный менеджер</td>
+                      <td>E-mail</td>
+                      <td>E-mail и чат</td>
+                      <td>24/7 и личный менеджер</td>
                     </tr>
                     <tr>
                       <td>Гарантия доступности (SLA)</td>
-                      <td><i data-icon="minus" class="mx-auto size-5 text-fg-subtle" aria-label="Недоступно"></i></td>
-                      <td><i data-icon="minus" class="mx-auto size-5 text-fg-subtle" aria-label="Недоступно"></i></td>
-                      <td class="numeric text-center">99,9%</td>
+                      <td><i data-icon="minus" aria-label="Недоступно"></i></td>
+                      <td><i data-icon="minus" aria-label="Недоступно"></i></td>
+                      <td class="numeric">99,9%</td>
                     </tr>
                   </tbody>
                 </table>
@@ -262,8 +248,8 @@
 
           <!-- Частые вопросы -->
           <section class="mx-auto mt-12 max-w-3xl lg:mt-16" aria-labelledby="faq-title">
-            <div class="mb-4 text-center">
-              <h2 class="text-2xl font-semibold tracking-tight" id="faq-title">Частые вопросы</h2>
+            <div class="mb-5">
+              <h2 class="section-title text-2xl" id="faq-title">Частые вопросы</h2>
               <p class="mt-1 text-fg-muted">Не нашли ответ? Напишите нам — отвечаем в течение рабочего дня.</p>
             </div>
             <div class="accordion">

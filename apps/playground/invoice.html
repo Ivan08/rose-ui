@@ -9,7 +9,7 @@
       <div class="app-content">
         <!-- @include topbar.html -->
         <main class="page">
-          <div class="page-header">
+          <div class="page-header print:hidden">
             <div>
               <nav aria-label="Хлебные крошки">
                 <ol class="breadcrumb mb-2">
@@ -30,63 +30,59 @@
 
           <div class="grid gap-4 md:gap-6 lg:grid-cols-3">
             <!-- Печатная форма счёта -->
-            <article class="card lg:col-span-2 print:col-span-3 print:shadow-none" aria-labelledby="inv-title">
-              <div class="card-body">
-                <div class="flex flex-wrap items-start justify-between gap-4">
-                  <div class="flex items-center gap-3">
-                    <span class="sidebar-logo size-11 rounded-xl"><i data-icon="rose" class="size-6"></i></span>
-                    <div>
-                      <p class="font-semibold">ООО «Роза Ветров»</p>
-                      <p class="text-xs text-fg-muted">Разработка интерфейсов и дизайн-систем</p>
-                    </div>
-                  </div>
-                  <div class="sm:text-right">
-                    <p class="text-xs font-medium uppercase tracking-wide text-fg-subtle">Счёт на оплату</p>
-                    <h2 class="mt-1 text-xl font-semibold" id="inv-title">№ INV-2026-0142</h2>
-                    <span class="badge badge-dot tone-warning mt-2">Ожидает оплаты</span>
+            <article class="doc lg:col-span-2 print:col-span-3" aria-labelledby="inv-title">
+              <header class="doc-head">
+                <div class="doc-brand">
+                  <span class="sidebar-logo size-11 rounded-xl"><i data-icon="rose" class="size-6"></i></span>
+                  <div>
+                    <p class="font-semibold">ООО «Роза Ветров»</p>
+                    <p class="text-xs text-fg-muted">Разработка интерфейсов и дизайн-систем</p>
                   </div>
                 </div>
-
-                <hr class="divider my-6" />
-
-                <div class="grid gap-6 sm:grid-cols-2">
-                  <section aria-labelledby="inv-seller">
-                    <h3 class="text-xs font-medium uppercase tracking-wide text-fg-subtle" id="inv-seller">Поставщик</h3>
-                    <p class="mt-2 font-medium">ООО «Роза Ветров»</p>
-                    <p class="numeric mt-1 text-fg-muted">ИНН 7701234567 · КПП 770101001</p>
-                    <p class="mt-1 text-fg-muted">101000, г. Москва, ул. Мясницкая, д. 24/7, стр. 3, офис 12</p>
-                    <p class="mt-1 text-fg-muted">billing@rosevetrov.ru</p>
-                  </section>
-                  <section aria-labelledby="inv-buyer">
-                    <h3 class="text-xs font-medium uppercase tracking-wide text-fg-subtle" id="inv-buyer">Покупатель</h3>
-                    <p class="mt-2 font-medium">ООО «Вектор»</p>
-                    <p class="numeric mt-1 text-fg-muted">ИНН 7812345678 · КПП 781201001</p>
-                    <p class="mt-1 text-fg-muted">191036, г. Санкт-Петербург, Невский пр-т, д. 90/92, офис 305</p>
-                    <p class="mt-1 text-fg-muted">billing@vector.ru</p>
-                  </section>
+                <div class="doc-id">
+                  <p class="doc-kind">Счёт на оплату</p>
+                  <h2 class="doc-title" id="inv-title">№ INV-2026-0142</h2>
+                  <span class="badge badge-dot tone-warning">Ожидает оплаты</span>
                 </div>
+              </header>
 
-                <dl class="desc-list mt-6 rounded-xl border border-line px-4">
-                  <div>
-                    <dt>Выставлен</dt>
-                    <dd class="numeric">10 декабря 2026</dd>
-                  </div>
-                  <div>
-                    <dt>Срок оплаты</dt>
-                    <dd class="numeric">24 декабря 2026 <span class="ml-1 font-normal text-fg-muted">· осталось 8 дней</span></dd>
-                  </div>
-                  <div>
-                    <dt>Основание</dt>
-                    <dd>Договор № 17/2026 от 1 марта 2026</dd>
-                  </div>
-                  <div>
-                    <dt>Условия</dt>
-                    <dd>Предоплата 40%, остаток — до 24 декабря</dd>
-                  </div>
-                </dl>
+              <div class="doc-parties">
+                <section class="doc-party" aria-labelledby="inv-seller">
+                  <h3 class="doc-label" id="inv-seller">Поставщик</h3>
+                  <p class="doc-party-name">ООО «Роза Ветров»</p>
+                  <p class="doc-line">ИНН 7701234567 · КПП 770101001</p>
+                  <p class="doc-line">101000, г. Москва, ул. Мясницкая, д. 24/7, стр. 3, офис 12</p>
+                  <p class="doc-line">billing@rosevetrov.ru</p>
+                </section>
+                <section class="doc-party" aria-labelledby="inv-buyer">
+                  <h3 class="doc-label" id="inv-buyer">Покупатель</h3>
+                  <p class="doc-party-name">ООО «Вектор»</p>
+                  <p class="doc-line">ИНН 7812345678 · КПП 781201001</p>
+                  <p class="doc-line">191036, г. Санкт-Петербург, Невский пр-т, д. 90/92, офис 305</p>
+                  <p class="doc-line">billing@vector.ru</p>
+                </section>
               </div>
 
-              <div class="table-wrap">
+              <dl class="doc-meta">
+                <div>
+                  <dt class="doc-label">Выставлен</dt>
+                  <dd>10 декабря 2026</dd>
+                </div>
+                <div>
+                  <dt class="doc-label">Срок оплаты</dt>
+                  <dd>24 декабря 2026 <span class="font-normal text-fg-muted">· осталось 8 дней</span></dd>
+                </div>
+                <div>
+                  <dt class="doc-label">Основание</dt>
+                  <dd>Договор № 17/2026 от 1 марта 2026</dd>
+                </div>
+                <div>
+                  <dt class="doc-label">Условия</dt>
+                  <dd>Предоплата 40%, остаток — до 24 декабря</dd>
+                </div>
+              </dl>
+
+              <div class="doc-table">
                 <table class="table">
                   <caption class="sr-only">Позиции счёта</caption>
                   <thead>
@@ -147,40 +143,45 @@
                 </table>
               </div>
 
-              <div class="card-body border-t border-line">
-                <dl class="ml-auto grid w-full gap-2 sm:max-w-xs">
-                  <div class="flex items-baseline justify-between gap-4">
-                    <dt class="text-fg-muted">Подытог</dt>
-                    <dd class="numeric whitespace-nowrap">191&#8239;504,00&nbsp;₽</dd>
+              <div class="doc-summary">
+                <p class="doc-words">
+                  <span class="doc-label">Сумма прописью</span>
+                  <span>Двести двадцать девять тысяч восемьсот четыре рубля 80 копеек, в том числе НДС 20% — 38&#8239;300,80&nbsp;₽</span>
+                </p>
+                <dl class="doc-totals">
+                  <div>
+                    <dt>Подытог</dt>
+                    <dd>191&#8239;504,00&nbsp;₽</dd>
                   </div>
-                  <div class="flex items-baseline justify-between gap-4">
-                    <dt class="text-fg-muted">НДС 20%</dt>
-                    <dd class="numeric whitespace-nowrap">38&#8239;300,80&nbsp;₽</dd>
+                  <div>
+                    <dt>НДС 20%</dt>
+                    <dd>38&#8239;300,80&nbsp;₽</dd>
                   </div>
-                  <div class="mt-1 flex items-baseline justify-between gap-4 border-t border-line pt-3">
-                    <dt class="font-semibold">Итого к оплате</dt>
-                    <dd class="numeric whitespace-nowrap text-lg font-semibold">229&#8239;804,80&nbsp;₽</dd>
+                  <div class="doc-total">
+                    <dt>Итого к оплате</dt>
+                    <dd>229&#8239;804,80&nbsp;₽</dd>
                   </div>
                 </dl>
               </div>
 
-              <div class="card-body border-t border-line pt-5 sm:pt-6">
-                <div class="rounded-xl bg-surface-2 p-4 text-fg-muted">
-                  <p class="font-medium text-fg">Реквизиты для оплаты</p>
-                  <p class="mt-1">
-                    Р/с 40702810400000012345 в АО «Роза-Банк», БИК 044525999, к/с 30101810400000000999.
-                  </p>
-                  <p class="mt-2 text-xs">
-                    В назначении платежа укажите номер счёта и договора. Счёт действителен до 24 декабря 2026 года;
-                    стоимость указана в рублях, включая НДС 20%.
-                  </p>
-                </div>
+              <section class="doc-note" aria-labelledby="inv-bank">
+                <h3 class="doc-label" id="inv-bank">Реквизиты для оплаты</h3>
+                <p class="font-medium text-fg">Р/с 40702810400000012345 в АО «Роза-Банк», БИК 044525999, к/с 30101810400000000999.</p>
+                <p class="text-xs">
+                  В назначении платежа укажите номер счёта и договора. Счёт действителен до 24 декабря 2026 года;
+                  стоимость указана в рублях, включая НДС 20%.
+                </p>
+              </section>
+
+              <div class="doc-sign">
+                <div class="doc-sign-item"><span class="doc-sign-line"></span><span>Руководитель · И. С. Ветров</span></div>
+                <div class="doc-sign-item"><span class="doc-sign-line"></span><span>Главный бухгалтер · М. А. Лисова</span></div>
               </div>
 
-              <div class="card-footer justify-between text-xs text-fg-muted">
+              <footer class="doc-foot">
                 <span>Спасибо, что работаете с нами!</span>
                 <span>Вопросы по счёту: billing@rosevetrov.ru · +7 495 000-00-00</span>
-              </div>
+              </footer>
             </article>
 
             <!-- Боковая колонка -->

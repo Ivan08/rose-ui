@@ -123,10 +123,16 @@
     .sidebar,
     .sidebar-backdrop,
     .topbar,
+    .subnav,
     .app-footer,
     .toast-region,
     .page-actions {
       display: none !important;
+    }
+
+    /* Бумага белая, а не «камень» или графит: тему на время печати переключает @rose-ui/js */
+    body {
+      background-color: #fff;
     }
 
     .app-content {

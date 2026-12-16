@@ -38,42 +38,42 @@
             <button class="alert-close" data-rose-dismiss aria-label="Закрыть"><i data-icon="x"></i></button>
           </div>
 
-          <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4 md:gap-6">
+          <div class="stat-group sm:grid-cols-2 xl:grid-cols-4">
             <div class="card stat">
-              <div class="stat-icon"><i data-icon="wallet"></i></div>
               <p class="stat-label">Выручка</p>
               <p class="stat-value">2,48 млн ₽</p>
               <div class="stat-footer">
                 <span class="stat-delta" data-trend="up"><i data-icon="trending-up"></i>12,4%</span>
                 к прошлому месяцу
               </div>
+              <svg class="stat-spark" viewBox="0 0 96 28" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,22 8,19 16,21 24,16 32,17 40,13 48,15 56,10 64,12 72,8 80,9 88,5 96,3" /></svg>
             </div>
             <div class="card stat">
-              <div class="stat-icon tone-success"><i data-icon="shopping-cart"></i></div>
               <p class="stat-label">Заказы</p>
               <p class="stat-value">1 284</p>
               <div class="stat-footer">
                 <span class="stat-delta" data-trend="up"><i data-icon="trending-up"></i>8,1%</span>
                 к прошлому месяцу
               </div>
+              <svg class="stat-spark" viewBox="0 0 96 28" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,20 8,21 16,18 24,19 32,15 40,17 48,14 56,15 64,11 72,13 80,10 88,11 96,8" /></svg>
             </div>
             <div class="card stat">
-              <div class="stat-icon tone-info"><i data-icon="users"></i></div>
               <p class="stat-label">Новые клиенты</p>
               <p class="stat-value">312</p>
               <div class="stat-footer">
                 <span class="stat-delta" data-trend="down"><i data-icon="trending-down"></i>3,2%</span>
                 к прошлому месяцу
               </div>
+              <svg class="stat-spark" viewBox="0 0 96 28" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,10 8,8 16,12 24,11 32,14 40,12 48,16 56,15 64,13 72,17 80,16 88,19 96,18" /></svg>
             </div>
             <div class="card stat">
-              <div class="stat-icon tone-warning"><i data-icon="percent"></i></div>
               <p class="stat-label">Конверсия</p>
               <p class="stat-value">4,7%</p>
               <div class="stat-footer">
                 <span class="stat-delta">0,0%</span>
                 без изменений
               </div>
+              <svg class="stat-spark" viewBox="0 0 96 28" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,14 8,15 16,13 24,14 32,15 40,13 48,14 56,12 64,14 72,15 80,13 88,14 96,14" /></svg>
             </div>
           </div>
 
@@ -186,49 +186,21 @@
               </div>
             </div>
 
-            <div class="card">
-              <div class="card-header">
+            <div class="card card-feature">
+              <div class="card-header card-header-plain">
                 <div>
-                  <h2 class="card-title">Цели декабря</h2>
-                  <p class="card-description">Выполнение плана</p>
+                  <h2 class="card-title">Сегодня</h2>
+                  <p class="card-description">Среда, 16 декабря</p>
                 </div>
-                <div class="dropdown" data-rose-dropdown>
-                  <button class="btn btn-ghost btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия">
-                    <i data-icon="ellipsis"></i>
-                  </button>
-                  <div class="dropdown-menu" role="menu" data-align="end">
-                    <button class="dropdown-item" role="menuitem"><i data-icon="pencil"></i>Изменить цели</button>
-                    <button class="dropdown-item" role="menuitem"><i data-icon="refresh"></i>Обновить</button>
-                  </div>
-                </div>
+                <span class="badge">3 события</span>
               </div>
-              <div class="card-body grid content-start gap-5">
-                <div class="grid gap-2">
-                  <div class="flex justify-between"><span>Выручка</span><span class="numeric font-medium">82%</span></div>
-                  <div class="progress" role="progressbar" aria-valuenow="82" aria-valuemin="0" aria-valuemax="100" style="--value: 82%"><div class="progress-bar"></div></div>
-                </div>
-                <div class="grid gap-2">
-                  <div class="flex justify-between"><span>Новые клиенты</span><span class="numeric font-medium">64%</span></div>
-                  <div class="progress tone-info" role="progressbar" aria-valuenow="64" aria-valuemin="0" aria-valuemax="100" style="--value: 64%"><div class="progress-bar"></div></div>
-                </div>
-                <div class="grid gap-2">
-                  <div class="flex justify-between"><span>Удержание</span><span class="numeric font-medium">93%</span></div>
-                  <div class="progress tone-success" role="progressbar" aria-valuenow="93" aria-valuemin="0" aria-valuemax="100" style="--value: 93%"><div class="progress-bar"></div></div>
-                </div>
-                <div class="grid gap-2">
-                  <div class="flex justify-between"><span>Возвраты (лимит)</span><span class="numeric font-medium">41%</span></div>
-                  <div class="progress tone-warning" role="progressbar" aria-valuenow="41" aria-valuemin="0" aria-valuemax="100" style="--value: 41%"><div class="progress-bar"></div></div>
-                </div>
-                <div class="divider"></div>
-                <div class="flex items-center justify-between">
-                  <div class="avatar-group">
-                    <span class="avatar avatar-sm">АК</span>
-                    <span class="avatar avatar-sm bg-(--rose-success-soft) text-(--rose-success-soft-fg)">ДО</span>
-                    <span class="avatar avatar-sm bg-(--rose-info-soft) text-(--rose-info-soft-fg)">ЕБ</span>
-                    <span class="avatar avatar-sm bg-surface-3 text-fg-muted">+4</span>
-                  </div>
-                  <span class="text-xs text-fg-muted">Команда продаж</span>
-                </div>
+              <ul class="card-body agenda">
+                <li><time class="agenda-time">09:30</time><span>Созвон с ООО «Вектор» о продлении</span></li>
+                <li><time class="agenda-time">12:00</time><span>Выгрузка отчёта за ноябрь</span></li>
+                <li><time class="agenda-time">15:45</time><span>Ревью новых тарифов с командой</span></li>
+              </ul>
+              <div class="card-footer">
+                <a class="link-arrow" href="/calendar.html">Весь календарь <i data-icon="arrow-right"></i></a>
               </div>
             </div>
           </div>
@@ -324,39 +296,48 @@
 
             <div class="card">
               <div class="card-header">
-                <h2 class="card-title">Активность</h2>
-                <span class="badge badge-dot tone-success">онлайн</span>
+                <div>
+                  <h2 class="card-title">Цели декабря</h2>
+                  <p class="card-description">Выполнение плана</p>
+                </div>
+                <div class="dropdown" data-rose-dropdown>
+                  <button class="btn btn-ghost btn-icon btn-sm tone-neutral" data-rose-dropdown-trigger aria-label="Действия">
+                    <i data-icon="ellipsis"></i>
+                  </button>
+                  <div class="dropdown-menu" role="menu" data-align="end">
+                    <button class="dropdown-item" role="menuitem"><i data-icon="pencil"></i>Изменить цели</button>
+                    <button class="dropdown-item" role="menuitem"><i data-icon="refresh"></i>Обновить</button>
+                  </div>
+                </div>
               </div>
-              <ul class="list">
-                <li class="list-row">
-                  <span class="avatar avatar-sm" data-status="online">АК</span>
-                  <div class="min-w-0 flex-1">
-                    <p class="truncate"><b class="font-medium">Анна</b> создала счёт #1048</p>
-                    <p class="text-xs text-fg-subtle">5 мин назад</p>
+              <div class="card-body grid content-start gap-5">
+                <div class="grid gap-2">
+                  <div class="flex justify-between"><span>Выручка</span><span class="numeric font-medium">82%</span></div>
+                  <div class="progress" role="progressbar" aria-valuenow="82" aria-valuemin="0" aria-valuemax="100" style="--value: 82%"><div class="progress-bar"></div></div>
+                </div>
+                <div class="grid gap-2">
+                  <div class="flex justify-between"><span>Новые клиенты</span><span class="numeric font-medium">64%</span></div>
+                  <div class="progress tone-info" role="progressbar" aria-valuenow="64" aria-valuemin="0" aria-valuemax="100" style="--value: 64%"><div class="progress-bar"></div></div>
+                </div>
+                <div class="grid gap-2">
+                  <div class="flex justify-between"><span>Удержание</span><span class="numeric font-medium">93%</span></div>
+                  <div class="progress tone-success" role="progressbar" aria-valuenow="93" aria-valuemin="0" aria-valuemax="100" style="--value: 93%"><div class="progress-bar"></div></div>
+                </div>
+                <div class="grid gap-2">
+                  <div class="flex justify-between"><span>Возвраты (лимит)</span><span class="numeric font-medium">41%</span></div>
+                  <div class="progress tone-warning" role="progressbar" aria-valuenow="41" aria-valuemin="0" aria-valuemax="100" style="--value: 41%"><div class="progress-bar"></div></div>
+                </div>
+                <div class="divider"></div>
+                <div class="flex items-center justify-between">
+                  <div class="avatar-group">
+                    <span class="avatar avatar-sm">АК</span>
+                    <span class="avatar avatar-sm bg-(--rose-success-soft) text-(--rose-success-soft-fg)">ДО</span>
+                    <span class="avatar avatar-sm bg-(--rose-info-soft) text-(--rose-info-soft-fg)">ЕБ</span>
+                    <span class="avatar avatar-sm bg-surface-3 text-fg-muted">+4</span>
                   </div>
-                </li>
-                <li class="list-row">
-                  <span class="avatar avatar-sm bg-(--rose-success-soft) text-(--rose-success-soft-fg)" data-status="away">ДО</span>
-                  <div class="min-w-0 flex-1">
-                    <p class="truncate"><b class="font-medium">Дмитрий</b> обновил тарифы</p>
-                    <p class="text-xs text-fg-subtle">32 мин назад</p>
-                  </div>
-                </li>
-                <li class="list-row">
-                  <span class="avatar avatar-sm bg-(--rose-info-soft) text-(--rose-info-soft-fg)" data-status="busy">ЕБ</span>
-                  <div class="min-w-0 flex-1">
-                    <p class="truncate"><b class="font-medium">Елена</b> закрыла тикет #311</p>
-                    <p class="text-xs text-fg-subtle">2 ч назад</p>
-                  </div>
-                </li>
-                <li class="list-row">
-                  <span class="avatar avatar-sm bg-surface-3 text-fg-muted" data-status>СБ</span>
-                  <div class="min-w-0 flex-1">
-                    <p class="truncate"><b class="font-medium">Система</b> сделала резервную копию</p>
-                    <p class="text-xs text-fg-subtle">Сегодня, 04:00</p>
-                  </div>
-                </li>
-              </ul>
+                  <span class="text-xs text-fg-muted">Команда продаж</span>
+                </div>
+              </div>
             </div>
           </div>
         </main>

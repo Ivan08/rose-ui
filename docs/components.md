@@ -9,7 +9,7 @@
 | Каркас | `app`, `sidebar`, `sidebar-header/brand/logo/brand-text/body/footer`, `sidebar-backdrop`, `app-content`, `topbar`, `topbar-search/actions`, `page`, `page-header/title/subtitle/actions`, `app-footer`, `auth`, `auth-card` | `<html data-sidebar="collapsed">`, `<html data-sidebar-open>` |
 | Навигация в сайдбаре | `nav-section`, `nav-heading`, `nav`, `nav-link`, `nav-text`, `nav-caret`, `nav-group` (`<details>`), `nav-sub`, `nav-sublink` | `aria-current="page"` |
 | Кнопка | `btn` + `btn-soft/outline/ghost/link`, `btn-xs/sm/lg`, `btn-icon`, `btn-block`, `btn-group` | `disabled`, `aria-busy`, `aria-pressed` (в группе) |
-| Карточка | `card`, `card-header(-plain)`, `card-title`, `card-description`, `card-actions`, `card-body(-flush)`, `card-footer`, `list`, `list-row` | |
+| Карточка | `card`, `card-header(-plain)`, `card-title`, `card-description`, `card-actions`, `card-body(-flush)`, `card-footer`, `list`, `list-row`, `card-feature` (акцентная, вид задаёт стиль), `agenda` + `agenda-time`, `link-arrow` | |
 | Формы | `field`, `label(-required)`, `hint`, `hint-error`, `input/select/textarea`, `input-sm/lg`, `input-group`, `input-addon`, `choice`, `checkbox`, `radio`, `switch`, `form-grid`, `form-row` | `aria-invalid="true"`, `disabled`, `readonly`, `required` |
 | Бейдж | `badge` + `badge-solid/outline/dot/square` | |
 | Уведомление | `alert(-solid)`, `alert-content/title/text/close` | `data-rose-dismissible` |
@@ -20,7 +20,7 @@
 | Вкладки | `tabs`, `tab-list(-pills)`, `tab`, `tab-panel` | `aria-selected`, `hidden` |
 | Навигация | `breadcrumb`, `pagination`, `page-link`, `page-gap` | `aria-current`, `aria-disabled` |
 | Индикаторы | `progress(-sm/-lg)` + `progress-bar` (`--value`), `spinner(-lg)`, `skeleton`, `kbd`, `empty(-title/-text)`, `divider` | `[data-tooltip]`, `data-tooltip-side="bottom"` |
-| KPI | `stat`, `stat-icon`, `stat-label`, `stat-value`, `stat-footer`, `stat-delta` | `data-trend="up\|down"` |
+| KPI | `stat-group` (ряд плиток), `stat`, `stat-icon`, `stat-label`, `stat-value`, `stat-footer`, `stat-delta`, `stat-spark` (`<svg>` с `<polyline>`) | `data-trend="up\|down"` |
 | Аккордеон | `accordion`, `accordion-item` (`<details>`, общий `name` — открыт только один), `accordion-trigger` (`<summary>`), `accordion-caret`, `accordion-content` | `open` |
 | Лента событий | `timeline`, `timeline-item` (тонируется), `timeline-dot`, `timeline-body/title/meta` | |
 | Шаги | `steps(-vertical)`, `step`, `step-marker`, `step-label` | `data-state="done\|current"` |

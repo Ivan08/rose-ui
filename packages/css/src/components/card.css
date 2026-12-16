@@ -106,4 +106,53 @@
       padding-inline: var(--rose-card-pad);
     }
   }
+
+  /*
+   * Акцентная карточка: <div class="card card-feature">.
+   * Как она выглядит, решает стиль оформления: в «Лепестке» — тёмная графитовая плитка
+   * (внутри неё действуют токены тёмной темы, см. theme.css), в «Рельсе» — обычная карточка.
+   */
+  .card-feature {
+    background-color: var(--rose-feature-bg, var(--color-surface));
+    color: var(--color-fg);
+  }
+
+  /* Повестка: время + событие */
+  .agenda {
+    display: grid;
+    align-content: start;
+    gap: 0.875rem;
+
+    & > li {
+      display: flex;
+      gap: 1rem;
+    }
+  }
+
+  .agenda-time {
+    flex-shrink: 0;
+    min-width: 2.75rem;
+    color: var(--color-fg-subtle);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Ссылка-действие со стрелкой: «Все заказы →» */
+  .link-arrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    font-weight: 600;
+    color: var(--color-fg);
+    text-decoration: none;
+
+    & > svg {
+      width: 1rem;
+      height: 1rem;
+      transition: translate 160ms ease;
+    }
+
+    &:hover > svg {
+      translate: 0.1875rem 0;
+    }
+  }
 }

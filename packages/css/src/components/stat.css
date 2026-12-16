@@ -4,8 +4,12 @@
  *   <div class="stat-icon tone-info"><svg/></div>
  *   <p class="stat-label">Выручка</p>
  *   <p class="stat-value">₽ 1,2 млн</p>
- *   <span class="stat-delta" data-trend="up">+12,4%</span>
+ *   <div class="stat-footer"><span class="stat-delta" data-trend="up">+12,4%</span> к прошлому месяцу</div>
+ *   <svg class="stat-spark" viewBox="0 0 96 28" preserveAspectRatio="none"><polyline points="…"/></svg>
  * </div>
+ *
+ * Плитки кладутся в <div class="stat-group sm:grid-cols-2 xl:grid-cols-4">.
+ * Иконка и спарклайн — необязательные; что из них показывать и как, решает стиль оформления.
  */
 @layer components {
   .stat {
@@ -84,6 +88,36 @@
     & > svg {
       width: 0.875rem;
       height: 0.875rem;
+    }
+  }
+
+  /* Ряд KPI-плиток. Колонки задаются утилитами (sm:grid-cols-2 …), отступы — стилем */
+  .stat-group {
+    display: grid;
+    gap: 1rem;
+
+    @variant md {
+      gap: 1.5rem;
+    }
+  }
+
+  /* Мини-график тренда */
+  .stat-spark {
+    display: block;
+    width: 100%;
+    height: 1.75rem;
+    margin-top: 0.75rem;
+    overflow: visible;
+    color: var(--color-fg-subtle);
+
+    & > polyline,
+    & > path {
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      vector-effect: non-scaling-stroke;
     }
   }
 }

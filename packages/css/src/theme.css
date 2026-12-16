@@ -210,7 +210,9 @@
     --rose-info-line: var(--color-info-200);
   }
 
-  [data-theme='dark'] {
+  /* Тёмные токены действуют и внутри акцентной карточки «Лепестка» (card.css → .card-feature) */
+  [data-theme='dark'],
+  :where(:root:not([data-style='rail'])) .card-feature {
     --color-canvas: var(--color-gray-950);
     --color-surface: var(--color-gray-900);
     --color-surface-2: oklch(0.245 calc(var(--rose-gray-c) * 1.2) var(--rose-gray-h));

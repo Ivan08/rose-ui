@@ -17,9 +17,19 @@
  *     <div class="table-bulk-actions"><button class="btn btn-outline btn-sm tone-neutral">…</button></div>
  *     <button class="btn btn-ghost btn-sm tone-neutral table-bulk-clear" data-rose-table-clear>Снять выделение</button>
  *   </div>
- * Поведение — модуль table из @rose-ui/js (фильтры, поиск, пагинация, выбор строк).
+ * Поведение — модуль table из @rose-ui/js (фильтры, поиск, многоуровневая сортировка, пагинация, выбор строк).
+ *
+ * Скрытые столбцы («Колонки», модуль columns): <th data-col="ключ"> и ячейки столбца получают data-col-off —
+ * display: none для любой таблицы, в том числе .table-cards. Отступ у края карточки переходит к первому и
+ * последнему видимому столбцу. Многоуровневая сортировка: у th стоят data-sort-level и data-sort-dir, а
+ * при двух уровнях и больше в кнопке .th-sort появляется номер уровня .th-sort-level.
  */
 @layer components {
+  /* Столбец скрыт модулем columns (!important — чтобы перекрыть display у .table-cards и утилит) */
+  :is(th, td)[data-col-off] {
+    display: none !important;
+  }
+
   .table-wrap {
     /* relative — чтобы абсолютно позиционированные потомки (.sr-only) не растягивали страницу */
     position: relative;
@@ -102,6 +112,27 @@
       }
     }
 
+    /* Первый или последний столбец скрыт — отступ у края карточки переходит к первому и последнему видимому */
+    & :is(th, td)[data-col-off]:first-child + :is(th, td):not([data-col-off]),
+    &
+      :is(th, td)[data-col-off]:first-child
+      + :is(th, td)[data-col-off]
+      + :is(th, td):not([data-col-off]) {
+      @variant sm {
+        padding-left: var(--rose-card-pad);
+      }
+    }
+
+    & :is(th, td):not([data-col-off]):has(+ :is(th, td)[data-col-off]:last-child),
+    &
+      :is(th, td):not([data-col-off]):has(
+        + :is(th, td)[data-col-off] + :is(th, td)[data-col-off]:last-child
+      ) {
+      @variant sm {
+        padding-right: var(--rose-card-pad);
+      }
+    }
+
     & .cell-num {
       text-align: right;
       font-variant-numeric: tabular-nums;
@@ -156,6 +187,23 @@
     }
 
     & :is(th, td):last-child {
+      padding-right: var(--cell-px);
+    }
+
+    /* Скрытый крайний столбец: у видимого соседа тоже обычный отступ, а не карточный */
+    & :is(th, td)[data-col-off]:first-child + :is(th, td):not([data-col-off]),
+    &
+      :is(th, td)[data-col-off]:first-child
+      + :is(th, td)[data-col-off]
+      + :is(th, td):not([data-col-off]) {
+      padding-left: var(--cell-px);
+    }
+
+    & :is(th, td):not([data-col-off]):has(+ :is(th, td)[data-col-off]:last-child),
+    &
+      :is(th, td):not([data-col-off]):has(
+        + :is(th, td)[data-col-off] + :is(th, td)[data-col-off]:last-child
+      ) {
       padding-right: var(--cell-px);
     }
   }
@@ -530,7 +578,8 @@
   }
 
   th[aria-sort='ascending'] .th-sort,
-  th[aria-sort='descending'] .th-sort {
+  th[aria-sort='descending'] .th-sort,
+  th[data-sort-level] .th-sort {
     color: var(--color-fg);
 
     & > svg {
@@ -538,8 +587,25 @@
     }
   }
 
-  th[aria-sort='descending'] .th-sort > svg {
+  th[aria-sort='descending'] .th-sort > svg,
+  th[data-sort-dir='desc'] .th-sort > svg {
     rotate: 180deg;
+  }
+
+  /* Номер уровня при сортировке по нескольким столбцам (Shift + клик по заголовку) */
+  .th-sort-level {
+    display: inline-grid;
+    place-items: center;
+    min-width: 1rem;
+    height: 1rem;
+    padding-inline: 0.25rem;
+    border-radius: 9999px;
+    background-color: var(--rose-neutral-soft);
+    color: var(--color-fg);
+    font-size: 0.625rem;
+    font-weight: 600;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
   }
 
   /* Ячейка «аватар + две строки» */

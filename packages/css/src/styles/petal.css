@@ -800,6 +800,35 @@
       font-size: 0.8125rem;
     }
 
+    /* Блоки фильтров: строки, подписи групп и токены — под стать меню этого стиля */
+    & .filter-option {
+      min-height: 2.5rem;
+      padding-inline: 0.875rem;
+      border-radius: 9999px;
+    }
+
+    & :is(.filter-group-title, .sort-level-label) {
+      padding-inline: 0.875rem;
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 0.8125rem;
+      font-weight: 400;
+    }
+
+    & .sort-level-label {
+      padding-inline: 0.5rem;
+    }
+
+    & .filter-token {
+      min-height: 2.25rem;
+      padding-left: 1rem;
+      font-size: 0.875rem;
+    }
+
+    & :is(.filter-sidebar-head, .filter-sidebar-foot) {
+      padding-inline: 1.5rem;
+    }
+
     /* Панель деталей — парящая карточка: без рамки, мягкая тень; имя и сумма с засечками */
     & .detail {
       gap: 1.75rem;

@@ -21,7 +21,7 @@
 | Пакет | Что внутри |
 | --- | --- |
 | [`@rose-ui/css`](packages/css) | Токены (`theme.css`), базовые стили, компоненты, утилиты `tone-*` |
-| [`@rose-ui/js`](packages/js) | Поведения: theme, style, sidebar, dropdown, modal, tabs, dismiss, toast, command, range, chips, dropzone, toggle, table, kanban, calendar, chat, chart |
+| [`@rose-ui/js`](packages/js) | Поведения: theme, style, sidebar, dropdown, modal, tabs, dismiss, toast, command, range, chips, dropzone, toggle, table, columns, kanban, calendar, chat, chart |
 | [`@rose-ui/icons`](packages/icons) | Rose Icons: SVG-исходники, ESM-модуль, спрайт |
 | [`apps/playground`](apps/playground) | Демо-страницы: дашборд, витрина компонентов, формы, таблица, заказы, товары, скидки, канбан, календарь, чат, настройки, счёт, тарифы, вход, 404, иконки; `preview.html` — просмотр в рамке телефона/планшета/ноутбука |
 

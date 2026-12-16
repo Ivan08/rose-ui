@@ -18,7 +18,7 @@
 | Бейдж | `badge` + `badge-solid/outline/dot/square` | |
 | Уведомление | `alert(-solid)`, `alert-content/title/text/close` | `data-rose-dismissible` |
 | Аватар | `avatar` + `avatar-xs/sm/lg/xl/square`, `avatar-group` | `data-status="online\|away\|busy"` |
-| Таблица | `table-wrap`, `table` + `table-compact/spacious/striped/bordered/static`, `table-scroll` + `table-sticky` / `table-sticky-col`, `table-cards`, `th-sort`, `cell-num/actions/check/muted/user/title/sub`, `cell-edit` + `cell-input`, `table-toggle` + `tr.table-detail`, `<tfoot>` + `table-total`; панель массовых действий `table-bulk` (`-count/-actions/-clear`) | `aria-sort`, `tr[aria-selected]` (отмечена флажком), `tr[aria-current="true"]` (открыта в панели деталей), `tr[data-rose-table-empty]` (заглушка «Ничего не найдено», внутри `.empty`) |
+| Таблица | `table-wrap`, `table` + `table-compact/spacious/striped/bordered/static`, `table-scroll` + `table-sticky` / `table-sticky-col`, `table-cards`, `th-sort` (+ `th-sort-level` — номер уровня сортировки), `cell-num/actions/check/muted/user/title/sub`, `cell-edit` + `cell-input`, `table-toggle` + `tr.table-detail`, `<tfoot>` + `table-total`; панель массовых действий `table-bulk` (`-count/-actions/-clear`) | `aria-sort`, `th[data-sort-level]` / `[data-sort-dir]`, `th[data-col]` и `[data-col-off]` (скрытый столбец), `tr[aria-selected]` (отмечена флажком), `tr[aria-current="true"]` (открыта в панели деталей), `tr[data-rose-table-empty]` (заглушка «Ничего не найдено», внутри `.empty`) |
 | Выпадающее меню | `dropdown`, `dropdown-menu`, `dropdown-item(-danger)`, `dropdown-label/divider/header` | `data-state="open"`, `data-align="end"`, `data-side="top"`, `data-rose-keep-open`; `role="dialog"` вместо `role="menu"` — панель с полями (Tab ходит по полям); за край окна меню не выходит |
 | Модальное окно | `modal` (`<dialog>`) + `modal-sm/lg/xl/drawer`, `modal-header/title/description/close/body/footer`, `icon-tile` | `data-rose-static` |
 | Вкладки | `tabs`, `tab-list(-pills)`, `tab`, `tab-panel` | `aria-selected`, `hidden` |
@@ -38,7 +38,7 @@
 | Чат | `chat`, `chat-msg`, `chat-stack`, `chat-bubble`, `chat-meta`, `chat-author` (виден в «Рельсе»), `chat-divider`, `chat-composer`; раскладка `messenger`, `messenger-main`, `chat-head(-info/-name/-status)`, `chat-log`, `chat-foot`, `chat-hint`; вложение `chat-file(-icon/-body/-name/-size)`; список диалогов `chat-list`, `chat-item`, `chat-item-body/row/name/time/text`; карточка собеседника `chat-profile(-pane/-head/-name/-role/-actions/-title/-facts)`; собеседник в шапке `chat-head-who`, кнопка `chat-back`; «печатает…» `chat-typing(-label/-dot)`; «без звука» `chat-muted`; закрытие шторки профиля `chat-profile-close`; найденная реплика `chat-bubble[data-find]` | `data-from="me"`, `aria-current="true"` и `data-unread` на `.chat-item`; профиль виден от 90rem; < lg список и диалог показываются по очереди (`data-view` на `.app-body`, переключает модуль `chat`) |
 | Палитра команд | `modal command` (`<dialog data-rose-command>`), `command-search/input/list/group/item/hint/empty/footer` | Ctrl/⌘ K, `aria-selected`, `data-keywords` |
 | Панель раздела | `app-body` > `subnav` (+ `main.page`), `subnav-title`, `subnav-header` (заголовок с действием), `subnav-search`, `nav`/`nav-link`, `nav-heading`, `nav-meta`, `nav-swatch` (тонируется) | `aria-current="page"`, `aria-pressed` на `.nav-link` (пункт-переключатель с `data-rose-toggle="multiple"` на `.nav`); < lg — полоса таблеток |
-| Быстрые фильтры | `filter-chips` (ряд, `data-rose-toggle`), `filter-chip` (`<button>`), `filter-chip-count`; панель фильтров (выпадающая) `dropdown-menu filter-panel` > `filter-group` (+ `dropdown-label`, `dropdown-item` с флажком/радио, `filter-option-count`), `filter-panel-footer`, счётчик на кнопке `filter-badge` | `aria-pressed="true"`; `data-rose-toggle="multiple"` — несколько сразу; панель — `role="dialog"` и `data-rose-keep-open`, на кнопке `aria-haspopup="dialog"` |
+| Быстрые фильтры | `filter-chips` (ряд, `data-rose-toggle`), `filter-chip` (`<button>`), `filter-chip-count`; панель фильтров (выпадающая) `dropdown-menu filter-panel` > `filter-group` (+ `dropdown-label`, `dropdown-item` с флажком/радио, `filter-option-count`), `filter-panel-footer`, счётчик на кнопке `filter-badge`; блоки над таблицей: `filter-bar` > `filter-field` (+ `filter-field-label`, `filter-field-grow`), `filter-range` (+ `filter-range-dash`), `filter-tokens` > `filter-token` (+ `-text/-label/-remove`), боковая панель `filter-layout` > `filter-sidebar` (+ `-head/-title/-close/-body/-foot/-apply/-open`), `filter-group-title`, `filter-option`, панель сортировки `sort-panel` > `sort-levels` > `sort-level` (+ `sort-level-label`) | `aria-pressed="true"`; `data-rose-toggle="multiple"` — несколько сразу; панель — `role="dialog"` и `data-rose-keep-open`, на кнопке `aria-haspopup="dialog"` |
 | Панель деталей | `detail-layout` > `detail-layout-body` (список + панель; раскладка по ширине контейнера), `detail` (`<aside>`), `detail-header/eyebrow/close`, `detail-summary/client/title/sub/value/status`, `detail-section(-title)`, `detail-lines` + `detail-line-sum`, `detail-actions`; внутри — `desc-list` и `timeline` | `data-rose-dismissible` + `data-rose-dismiss-mode="hide"` — закрытие скрывает панель, список растягивается; `data-state="pending"` у пункта истории |
 | Карточка товара | `product-grid` (сетка-контейнер), `card` + `product-card` (тонируется), `product-media` (плашка с иконкой или `<img>`), `product-flags` (метки «Мало», «Нет в наличии»), `product-body`, `product-info`, `product-category`, `product-title`, `product-sku`, `product-price-row`, `product-price`, `product-price-old`, `product-meta` (`product-rating`, `product-stock`), `product-actions` | `data-stock="low\|out"` на карточке; `data-view="grid\|list"` на сетке (вид ставит приложение, например по `rose:toggle:change`); построчный вид раскладывается по ширине сетки (`@container`) |
 | Акция и промокод | `promo-card` (на `.card`), `promo-top`, `promo-period`, `promo-value` + `promo-unit`, `promo-title`, `promo-text`, `promo-usage` + `promo-usage-label` (внутри `.progress`); `promo-code` (`<code>` + кнопка `promo-code-copy`) | `data-copy` на кнопке хранит текст для копирования (буфер — на стороне приложения), `card-feature` делает акцию тёмной плиткой в «Лепестке» |
@@ -189,7 +189,7 @@ series, max, label, fields } } }` (`series[i][j]` — значение i-го с
 Панель `[data-rose-table-bulk]` (`hidden` по умолчанию) показывает «Выбрано: `[data-rose-table-selected]`», пока что-то
 отмечено, кнопка `[data-rose-table-clear]` снимает выбор. Заглушка — `[data-rose-table-empty]` (для таблицы модуль
 нарисует `<tr>` сам); кнопка `[data-rose-table-reset]` сбрасывает фильтры и поиск. После любого изменения на корне
-срабатывает `rose:table:change` (`{ selected, visible, total, page, pages, selectedRows, sort }`); `refreshTable(корень)`
+срабатывает `rose:table:change` (`{ selected, visible, total, page, pages, selectedRows, sort, sorts }`); `refreshTable(корень)`
 перечитывает строки, добавленные из кода.
 
 **Флажки и панель фильтров.** `<input type="checkbox" data-rose-filter="role:admin">` — флажок: несколько флажков одного
@@ -218,6 +218,50 @@ series, max, label, fields } } }` (`series[i][j]` — значение i-го с
 `<option value="price:asc">` / `value="sales:desc"` сортирует по `data-sort-<поле>` (пустое значение — исходный
 порядок); он и заголовки отражают одну и ту же сортировку. Порядок работы: фильтр → сортировка → страница; смена
 сортировки возвращает на первую страницу. Строки переставляются в DOM на месте, остальные узлы между ними остаются.
+
+**Диапазоны, текст и активные фильтры.** Кроме значений есть ещё три вида условий; все они сочетаются с остальными
+по «И». Диапазон числа или даты — пара полей `<input data-rose-filter-min="поле">` и `<input data-rose-filter-max="поле">`
+(`type="number"` или `type="date"`; пустая граница — «без границы»; строки без значения под границы не подходят).
+Значение строки берётся как при сортировке: `data-sort-<поле>` (для дат — `data-<поле>`), затем ячейка столбца, у которого
+в `<th>` стоит `data-rose-sort="поле"` или `data-col="поле"`; даты принимаются в виде ISO, «12 дек 2026» и «12.12.2026»,
+часовой пояс не участвует. Единица для подписи («50 000 ₽») — `data-rose-filter-unit="₽"` на любом предке поля.
+Текстовый фильтр — `<input data-rose-filter-text="поле">`: в `data-<поле>` строки или в ячейке столбца должны найтись все
+набранные слова (без учёта регистра и «ё»). Блок `[data-rose-table-active]` — пустой элемент, в который модуль кладёт
+«токены» `.filter-token` по каждому выбранному значению, диапазону, тексту и поиску («Статус: Активные ×», «Сумма: от 1 000
+до 50 000 ₽ ×», «Поиск: “анна” ×») и кнопку «Сбросить всё»; пока фильтров нет, блок скрыт. Крестик снимает ровно один
+фильтр и передаёт фокус соседнему токену. Подпись поля — `data-rose-filter-label` на самом элементе или на группе вокруг
+него (пустое значение — без подписи), иначе подпись группы (`aria-labelledby`, `aria-label`, `legend`, `.dropdown-label`,
+`.filter-group-title`), иначе `aria-label` поля.
+
+**Блоки фильтров (CSS).** Три готовых расположения, все — из классов `filter-chips.css`, одинаково работают в «Лепестке» и
+«Рельсе» и в тёмной теме. (1) *Полоса* `.filter-bar` — поля в ряд над таблицей: `.filter-field` (`.filter-field-label` +
+поле; `.filter-field-grow` растягивает поиск), `.filter-range` (два поля и тире `.filter-range-dash`) и под ней
+`.filter-tokens[data-rose-table-active]`; на телефоне поля встают друг под другом. (2) *Выпадающая панель* — как раньше
+(`.dropdown-menu.filter-panel`, `role="dialog"`), теперь в ней можно держать и диапазоны, и текстовые поля; низ панели —
+`.filter-panel-footer`. (3) *Боковая панель* `.filter-layout > dialog.filter-sidebar` (с `data-rose-table-filters`): от `xl`
+(80rem) это колонка слева от таблицы, уже — шторка, которую открывает обычный `data-rose-modal-open="id"` (закрывают
+`data-rose-modal-close`, Esc и клик по затемнению; когда окно стало шире `xl`, модуль закрывает открытую шторку). Внутри —
+`.filter-sidebar-head` / `-body` / `-foot`, группы `.filter-group` с заголовком `.filter-group-title` и строками
+`label.filter-option`. Кнопка шторки стоит снаружи панели, поэтому счётчик и «Сбросить» связываются по id:
+`data-rose-table-filter-count="#id"` и `data-rose-table-filters-clear="#id"`.
+
+**Сортировка по нескольким уровням.** Shift + клик по заголовку добавляет столбец следующим уровнем (ещё раз — по
+убыванию, затем уровень убирается); обычный клик сортирует только по этому столбцу, как раньше. Строки с равным значением
+главного уровня упорядочивает следующий. У всех `<th>` уровней стоят `data-sort-level` (1, 2, …) и `data-sort-dir`, а при двух
+и более уровнях в кнопке показывается номер `.th-sort-level`; `aria-sort` остаётся только у главного. Панель
+`[data-rose-table-sort-panel]` (выпадающая, `role="dialog"`) даёт то же без клавиши Shift: модуль рисует в
+`[data-rose-sort-levels]` строки «Сортировать по [поле] [↑/↓]» и «Затем по [поле] [↑/↓] [×]», поле на двух уровнях не
+повторяется; кнопки `[data-rose-sort-add]` («Добавить уровень», отключена, пока нечего добавлять) и `[data-rose-sort-reset]`
+(«Сбросить» — к сортировке из разметки) лежат в разметке, `[data-rose-table-sort-count]` показывает число уровней. Поля
+панели — столбцы с `.th-sort` (подпись — текст заголовка) или скрытый `<select data-rose-sort-fields>` с
+`<option value="поле">`. `<select data-rose-table-sort>` по-прежнему задаёт один уровень. В событии `rose:table:change`
+`sorts` — все уровни (`[{ field | column, dir }]`, пусто — исходный порядок), а `sort` — только первый или `null`: так было
+до многоуровневой сортировки, поле оставлено для совместимости.
+
+В плейграунде все эти блоки собраны на странице `tables.html`, раздел «Фильтры, сортировка и колонки»: заказы с полосой
+фильтров, токенами, панелью сортировки, выбором колонок и пагинацией; отдельные примеры — только колонки, только
+сортировка и боковая панель фильтров со шторкой на телефоне. На рабочих страницах (`table.html`, `orders.html`,
+`products.html`, `discounts.html`) блоки не подключены: это решение страницы.
 
 Первый экран — серверная разметка: строки за пределами первой страницы приходят с `hidden`, пагинация и счётчики —
 готовые (на `nav` стоит `data-rose-table-rendered="1/4"` — модуль не перерисовывает её, пока страница не сменилась),
@@ -252,6 +296,34 @@ series, max, label, fields } } }` (`series[i][j]` — значение i-го с
 принудительно. `th[scope="row"]` в `tbody` оформляется как обычная ячейка. Меню действий (`dropdown`) в строке
 таблицы внутри `.table-wrap` обрезается краем обёртки: в `tables.html` скрипт страницы выводит его поверх обёртки
 (`position: fixed` на время, пока оно открыто).
+
+## Колонки таблицы (`data-rose-columns`)
+
+Модуль `columns` из `@rose-ui/js` скрывает и показывает столбцы любой `<table>`; `data-rose-table` для этого не нужен
+(но вместе с ним поиск и фильтры продолжают видеть текст скрытых ячеек). Столбцы называет заголовок: `<th data-col="ключ">`.
+`data-col-required` — обязательный (флажок отключён, скрыть нельзя), `data-col-hidden` — скрыт по умолчанию. Последний
+видимый столбец тоже скрыть нельзя. Управляет блок `[data-rose-columns="#id таблицы"]` — обычно выпадающая панель
+`.dropdown` с `role="dialog"`; в значении можно указать id обёртки с одной таблицей, без значения берётся ближайшая
+таблица с `th[data-col]` у общего родителя. Внутри блока: флажки `input[data-rose-column="ключ"]` (отмечен — виден),
+`[data-rose-columns-all]` («Показать все»), `[data-rose-columns-reset]` («По умолчанию» — как в `data-col-hidden`) и
+`[data-rose-columns-count]` (сколько столбцов скрыто, скрыт при нуле). Стартовое состояние флажков модуль приводит к
+таблице сам.
+
+Скрытый столбец — это атрибут `data-col-off` на `<th>` и ячейках во всех строках (`display: none` из `table.css`, работает и в
+`.table-cards`; отступ у края карточки переходит к соседнему видимому столбцу). Атрибут, а не `hidden`: так скрыт только
+вид, а текст ячеек по-прежнему участвует в поиске, фильтрах и сортировке. Ячейки с `colspan` («Ничего не найдено», детали
+строки) сужаются на число скрытых столбцов под ними; строки, добавленные позже, получают то же состояние сами
+(MutationObserver). Запоминание — `data-rose-columns-persist="ключ"` на таблице или управляющем блоке: выбор лежит в
+`localStorage` как `rose:columns:ключ` (`{ hidden, visible }`; когда он совпал с умолчанием, запись удаляется; лишние ключи
+и попытка скрыть обязательный или последний столбец игнорируются). Событие `rose:columns:change` на таблице —
+`{ hidden: string[], visible: string[] }` (не при подключении). JS: `getHiddenColumns(table)`, `setHiddenColumns(table, ключи)`,
+`resetColumns(table)`, `refreshColumns(корень)`.
+
+**Мигание при загрузке.** Сохранённый выбор применяется при подключении модуля — до первой отрисовки, если скрипт
+подключён обычным образом, но это всё же после HTML. Полностью защищает только сервер: столбцы, скрытые по умолчанию,
+отдавайте сразу с `data-col-hidden data-col-off` на `<th>` и `data-col-off` на ячейках (в плейграунде так сделан столбец
+«Канал»), а выбор пользователя храните в cookie и рендерите так же; тогда `localStorage` лишь дублирует его. Перетаскивание
+столбцов и автоматический список флажков из заголовков не входят в модуль: список флажков пишется в разметке.
 
 ## Канбан: перенос карточек (`data-rose-kanban`)
 

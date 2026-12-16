@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   mountTable,
   refreshTable,
@@ -973,6 +973,710 @@ describe('table', () => {
 
       click($('#invited')); // у копии статус «active», вкладка «Приглашённые» её скрывает
       expect(revealTableRow(copy)).toBe(false);
+    });
+  });
+
+  /** Текст первой ячейки показанных строк — для таблиц без <p> внутри. */
+  const firstCells = () =>
+    rows()
+      .filter((r) => !r.hidden && !r.hasAttribute('data-rose-table-empty'))
+      .map((r) => r.querySelector('td')!.textContent!.trim());
+
+  describe('диапазоны и текстовые фильтры', () => {
+    // имя, сумма, дата (ISO в data-date), срок (текст ячейки), роль
+    const DATA = [
+      ['Борис', 1200, '2026-12-03', '3 дек 2026'],
+      ['Анна', 24900, '2026-12-10', '10 дек 2026'],
+      ['Виктор', 50000, '2026-12-15', '15 дек 2026'],
+      ['Елена', 990, '2026-11-20', '20 ноя 2026'],
+      ['Яна', 75000, '2026-12-31', '31 дек 2026'],
+    ] as const;
+    function rangeMarkup(opts: { attrs?: boolean; pageSize?: number; values?: string } = {}) {
+      const { attrs = true, pageSize = 0, values = '' } = opts;
+      const rows = DATA.map(
+        ([name, sum, iso, due]) =>
+          `<tr${attrs ? ` data-amount="${sum}" data-date="${iso}"` : ''}>
+            <td>${name}</td><td>${sum.toLocaleString('ru-RU')} ₽</td>
+            <td><time datetime="${iso}">${due}</time></td></tr>`,
+      ).join('');
+      render(`<div data-rose-table ${pageSize ? `data-rose-table-page-size="${pageSize}"` : ''} id="t">
+        <div data-rose-table-filters id="panel">
+          <span data-rose-table-filter-count hidden>0</span>
+          <input type="number" id="min" data-rose-filter-min="amount" ${values} />
+          <input type="number" id="max" data-rose-filter-max="amount" />
+          <input type="date" id="from" data-rose-filter-min="date" />
+          <input type="date" id="to" data-rose-filter-max="date" />
+          <input type="text" id="who" data-rose-filter-text="client" />
+          <button type="button" id="clear" data-rose-table-filters-clear>Сбросить</button>
+        </div>
+        <input type="search" data-rose-table-search />
+        <button type="button" id="reset" data-rose-table-reset>Сбросить всё</button>
+        <table><thead><tr>
+          <th data-rose-sort="client">Клиент</th><th data-rose-sort="amount">Сумма</th><th data-col="date">Срок</th>
+        </tr></thead><tbody>${rows}</tbody></table>
+        <p data-rose-table-range></p></div>`);
+      cleanup = mountTable(document);
+    }
+    const type = (selector: string, value: string) => {
+      const input = $<HTMLInputElement>(selector);
+      input.value = value;
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+    };
+    const names = () => firstCells();
+
+    it('диапазон чисел по data-amount: границы включительно', () => {
+      rangeMarkup();
+      type('#min', '1000');
+      expect(names()).toEqual(['Борис', 'Анна', 'Виктор', 'Яна']);
+      type('#max', '50000');
+      expect(names()).toEqual(['Борис', 'Анна', 'Виктор']);
+      type('#min', '');
+      expect(names()).toEqual(['Борис', 'Анна', 'Виктор', 'Елена']);
+      type('#max', '');
+      expect(names().length).toBe(5);
+    });
+
+    it('без data-amount значение берётся из ячейки столбца (th[data-rose-sort="amount"]), «1 200 ₽» — число', () => {
+      rangeMarkup({ attrs: false });
+      type('#min', '1000');
+      type('#max', '30000');
+      expect(names()).toEqual(['Борис', 'Анна']);
+    });
+
+    it('диапазон дат сравнивает ISO-дни: границы включительно, время суток не мешает', () => {
+      rangeMarkup();
+      type('#from', '2026-12-03');
+      type('#to', '2026-12-15');
+      expect(names()).toEqual(['Борис', 'Анна', 'Виктор']);
+      type('#from', '');
+      expect(names()).toEqual(['Борис', 'Анна', 'Виктор', 'Елена']);
+    });
+
+    it('дата берётся из <time datetime> и из текста «15 дек 2026» ячейки, если у строки нет data-date', () => {
+      rangeMarkup({ attrs: false });
+      // поле «date» — столбец с data-col="date": в ячейке <time datetime>
+      type('#from', '2026-12-10');
+      type('#to', '2026-12-31');
+      expect(names()).toEqual(['Анна', 'Виктор', 'Яна']);
+    });
+
+    it('строка без значения под заданные границы не подходит; неразборчивое — границы нет', () => {
+      rangeMarkup();
+      $('tbody tr').removeAttribute('data-amount');
+      $('tbody tr td:nth-child(2)').textContent = '—';
+      refreshTable($('#t'));
+      type('#min', '1');
+      expect(names()).not.toContain('Борис');
+      type('#min', 'abc'); // число не набрано — границы нет
+      expect(names().length).toBe(5);
+    });
+
+    it('фильтр сбрасывает страницу и шлёт rose:table:change', () => {
+      rangeMarkup({ pageSize: 2 });
+      click($('[data-rose-table-pagination] [data-page="2"]') ?? null);
+      type('#min', '1000');
+      expect(events.at(-1)).toMatchObject({ visible: 4, total: 5, page: 1 });
+      expect($('[data-rose-table-range]').textContent).toBe('Показано 1–2 из 4');
+    });
+
+    it('читает значения полей из разметки при подключении', () => {
+      rangeMarkup({ values: 'value="50000"' });
+      expect(names()).toEqual(['Виктор', 'Яна']);
+    });
+
+    it('счётчик панели считает диапазоны и текстовые поля, «Сбросить» в панели их очищает', () => {
+      rangeMarkup();
+      const count = $('[data-rose-table-filter-count]');
+      expect(count.hidden).toBe(true);
+      type('#min', '1000');
+      type('#max', '50000'); // диапазон — один фильтр, а не два
+      expect(count.textContent).toBe('1');
+      type('#who', 'ан');
+      expect(count.textContent).toBe('2');
+      type('[data-rose-table-search]', 'анна');
+      expect(count.textContent).toBe('2'); // поиск не из панели
+      click($('#clear'));
+      expect($<HTMLInputElement>('#min').value).toBe('');
+      expect($<HTMLInputElement>('#max').value).toBe('');
+      expect($<HTMLInputElement>('#who').value).toBe('');
+      expect($<HTMLInputElement>('[data-rose-table-search]').value).toBe('анна');
+      expect(count.hidden).toBe(true);
+      expect(names()).toEqual(['Анна']);
+    });
+
+    it('«Сбросить всё» очищает и поля диапазонов', () => {
+      rangeMarkup();
+      type('#min', '1000');
+      type('#from', '2026-12-01');
+      type('#who', 'ви');
+      click($('#reset'));
+      for (const id of ['#min', '#from', '#who']) expect($<HTMLInputElement>(id).value).toBe('');
+      expect(names().length).toBe(5);
+    });
+
+    it('текстовый фильтр ищет подстроку в тексте ячейки столбца поля: без учёта регистра и «ё»', () => {
+      rangeMarkup();
+      type('#who', 'ЕЛЕН');
+      expect(names()).toEqual(['Елена']);
+      type('#who', 'а');
+      expect(names()).toEqual(['Анна', 'Елена', 'Яна']);
+    });
+
+    it('текстовый фильтр читает и data-<поле> строки', () => {
+      render(`<div data-rose-table id="t"><input id="q" data-rose-filter-text="tag" />
+        <table><tbody>
+          <tr data-tag="Срочный клиент"><td>1</td></tr><tr data-tag="Обычный"><td>2</td></tr>
+        </tbody></table></div>`);
+      cleanup = mountTable(document);
+      type('#q', 'срочн');
+      expect(firstCells()).toEqual(['1']);
+    });
+
+    it('несколько слов — все сразу', () => {
+      rangeMarkup();
+      type('#who', 'вик ор');
+      expect(names()).toEqual(['Виктор']);
+      type('#who', 'вик бор');
+      expect(names()).toEqual([]);
+    });
+  });
+
+  describe('активные фильтры', () => {
+    function tokensMarkup(extra = '') {
+      render(`<div data-rose-table id="t">
+        <div data-rose-table-active hidden id="active"></div>
+        <select id="status" data-rose-filter="status" data-rose-filter-label="Статус">
+          <option value="all">Любой</option><option value="active">Активные</option><option value="off">Выключены</option>
+        </select>
+        <div role="group" aria-labelledby="g-role">
+          <p id="g-role">Роль</p>
+          <label><input type="checkbox" id="c-admin" data-rose-filter="role:admin" /> <span>Админ</span> <span class="filter-option-count">2</span></label>
+          <label><input type="checkbox" id="c-user" data-rose-filter="role:user" /> <span>Пользователь</span></label>
+        </div>
+        <div data-rose-filter-label="Сумма" data-rose-filter-unit="₽">
+          <input type="number" id="min" data-rose-filter-min="amount" /><input type="number" id="max" data-rose-filter-max="amount" />
+        </div>
+        <div data-rose-filter-label="Дата">
+          <input type="date" id="from" data-rose-filter-min="date" /><input type="date" id="to" data-rose-filter-max="date" />
+        </div>
+        <input id="who" data-rose-filter-text="name" data-rose-filter-label="Имя" />
+        <input type="search" id="q" data-rose-table-search />
+        <table><tbody>
+          <tr data-status="active" data-role="admin" data-amount="500" data-date="2026-12-01"><td>Анна</td></tr>
+          <tr data-status="active" data-role="user" data-amount="5000" data-date="2026-12-10"><td>Борис</td></tr>
+          <tr data-status="off" data-role="admin" data-amount="50000" data-date="2026-12-20"><td>Виктор</td></tr>
+        </tbody></table>${extra}</div>`);
+      cleanup = mountTable(document);
+    }
+    const type = (selector: string, value: string) => {
+      const input = $<HTMLInputElement>(selector);
+      input.value = value;
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+    };
+    const tokens = () =>
+      [...document.querySelectorAll('#active .filter-token')].map((t) =>
+        (t.querySelector('.filter-token-text')!.textContent ?? '').replace(/\s+/g, ' ').trim(),
+      );
+    const choose = (value: string) => {
+      const select = $<HTMLSelectElement>('#status');
+      select.value = value;
+      select.dispatchEvent(new Event('change', { bubbles: true }));
+    };
+    const remover = (n: number) =>
+      document.querySelectorAll<HTMLElement>('#active [data-rose-token-remove]')[n]!;
+
+    it('скрыт, пока фильтров нет; рисует токены с подписью поля и значением', () => {
+      tokensMarkup();
+      expect($('#active').hidden).toBe(true);
+      expect($('#active').innerHTML).toBe('');
+      choose('active');
+      expect($('#active').hidden).toBe(false);
+      expect(tokens()).toEqual(['Статус: Активные']);
+      expect($('#active').getAttribute('aria-label')).toBe('Активные фильтры');
+    });
+
+    it('подпись группы — из aria-labelledby, значение флажка — без счётчика; по токену на значение', () => {
+      tokensMarkup();
+      flip('#c-admin');
+      flip('#c-user');
+      expect(tokens()).toEqual(['Роль: Админ', 'Роль: Пользователь']);
+    });
+
+    it('диапазоны: «от … до … ₽» и «с … по …» с датами; одна граница — одно слово', () => {
+      tokensMarkup();
+      type('#min', '1000');
+      type('#max', '50000');
+      expect(tokens()).toEqual(['Сумма: от 1 000 до 50 000 ₽']);
+      type('#max', '');
+      expect(tokens()).toEqual(['Сумма: от 1 000 ₽']);
+      type('#min', '');
+      type('#max', '9000');
+      expect(tokens()).toEqual(['Сумма: до 9 000 ₽']);
+      type('#from', '2026-12-01');
+      type('#to', '2026-12-15');
+      expect(tokens()).toEqual(['Сумма: до 9 000 ₽', 'Дата: с 1 дек 2026 по 15 дек 2026']);
+    });
+
+    it('текстовое поле и поиск тоже становятся токенами; поиск — «Поиск: “…”» в том виде, как набрали', () => {
+      tokensMarkup();
+      type('#who', 'ан');
+      type('#q', 'Анна');
+      expect(tokens()).toEqual(['Имя: “ан”', 'Поиск: “Анна”']);
+    });
+
+    function flip(selector: string) {
+      const box = $<HTMLInputElement>(selector);
+      box.checked = !box.checked;
+      box.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+
+    it('крестик снимает именно этот фильтр и возвращает поля в исходное состояние', () => {
+      tokensMarkup();
+      choose('active');
+      type('#min', '1000');
+      type('#q', 'бор');
+      expect(tokens()).toHaveLength(3);
+      click(remover(0)); // статус
+      expect($<HTMLSelectElement>('#status').value).toBe('all');
+      expect(tokens()).toEqual(['Сумма: от 1 000 ₽', 'Поиск: “бор”']);
+      click(remover(0)); // сумма
+      expect($<HTMLInputElement>('#min').value).toBe('');
+      click(remover(0)); // поиск
+      expect($<HTMLInputElement>('#q').value).toBe('');
+      expect($('#active').hidden).toBe(true);
+      expect(firstCells()).toEqual(['Анна', 'Борис', 'Виктор']);
+    });
+
+    it('крестик флажка снимает только это значение поля', () => {
+      tokensMarkup();
+      flip('#c-admin');
+      flip('#c-user');
+      click(remover(0));
+      expect($<HTMLInputElement>('#c-admin').checked).toBe(false);
+      expect($<HTMLInputElement>('#c-user').checked).toBe(true);
+      expect(tokens()).toEqual(['Роль: Пользователь']);
+    });
+
+    it('после снятия фокус переходит на токен, занявший место; когда токенов нет — на поле', () => {
+      tokensMarkup();
+      choose('active');
+      type('#q', 'а');
+      const second = remover(1);
+      click(remover(0));
+      expect(document.activeElement).toBe(remover(0));
+      expect(remover(0)).not.toBe(second); // токены перерисованы
+      expect(tokens()).toEqual(['Поиск: “а”']);
+    });
+
+    it('токенов не осталось, а поле в закрытой панели — фокус на кнопку, открывающую панель', () => {
+      // happy-dom не считает раскладку: «на виду» — всё, что не внутри [hidden]
+      const rects = vi.spyOn(HTMLElement.prototype, 'getClientRects').mockImplementation(function (
+        this: HTMLElement,
+      ) {
+        return (this.closest('[hidden]') ? [] : [{}]) as unknown as DOMRectList;
+      });
+      try {
+        render(`<div data-rose-table id="t">
+          <div data-rose-table-active hidden id="active"></div>
+          <div class="dropdown" data-rose-table-filters>
+            <button type="button" id="trigger" data-rose-dropdown-trigger>Фильтры</button>
+            <div class="dropdown-menu" hidden><input type="checkbox" id="c-admin" data-rose-filter="role:admin" /></div>
+          </div>
+          <table><tbody><tr data-role="admin"><td>Анна</td></tr><tr data-role="user"><td>Борис</td></tr></tbody></table>
+        </div>`);
+        cleanup = mountTable(document);
+        flip('#c-admin');
+        expect(tokens()).toHaveLength(1);
+        click(remover(0));
+        expect(tokens()).toEqual([]);
+        expect(document.activeElement).toBe($('#trigger'));
+      } finally {
+        rects.mockRestore();
+      }
+    });
+
+    it('«Сбросить всё» очищает всё и прячет блок', () => {
+      tokensMarkup();
+      choose('active');
+      flip('#c-admin');
+      type('#min', '1');
+      type('#q', 'а');
+      click($('#active [data-rose-table-reset]'));
+      expect(tokens()).toEqual([]);
+      expect($('#active').hidden).toBe(true);
+      expect($<HTMLSelectElement>('#status').value).toBe('all');
+      expect($<HTMLInputElement>('#c-admin').checked).toBe(false);
+      expect($<HTMLInputElement>('#min').value).toBe('');
+    });
+
+    it('токены не перерисовываются, пока набор не изменился', () => {
+      tokensMarkup('<nav data-rose-table-pagination></nav>');
+      choose('active');
+      const before = remover(0);
+      type('#q', ''); // ничего не изменилось
+      expect(remover(0)).toBe(before);
+      choose('off');
+      expect(remover(0)).not.toBe(before);
+    });
+
+    it('читает выбранное в разметке и рисует токены сразу при подключении', () => {
+      render(`<div data-rose-table id="t"><div data-rose-table-active hidden id="active"></div>
+        <input id="who" data-rose-filter-text="name" data-rose-filter-label="Имя" value="Анна" />
+        <table><tbody><tr data-name="Анна"><td>1</td></tr><tr data-name="Борис"><td>2</td></tr></tbody></table></div>`);
+      cleanup = mountTable(document);
+      expect($('#active').hidden).toBe(false);
+      expect(tokens()).toEqual(['Имя: “Анна”']);
+      expect(firstCells()).toEqual(['1']);
+    });
+
+    it('data-rose-filter-label="" — токен без подписи, подпись из aria-label поля ввода', () => {
+      render(`<div data-rose-table id="t"><div data-rose-table-active id="active" hidden></div>
+        <div data-rose-filter-label=""><button type="button" id="b" aria-pressed="false" data-rose-filter="x:1">Только мои</button></div>
+        <select data-rose-filter="y" aria-label="Город" id="city"><option value="all">Все</option><option value="msk">Москва</option></select>
+        <table><tbody><tr data-x="1" data-y="msk"><td>1</td></tr><tr data-x="0" data-y="spb"><td>2</td></tr></tbody></table></div>`);
+      cleanup = mountTable(document);
+      click($('#b'));
+      const city = $<HTMLSelectElement>('#city');
+      city.value = 'msk';
+      city.dispatchEvent(new Event('change', { bubbles: true }));
+      expect(tokens()).toEqual(['Только мои', 'Город: Москва']);
+    });
+  });
+
+  describe('сортировка по нескольким уровням', () => {
+    // имя, группа, оценка
+    const PEOPLE = [
+      ['Борис', 'b', 3],
+      ['Анна', 'a', 5],
+      ['Виктор', 'a', 2],
+      ['Елена', 'b', 5],
+      ['Яна', 'a', 5],
+    ] as const;
+    function multi(opts: { panel?: string; head?: string; extra?: string } = {}) {
+      const rows = PEOPLE.map(
+        ([name, group, score]) =>
+          `<tr data-name="${name}"><td>${name}</td><td>${group}</td><td data-sort="${score}">${score} баллов</td></tr>`,
+      ).join('');
+      render(`<div data-rose-table id="t" ${opts.extra ?? ''}>
+        ${opts.panel ?? ''}
+        <table><thead><tr>
+          <th id="h-name"><button class="th-sort" id="b-name">Имя<svg data-icon="arrow-up-down"><path d="M0 0"/></svg></button></th>
+          <th id="h-group" ${opts.head ?? ''} data-rose-sort="grp"><button class="th-sort" id="b-group">Группа</button></th>
+          <th id="h-score"><button class="th-sort" id="b-score">Оценка</button></th>
+        </tr></thead><tbody>${rows}</tbody></table></div>`);
+      cleanup = mountTable(document);
+    }
+    const order = () => rows().map((r) => r.dataset.name);
+    const shiftClick = (el: Element) =>
+      el.dispatchEvent(
+        new MouseEvent('click', { bubbles: true, cancelable: true, shiftKey: true }),
+      );
+    const levels = () =>
+      [...document.querySelectorAll('th')].map((h) => h.getAttribute('data-sort-level'));
+    const badges = () =>
+      [...document.querySelectorAll('th')].map(
+        (h) => h.querySelector('.th-sort-level [aria-hidden]')?.textContent ?? null,
+      );
+
+    it('Shift + клик добавляет уровень: сначала по группе, затем по оценке', () => {
+      multi();
+      click($('#b-group'));
+      shiftClick($('#b-score'));
+      // a: 2, 5, 5 (Анна и Яна — в исходном порядке); b: 3, 5
+      expect(order()).toEqual(['Виктор', 'Анна', 'Яна', 'Борис', 'Елена']);
+      expect(levels()).toEqual([null, '1', '2']);
+    });
+
+    it('номера уровней видны, только когда их больше одного; aria-sort — у главного', () => {
+      multi();
+      click($('#b-group'));
+      expect(badges()).toEqual([null, null, null]);
+      shiftClick($('#b-score'));
+      expect(badges()).toEqual([null, '1', '2']);
+      expect($('#h-group').getAttribute('aria-sort')).toBe('ascending');
+      expect($('#h-score').hasAttribute('aria-sort')).toBe(false);
+      expect($('#h-score').getAttribute('data-sort-dir')).toBe('asc');
+      expect($('#b-score').querySelector('.sr-only')!.textContent).toContain(
+        'уровень сортировки 2',
+      );
+    });
+
+    it('Shift + клик по столбцу из списка: по возрастанию → по убыванию → уровень снят', () => {
+      multi();
+      click($('#b-group'));
+      shiftClick($('#b-score'));
+      shiftClick($('#b-score'));
+      expect(order()).toEqual(['Анна', 'Яна', 'Виктор', 'Елена', 'Борис']);
+      expect($('#h-score').getAttribute('data-sort-dir')).toBe('desc');
+      shiftClick($('#b-score'));
+      expect(levels()).toEqual([null, '1', null]);
+      expect(badges()).toEqual([null, null, null]); // остался один уровень — номер не нужен
+      expect(order()).toEqual(['Анна', 'Виктор', 'Яна', 'Борис', 'Елена']);
+    });
+
+    it('Shift + клик без других уровней — обычная сортировка по одному столбцу', () => {
+      multi();
+      shiftClick($('#b-score'));
+      expect(order()).toEqual(['Виктор', 'Борис', 'Анна', 'Елена', 'Яна']);
+    });
+
+    it('обычный клик по заголовку при нескольких уровнях заменяет их одним', () => {
+      multi();
+      click($('#b-group'));
+      shiftClick($('#b-score'));
+      click($('#b-name'));
+      expect(levels()).toEqual(['1', null, null]);
+      expect(order()).toEqual(['Анна', 'Борис', 'Виктор', 'Елена', 'Яна']);
+    });
+
+    it('rose:table:change: sorts — все уровни, sort — главный (совместимость)', () => {
+      multi();
+      click($('#b-group'));
+      shiftClick($('#b-score'));
+      const detail = events.at(-1)!;
+      expect(detail.sorts).toEqual([
+        { field: 'grp', column: 1, dir: 'asc' },
+        { column: 2, dir: 'asc' },
+      ]);
+      expect(detail.sort).toEqual({ field: 'grp', column: 1, dir: 'asc' });
+      click($('#b-name'));
+      click($('#b-name'));
+      click($('#b-name'));
+      expect(events.at(-1)).toMatchObject({ sort: null, sorts: [] });
+    });
+
+    it('разные уровни: числа и пустое сравниваются как у одного уровня, равные по всем — в исходном порядке', () => {
+      multi();
+      click($('#b-group'));
+      click($('#b-group')); // по убыванию
+      shiftClick($('#b-score'));
+      shiftClick($('#b-score')); // оценка по убыванию
+      expect(order()).toEqual(['Елена', 'Борис', 'Анна', 'Яна', 'Виктор']);
+    });
+
+    it('сортировку из разметки (aria-sort + data-sort-level) читает как начальную', () => {
+      multi({ head: 'aria-sort="descending"' });
+      expect(order()).toEqual(['Борис', 'Елена', 'Анна', 'Виктор', 'Яна']); // группа по убыванию: b, a
+      document.body.innerHTML = '';
+      cleanup();
+      render(`<div data-rose-table id="t"><table><thead><tr>
+        <th id="h1"><button class="th-sort">Имя</button></th>
+        <th id="h2" aria-sort="ascending" data-rose-sort="grp"><button class="th-sort">Группа</button></th>
+        <th id="h3" data-sort-level="2" data-sort-dir="desc"><button class="th-sort" id="b3">Оценка</button></th></tr></thead>
+        <tbody>${PEOPLE.map(([n, g, s]) => `<tr data-name="${n}"><td>${n}</td><td>${g}</td><td data-sort="${s}">${s}</td></tr>`).join('')}</tbody></table></div>`);
+      cleanup = mountTable(document);
+      expect(order()).toEqual(['Анна', 'Яна', 'Виктор', 'Елена', 'Борис']);
+      expect($('#h2').getAttribute('aria-sort')).toBe('ascending');
+      expect($('#h3').getAttribute('data-sort-level')).toBe('2');
+    });
+
+    it('refreshTable сохраняет все уровни', () => {
+      multi();
+      click($('#b-group'));
+      shiftClick($('#b-score'));
+      refreshTable($('#t'));
+      expect(levels()).toEqual([null, '1', '2']);
+      expect(order()).toEqual(['Виктор', 'Анна', 'Яна', 'Борис', 'Елена']);
+    });
+
+    describe('панель сортировки', () => {
+      const PANEL = `<div data-rose-table-sort-panel id="sp">
+        <button type="button" id="trigger">Сортировка <span data-rose-table-sort-count hidden>0</span></button>
+        <div role="dialog">
+          <div data-rose-sort-levels id="levels"></div>
+          <button type="button" id="add" data-rose-sort-add>Добавить уровень</button>
+          <button type="button" id="reset" data-rose-sort-reset>Сбросить</button>
+        </div></div>`;
+      const selects = () => [
+        ...document.querySelectorAll<HTMLSelectElement>('#levels [data-rose-sort-field]'),
+      ];
+      const choose = (level: number, value: string) => {
+        const select = selects()[level]!;
+        select.value = value;
+        select.dispatchEvent(new Event('change', { bubbles: true }));
+      };
+      const rowLabels = () =>
+        [...document.querySelectorAll('#levels .sort-level-label')].map((l) => l.textContent);
+
+      it('рисует первый уровень с полями из заголовков th (подпись — текст заголовка)', () => {
+        multi({ panel: PANEL });
+        expect(selects()).toHaveLength(1);
+        expect(rowLabels()).toEqual(['Сортировать по']);
+        const options = [...selects()[0]!.options].map((o) => [o.value, o.textContent]);
+        expect(options).toEqual([
+          ['', 'Не выбрано'],
+          ['#0', 'Имя'],
+          ['grp', 'Группа'],
+          ['#2', 'Оценка'],
+        ]);
+        expect($<HTMLButtonElement>('#add').disabled).toBe(true); // нечего добавлять без первого уровня
+        expect($<HTMLButtonElement>('#reset').disabled).toBe(true);
+        expect($('[data-rose-sort-dir]').hasAttribute('disabled')).toBe(true);
+      });
+
+      it('выбор поля сортирует таблицу и синхронизируется с заголовками и счётчиком', () => {
+        multi({ panel: PANEL });
+        choose(0, 'grp');
+        expect(order()).toEqual(['Анна', 'Виктор', 'Яна', 'Борис', 'Елена']);
+        expect($('#h-group').getAttribute('aria-sort')).toBe('ascending');
+        expect($('[data-rose-table-sort-count]').textContent).toBe('1');
+        expect($('[data-rose-table-sort-count]').hidden).toBe(false);
+        expect(events.at(-1)?.sorts).toEqual([{ field: 'grp', column: 1, dir: 'asc' }]);
+      });
+
+      it('кнопка направления переключает по возрастанию / по убыванию', () => {
+        multi({ panel: PANEL });
+        choose(0, '#2');
+        const dir = () => $<HTMLButtonElement>('#levels [data-rose-sort-dir]');
+        expect(dir().getAttribute('aria-label')).toContain('По возрастанию');
+        click(dir());
+        expect(order()).toEqual(['Анна', 'Елена', 'Яна', 'Борис', 'Виктор']);
+        expect(dir().getAttribute('aria-label')).toContain('По убыванию');
+        expect(dir().querySelector('svg')!.getAttribute('data-icon')).toBe('arrow-down');
+      });
+
+      it('«Добавить уровень» берёт первое свободное поле; «Затем по…», поля уже занятых отключены', () => {
+        multi({ panel: PANEL });
+        choose(0, 'grp');
+        click($('#add'));
+        expect(selects()).toHaveLength(2);
+        expect(rowLabels()).toEqual(['Сортировать по', 'Затем по']);
+        expect(selects()[1]!.value).toBe('#0'); // первое свободное — «Имя»
+        const disabled = (level: number) =>
+          [...selects()[level]!.options].filter((o) => o.disabled).map((o) => o.value);
+        expect(disabled(0)).toEqual(['#0']);
+        expect(disabled(1)).toEqual(['grp']);
+        expect(rowLabels().length).toBe(2);
+        expect(document.querySelectorAll('#levels [data-rose-sort-remove]')).toHaveLength(2);
+        expect($('[data-rose-table-sort-count]').textContent).toBe('2');
+        expect(badges()).toEqual(['2', '1', null]);
+      });
+
+      it('«Добавить» отключается, когда все поля заняты', () => {
+        multi({ panel: PANEL });
+        choose(0, 'grp');
+        click($('#add'));
+        click($('#add'));
+        expect(selects()).toHaveLength(3);
+        expect($<HTMLButtonElement>('#add').disabled).toBe(true);
+      });
+
+      it('крестик убирает уровень, следующие сдвигаются; выбор пустого пункта у первого — тоже', () => {
+        multi({ panel: PANEL });
+        choose(0, 'grp');
+        click($('#add'));
+        choose(1, '#2');
+        expect(order()).toEqual(['Виктор', 'Анна', 'Яна', 'Борис', 'Елена']);
+        click(document.querySelectorAll<HTMLElement>('#levels [data-rose-sort-remove]')[0]!);
+        expect(selects()).toHaveLength(1);
+        expect(selects()[0]!.value).toBe('#2');
+        expect(order()).toEqual(['Виктор', 'Борис', 'Анна', 'Елена', 'Яна']);
+        choose(0, '');
+        expect(selects()[0]!.value).toBe('');
+        expect(order()).toEqual(['Борис', 'Анна', 'Виктор', 'Елена', 'Яна']);
+        expect(events.at(-1)?.sorts).toEqual([]);
+      });
+
+      it('«Сбросить» возвращает сортировку из разметки (или исходный порядок)', () => {
+        multi({ panel: PANEL, head: 'aria-sort="descending"' });
+        expect($<HTMLButtonElement>('#reset').disabled).toBe(true); // уже в начальном состоянии
+        choose(0, '#2');
+        expect($<HTMLButtonElement>('#reset').disabled).toBe(false);
+        click($('#reset'));
+        expect(selects()[0]!.value).toBe('grp');
+        expect($('#h-group').getAttribute('aria-sort')).toBe('descending');
+        expect(order()).toEqual(['Борис', 'Елена', 'Анна', 'Виктор', 'Яна']);
+      });
+
+      it('поля можно задать <option> внутри панели: select[data-rose-sort-fields]', () => {
+        multi({
+          panel: PANEL.replace(
+            '<div data-rose-sort-levels',
+            '<select hidden data-rose-sort-fields><option value="">—</option><option value="score">Рейтинг</option><option value="name">Имя</option></select><div data-rose-sort-levels',
+          ),
+        });
+        expect([...selects()[0]!.options].map((o) => o.textContent)).toEqual([
+          'Не выбрано',
+          'Рейтинг',
+          'Имя',
+        ]);
+        choose(0, 'name'); // по data-name строки
+        expect(order()).toEqual(['Анна', 'Борис', 'Виктор', 'Елена', 'Яна']);
+      });
+
+      it('после перерисовки фокус остаётся на том же поле уровня', () => {
+        multi({ panel: PANEL });
+        choose(0, 'grp');
+        selects()[0]!.focus();
+        click($('#levels [data-rose-sort-dir]'));
+        expect(document.activeElement?.hasAttribute('data-rose-sort-dir')).toBe(true);
+        click($('#add'));
+        expect(document.activeElement).toBe(selects()[1]);
+      });
+
+      it('панель обновляется, когда сортируют заголовками', () => {
+        multi({ panel: PANEL });
+        click($('#b-group'));
+        shiftClick($('#b-score'));
+        expect(selects().map((s) => s.value)).toEqual(['grp', '#2']);
+        expect($('[data-rose-table-sort-count]').textContent).toBe('2');
+      });
+
+      it('<select data-rose-table-sort> по-прежнему работает как один уровень', () => {
+        multi({
+          panel: `<select data-rose-table-sort id="sel"><option value="">По умолчанию</option>
+            <option value="name:asc">Имя</option><option value="name:desc">Имя ↓</option></select>`,
+        });
+        const select = $<HTMLSelectElement>('#sel');
+        select.value = 'name:desc';
+        select.dispatchEvent(new Event('change', { bubbles: true }));
+        expect(order()).toEqual(['Яна', 'Елена', 'Виктор', 'Борис', 'Анна']);
+        expect(events.at(-1)?.sorts).toEqual([{ field: 'name', dir: 'desc' }]);
+      });
+    });
+  });
+
+  describe('панель вне кнопки и шторка', () => {
+    it('счётчик и «Сбросить» вне панели ссылаются на неё по #id', () => {
+      render(`<div data-rose-table id="t">
+        <button type="button" id="open">Фильтры <span id="outer" data-rose-table-filter-count="#side" hidden>0</span></button>
+        <aside id="side" data-rose-table-filters>
+          <input type="checkbox" id="c-a" data-rose-filter="role:a" /><input type="checkbox" id="c-b" data-rose-filter="role:b" />
+        </aside>
+        <input type="checkbox" id="other" data-rose-filter="role:z" />
+        <button type="button" id="clear" data-rose-table-filters-clear="#side" disabled>Сбросить</button>
+        <table><tbody><tr data-role="a"><td>1</td></tr><tr data-role="b"><td>2</td></tr></tbody></table></div>`);
+      cleanup = mountTable(document);
+      const box = $<HTMLInputElement>('#c-a');
+      box.checked = true;
+      box.dispatchEvent(new Event('change', { bubbles: true }));
+      expect($('#outer').textContent).toBe('1');
+      expect($('#outer').hidden).toBe(false);
+      expect($<HTMLButtonElement>('#clear').disabled).toBe(false);
+      click($('#clear'));
+      expect($<HTMLInputElement>('#c-a').checked).toBe(false);
+      expect($('#outer').hidden).toBe(true);
+    });
+
+    it('открытая шторка фильтров закрывается, когда окно стало широким (колонка страницы)', () => {
+      let onChange: ((event: { matches: boolean }) => void) | undefined;
+      vi.stubGlobal(
+        'matchMedia',
+        vi.fn(() => ({
+          matches: false,
+          addEventListener: (_type: string, handler: typeof onChange) => (onChange = handler),
+          removeEventListener: vi.fn(),
+        })),
+      );
+      render(`<div data-rose-table id="t"><dialog class="filter-sidebar" id="fs" open></dialog>
+        <table><tbody><tr><td>1</td></tr></tbody></table></div>`);
+      cleanup = mountTable(document);
+      const dialog = $<HTMLDialogElement>('#fs');
+      expect(dialog.open).toBe(true);
+      onChange?.({ matches: false });
+      expect(dialog.open).toBe(true);
+      onChange?.({ matches: true });
+      expect(dialog.open).toBe(false);
     });
   });
 });

@@ -878,6 +878,36 @@
       border-left-color: color-mix(in oklab, currentColor 28%, transparent);
     }
 
+    /* Блоки фильтров: плотные строки, подписи капителью, токены с тонкой рамкой и «клавишной» тенью */
+    & .filter-option {
+      min-height: 2rem;
+      padding: 0.25rem 0.5rem;
+      border-radius: 0.3125rem;
+      font-size: 0.8125rem;
+    }
+
+    & :is(.filter-field-label, .filter-group-title, .sort-level-label) {
+      font-size: 0.625rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    & .filter-group-title {
+      padding-inline: 0.5rem;
+    }
+
+    & .filter-token {
+      min-height: 1.75rem;
+      padding-left: 0.625rem;
+      font-size: 0.8125rem;
+      box-shadow: 0 1px 2px oklch(0 0 0 / 0.06);
+    }
+
+    & :is(.filter-sidebar-head, .filter-sidebar-foot) {
+      padding-inline: 1rem;
+    }
+
     /* Строка таблицы-списка, открытая в панели деталей, — графитовая кромка слева (отмеченные флажком — только фон) */
     & .detail-layout .table tbody tr[aria-current='true'] td:first-child {
       box-shadow: inset 2px 0 0 var(--rose-neutral-solid);

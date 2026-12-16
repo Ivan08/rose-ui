@@ -180,6 +180,7 @@ npm workspaces; сборка: `icons → js → css → playground`.
 | `data-rose-modal-open="id"` / `data-rose-modal-close[="value"]` / `data-rose-static` | `<dialog>` |
 | `data-rose-tabs` + `role="tab"` / `role="tabpanel"` | вкладки, стрелки/Home/End; якорь адреса `#id-панели` или `#id-вкладки` открывает нужную |
 | `data-rose-scrollspy[="page"]` на навигации со ссылками `#раздел` | подсветка раздела, который на экране (`aria-current`), `data-rose-scrollspy-offset`, событие `rose:scrollspy:change` |
+| `data-rose-copy="#цель"` / `data-rose-copy-text="строка"` на кнопке | копирование в буфер: value поля или textContent цели (без селектора — ближайший `<pre>`), `data-copied` на 2 с, «Скопировано» для скринридера, события `rose:copy` / `rose:copy:error`, функция `copyText()` |
 | `data-rose-dismissible` + `data-rose-dismiss[="#selector"]` | закрываемые блоки |
 | `data-rose-toast='{"title","text","tone","timeout"}'` или строка; JS `toast()` | всплывающие уведомления |
 | `<dialog data-rose-command>` + `.command-item[data-keywords]` | палитра команд, Ctrl/⌘ K, стрелки, Enter |

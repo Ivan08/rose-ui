@@ -4,15 +4,18 @@ import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
 import { defineConfig, type Plugin } from 'vite';
 import { htmlIncludes } from './html-includes.ts';
+import { docsFiles, expandDocs, loadDocs } from './docs-md.ts';
 
 const root = fileURLToPath(new URL('.', import.meta.url));
 
-// Каждый *.html в корне — отдельная страница.
-const pages = Object.fromEntries(
-  readdirSync(root)
+const guide = resolve(root, '../../docs/guide');
+
+// Каждый *.html в корне — отдельная страница; docs/*.html — страницы документации (заглушки `<!-- @docs slug -->`).
+const htmlIn = (dir: string, prefix = '') =>
+  readdirSync(resolve(root, dir))
     .filter((file) => file.endsWith('.html'))
-    .map((file) => [file.replace(/\.html$/, ''), resolve(root, file)]),
-);
+    .map((file) => [prefix + file.replace(/\.html$/, ''), resolve(root, dir, file)]);
+const pages = Object.fromEntries([...htmlIn('.'), ...htmlIn('docs', 'docs/')]);
 
 /**
  * `vite preview` отдаёт всё с `Cache-Control: no-cache`, и браузер на каждом переходе заново
@@ -38,7 +41,15 @@ function immutableAssets(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [htmlIncludes({ dir: resolve(root, 'partials') }), tailwindcss(), immutableAssets()],
+  plugins: [
+    htmlIncludes({
+      dir: resolve(root, 'partials'),
+      expand: (html) => expandDocs(html, loadDocs(guide)),
+    }),
+    docsFiles({ dir: guide }),
+    tailwindcss(),
+    immutableAssets(),
+  ],
   resolve: {
     // В разработке берём исходники JS-пакета напрямую, без предварительной сборки.
     alias: { '@rose-ui/js': resolve(root, '../../packages/js/src/index.ts') },

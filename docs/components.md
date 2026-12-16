@@ -51,6 +51,7 @@
 | Стиль оформления | `<html data-style="petal\|rail">`, `.sidebar-card` | `data-rose-style-set` |
 | Утилиты | `tone-*`, `scrollbar-none`, `numeric`, `font-display` | |
 | Каталог значков | `glyph-grid` (сетка), `glyph` (плитка: значок + `glyph-name`), `glyph-empty` (ничего не найдено) | |
+| Документация и справка | `copy-btn` (значки `copy` + `check`), `code-block` (+ `code-block-header`, `code-block-lang`, `code-block-pre`, подсветка `tok-*`), `docs-example` + `docs-preview` (живой пример над кодом), `docs-prose` (текст статьи), `docs-page` / `docs-layout` / `docs-toc` / `docs-pager` / `docs-actions` | `data-rose-copy`, `data-rose-copy-text` |
 
 ## Переписка (`data-rose-chat`)
 

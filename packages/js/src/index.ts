@@ -19,6 +19,7 @@ import { mountScrollspy } from './modules/scrollspy';
 import { mountChat } from './modules/chat';
 import { mountChart } from './modules/chart';
 import { mountKanban } from './modules/kanban';
+import { mountCopy } from './modules/copy';
 
 export type { Cleanup, Root } from './core/dom';
 export * from './modules/theme';
@@ -41,6 +42,7 @@ export * from './modules/scrollspy';
 export * from './modules/chat';
 export * from './modules/chart';
 export * from './modules/kanban';
+export * from './modules/copy';
 export { headScript } from './head-script';
 
 export const modules = {
@@ -64,6 +66,7 @@ export const modules = {
   columns: mountColumns,
   kanban: mountKanban,
   scrollspy: mountScrollspy,
+  copy: mountCopy,
 } satisfies Record<string, (root: Root) => Cleanup>;
 
 export type ModuleName = keyof typeof modules;

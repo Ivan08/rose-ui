@@ -6,6 +6,8 @@ renderIcons(document, { selector: 'i[data-icon]' });
 markActiveNav();
 setupDevicePreview();
 setupShortcuts();
+revealSubnavItem();
+quietExampleLinks();
 initRose();
 
 /** Ссылки «на устройствах» ведут на текущую страницу; внутри рамки предпросмотра — скрыты. */
@@ -46,8 +48,27 @@ function markActiveNav() {
 /** Ctrl/⌘ + , — настройки (подсказка есть в меню профиля). */
 function setupShortcuts() {
   addEventListener('keydown', (event) => {
-    if (event.key !== ',' || !(event.ctrlKey || event.metaKey) || event.altKey || event.shiftKey) return;
+    if (event.key !== ',' || !(event.ctrlKey || event.metaKey) || event.altKey || event.shiftKey)
+      return;
     event.preventDefault();
     location.href = '/settings.html';
+  });
+}
+
+/** На телефоне панель раздела — полоса-таблетки: текущий пункт прокручиваем в видимую часть (без прокрутки страницы). */
+function revealSubnavItem() {
+  const strip = document.querySelector<HTMLElement>('.subnav');
+  const current = strip?.querySelector<HTMLElement>('[aria-current="page"]');
+  if (!strip || !current || strip.scrollWidth <= strip.clientWidth) return;
+  const left =
+    current.getBoundingClientRect().left - strip.getBoundingClientRect().left + strip.scrollLeft;
+  strip.scrollLeft = left - (strip.clientWidth - current.offsetWidth) / 2;
+}
+
+/** Ссылки-заглушки href="#" в живых примерах документации не прокручивают страницу наверх. */
+function quietExampleLinks() {
+  document.addEventListener('click', (event) => {
+    const link = (event.target as Element | null)?.closest?.('.docs-preview a[href="#"]');
+    if (link) event.preventDefault();
   });
 }

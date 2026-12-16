@@ -206,7 +206,9 @@ const clean = (text: string) => text.replace(/\s+/g, ' ').trim();
 const checkboxOf = (row: HTMLElement) => row.querySelector<HTMLInputElement>(CHECK);
 
 function rowsOf(table: HTMLElement): HTMLElement[] {
-  const selector = table.dataset.roseTable || 'tbody tr';
+  // JSX пишет булев атрибут как "true" — это не селектор, а «включено»
+  const own = table.dataset.roseTable;
+  const selector = own && own !== 'true' ? own : 'tbody tr';
   return [...table.querySelectorAll<HTMLElement>(selector)].filter(
     (row) => !row.matches(EMPTY) && !row.closest(EMPTY),
   );

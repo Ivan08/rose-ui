@@ -1,6 +1,9 @@
 @import 'tailwindcss';
 @import '@rose-ui/css';
 
+/* Утилиты из живых примеров документации (docs/guide/*.md лежит вне плейграунда) */
+@source '../../../docs/guide';
+
 /* Внутри рамки предпросмотра (data-embedded ставит скрипт в head.html) — без кнопки «Устройства» в шапке */
 [data-embedded] [data-device-preview] {
   display: none;

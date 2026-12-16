@@ -21,7 +21,7 @@
 | Пакет | Что внутри |
 | --- | --- |
 | [`@rose-ui/css`](packages/css) | Токены (`theme.css`), базовые стили, компоненты, утилиты `tone-*` |
-| [`@rose-ui/js`](packages/js) | Поведения: theme, style, sidebar, dropdown, modal, tabs, dismiss, toast, command, range, chips, dropzone, toggle, table, columns, kanban, calendar, chat, chart |
+| [`@rose-ui/js`](packages/js) | Поведения: theme, style, sidebar, dropdown, modal, tabs, dismiss, toast, command, range, chips, dropzone, toggle, table, columns, kanban, calendar, chat, chart, scrollspy, copy |
 | [`@rose-ui/icons`](packages/icons) | Rose Icons: SVG-исходники, ESM-модуль, спрайт |
 | [`apps/playground`](apps/playground) | Демо-страницы: дашборд, витрина компонентов, формы, таблица, заказы, товары, скидки, канбан, календарь, чат, настройки, счёт, тарифы, вход, 404, иконки; `preview.html` — просмотр в рамке телефона/планшета/ноутбука |
 
@@ -78,4 +78,12 @@ initRose(); // поведения компонентов
 </div>
 ```
 
-Подробности — в [docs/architecture.md](docs/architecture.md) и [docs/components.md](docs/components.md).
+## Документация
+
+Документация — в плейграунде: `/docs/index.html` (установка, фреймворки, все компоненты с живыми примерами
+и кнопками копирования). Для ИИ-агентов тот же текст отдаётся как `/llms.txt` (оглавление), `/llms-full.txt`
+(всё одним файлом) и `/docs/<страница>.md`. Исходники страниц — `docs/guide/*.md`, формат — в
+[docs/guide/README.md](docs/guide/README.md).
+
+Внутренние заметки для разработчиков библиотеки — [docs/architecture.md](docs/architecture.md) и
+[docs/components.md](docs/components.md).

@@ -15,7 +15,14 @@ import { icon, icons } from '@rose-ui/icons';
 const INCLUDE = /<!--\s*@include\s+([\w./-]+)((?:\s+[\w-]+="[^"]*")*)\s*-->/g;
 const PARAM = /([\w-]+)="([^"]*)"/g;
 
-export function htmlIncludes({ dir }: { dir: string }): Plugin {
+export function htmlIncludes({
+  dir,
+  expand = (html) => html,
+}: {
+  dir: string;
+  /** Разворачивает страницу до подстановки партиалов (страницы документации из Markdown). */
+  expand?: (html: string) => string;
+}): Plugin {
   const render = (html: string, depth = 0): string => {
     if (depth > 10) throw new Error('html-includes: слишком глубокая вложенность');
     return html.replace(INCLUDE, (_match, file: string, rawParams: string) => {
@@ -32,7 +39,8 @@ export function htmlIncludes({ dir }: { dir: string }): Plugin {
     name: 'rose:html-includes',
     transformIndexHtml: {
       order: 'pre',
-      handler: (html, ctx) => renderIcons(markActiveNav(render(html), basename(ctx.filename))),
+      handler: (html, ctx) =>
+        renderIcons(markActiveNav(render(expand(html)), pagePath(ctx.path, ctx.filename))),
     },
     handleHotUpdate({ file, server }) {
       if (file.startsWith(dir)) {
@@ -70,12 +78,23 @@ function renderIcons(html: string): string {
  * Ссылки с якорем (/components.html#buttons) при сборке не отмечаем — какой из них
  * текущий, зависит от адреса в браузере; это делает main.ts. Группу при этом раскрываем.
  */
+/** Путь страницы от корня сайта: /orders.html, /docs/install.html. */
+function pagePath(path: string | undefined, filename: string): string {
+  return path && path.endsWith('.html') ? path : `/${basename(filename)}`;
+}
+
 function markActiveNav(html: string, page: string): string {
   const aside = html.indexOf('<aside class="sidebar');
   const start = aside < 0 ? -1 : html.indexOf('<nav', aside);
   const end = start < 0 ? -1 : html.indexOf('</nav>', start);
   if (end < 0) return html;
-  const paths = page === 'index.html' ? ['/index.html', '/'] : [`/${page}`];
+  // Любая страница документации отмечает в меню пункт «Документация»
+  const paths =
+    page === '/index.html'
+      ? ['/index.html', '/']
+      : page.startsWith('/docs/')
+        ? ['/docs/index.html']
+        : [page];
   const links = [...html.slice(start, end).matchAll(/<a\s[^>]*href="([^"]*)"/g)]
     .map((m) => ({ at: start + m.index, href: m[1] }))
     .filter(({ href }) => paths.includes(href.split('#')[0]));

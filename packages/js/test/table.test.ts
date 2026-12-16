@@ -1680,3 +1680,16 @@ describe('table', () => {
     });
   });
 });
+
+describe('table: атрибут из JSX', () => {
+  afterEach(() => (document.body.innerHTML = ''));
+
+  it('data-rose-table="true" (так пишет React) — обычные строки tbody', () => {
+    render(`<div data-rose-table="true" data-rose-table-page-size="1">
+      <table><tbody><tr id="r1"><td>1</td></tr><tr id="r2"><td>2</td></tr></tbody></table></div>`);
+    const cleanup = mountTable(document);
+    expect(document.getElementById('r1')!.hidden).toBe(false);
+    expect(document.getElementById('r2')!.hidden).toBe(true);
+    cleanup();
+  });
+});

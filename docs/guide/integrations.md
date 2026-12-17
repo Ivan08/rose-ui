@@ -28,12 +28,13 @@ order: 11
 > `npm install @rose-ui/css @rose-ui/js @rose-ui/icons`. Пока вместо неё ставьте пакеты из архивов (tarball), собранных в клоне репозитория.
 
 ```bash
-# один раз, в клоне rose-ui
+# один раз: клон репозитория и сборка пакетов
+git clone https://github.com/Ivan08/rose-ui.git rose-ui && cd rose-ui
 npm install
 npm run build -w @rose-ui/icons && npm run build -w @rose-ui/js && npm run build -w @rose-ui/css
 npm pack -w @rose-ui/css -w @rose-ui/js -w @rose-ui/icons --pack-destination ../vendor
 
-# в своём проекте вместо «npm install @rose-ui/css @rose-ui/js @rose-ui/icons»
+# в своём проекте (рядом с папкой rose-ui) вместо «npm install @rose-ui/css @rose-ui/js @rose-ui/icons»
 npm install ../vendor/rose-ui-css-0.1.0.tgz ../vendor/rose-ui-js-0.1.0.tgz ../vendor/rose-ui-icons-0.1.0.tgz
 ```
 

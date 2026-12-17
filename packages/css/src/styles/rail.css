@@ -1356,7 +1356,11 @@
         content: '';
         position: absolute;
         inset: 0;
-        background: radial-gradient(ellipse 60% 55% at 50% 50%, transparent, var(--color-canvas) 80%);
+        background: radial-gradient(
+          ellipse 60% 55% at 50% 50%,
+          transparent,
+          var(--color-canvas) 80%
+        );
       }
 
       & .auth-aside-brand {

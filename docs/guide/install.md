@@ -57,7 +57,7 @@ npm install -D tailwindcss @tailwindcss/vite
 Сначала соберите пакеты в клоне: `dist/` не хранится в git, а `@rose-ui/js` и `@rose-ui/icons` без него не импортируются.
 
 ```bash
-git clone <адрес репозитория> rose-ui
+git clone https://github.com/Ivan08/rose-ui.git rose-ui
 cd rose-ui
 npm install
 npm run build -w @rose-ui/icons && npm run build -w @rose-ui/js && npm run build -w @rose-ui/css

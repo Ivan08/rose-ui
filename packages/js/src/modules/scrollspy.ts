@@ -66,7 +66,8 @@ function update(spy: HTMLElement): void {
   const value = spy.dataset.roseScrollspy || 'true';
   const line = offsetOf(spy);
   const doc = document.scrollingElement ?? document.documentElement;
-  const atBottom = Math.ceil(doc.scrollTop + innerHeight) >= doc.scrollHeight - 2 && doc.scrollTop > 0;
+  const atBottom =
+    Math.ceil(doc.scrollTop + innerHeight) >= doc.scrollHeight - 2 && doc.scrollTop > 0;
 
   let active: Item | undefined;
   if (atBottom) active = items.at(-1);

@@ -19,6 +19,7 @@ import {
   type ChatSendDetail,
   type NewChat,
 } from '@rose-ui/js';
+import { site } from '../base';
 
 interface Persona {
   /** Имя автора реплик — нужно групповым чатам; в личной переписке подпись берётся из ленты. */
@@ -193,7 +194,9 @@ if (chat) {
     return `${n} ${category === 'one' ? one : category === 'few' ? few : many}`;
   };
   // Счётчик у пункта «Сообщения» в меню тоже должен совпадать с числом непрочитанных
-  const navBadge = document.querySelector<HTMLElement>('.sidebar a[href="/chat.html"] .badge');
+  const navBadge = document.querySelector<HTMLElement>(
+    `.sidebar a[href="${site('chat.html')}"] .badge`,
+  );
   const refresh = (unread = chatUnreadCount(chat)) => {
     if (navBadge) {
       navBadge.textContent = String(unread);

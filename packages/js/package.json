@@ -3,6 +3,25 @@
   "version": "0.1.0",
   "description": "Rose UI: лёгкие поведения компонентов админки (без зависимостей, на data-атрибутах)",
   "license": "MIT",
+  "author": "Ivan08",
+  "homepage": "https://ivan08.github.io/rose-ui/docs/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Ivan08/rose-ui.git",
+    "directory": "packages/js"
+  },
+  "bugs": {
+    "url": "https://github.com/Ivan08/rose-ui/issues"
+  },
+  "keywords": [
+    "admin",
+    "dashboard",
+    "ui",
+    "components",
+    "data-attributes",
+    "no-dependencies",
+    "tailwindcss"
+  ],
   "type": "module",
   "main": "./dist/rose.js",
   "module": "./dist/rose.js",
@@ -37,5 +56,11 @@
     "typescript": "^5.9.3",
     "vite": "^8.4.4",
     "vitest": "^5.1.2"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=20.19"
   }
 }

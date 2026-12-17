@@ -3,13 +3,21 @@
   "private": true,
   "description": "Rose UI — шаблон-библиотека для админ-панелей на Tailwind CSS v4",
   "license": "MIT",
+  "homepage": "https://ivan08.github.io/rose-ui/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Ivan08/rose-ui.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Ivan08/rose-ui/issues"
+  },
   "type": "module",
   "workspaces": [
     "packages/*",
     "apps/*"
   ],
   "engines": {
-    "node": ">=20"
+    "node": ">=20.19"
   },
   "scripts": {
     "dev": "npm run dev -w @rose-ui/playground",
@@ -18,7 +26,8 @@
     "test": "npm run test -w @rose-ui/js && npm run validate -w @rose-ui/icons",
     "typecheck": "npm run typecheck -w @rose-ui/js",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "check": "npm run format:check && npm run build && npm run typecheck && npm test"
   },
   "devDependencies": {
     "prettier": "^3.10.3"

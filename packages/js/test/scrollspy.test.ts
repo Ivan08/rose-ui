@@ -6,7 +6,18 @@ import { render } from './setup';
 function placeSections(tops: Record<string, number>) {
   for (const [id, top] of Object.entries(tops)) {
     const el = document.getElementById(id)!;
-    el.getBoundingClientRect = () => ({ top, bottom: top + 400, left: 0, right: 800, width: 800, height: 400, x: 0, y: top, toJSON() {} }) as DOMRect;
+    el.getBoundingClientRect = () =>
+      ({
+        top,
+        bottom: top + 400,
+        left: 0,
+        right: 800,
+        width: 800,
+        height: 400,
+        x: 0,
+        y: top,
+        toJSON() {},
+      }) as DOMRect;
   }
 }
 
@@ -31,7 +42,9 @@ describe('scrollspy', () => {
   });
 
   const current = () =>
-    [...document.querySelectorAll('[aria-current]')].map((el) => `${el.id}=${el.getAttribute('aria-current')}`);
+    [...document.querySelectorAll('[aria-current]')].map(
+      (el) => `${el.id}=${el.getAttribute('aria-current')}`,
+    );
 
   it('пока ни один раздел не дошёл до линии — ничего не отмечено', () => {
     placeSections({ a: 500, b: 1200 });

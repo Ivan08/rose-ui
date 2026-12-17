@@ -3,6 +3,23 @@
   "version": "0.1.0",
   "description": "Rose Icons: собственный набор контурных иконок Rose UI (24×24, currentColor)",
   "license": "MIT",
+  "author": "Ivan08",
+  "homepage": "https://ivan08.github.io/rose-ui/docs/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Ivan08/rose-ui.git",
+    "directory": "packages/icons"
+  },
+  "bugs": {
+    "url": "https://github.com/Ivan08/rose-ui/issues"
+  },
+  "keywords": [
+    "icons",
+    "svg",
+    "sprite",
+    "admin",
+    "ui"
+  ],
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -22,5 +39,11 @@
   "scripts": {
     "build": "node scripts/validate.mjs && node scripts/build.mjs",
     "validate": "node scripts/validate.mjs"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=20.19"
   }
 }

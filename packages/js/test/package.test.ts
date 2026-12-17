@@ -6,7 +6,12 @@ describe('package.json', () => {
   // rose.iife.js перестаёт запускать initRose() сам.
   it('помечает точки входа с автозапуском как имеющие побочные эффекты', () => {
     expect(pkg.sideEffects).toEqual(
-      expect.arrayContaining(['./src/auto.ts', './src/iife.ts', './dist/auto.js', './dist/rose.iife.js']),
+      expect.arrayContaining([
+        './src/auto.ts',
+        './src/iife.ts',
+        './dist/auto.js',
+        './dist/rose.iife.js',
+      ]),
     );
   });
 });

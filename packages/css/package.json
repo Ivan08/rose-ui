@@ -3,6 +3,26 @@
   "version": "0.1.0",
   "description": "Rose UI: дизайн-токены, базовые стили и компоненты админки для Tailwind CSS v4",
   "license": "MIT",
+  "author": "Ivan08",
+  "homepage": "https://ivan08.github.io/rose-ui/docs/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Ivan08/rose-ui.git",
+    "directory": "packages/css"
+  },
+  "bugs": {
+    "url": "https://github.com/Ivan08/rose-ui/issues"
+  },
+  "keywords": [
+    "tailwindcss",
+    "tailwind",
+    "css",
+    "admin",
+    "dashboard",
+    "ui",
+    "components",
+    "design-tokens"
+  ],
   "type": "module",
   "style": "./src/index.css",
   "exports": {
@@ -35,5 +55,11 @@
   "devDependencies": {
     "@tailwindcss/cli": "^4.3.5",
     "tailwindcss": "^4.3.5"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=20.19"
   }
 }

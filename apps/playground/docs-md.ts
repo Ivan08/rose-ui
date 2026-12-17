@@ -340,7 +340,9 @@ function span(cls: string, text: string): string {
 
 function highlight(code: string, lang: string): string {
   if (MARKUP.has(lang)) return highlightMarkup(code);
-  if (['js', 'ts', 'tsx', 'jsx', 'css', 'json', 'bash', 'sh', 'php', 'python', 'yaml'].includes(lang))
+  if (
+    ['js', 'ts', 'tsx', 'jsx', 'css', 'json', 'bash', 'sh', 'php', 'python', 'yaml'].includes(lang)
+  )
     return highlightCode(code, lang);
   return esc(code);
 }

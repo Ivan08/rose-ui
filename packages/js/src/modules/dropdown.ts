@@ -95,7 +95,9 @@ function unfloat(dropdown: HTMLElement): void {
   if (!('floating' in dropdown.dataset)) return;
   delete dropdown.dataset.floating;
   const menu = menuOf(dropdown);
-  if (menu) for (const key of ['position', 'top', 'left', 'right', 'bottom', 'translate'] as const) menu.style[key] = '';
+  if (menu)
+    for (const key of ['position', 'top', 'left', 'right', 'bottom', 'translate'] as const)
+      menu.style[key] = '';
 }
 
 export function openDropdown(dropdown: HTMLElement, focus: 'first' | 'last' | false = false): void {

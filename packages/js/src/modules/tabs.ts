@@ -35,7 +35,8 @@ function tabFromHash(tabs: HTMLElement[]): HTMLElement | undefined {
   const id = decodeURIComponent(location.hash.slice(1));
   if (!id) return undefined;
   return tabs.find(
-    (t) => !(t as HTMLButtonElement).disabled && (t.id === id || t.getAttribute('aria-controls') === id),
+    (t) =>
+      !(t as HTMLButtonElement).disabled && (t.id === id || t.getAttribute('aria-controls') === id),
   );
 }
 

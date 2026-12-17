@@ -9,6 +9,7 @@
  */
 import { openModal, toast } from '@rose-ui/js';
 import './error';
+import { site } from '../base';
 
 const DEMO = '[data-demo], [data-demo-nested]';
 const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
@@ -324,7 +325,7 @@ const TOASTS: Record<string, () => void> = {
       title: 'Сервер недоступен',
       text: 'Ошибка 503. Попробуйте через минуту.',
       tone: 'danger',
-      action: { label: 'Подробнее', onClick: () => (location.href = '/503.html') },
+      action: { label: 'Подробнее', onClick: () => (location.href = site('503.html')) },
     }),
   rights: () =>
     toast({
@@ -354,7 +355,7 @@ const TOASTS: Record<string, () => void> = {
       title: 'Слишком много запросов',
       text: 'Подождите 30 секунд и повторите.',
       tone: 'warning',
-      action: { label: 'Подробнее', onClick: () => (location.href = '/429.html') },
+      action: { label: 'Подробнее', onClick: () => (location.href = site('429.html')) },
     }),
 };
 

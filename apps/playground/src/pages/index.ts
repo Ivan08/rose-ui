@@ -3,6 +3,7 @@
  * и карточка «Цели декабря» (изменение целей, обновление). Меню, окна и уведомления — модули @rose-ui/js.
  */
 import { closeModal, toast } from '@rose-ui/js';
+import { site } from '../base';
 
 const decimal = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 1 });
 const text = (node: Element | null | undefined) =>
@@ -101,7 +102,7 @@ orderForm?.addEventListener('submit', () => {
     title: `Заказ #${id} создан`,
     text: [client, plan && `тариф «${plan}»`, sum && `${sum} ₽`].filter(Boolean).join(' · '),
     tone: 'success',
-    action: { label: 'К заказам', onClick: () => (location.href = '/orders.html') },
+    action: { label: 'К заказам', onClick: () => (location.href = site('orders.html')) },
   });
   orderForm.reset();
 });

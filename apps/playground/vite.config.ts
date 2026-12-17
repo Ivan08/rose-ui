@@ -5,10 +5,17 @@ import { resolve } from 'node:path';
 import { defineConfig, type Plugin } from 'vite';
 import { htmlIncludes } from './html-includes.ts';
 import { docsFiles, expandDocs, loadDocs } from './docs-md.ts';
+import { basePath } from './base-path.ts';
 
 const root = fileURLToPath(new URL('.', import.meta.url));
 
 const guide = resolve(root, '../../docs/guide');
+
+/**
+ * Базовый путь сайта. Локально — корень; для GitHub Pages сборка получает подпапку репозитория
+ * (ROSE_BASE=/rose-ui/, см. .github/workflows/pages.yml).
+ */
+const base = process.env.ROSE_BASE || '/';
 
 // Каждый *.html в корне — отдельная страница; docs/*.html — страницы документации (заглушки `<!-- @docs slug -->`).
 const htmlIn = (dir: string, prefix = '') =>
@@ -27,7 +34,7 @@ function immutableAssets(): Plugin {
     name: 'rose:immutable-assets',
     configurePreviewServer(server) {
       server.middlewares.use((req, res, next) => {
-        if (req.url?.startsWith('/assets/')) {
+        if (req.url?.includes('/assets/')) {
           const set = res.setHeader.bind(res);
           res.setHeader = (name, value) =>
             name.toLowerCase() === 'cache-control'
@@ -41,6 +48,7 @@ function immutableAssets(): Plugin {
 }
 
 export default defineConfig({
+  base,
   plugins: [
     htmlIncludes({
       dir: resolve(root, 'partials'),
@@ -49,6 +57,7 @@ export default defineConfig({
     docsFiles({ dir: guide }),
     tailwindcss(),
     immutableAssets(),
+    basePath(base),
   ],
   resolve: {
     // В разработке берём исходники JS-пакета напрямую, без предварительной сборки.

@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Проверка
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Форматирование
+        run: npm run format:check
+      # Сборка раньше тестов: тесты и типы импортируют собранные @rose-ui/icons
+      - name: Сборка пакетов и демо
+        run: npm run build
+      - name: Типы
+        run: npm run typecheck
+      - name: Тесты
+        run: npm test
+      - name: Содержимое npm-пакетов
+        run: npm pack --dry-run -w @rose-ui/css -w @rose-ui/js -w @rose-ui/icons

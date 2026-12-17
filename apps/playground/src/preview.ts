@@ -5,6 +5,7 @@
 
 import { initRose, setStyle, setTheme, type RoseStyle, type ThemeMode } from '@rose-ui/js';
 import { renderIcons } from '@rose-ui/icons';
+import { site, sitePath } from './base';
 
 // Иконки страниц уже вставлены при сборке (html-includes.ts); здесь — только добавленные позже
 renderIcons(document, { selector: 'i[data-icon]' });
@@ -82,8 +83,8 @@ function render() {
     btn.setAttribute('aria-pressed', String(btn.dataset.device === state.device));
   }
   pageSelect.value = state.page;
-  openLink.href = `/${state.page}`;
-  const src = `/${state.page}`;
+  openLink.href = site(state.page);
+  const src = site(state.page);
   if (frame.getAttribute('src') !== src) frame.src = src;
   syncUrl();
   layout();
@@ -125,11 +126,11 @@ frame.addEventListener('load', () => {
     const { mode } = (e as CustomEvent<{ mode: ThemeMode }>).detail;
     setTheme(mode, { persist: false });
   });
-  const path = frame.contentWindow?.location.pathname.replace(/^\//, '') || 'index.html';
+  const path = frame.contentWindow ? sitePath(frame.contentWindow.location.pathname) : 'index.html';
   if (path !== state.page) {
     state.page = path;
     pageSelect.value = path;
-    openLink.href = `/${path}`;
+    openLink.href = site(path);
     syncUrl();
   }
 });

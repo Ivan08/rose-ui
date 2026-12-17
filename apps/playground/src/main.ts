@@ -1,5 +1,6 @@
 import { initRose } from '@rose-ui/js';
 import { renderIcons } from '@rose-ui/icons';
+import { site, sitePath } from './base';
 
 // Иконки страниц уже вставлены при сборке (html-includes.ts); здесь — только добавленные позже
 renderIcons(document, { selector: 'i[data-icon]' });
@@ -13,10 +14,10 @@ initRose();
 /** Ссылки «на устройствах» ведут на текущую страницу; внутри рамки предпросмотра — скрыты. */
 function setupDevicePreview() {
   const embedded = window.top !== window.self;
-  const page = location.pathname.replace(/^\//, '') || 'index.html';
+  const page = sitePath(location.pathname);
   for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-device-preview]')) {
     // Внутри рамки ссылка уже скрыта стилями до отрисовки (data-embedded, см. head.html)
-    if (!embedded) link.href = `/preview.html?page=${encodeURIComponent(page)}&device=phone`;
+    if (!embedded) link.href = site(`preview.html?page=${encodeURIComponent(page)}&device=phone`);
   }
 }
 
@@ -36,8 +37,9 @@ function markActiveNav() {
     const candidates = links.filter((a) => normalize(new URL(a.href).pathname) === here);
     const active =
       candidates.find((a) => !a.hash) ?? candidates.find((a) => a.hash && a.hash === location.hash);
-    for (const a of links) if (a !== active) a.removeAttribute('aria-current');
+    // Нет совпадения по адресу (страницы документации отмечают пункт «Документация») — оставляем разметку сборки
     if (!active) return;
+    for (const a of links) if (a !== active) a.removeAttribute('aria-current');
     active.setAttribute('aria-current', 'page');
     active.closest('details')?.setAttribute('open', '');
   };
@@ -51,7 +53,7 @@ function setupShortcuts() {
     if (event.key !== ',' || !(event.ctrlKey || event.metaKey) || event.altKey || event.shiftKey)
       return;
     event.preventDefault();
-    location.href = '/settings.html';
+    location.href = site('settings.html');
   });
 }
 

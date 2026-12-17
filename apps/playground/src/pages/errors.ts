@@ -325,7 +325,7 @@ const TOASTS: Record<string, () => void> = {
       title: 'Сервер недоступен',
       text: 'Ошибка 503. Попробуйте через минуту.',
       tone: 'danger',
-      action: { label: 'Подробнее', onClick: () => (location.href = site('503.html')) },
+      action: { label: 'Подробнее', onClick: () => (location.href = site('error-503.html')) },
     }),
   rights: () =>
     toast({
@@ -355,7 +355,7 @@ const TOASTS: Record<string, () => void> = {
       title: 'Слишком много запросов',
       text: 'Подождите 30 секунд и повторите.',
       tone: 'warning',
-      action: { label: 'Подробнее', onClick: () => (location.href = site('429.html')) },
+      action: { label: 'Подробнее', onClick: () => (location.href = site('error-429.html')) },
     }),
 };
 

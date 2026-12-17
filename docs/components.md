@@ -1,7 +1,7 @@
 # Компоненты — справочник классов
 
 Живые примеры — в плейграунде (`npm run dev`): `components.html`, `forms.html`, `table.html`, `tables.html` (варианты таблиц),
-`kanban.html`, `orders.html`, `products.html`, `discounts.html`, `calendar.html`, `chat.html`, `settings.html`, `invoice.html`, `pricing.html`, `404.html`,
+`kanban.html`, `orders.html`, `products.html`, `discounts.html`, `calendar.html`, `chat.html`, `settings.html`, `invoice.html`, `pricing.html`, `404.html` и `error-400.html` … `error-504.html`,
 `errors.html` (каталог страниц ошибок), `icons.html`; `preview.html` показывает любую страницу в рамке телефона, планшета или ноутбука. Любой «тонируемый» компонент принимает `tone-brand | neutral | success | warning | danger | info`.
 
 | Компонент | Классы | Состояния / атрибуты |

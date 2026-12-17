@@ -22,6 +22,8 @@
     "dist"
   ],
   "sideEffects": [
+    "./src/auto.ts",
+    "./src/iife.ts",
     "./dist/auto.js",
     "./dist/rose.iife.js"
   ],

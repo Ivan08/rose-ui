@@ -48,7 +48,8 @@ Rose UI — библиотека-шаблон для админ-панелей �
 ## С чего начать {#start}
 
 - Подключить библиотеку — [Установка и подключение](/docs/install.html).
-- Свой стек — [Фреймворки](/docs/frameworks.html): React, Next.js, Vue, Svelte, Astro, Laravel, Django, htmx.
+- Свой стек — [Подключение к фреймворкам](/docs/integrations.html): проверенные рецепты для React, Next.js, Vue, Nuxt, Angular, SvelteKit, Astro, Laravel, Symfony и Django.
+  Компоненты, события и виджеты в этих стеках, а также чистый HTML и htmx — [Фреймворки подробно](/docs/frameworks.html).
 - Собрать первую страницу — [Каркас страницы](/docs/layout.html), затем нужные [компоненты](/docs/buttons.html).
 - Поручить вёрстку ИИ-агенту — [Для агентов](/docs/agents.html).
 

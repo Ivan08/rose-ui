@@ -330,7 +330,7 @@ function callout(text: string): string {
 
 /* ─────────────────────────── Подсветка ─────────────────────────── */
 
-const MARKUP = new Set(['html', 'vue', 'svelte', 'astro', 'blade', 'jinja', 'xml', 'svg']);
+const MARKUP = new Set(['html', 'vue', 'svelte', 'astro', 'blade', 'jinja', 'twig', 'xml', 'svg']);
 const KEYWORDS =
   /^(?:import|from|export|default|const|let|var|function|return|if|else|for|of|in|await|async|new|class|extends|type|interface|true|false|null|undefined|this|typeof|as|try|catch|throw|while|switch|case|break|void|npm|npx|cd|pnpm|yarn|install|run)$/;
 
@@ -340,7 +340,7 @@ function span(cls: string, text: string): string {
 
 function highlight(code: string, lang: string): string {
   if (MARKUP.has(lang)) return highlightMarkup(code);
-  if (['js', 'ts', 'tsx', 'jsx', 'css', 'json', 'bash', 'sh'].includes(lang))
+  if (['js', 'ts', 'tsx', 'jsx', 'css', 'json', 'bash', 'sh', 'php', 'python', 'yaml'].includes(lang))
     return highlightCode(code, lang);
   return esc(code);
 }
@@ -376,7 +376,7 @@ function highlightTag(tag: string): string {
 
 function highlightCode(code: string, lang: string): string {
   const comment =
-    lang === 'bash' || lang === 'sh'
+    lang === 'bash' || lang === 'sh' || lang === 'python' || lang === 'yaml'
       ? String.raw`#[^\n]*`
       : String.raw`\/\/[^\n]*|\/\*[\s\S]*?\*\/`;
   const re = new RegExp(

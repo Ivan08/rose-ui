@@ -1,13 +1,16 @@
 ---
-title: Фреймворки
-description: Готовая настройка Rose UI для чистого HTML, Vite, React, Next.js, Vue, Nuxt, Svelte, Astro, Laravel, Django и htmx.
+title: Фреймворки подробно
+nav: Фреймворки подробно
+description: Rose UI в чистом HTML, Vite, React, Next.js, Vue, Nuxt, Svelte, Astro, Laravel, Django и htmx — компоненты с окнами и событиями rose:*, иконки, обновление виджетов после рендера, шрифты и спрайт.
 group: Начало
 order: 12
 ---
 
 Разметка Rose UI одинакова везде: классы CSS и `data-rose-*` атрибуты. Фреймворк нужен только для четырёх вещей: подключить
 Tailwind и CSS, вставить скрипт в `<head>`, один раз вызвать `initRose()` в браузере и (если нужно) дать иконки и обновить
-виджеты после рендера. Ниже — полный набор файлов для каждого стека. Общие понятия — на странице [Установка и подключение](/docs/install.html),
+виджеты после рендера. Ниже — полный набор файлов для каждого стека с примером компонента: карточка, окно подтверждения, события `rose:*`.
+Короткие рецепты подключения, проверенные на текущих версиях десяти стеков, — на странице [Подключение к фреймворкам](/docs/integrations.html).
+Если рецепт там и здесь расходится, верен рецепт со страницы подключения. Общие понятия — на странице [Установка и подключение](/docs/install.html),
 всё про `@rose-ui/js` — в [JavaScript API](/docs/js.html).
 
 > **Важно.** Пакеты `@rose-ui/*` версии 0.1.0 пока не опубликованы в npm. В примерах ниже установка написана так, как она будет
@@ -404,7 +407,7 @@ export function OrderCard({ id, client, onDelete }: Props) {
           <h2 className="modal-title" id={`${dialogId}-title`}>
             Удалить заказ?
           </h2>
-          <button type="button" className="modal-close" data-rose-modal-close aria-label="Закрыть">
+          <button type="button" className="modal-close" data-rose-modal-close="" aria-label="Закрыть">
             <Icon name="x" />
           </button>
         </div>
@@ -412,7 +415,7 @@ export function OrderCard({ id, client, onDelete }: Props) {
           <p>Действие нельзя отменить.</p>
         </div>
         <div className="modal-footer">
-          <button type="button" className="btn btn-outline tone-neutral" data-rose-modal-close>
+          <button type="button" className="btn btn-outline tone-neutral" data-rose-modal-close="">
             Отмена
           </button>
           <button type="button" className="btn tone-danger" data-rose-modal-close="delete">
@@ -473,7 +476,7 @@ export function OrdersTable({ orders }: { orders: Order[] }) {
   return (
     <div ref={root} className="card" data-rose-table="" data-rose-table-page-size="10">
       <div className="card-body">
-        <input type="search" className="input" placeholder="Поиск" aria-label="Поиск по заказам" data-rose-table-search />
+        <input type="search" className="input" placeholder="Поиск" aria-label="Поиск по заказам" data-rose-table-search="" />
       </div>
       <div className="table-wrap">
         <table className="table">
@@ -499,7 +502,7 @@ export function OrdersTable({ orders }: { orders: Order[] }) {
         </table>
       </div>
       {/* Пагинацию рисует Rose: детей здесь быть не должно */}
-      <nav className="pagination" aria-label="Страницы" data-rose-table-pagination></nav>
+      <nav className="pagination" aria-label="Страницы" data-rose-table-pagination=""></nav>
     </div>
   );
 }
@@ -533,7 +536,8 @@ npm install @rose-ui/css @rose-ui/js @rose-ui/icons
 npm install @fontsource-variable/manrope @fontsource-variable/lora @fontsource-variable/onest
 ```
 
-`create-next-app` с `--tailwind` уже кладёт `@tailwindcss/postcss` и `postcss.config.mjs`. Если Tailwind нет, добавьте `npm install -D tailwindcss @tailwindcss/postcss`:
+Next.js 16 с `--tailwind` подключает Tailwind правилом `@tailwindcss/turbopack` в `next.config.ts`, и Rose работает через него без изменений.
+Если Tailwind в проекте нет или сборка идёт через webpack, добавьте `npm install -D tailwindcss @tailwindcss/postcss` и:
 
 ```js
 // postcss.config.mjs
@@ -578,7 +582,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
 }
 ```
 
-**`app/rose-init.tsx`** — клиентский компонент, который подключает поведения после гидратации:
+**`app/rose-init.tsx`** — клиентский компонент, который подключает поведения после гидратации. Страница гидратируется отдельным проходом после корневого
+layout (Cache Components, `Suspense`), поэтому запуск отложен до свободного момента браузера — иначе Rose изменит ещё не гидратированную разметку
+и React сообщит о несовпадении атрибутов:
 
 ```tsx
 'use client';
@@ -587,7 +593,24 @@ import { useEffect } from 'react';
 import { initRose } from '@rose-ui/js';
 
 export function RoseInit() {
-  useEffect(() => initRose(), []);
+  useEffect(() => {
+    let cleanup: (() => void) | undefined;
+    const start = () => {
+      cleanup = initRose();
+    };
+    if ('requestIdleCallback' in window) {
+      const id = requestIdleCallback(start);
+      return () => {
+        cancelIdleCallback(id);
+        cleanup?.();
+      };
+    }
+    const id = setTimeout(start, 1);
+    return () => {
+      clearTimeout(id);
+      cleanup?.();
+    };
+  }, []);
   return null;
 }
 ```
@@ -653,7 +676,7 @@ export function OrderCard({ id, client }: { id: number; client: string }) {
           </h2>
         </div>
         <div className="modal-footer">
-          <button type="button" className="btn btn-outline tone-neutral" data-rose-modal-close>
+          <button type="button" className="btn btn-outline tone-neutral" data-rose-modal-close="">
             Отмена
           </button>
           <button type="button" className="btn tone-danger" data-rose-modal-close="delete">
@@ -837,8 +860,10 @@ watch(() => props.orders, refresh, { flush: 'post', deep: true });
 
 ## Nuxt {#nuxt}
 
+Код ниже — для Nuxt 4: исходники лежат в `app/`, псевдоним `~` указывает на неё.
+
 ```bash
-npm create nuxt@latest my-admin
+npm create nuxt@latest my-admin -- --template minimal --packageManager npm --no-gitInit --modules=
 cd my-admin
 npm install @rose-ui/css @rose-ui/js @rose-ui/icons
 npm install -D tailwindcss @tailwindcss/vite
@@ -861,38 +886,45 @@ export default defineNuxtConfig({
   vite: { plugins: [tailwindcss()] },
   app: {
     head: {
-      htmlAttrs: { lang: 'ru', 'data-style': 'petal' },
+      htmlAttrs: { lang: 'ru' },
       script: [{ innerHTML: headScript, tagPosition: 'head', tagPriority: 'critical' }],
     },
   },
 });
 ```
 
-> **Важно.** Атрибутами `<html>`, которые заданы в `htmlAttrs`, управляет Nuxt. Если пользователь может менять стиль (`data-rose-style-set`), проверьте в браузере, что его выбор переживает
-> перезагрузку и гидратацию. Если `data-style` сбрасывается к значению из конфигурации, не задавайте его в `htmlAttrs` и оставьте стиль по умолчанию `petal`.
+**`app/plugins/rose-style.server.ts`** — `data-style` только в серверном HTML. Атрибутами из `htmlAttrs` конфигурации Nuxt управляет и в браузере:
+любое изменение `<head>` вернёт `petal` поверх стиля, который выбрал пользователь.
 
-**`assets/css/main.css`**:
+```ts
+export default defineNuxtPlugin(() => {
+  useHead({ htmlAttrs: { 'data-style': 'petal' } });
+});
+```
+
+**`app/assets/css/main.css`**:
 
 ```css
 @import 'tailwindcss';
 @import '@rose-ui/css';
 ```
 
-**`plugins/rose.client.ts`** — суффикс `.client.ts` запускает плагин только в браузере. `initRose()` вызывается после монтирования приложения (хук `app:mounted`), чтобы поведения не меняли разметку до гидратации:
+**`app/plugins/rose.client.ts`** — суффикс `.client.ts` запускает плагин только в браузере. `initRose()` вызывается, когда гидратация закончена
+(хук `app:suspense:resolve`), в том числе у страниц, которые ждут данные. Хук `app:mounted` для них срабатывает раньше, и Vue перезаписывает то, что поставил Rose:
 
 ```ts
 import { initRose } from '@rose-ui/js';
 
 export default defineNuxtPlugin((nuxtApp) => {
-  nuxtApp.hook('app:mounted', () => {
+  nuxtApp.hooks.hookOnce('app:suspense:resolve', () => {
     initRose();
   });
 });
 ```
 
-**`components/Icon.vue`** — тот же компонент, что в разделе [Vue](#vue). Nuxt подключит его сам как `<Icon />`.
+**`app/components/Icon.vue`** — тот же компонент, что в разделе [Vue](#vue). Nuxt подключит его сам как `<Icon />`.
 
-**`components/OrderCard.vue`** — тоже тот же. **`app.vue`**:
+**`app/components/OrderCard.vue`** — тоже тот же. **`app/app.vue`**:
 
 ```vue
 <template>
@@ -909,19 +941,18 @@ export default defineNuxtPlugin((nuxtApp) => {
 
 ## Svelte и SvelteKit {#svelte}
 
-Код ниже — для Svelte 5 и SvelteKit.
+Код ниже — для Svelte 5 и SvelteKit 3. В SvelteKit 3 нет `svelte.config.js` (настройки — в `vite.config.ts`), а вместо псевдонима `$lib` — `#lib`.
 
 ```bash
-npx sv create my-admin
+npx sv@latest create my-admin --template minimal --types ts --add tailwindcss="plugins:none" --install npm
 cd my-admin
-npx sv add tailwindcss
 npm install @rose-ui/css @rose-ui/js @rose-ui/icons
 npm install @fontsource-variable/manrope @fontsource-variable/lora @fontsource-variable/onest
 ```
 
-Плагин Tailwind в `vite.config.ts` должен идти **перед** `sveltekit()`: `plugins: [tailwindcss(), sveltekit()]`.
+Плагин Tailwind в `vite.config.ts` должен идти **перед** `sveltekit()` — аддон Tailwind так его и добавляет.
 
-**`src/app.css`**:
+**`src/routes/layout.css`** (создан аддоном Tailwind):
 
 ```css
 @import 'tailwindcss';
@@ -929,6 +960,7 @@ npm install @fontsource-variable/manrope @fontsource-variable/lora @fontsource-v
 ```
 
 **`src/app.html`** — шаблон страницы; в нём нет JS-импортов, поэтому строка `headScript` вставлена текстом. SvelteKit подставляет только `%sveltekit.*%`, строка их не содержит.
+Чтобы не копировать строку после каждого обновления Rose, её можно подставлять хуком `transformPageChunk` — [пример](/docs/integrations.html#sveltekit).
 
 ```html
 <!doctype html>
@@ -954,7 +986,7 @@ npm install @fontsource-variable/manrope @fontsource-variable/lora @fontsource-v
   import '@fontsource-variable/manrope';
   import '@fontsource-variable/lora';
   import '@fontsource-variable/onest';
-  import '../app.css';
+  import './layout.css';
   import { onMount } from 'svelte';
   import { initRose } from '@rose-ui/js';
 
@@ -1056,8 +1088,10 @@ npm install @fontsource-variable/manrope @fontsource-variable/lora @fontsource-v
 
 ## Astro {#astro}
 
+Astro 7.5 требует Node.js 22.23.4 или новее.
+
 ```bash
-npm create astro@latest my-admin
+npm create astro@latest my-admin -- --template minimal --install --no-git --yes
 cd my-admin
 npm install @rose-ui/css @rose-ui/js @rose-ui/icons
 npm install -D tailwindcss @tailwindcss/vite
@@ -1167,13 +1201,22 @@ import OrderCard from '../components/OrderCard.astro';
 </Layout>
 ```
 
-Если включены переходы между страницами (View Transitions), документ не перезагружается: делегирование продолжает работать, а виджеты со стартовым состоянием на
-новой странице нужно обновить на событии `astro:page-load` — вызовом функций из [таблицы](#after-render) или помощника `refreshRose()` из [JavaScript API](/docs/js.html#dynamic).
+Если включены переходы между страницами (`<ClientRouter />`), документ не перезагружается. При переходе Astro заменяет все атрибуты `<html>` атрибутами
+новой страницы, а встроенный скрипт темы повторно не выполняет — сохранённая тёмная тема и свёрнутый сайдбар пропадут. Повторите `headScript` на событии
+`astro:after-swap` (оно срабатывает до показа новой страницы, вспышки нет):
+
+```html
+<script is:inline set:html={`${headScript};document.addEventListener('astro:after-swap',function(){${headScript}})`}></script>
+```
+
+Делегирование продолжает работать, а виджеты со стартовым состоянием на новой странице нужно обновить на событии `astro:page-load` — вызовом функций
+из [таблицы](#after-render) или помощника `refreshRose()` из [JavaScript API](/docs/js.html#dynamic).
 
 ## Laravel (Blade + Vite) {#laravel}
 
-Проект Laravel 12 из стартовых наборов уже содержит Tailwind v4 и плагин `@tailwindcss/vite` в `vite.config.js`. В другом проекте
-поставьте `npm install -D tailwindcss @tailwindcss/vite` и добавьте `tailwindcss()` в `plugins`.
+Свежий проект Laravel 13 (`composer create-project laravel/laravel`) уже содержит Tailwind v4 и плагин `@tailwindcss/vite` в `vite.config.js`. В другом проекте
+поставьте `npm install -D tailwindcss @tailwindcss/vite` и добавьте `tailwindcss()` в `plugins`. Из `resources/css/app.css` шаблона удалите блок
+`@theme { --font-sans: 'Instrument Sans' … }` — он перебивает шрифты Rose, — а из `vite.config.js` опцию `fonts` с `bunny(…)`.
 
 ```bash
 npm install @rose-ui/css @rose-ui/js @rose-ui/icons
@@ -1297,7 +1340,7 @@ npm install @rose-ui/css @rose-ui/js @rose-ui/icons
 npm install -D tailwindcss @tailwindcss/cli
 npm install @fontsource-variable/manrope @fontsource-variable/lora @fontsource-variable/onest
 mkdir -p static/rose
-cp node_modules/@rose-ui/js/dist/rose.iife.js static/rose/rose.iife.js
+cp node_modules/@rose-ui/js/dist/rose.iife.js node_modules/@rose-ui/js/dist/rose.iife.js.map static/rose/
 cp node_modules/@rose-ui/icons/dist/sprite.svg static/rose/sprite.svg
 for f in manrope lora onest; do
   mkdir -p static/fonts/$f
@@ -1321,9 +1364,19 @@ npx @tailwindcss/cli -i static_src/app.css -o static/rose/app.css --minify
 npx @tailwindcss/cli -i static_src/app.css -o static/rose/app.css --watch
 ```
 
-**`settings.py`**:
+**`settings.py`** — папка шаблонов проекта (`startproject` оставляет `DIRS` пустым) и папка статики. Файл `.map` скопирован вместе со скриптом:
+без него `collectstatic` с хешированием имён (`ManifestStaticFilesStorage`, whitenoise) останавливается на ссылке `sourceMappingURL`.
 
-```text
+```python
+TEMPLATES = [
+    {
+        'BACKEND': 'django.template.backends.django.DjangoTemplates',
+        'DIRS': [BASE_DIR / 'templates'],
+        'APP_DIRS': True,
+        # OPTIONS — без изменений
+    },
+]
+
 STATIC_URL = 'static/'
 STATICFILES_DIRS = [BASE_DIR / 'static']
 ```

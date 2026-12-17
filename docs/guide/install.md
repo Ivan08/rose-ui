@@ -8,8 +8,9 @@ order: 10
 
 Rose UI состоит из трёх пакетов: CSS для Tailwind v4, JS-поведения на data-атрибутах и набор иконок.
 Подключение — это шесть шагов: пакеты, CSS, шрифты, скрипт в `<head>`, `<html>` с настройками, JS и иконки.
-Для проектов на конкретных стеках (React, Vue, Next.js, Laravel, Django, htmx …) готовые наборы файлов лежат
-на странице [Фреймворки](/docs/frameworks.html).
+Для проектов на конкретных стеках готовые проверенные рецепты — на странице [Подключение к фреймворкам](/docs/integrations.html)
+(React, Next.js, Vue, Nuxt, Angular, SvelteKit, Astro, Laravel, Symfony, Django). Чистый HTML, Vite без фреймворка и htmx —
+на странице [Фреймворки подробно](/docs/frameworks.html).
 
 ## Что нужно {#requirements}
 
